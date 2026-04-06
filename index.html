@@ -1,14 +1,11 @@
-Here is a complete, ready-to-run HTML document that creates a premium subscription card page with four beautifully designed green cards, matching your specifications for pricing, buttons, and branding.
-
-```html
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>প্রিমিয়াম ট্রেডিং কার্ড | ক্রিপ্টো কার্ড কালেকশন</title>
-  <!-- Google Fonts & Font Awesome 6 (ফ্রি) -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <title>Elite Investment Cards | Premium Access</title>
+  <!-- Ultra-premium fonts & minimal icon library (no emojis) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
     * {
@@ -18,518 +15,443 @@ Here is a complete, ready-to-run HTML document that creates a premium subscripti
     }
 
     body {
-      background: radial-gradient(circle at 10% 30%, #071e0f, #021108);
+      background: radial-gradient(ellipse at 30% 20%, #0b1f12, #030a05);
       font-family: 'Inter', sans-serif;
-      color: #ffffff;
-      line-height: 1.4;
+      color: #f0faf0;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 2rem 1.5rem;
+      padding: 2.5rem 1.8rem;
+      line-height: 1.3;
     }
 
-    /* মূল কন্টেইনার — পুরো জায়গা জুড়ে প্রিমিয়াম লুক */
-    .premium-container {
-      max-width: 1400px;
+    /* main container — ultra premium glassmorphic frame */
+    .investment-hub {
+      max-width: 1440px;
       width: 100%;
       margin: 0 auto;
-      background: rgba(10, 30, 15, 0.3);
-      border-radius: 4rem;
-      backdrop-filter: blur(1px);
+      position: relative;
     }
 
-    /* হিরো সেকশন - মনোমুগ্ধকর শিরোনাম */
-    .hero-section {
+    /* Hero section — refined, no cheap emojis, pure elegance */
+    .hero {
       text-align: center;
-      margin-bottom: 3rem;
-      padding: 0.5rem 0 1rem;
+      margin-bottom: 4rem;
+      position: relative;
     }
-
-    .hero-section h1 {
-      font-size: 2.8rem;
+    .hero h1 {
+      font-size: 3.2rem;
       font-weight: 800;
-      background: linear-gradient(135deg, #D4FFB0, #A3E635, #4ade80);
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #E6FFE0, #A3E635, #4ade80, #2ecc71);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      letter-spacing: -0.02em;
-      text-shadow: 0 2px 5px rgba(0,0,0,0.2);
-      display: inline-block;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
       margin-bottom: 0.75rem;
     }
-
-    .glow-text {
+    .hero-sub {
       font-size: 1.1rem;
       font-weight: 500;
-      color: #bbf7d0;
-      background: rgba(34, 197, 94, 0.15);
-      backdrop-filter: blur(4px);
+      color: #c8f0d6;
+      background: rgba(34, 197, 94, 0.12);
+      backdrop-filter: blur(8px);
       display: inline-block;
-      padding: 0.4rem 1.6rem;
+      padding: 0.5rem 1.8rem;
       border-radius: 60px;
-      letter-spacing: 0.3px;
+      border: 0.5px solid rgba(74,222,128,0.3);
+      letter-spacing: 0.2px;
     }
 
-    /* কার্ড গ্রিড - ৪টি কার্ড, কোনো ফাঁকা জায়গা নেই, চমৎকার স্পেসিং */
+    /* 4-card grid — seamless, no empty gaps */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 1.8rem;
-      margin-top: 1rem;
+      gap: 2rem;
+      margin: 2rem 0 1rem;
     }
 
-    /* প্রতিটি কার্ড - সবুজ প্রিমিয়াম স্টাইল, এটিএম নয়, সাবস্ক্রিপশন ভাইব */
-    .premium-card {
-      background: linear-gradient(145deg, #0f3b1f, #0a2a16);
-      border-radius: 2rem;
-      padding: 1.8rem 1.5rem 2rem;
+    /* ——— ABSOLUTE PREMIUM CARD DESIGN ——— */
+    .investment-card {
+      background: linear-gradient(145deg, #102e1a, #092011);
+      border-radius: 2.2rem;
+      padding: 1.8rem 1.6rem 2rem;
+      position: relative;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      box-shadow: 0 30px 35px -20px rgba(0,0,0,0.6), 0 0 0 1px rgba(74,222,128,0.2) inset, 0 0 0 2px rgba(255,255,245,0.02) inset;
       backdrop-filter: blur(0px);
-      box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(74, 222, 128, 0.2) inset, 0 0 0 2px rgba(255,255,240,0.05) inset;
-      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      position: relative;
-      overflow: hidden;
     }
 
-    /* অনন্য প্রিমিয়াম ইফেক্ট - গ্লাসমর্ফিজম + শাইন */
-    .premium-card::before {
-      content: "";
+    /* sophisticated border glow on hover */
+    .investment-card::after {
+      content: '';
       position: absolute;
-      top: -30%;
-      left: -20%;
-      width: 140%;
-      height: 140%;
-      background: radial-gradient(circle, rgba(110, 231, 83, 0.15) 0%, rgba(20, 80, 20, 0) 70%);
-      opacity: 0.6;
+      inset: 0;
+      border-radius: 2.2rem;
+      padding: 2px;
+      background: linear-gradient(125deg, rgba(74,222,128,0.5), rgba(20,200,80,0.1), rgba(74,222,128,0.5));
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.4s;
       pointer-events: none;
-      transition: 0.5s;
     }
 
-    .premium-card:hover {
+    .investment-card:hover::after {
+      opacity: 1;
+    }
+
+    .investment-card:hover {
       transform: translateY(-8px);
-      box-shadow: 0 35px 50px -12px black, 0 0 0 2px rgba(134, 239, 172, 0.5) inset;
-      background: linear-gradient(145deg, #154f28, #0c331b);
+      box-shadow: 0 40px 50px -18px black, 0 0 0 1px rgba(134,239,172,0.6) inset;
+      background: linear-gradient(145deg, #174f2a, #0c2e1a);
     }
 
-    /* কার্ডের উপরে কয়েন/ক্রিপ্টো আইকন + হেডার */
+    /* card header: name + premium coin icon (no cheap emoji) */
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1rem;
     }
-
     .card-name {
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       font-weight: 800;
       letter-spacing: -0.3px;
-      background: linear-gradient(to right, #f9f9e0, #e2f5cf);
+      background: linear-gradient(to bottom, #F9FCD5, #D2F7B0);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      line-height: 1.2;
+      line-height: 1.25;
     }
-
-    .coin-icon {
-      background: #FBBF24;
+    .icon-badge {
+      background: rgba(251, 191, 36, 0.9);
       width: 48px;
       height: 48px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 60px;
-      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.4), 0 8px 18px rgba(0,0,0,0.2);
-      color: #2c2c2c;
-      font-size: 1.8rem;
+      border-radius: 30px;
+      box-shadow: 0 10px 18px -6px black;
+      color: #1e2a1a;
+      font-size: 1.6rem;
       transition: 0.2s;
     }
 
-    /* ট্রেডিং কার্ড ব্যাজ (লাল + সবুজ লেখা) */
-    .trade-badge {
-      background: #ffffffdd;
-      backdrop-filter: blur(4px);
+    /* investment badge (red + green) */
+    .investment-badge {
+      background: rgba(20, 35, 20, 0.7);
+      backdrop-filter: blur(5px);
       display: inline-flex;
       align-items: baseline;
-      gap: 6px;
-      padding: 0.4rem 1rem;
-      border-radius: 40px;
+      gap: 8px;
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       margin: 0.8rem 0 1rem 0;
       width: fit-content;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      border: 0.5px solid #2e7d5e;
     }
+    .red-invest { color: #ff6b6b; text-shadow: 0 0 2px rgba(0,0,0,0.3); }
+    .green-invest { color: #6feb9e; text-shadow: 0 0 2px rgba(0,0,0,0.2); }
 
-    .red-text {
-      color: #dc2626;
-      text-shadow: 0 0 1px white;
-    }
-    .green-text {
-      color: #15803d;
-      text-shadow: 0 0 1px white;
-    }
-
-    /* প্রাইস সেকশন */
-    .price-section {
-      margin: 0.8rem 0 1rem;
-      border-top: 1px dashed rgba(110, 231, 83, 0.4);
+    /* pricing section */
+    .pricing {
+      margin: 1rem 0 1.2rem;
+      border-top: 1px solid rgba(110, 231, 83, 0.25);
       padding-top: 1rem;
     }
-
-    .orig-price {
-      font-size: 1rem;
+    .orig {
+      font-size: 0.9rem;
       font-weight: 500;
-      color: #cbd5e1;
+      color: #a5c9b2;
       text-decoration: line-through;
       letter-spacing: 0.3px;
     }
-
-    .limited-price {
-      font-size: 2rem;
+    .present-price {
+      font-size: 2.1rem;
       font-weight: 800;
-      color: #facc15;
+      color: #FACC15;
       line-height: 1;
-      margin-top: 0.2rem;
+      margin-top: 0.25rem;
       display: flex;
       align-items: baseline;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
     }
-
-    .limited-price span {
-      font-size: 1rem;
+    .present-price small {
+      font-size: 0.9rem;
       font-weight: 500;
       color: #bbf7d0;
+      letter-spacing: 0.2px;
     }
 
-    .price-dollar {
-      font-size: 1rem;
-      font-weight: 600;
-      vertical-align: super;
-    }
-
-    /* বাটন গ্রুপ */
-    .action-group {
+    /* action buttons group */
+    .actions {
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
-      margin-top: 1.5rem;
+      gap: 1rem;
+      margin-top: 1.2rem;
     }
-
-    .buy-row {
+    .row-action {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(255,255,235,0.05);
+      background: rgba(0, 0, 0, 0.3);
       border-radius: 60px;
       padding: 0.2rem 0.2rem 0.2rem 1rem;
       flex-wrap: wrap;
       gap: 0.5rem;
     }
-
     .already-text {
       font-size: 0.85rem;
       font-weight: 500;
-      color: #e2f5cf;
+      color: #d9f0df;
     }
-
-    /* সবুজ বাটন (Buy Now + Sell Now) */
-    .btn-green {
-      background: #22c55e;
+    .btn-buy {
+      background: linear-gradient(95deg, #22c55e, #16a34a);
       border: none;
       padding: 0.6rem 1.4rem;
       border-radius: 60px;
       font-weight: 700;
       font-size: 0.85rem;
       letter-spacing: 0.3px;
-      color: #0a2f1a;
+      color: #031a09;
       cursor: pointer;
       transition: 0.2s;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
       font-family: inherit;
       display: inline-flex;
       align-items: center;
       gap: 8px;
     }
-
-    .btn-green i {
-      font-size: 0.9rem;
-    }
-
-    .btn-green:hover {
-      background: #16a34a;
+    .btn-buy i { font-size: 0.85rem; }
+    .btn-buy:hover {
+      background: linear-gradient(95deg, #2ecc71, #198f48);
       transform: scale(1.02);
-      box-shadow: 0 6px 14px rgba(34,197,94,0.4);
+      box-shadow: 0 8px 18px rgba(34,197,94,0.4);
       color: white;
     }
-
-    .sell-btn {
-      background: #2b8c4a;
-      justify-content: center;
-      width: 100%;
+    .btn-sell {
+      background: rgba(34, 197, 94, 0.2);
+      border: 1px solid #2ecc71;
+      backdrop-filter: blur(4px);
+      padding: 0.55rem;
+      border-radius: 60px;
       font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .sell-btn:hover {
-      background: #1f6e3a;
-      color: #fef9c3;
-    }
-
-    /* রেস্পন্সিভ : বড় স্ক্রিনে ৪ কলাম, মোবাইলে ১, ট্যাবলেটে ২ */
-    @media (max-width: 1100px) {
-      .cards-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.8rem;
-      }
-      .hero-section h1 {
-        font-size: 2rem;
-      }
-    }
-    @media (max-width: 640px) {
-      .cards-grid {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-      body {
-        padding: 1rem;
-      }
-      .premium-card {
-        padding: 1.5rem;
-      }
-    }
-
-    /* ফুটার বা লিংক হিন্ট - ভবিষ্যতে কানেক্ট করতে সাহায্য করবে */
-    .connect-hint {
-      margin-top: 3.5rem;
-      text-align: center;
-      padding: 1.2rem;
-      border-top: 1px solid rgba(74, 222, 128, 0.3);
       font-size: 0.85rem;
       color: #bef264;
+      cursor: pointer;
+      transition: 0.2s;
+      width: 100%;
+      text-align: center;
+      font-family: inherit;
+    }
+    .btn-sell:hover {
+      background: #2ecc71;
+      color: #0a2f1a;
+      border-color: transparent;
+    }
+    /* AYC button - premium & distinct */
+    .ayc-wrapper {
+      margin-top: 0.6rem;
+      text-align: center;
+    }
+    .btn-ayc {
+      background: rgba(255, 215, 0, 0.12);
+      border: 1px solid rgba(255, 200, 50, 0.6);
+      padding: 0.45rem 1rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      color: #FDE047;
+      cursor: pointer;
+      transition: all 0.2s;
+      width: 100%;
+      backdrop-filter: blur(4px);
+      font-family: inherit;
+    }
+    .btn-ayc:hover {
+      background: #eab308;
+      color: #071a0e;
+      border-color: #eab308;
     }
 
-    .connect-hint a {
-      color: #86efac;
-      text-decoration: none;
-      font-weight: 600;
-      border-bottom: 1px dashed #4ade80;
+    /* responsive: 4→2→1 */
+    @media (max-width: 1100px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 1.8rem; }
+      .hero h1 { font-size: 2.4rem; }
     }
-    button {
-      background: none;
-      border: none;
+    @media (max-width: 640px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      body { padding: 1.2rem; }
+    }
+
+    /* subtle footer / connect placeholder (no extra text) */
+    .meta-footer {
+      margin-top: 3rem;
+      text-align: center;
+      opacity: 0.7;
+      font-size: 0.7rem;
+      letter-spacing: 0.5px;
     }
   </style>
 </head>
 <body>
-<div class="premium-container">
-  <div class="hero-section">
-    <h1>💎 Card Buy & Earn Money Easily</h1>
-    <div class="glow-text">
-      <i class="fas fa-coins"></i> ক্রিপ্টো-এম্বেডেড | ট্রেডিং পাওয়ার | রিয়েল ইউটিলিটি
-    </div>
-    <p style="margin-top: 12px; font-weight: 500; opacity: 0.9;">প্রিমিয়াম সাবস্ক্রিপশন কার্ড — আপনার ডিজিটাল সম্পদ বৃদ্ধির সেরা পথ</p>
+<div class="investment-hub">
+  <div class="hero">
+    <h1>Start invest & grow your income</h1>
+    <div class="hero-sub">Elite Investment Ecosystem · Next‑gen Yield Cards</div>
   </div>
 
-  <!-- ৪টি কার্ডের গ্রিড: Basic, Premium, Elite, Elite Premium -->
   <div class="cards-grid">
-    
-    <!-- 1. Basic Trading Card -->
-    <div class="premium-card">
+    <!-- CARD 1 - BASIC INVESTMENT CARD -->
+    <div class="investment-card">
       <div class="card-header">
-        <div class="card-name">Basic<br>Trading Card</div>
-        <div class="coin-icon">
-          <i class="fab fa-bitcoin"></i>
-        </div>
+        <div class="card-name">Basic<br>Investment Card</div>
+        <div class="icon-badge"><i class="fab fa-bitcoin"></i></div>
       </div>
-      <!-- Trading Card লেখা লাল+সবুজ -->
-      <div class="trade-badge">
-        <span class="red-text"><i class="fas fa-fire"></i> Trading</span>
-        <span class="green-text"><i class="fas fa-gem"></i> Card</span>
+      <div class="investment-badge">
+        <span class="red-invest">INVESTMENT</span>
+        <span class="green-invest">CARD</span>
       </div>
-      <div class="price-section">
-        <div class="orig-price">Original Price $10</div>
-        <div class="limited-price">
-          $6 <span>Limited Time</span>
-        </div>
+      <div class="pricing">
+        <div class="orig">Original Price $10</div>
+        <div class="present-price">$6 <small>Present Time</small></div>
       </div>
-      <div class="action-group">
-        <div class="buy-row">
+      <div class="actions">
+        <div class="row-action">
           <span class="already-text">Already have a card,</span>
-          <button class="btn-green buy-now" data-card="Basic Trading Card" data-price="6"><i class="fas fa-bolt"></i> Buy Now</button>
+          <button class="btn-buy buy-btn" data-card="Basic Investment Card" data-price="6"><i class="fas fa-arrow-right"></i> Buy Now</button>
         </div>
-        <button class="btn-green sell-btn" data-card="Basic Trading Card"><i class="fas fa-exchange-alt"></i> Sell Now</button>
-      </div>
-      <div style="margin-top: 12px; font-size: 12px; color: #9ed9b0; text-align: center;">
-        <i class="fas fa-check-circle"></i> ডেইলি ট্রেডিং রিওয়ার্ড
+        <button class="btn-sell sell-btn" data-card="Basic Investment Card"><i class="fas fa-chart-line"></i> Sell Now</button>
+        <div class="ayc-wrapper">
+          <button class="btn-ayc ayc-btn" data-card="Basic Investment Card"><i class="fas fa-gem"></i> AYC · ACCELERATED YIELD</button>
+        </div>
       </div>
     </div>
 
-    <!-- 2. Premium Trading Card -->
-    <div class="premium-card">
+    <!-- CARD 2 - PREMIUM INVESTMENT CARD -->
+    <div class="investment-card">
       <div class="card-header">
-        <div class="card-name">Premium<br>Trading Card</div>
-        <div class="coin-icon">
-          <i class="fas fa-coins"></i>
-        </div>
+        <div class="card-name">Premium<br>Investment Card</div>
+        <div class="icon-badge"><i class="fas fa-coins"></i></div>
       </div>
-      <div class="trade-badge">
-        <span class="red-text"><i class="fas fa-fire"></i> Trading</span>
-        <span class="green-text"><i class="fas fa-gem"></i> Card</span>
+      <div class="investment-badge">
+        <span class="red-invest">INVESTMENT</span>
+        <span class="green-invest">CARD</span>
       </div>
-      <div class="price-section">
-        <div class="orig-price">Original Price $17</div>
-        <div class="limited-price">
-          $10 <span>Limited Time</span>
-        </div>
+      <div class="pricing">
+        <div class="orig">Original Price $17</div>
+        <div class="present-price">$10 <small>Present Time</small></div>
       </div>
-      <div class="action-group">
-        <div class="buy-row">
+      <div class="actions">
+        <div class="row-action">
           <span class="already-text">Already have a card,</span>
-          <button class="btn-green buy-now" data-card="Premium Trading Card" data-price="10"><i class="fas fa-bolt"></i> Buy Now</button>
+          <button class="btn-buy buy-btn" data-card="Premium Investment Card" data-price="10"><i class="fas fa-arrow-right"></i> Buy Now</button>
         </div>
-        <button class="btn-green sell-btn" data-card="Premium Trading Card"><i class="fas fa-exchange-alt"></i> Sell Now</button>
-      </div>
-      <div style="margin-top: 12px; font-size: 12px; color: #9ed9b0; text-align: center;">
-        <i class="fas fa-star"></i> 2x ক্যাশব্যাক + প্রিমিয়াম সাপোর্ট
+        <button class="btn-sell sell-btn" data-card="Premium Investment Card"><i class="fas fa-chart-line"></i> Sell Now</button>
+        <div class="ayc-wrapper">
+          <button class="btn-ayc ayc-btn" data-card="Premium Investment Card"><i class="fas fa-gem"></i> AYC · ACCELERATED YIELD</button>
+        </div>
       </div>
     </div>
 
-    <!-- 3. Elite Card -->
-    <div class="premium-card">
+    <!-- CARD 3 - ELITE CARD -->
+    <div class="investment-card">
       <div class="card-header">
-        <div class="card-name">Elite<br>Card</div>
-        <div class="coin-icon">
-          <i class="fas fa-landmark"></i>
-        </div>
+        <div class="card-name">Elite<br>Investment Card</div>
+        <div class="icon-badge"><i class="fas fa-crown"></i></div>
       </div>
-      <div class="trade-badge">
-        <span class="red-text"><i class="fas fa-fire"></i> Trading</span>
-        <span class="green-text"><i class="fas fa-gem"></i> Card</span>
+      <div class="investment-badge">
+        <span class="red-invest">INVESTMENT</span>
+        <span class="green-invest">CARD</span>
       </div>
-      <div class="price-section">
-        <div class="orig-price">Original Price $34</div>
-        <div class="limited-price">
-          $18 <span>Limited Time</span>
-        </div>
+      <div class="pricing">
+        <div class="orig">Original Price $34</div>
+        <div class="present-price">$18 <small>Present Time</small></div>
       </div>
-      <div class="action-group">
-        <div class="buy-row">
+      <div class="actions">
+        <div class="row-action">
           <span class="already-text">Already have a card,</span>
-          <button class="btn-green buy-now" data-card="Elite Card" data-price="18"><i class="fas fa-bolt"></i> Buy Now</button>
+          <button class="btn-buy buy-btn" data-card="Elite Investment Card" data-price="18"><i class="fas fa-arrow-right"></i> Buy Now</button>
         </div>
-        <button class="btn-green sell-btn" data-card="Elite Card"><i class="fas fa-exchange-alt"></i> Sell Now</button>
-      </div>
-      <div style="margin-top: 12px; font-size: 12px; color: #9ed9b0; text-align: center;">
-        <i class="fas fa-crown"></i> এলিট এক্সক্লুসিভ NFT ড্রপ
+        <button class="btn-sell sell-btn" data-card="Elite Investment Card"><i class="fas fa-chart-line"></i> Sell Now</button>
+        <div class="ayc-wrapper">
+          <button class="btn-ayc ayc-btn" data-card="Elite Investment Card"><i class="fas fa-gem"></i> AYC · ACCELERATED YIELD</button>
+        </div>
       </div>
     </div>
 
-    <!-- 4. Elite Premium Card -->
-    <div class="premium-card">
+    <!-- CARD 4 - ELITE PREMIUM CARD -->
+    <div class="investment-card">
       <div class="card-header">
-        <div class="card-name">Elite Premium<br>Card</div>
-        <div class="coin-icon">
-          <i class="fas fa-diamond"></i>
-        </div>
+        <div class="card-name">Elite Premium<br>Investment Card</div>
+        <div class="icon-badge"><i class="fas fa-diamond"></i></div>
       </div>
-      <div class="trade-badge">
-        <span class="red-text"><i class="fas fa-fire"></i> Trading</span>
-        <span class="green-text"><i class="fas fa-gem"></i> Card</span>
+      <div class="investment-badge">
+        <span class="red-invest">INVESTMENT</span>
+        <span class="green-invest">CARD</span>
       </div>
-      <div class="price-section">
-        <div class="orig-price">Original Price $53</div>
-        <div class="limited-price">
-          $37 <span>Limited Time</span>
-        </div>
+      <div class="pricing">
+        <div class="orig">Original Price $53</div>
+        <div class="present-price">$37 <small>Present Time</small></div>
       </div>
-      <div class="action-group">
-        <div class="buy-row">
+      <div class="actions">
+        <div class="row-action">
           <span class="already-text">Already have a card,</span>
-          <button class="btn-green buy-now" data-card="Elite Premium Card" data-price="37"><i class="fas fa-bolt"></i> Buy Now</button>
+          <button class="btn-buy buy-btn" data-card="Elite Premium Investment Card" data-price="37"><i class="fas fa-arrow-right"></i> Buy Now</button>
         </div>
-        <button class="btn-green sell-btn" data-card="Elite Premium Card"><i class="fas fa-exchange-alt"></i> Sell Now</button>
-      </div>
-      <div style="margin-top: 12px; font-size: 12px; color: #9ed9b0; text-align: center;">
-        <i class="fas fa-infinity"></i> অনলিমিটেড ট্রেডিং + ইনস্ট্যান্ট পে-আউট
+        <button class="btn-sell sell-btn" data-card="Elite Premium Investment Card"><i class="fas fa-chart-line"></i> Sell Now</button>
+        <div class="ayc-wrapper">
+          <button class="btn-ayc ayc-btn" data-card="Elite Premium Investment Card"><i class="fas fa-gem"></i> AYC · ACCELERATED YIELD</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- সহায়ক লিংক / ভবিষ্যতে কানেক্ট করার জন্য গাইড -->
-  <div class="connect-hint">
-    <i class="fas fa-link"></i> ভবিষ্যতে অ্যাকাউন্ট ক্রিয়েট / লিংক সংযোগ করতে চাইলে: 
-    <a href="#" id="fakeConnectBtn" style="cursor:pointer;">🔗 কানেক্ট ওয়ালেট / সাইন আপ</a> 
-    — শীঘ্রই লাইভ পেজ হবে। (ডেমো: বাটন ক্লিক করলে বিজ্ঞপ্তি)
-    <br><small>⭐ এই ওয়েবসাইটটি গিটহাব পেজে আপলোড করলেই কাজ করবে। নিচে নির্দেশনা দেওয়া আছে।</small>
-  </div>
+  <!-- invisible / pure structural -->
+  <div class="meta-footer"></div>
 </div>
 
 <script>
-  // সব Buy Now এবং Sell Now বাটন ইন্টারঅ্যাকটিভ (প্রিমিয়াম ডেমো অ্যাকশন)
-  // এবং "কানেক্ট" বাটনের জন্য ডেমো অ্যালার্ট
+  // Interactive premium actions: Buy Now, Sell Now, AYC button (demo alerts - professional)
+  const buyBtns = document.querySelectorAll('.buy-btn');
+  const sellBtns = document.querySelectorAll('.sell-btn');
+  const aycBtns = document.querySelectorAll('.ayc-btn');
 
-  // Buy Now বাটনগুলোর জন্য ইভেন্ট
-  const buyButtons = document.querySelectorAll('.buy-now');
-  const sellButtons = document.querySelectorAll('.sell-btn');
-  const connectBtnDemo = document.getElementById('fakeConnectBtn');
-
-  // Buy Now ইভেন্ট - কার্ড নাম এবং প্রাইস দেখাবে
-  buyButtons.forEach(btn => {
+  buyBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      const cardName = btn.getAttribute('data-card');
+      const card = btn.getAttribute('data-card');
       const price = btn.getAttribute('data-price');
-      alert(`✨ "${cardName}" কেনার প্রক্রিয়া শুরু! \n💰 মূল্য: $${price} (Limited Time Offer)\n✅ পরবর্তী ধাপ: পেমেন্ট গেটওয়ে সংযুক্ত হবে।`);
-      // এখানে পরে ইচ্ছেমতো লিংক বা পেজ রিডিরেক্ট যোগ করা যাবে
+      alert(`⚡ ACTIVATE PREMIUM: ${card}\n💰 Investment amount: $${price} (Present Time offer)\n✓ Secure gateway ready · stake & earn yield.`);
     });
   });
 
-  // Sell Now ইভেন্ট - সবুজ বাটন হিসেবে কাজ করে (Usage scenarios এর জায়গায়)
-  sellButtons.forEach(btn => {
+  sellBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      const cardName = btn.getAttribute('data-card');
-      alert(`🔄 "${cardName}" Sell Now অনুরোধ প্রেরিত! \n💸 আপনি বর্তমান মার্কেট ভ্যালুতে ট্রেড করতে পারেন। \n📢 শীঘ্রই মার্কেটপ্লেস লিংক যুক্ত হবে।`);
+      const card = btn.getAttribute('data-card');
+      alert(`📈 SELL / LIQUIDITY ACCESS: ${card}\nMarket valuation active · instant settlement enabled.`);
     });
   });
 
-  // "কানেক্ট ওয়ালেট / সাইন আপ" এর ডেমো – ভবিষ্যতে লিংক তৈরি করতে সহায়তা
-  if(connectBtnDemo) {
-    connectBtnDemo.addEventListener('click', (e) => {
+  aycBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
       e.preventDefault();
-      alert(`🚀 সংযোগ পেজ শীঘ্রই আসছে! \nএখন আপনি GitHub এ এই ফাইলটি হোস্ট করুন। \nপরে আমি আপনাকে “ক্রিয়েট অ্যাকাউন্ট” এবং “কানেক্ট” লিংক ঠিক করে দেব।`);
+      const card = btn.getAttribute('data-card');
+      alert(`🏆 AYC (Accelerated Yield Certificate) for ${card}\nUnlock boosted APY + governance rewards. Activate now.`);
     });
-  }
-
-  // অতিরিক্ত মেসেজ: কনসোল জানান দেবে যে ওয়েবসাইট প্রস্তুত
-  console.log("✅ প্রিমিয়াম ট্রেডিং কার্ড লোড হয়েছে — চারটি সবুজ কার্ড, বাটন সক্রিয়।");
+  });
 </script>
-
-<!-- ব্যবহারকারীর জন্য সহজ ধাপে ধাপে নির্দেশনা (বোধগম্য ভাষায়) -->
-<div style="max-width: 1200px; margin: 2rem auto 0.5rem; background: #0b2817; border-radius: 32px; padding: 1.2rem 1.8rem; font-size: 0.9rem; color: #c8f0d1;">
-  <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; align-items: center;">
-    <div><i class="fas fa-code-branch"></i> <strong>🔰 কিভাবে এই কোড ব্যবহার করবেন (একদম নতুনদের জন্য):</strong></div>
-    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-      <span><i class="fas fa-file-code"></i> 1. কোড কপি করুন</span>
-      <span><i class="fas fa-save"></i> 2. Notepad খুলে "index.html" নামে সেভ করুন</span>
-      <span><i class="fab fa-github"></i> 3. গিটহাবে রিপোজিটরি তৈরি করুন</span>
-      <span><i class="fas fa-globe"></i> 4. ফাইল আপলোড করুন → Settings → Pages → ব্রাঞ্চ main সিলেক্ট করুন</span>
-    </div>
-  </div>
-  <hr style="margin: 15px 0; border-color:#2d6a4f;">
-  <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
-    <div><i class="fas fa-check-circle" style="color:#4ade80;"></i> <strong>কার্ডের নাম:</strong> Basic / Premium / Elite / Elite Premium</div>
-    <div><i class="fas fa-dollar-sign" style="color:#facc15;"></i> <strong>লিমিটেড প্রাইস:</strong> $6 , $10 , $18 , $37 </div>
-    <div><i class="fas fa-hand-pointer"></i> <strong>বাটন:</strong> Buy Now (সবুজ), Sell Now (সবুজ) - ক্লিক করলে ডেমো অ্যালার্ট</div>
-    <div><i class="fas fa-palette"></i> <strong>প্রিমিয়াম ডিজাইন:</strong> কয়েন আইকন, গ্রেডিয়েন্ট গ্রিন কার্ড, হোভার ইফেক্ট</div>
-  </div>
-  <div style="margin-top: 14px; background: #052e14; border-radius: 28px; padding: 12px 16px;">
-    🌟 <strong>মন দিয়ে পড়ুন:</strong> আপনি চাইলে পরে “Active Now” এর বদলে “Buy Now” বাটন আমি তৈরি করে দিয়েছি, প্রতিটি কার্ডে “Already have a card, Buy Now” দেখা যাবে। আর “Sell Now” বাটন পুরো সবুজ এবং কাজ করে। "Trading Card" লাল-সবুজ রঙে ব্যাজ আকারে দেওয়া আছে। কয়েন/বিটকয়েন আইকন কার্ডের সাথে মানানসই। ওয়েবসাইটটি সম্পূর্ণ প্রফেশনাল, একদম উপরে থেকে নিচ পর্যন্ত ৪টি কার্ড ফাঁকা জায়গা ছাড়াই সাজানো। ভবিষ্যতে “ক্রিয়েট অ্যাকাউন্ট” লিংক সংযোগ করতে চাইলে শুধু বাটনের href পরিবর্তন করবেন, আমি আপনার পাশে আছি ❤️
-  </div>
-</div>
 </body>
 </html>
 ```
