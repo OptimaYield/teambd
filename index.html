@@ -3,260 +3,303 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Premium Trading Cards</title>
+    <title>Elite Investment Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
     <style>
-        /* ওয়েবসাইটের মূল ব্যাকগ্রাউন্ড এবং ফন্ট সেটিং */
+        :root {
+            --primary-green: #00ff88;
+            --dark-bg: #0a0f0d;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --text-gold: #d4af37;
+        }
+
         body {
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f9f5; /* খুব হালকা একটা সবুজ/সাদা ব্যাকগ্রাউন্ড */
-            color: #333;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: #ffffff;
             display: flex;
             flex-direction: column;
             align-items: center;
+            overflow-x: hidden;
         }
 
-        /* উপরের হেডলাইন ডিজাইন */
-        .header-title {
+        /* প্রিমিয়াম হেডার */
+        .hero-section {
+            width: 100%;
+            padding: 80px 20px;
             text-align: center;
-            padding: 40px 20px;
-            background: linear-gradient(135deg, #0b3d1c, #1a8a41); /* গাঢ় সবুজ গ্রেডিয়েন্ট */
-            color: white;
+            background: radial-gradient(circle at center, #1a3a2a 0%, #0a0f0d 100%);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-section h1 {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin: 0;
+            background: linear-gradient(to right, #ffffff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* কার্ড কন্টেইনার */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            padding: 60px 20px;
+            max-width: 1300px;
             width: 100%;
             box-sizing: border-box;
-            font-size: 28px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            margin-bottom: 40px;
         }
 
-        /* কার্ডগুলো রাখার জায়গা (যাতে পাশাপাশি বা নিচে নিচে সুন্দর করে থাকে) */
-        .card-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 30px;
-            padding: 20px;
-            max-width: 1200px;
-        }
-
-        /* কার্ডের মূল ডিজাইন (প্রিমিয়াম লুক) */
-        .card {
-            background: linear-gradient(145deg, #ffffff, #e6f2eb);
-            width: 280px;
-            border-radius: 20px;
-            padding: 25px;
-            box-shadow: 0 15px 35px rgba(26, 138, 65, 0.15); /* সবুজাভ শ্যাডো */
-            border: 1px solid #cce5d6;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        /* আল্ট্রা প্রফেশনাল কার্ড ডিজাইন */
+        .investment-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 35px;
             position: relative;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
         }
 
-        /* কার্ডের উপর মাউস নিলে যা হবে */
-        .card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(26, 138, 65, 0.3);
+        .investment-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--primary-green);
+            box-shadow: 0 30px 60px rgba(0, 255, 136, 0.1);
         }
 
-        /* কার্ডের উপরের কয়েন এবং নাম */
-        .card-header {
+        /* কার্ডের ভেতরের লোগো (SVG ব্যবহার করা হয়েছে প্রফেশনাল লুকের জন্য) */
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #00ff88, #008547);
+            border-radius: 12px;
+            margin-bottom: 25px;
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin-bottom: 15px;
-            border-bottom: 2px solid #e0e0e0;
-            padding-bottom: 15px;
+            justify-content: center;
         }
 
-        .coin-icon {
-            font-size: 28px;
-            color: #f39c12; /* গোল্ডেন কালার কয়েন */
+        .card-title {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #888;
+            margin-bottom: 10px;
+            font-weight: 600;
         }
 
         .card-name {
-            font-size: 18px;
-            font-weight: bold;
-            color: #0b3d1c;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #fff;
         }
 
-        /* Trading Card লেখার ডিজাইন */
-        .trading-text {
-            font-size: 22px;
-            font-weight: 900;
-            text-align: center;
-            margin: 15px 0;
-            letter-spacing: 1px;
+        .investment-tag {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 20px;
         }
-        .text-red { color: #d32f2f; } /* লাল রং */
-        .text-green { color: #1a8a41; } /* সবুজ রং */
+        .tag-red { color: #ff4d4d; }
+        .tag-green { color: #00ff88; }
 
-        /* দামের ডিজাইন */
-        .pricing {
-            text-align: center;
-            margin: 20px 0;
-            background: #f0f7f3;
-            padding: 15px;
-            border-radius: 10px;
+        /* প্রাইসিং সেকশন */
+        .price-box {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
         }
 
         .original-price {
             font-size: 14px;
-            color: #777;
-            text-decoration: line-through; /* দাম কাটা থাকবে */
-            margin: 0 0 5px 0;
+            color: #666;
+            text-decoration: line-through;
+            margin-bottom: 5px;
         }
 
-        .limited-price {
-            font-size: 26px;
-            color: #0b3d1c;
-            font-weight: bold;
-            margin: 0;
+        .present-price {
+            font-size: 32px;
+            font-weight: 800;
+            color: #fff;
         }
 
-        /* বাটনগুলোর ডিজাইন */
+        /* বাটন স্টাইল */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
         .btn {
-            display: block;
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
             text-align: center;
-            text-decoration: none; /* লিংকের নিচের দাগ মুছতে */
-            box-sizing: border-box;
-            margin-bottom: 15px;
+            text-decoration: none;
             transition: 0.3s;
+            cursor: pointer;
+            border: none;
         }
 
         .btn-buy {
-            background: linear-gradient(135deg, #1a8a41, #21ad52);
-            color: white;
-            box-shadow: 0 4px 10px rgba(26, 138, 65, 0.4);
+            background: var(--primary-green);
+            color: #000;
         }
 
         .btn-buy:hover {
-            background: linear-gradient(135deg, #0b3d1c, #1a8a41);
+            background: #fff;
+            transform: scale(1.02);
         }
 
         .btn-sell {
             background: transparent;
-            color: #1a8a41;
-            border: 2px solid #1a8a41;
+            color: var(--primary-green);
+            border: 1px solid var(--primary-green);
         }
 
         .btn-sell:hover {
-            background: #e6f2eb;
+            background: rgba(0, 255, 136, 0.1);
         }
 
-        /* Already have a card সেকশন */
-        .already-have {
+        .btn-ayc {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 13px;
+        }
+
+        .btn-ayc:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* একটিভ নাও সেকশন */
+        .active-section {
+            margin-top: 25px;
             text-align: center;
             font-size: 13px;
             color: #555;
-            margin-top: 20px;
         }
 
-        .btn-active-now {
-            background: none;
-            border: none;
-            color: #1a8a41;
-            font-weight: bold;
-            cursor: pointer;
-            text-decoration: underline;
-            font-size: 14px;
-            padding: 0;
+        .active-link {
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: 700;
             margin-left: 5px;
+        }
+
+        /* রেসপনসিভ মোবাইল ভিউ */
+        @media (max-width: 768px) {
+            .hero-section h1 { font-size: 30px; }
+            .grid-layout { padding: 30px 15px; }
         }
     </style>
 </head>
 <body>
 
-    <div class="header-title">
-        Start Your Journey:<br> Buy Premium Cards & Earn Money Easily
-    </div>
+    <section class="hero-section">
+        <h1>Start invest and grow your income</h1>
+    </section>
 
-    <div class="card-container">
+    <div class="grid-layout">
 
-        <div class="card">
-            <div class="card-header">
-                <span class="coin-icon">🪙</span> <span class="card-name">Basic Trading Card</span>
+        <div class="investment-card">
+            <div class="card-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
             </div>
-            <div class="trading-text">
-                <span class="text-red">Trading</span> <span class="text-green">Card</span>
+            <div class="card-title">Entry Level</div>
+            <div class="card-name">Basic Investment Card</div>
+            <div class="investment-tag">
+                <span class="tag-red">Investment</span> <span class="tag-green">Card</span>
             </div>
-            <div class="pricing">
-                <p class="original-price">Original Price: 10$</p>
-                <p class="limited-price">Limited Time: 6$</p>
+            <div class="price-box">
+                <div class="original-price">Original Price: 10$</div>
+                <div class="present-price">Present Time: 6$</div>
             </div>
-            
-            <a href="#" class="btn btn-buy">Buy Now</a>
-            <a href="#" class="btn btn-sell">Sell Now</a>
-            
-            <div class="already-have">
-                Already have a card? <button class="btn-active-now">Active Now</button>
+            <div class="btn-group">
+                <a href="#" class="btn btn-buy">Buy Now</a>
+                <a href="#" class="btn btn-sell">Sell Now</a>
+                <a href="#" class="btn btn-ayc">AYC Process</a>
+            </div>
+            <div class="active-section">
+                Already have a card? <a href="#" class="active-link">Active Now</a>
             </div>
         </div>
 
-        <div class="card">
-            <div class="card-header">
-                <span class="coin-icon">₿</span> <span class="card-name">Premium Trading Card</span>
+        <div class="investment-card" style="border-color: rgba(0, 255, 136, 0.3);">
+            <div class="card-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
             </div>
-            <div class="trading-text">
-                <span class="text-red">Trading</span> <span class="text-green">Card</span>
+            <div class="card-title">Professional</div>
+            <div class="card-name">Premium Investment Card</div>
+            <div class="investment-tag">
+                <span class="tag-red">Investment</span> <span class="tag-green">Card</span>
             </div>
-            <div class="pricing">
-                <p class="original-price">Original Price: 17$</p>
-                <p class="limited-price">Limited Time: 10$</p>
+            <div class="price-box">
+                <div class="original-price">Original Price: 17$</div>
+                <div class="present-price">Present Time: 10$</div>
             </div>
-            
-            <a href="#" class="btn btn-buy">Buy Now</a>
-            <a href="#" class="btn btn-sell">Sell Now</a>
-            
-            <div class="already-have">
-                Already have a card? <button class="btn-active-now">Active Now</button>
+            <div class="btn-group">
+                <a href="#" class="btn btn-buy">Buy Now</a>
+                <a href="#" class="btn btn-sell">Sell Now</a>
+                <a href="#" class="btn btn-ayc">AYC Process</a>
             </div>
-        </div>
-
-        <div class="card">
-            <div class="card-header">
-                <span class="coin-icon">👑</span> <span class="card-name">Elite Card</span>
-            </div>
-            <div class="trading-text">
-                <span class="text-red">Trading</span> <span class="text-green">Card</span>
-            </div>
-            <div class="pricing">
-                <p class="original-price">Original Price: 34$</p>
-                <p class="limited-price">Limited Time: 18$</p>
-            </div>
-            
-            <a href="#" class="btn btn-buy">Buy Now</a>
-            <a href="#" class="btn btn-sell">Sell Now</a>
-            
-            <div class="already-have">
-                Already have a card? <button class="btn-active-now">Active Now</button>
+            <div class="active-section">
+                Already have a card? <a href="#" class="active-link">Active Now</a>
             </div>
         </div>
 
-        <div class="card">
-            <div class="card-header">
-                <span class="coin-icon">💎</span> <span class="card-name">Elite Premium Card</span>
+        <div class="investment-card">
+            <div class="card-icon" style="background: linear-gradient(135deg, #ffd700, #b8860b);">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2"><path d="M12 15l-2 5L2 7l10 5 10-5-8 13-2-5z"></path></svg>
             </div>
-            <div class="trading-text">
-                <span class="text-red">Trading</span> <span class="text-green">Card</span>
+            <div class="card-title">High Tier</div>
+            <div class="card-name">Elite Card</div>
+            <div class="investment-tag">
+                <span class="tag-red">Investment</span> <span class="tag-green">Card</span>
             </div>
-            <div class="pricing">
-                <p class="original-price">Original Price: 53$</p>
-                <p class="limited-price">Limited Time: 37$</p>
+            <div class="price-box">
+                <div class="original-price">Original Price: 34$</div>
+                <div class="present-price">Present Time: 18$</div>
             </div>
-            
-            <a href="#" class="btn btn-buy">Buy Now</a>
-            <a href="#" class="btn btn-sell">Sell Now</a>
-            
-            <div class="already-have">
-                Already have a card? <button class="btn-active-now">Active Now</button>
+            <div class="btn-group">
+                <a href="#" class="btn btn-buy">Buy Now</a>
+                <a href="#" class="btn btn-sell">Sell Now</a>
+                <a href="#" class="btn btn-ayc">AYC Process</a>
+            </div>
+            <div class="active-section">
+                Already have a card? <a href="#" class="active-link">Active Now</a>
+            </div>
+        </div>
+
+        <div class="investment-card" style="background: linear-gradient(145deg, rgba(0, 255, 136, 0.05), rgba(0,0,0,0));">
+            <div class="card-icon" style="background: linear-gradient(135deg, #00f2ff, #006da8);">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+            </div>
+            <div class="card-title">Ultra Platinum</div>
+            <div class="card-name">Elite Premium Card</div>
+            <div class="investment-tag">
+                <span class="tag-red">Investment</span> <span class="tag-green">Card</span>
+            </div>
+            <div class="price-box">
+                <div class="original-price">Original Price: 53$</div>
+                <div class="present-price">Present Time: 37$</div>
+            </div>
+            <div class="btn-group">
+                <a href="#" class="btn btn-buy" style="background: #fff;">Buy Now</a>
+                <a href="#" class="btn btn-sell">Sell Now</a>
+                <a href="#" class="btn btn-ayc">AYC Process</a>
+            </div>
+            <div class="active-section">
+                Already have a card? <a href="#" class="active-link">Active Now</a>
             </div>
         </div>
 
