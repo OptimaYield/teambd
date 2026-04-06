@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trading Cards</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+    padding:20px;
+}
+
+.header h1{
+    font-size:28px;
+    color:#00ffcc;
+}
+
+.header p{
+    font-size:14px;
+    opacity:0.8;
+}
+
+/* CARD SECTION */
+.container{
+    padding:10px;
+}
+
+/* CARD BOX */
+.card{
+    background: linear-gradient(135deg,#00c9a7,#00a884);
+    border-radius:20px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.4);
+    position:relative;
+}
+
+/* COIN ICON */
+.coin{
+    position:absolute;
+    right:20px;
+    top:20px;
+    font-size:30px;
+}
+
+/* TITLE */
+.card h2{
+    font-size:20px;
+}
+
+/* TRADING TEXT */
+.trading{
+    margin-top:10px;
+    font-weight:bold;
+}
+
+.trading span{
+    color:red;
+}
+
+.trading b{
+    color:#00ffcc;
+}
+
+/* PRICE */
+.price{
+    margin-top:15px;
+}
+
+.old{
+    text-decoration:line-through;
+    opacity:0.6;
+}
+
+.new{
+    color:#ffd700;
+    font-size:18px;
+}
+
+/* BUTTON AREA */
+.actions{
+    display:flex;
+    justify-content:space-between;
+    margin-top:15px;
+}
+
+button{
+    border:none;
+    padding:10px 15px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* BUY BUTTON */
+.buy{
+    background:#00ffcc;
+    color:black;
+}
+
+/* SELL BUTTON */
+.sell{
+    background:transparent;
+    border:2px solid #00ffcc;
+    color:#00ffcc;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+    <h1>💰 Card Buy & Earn Money Easily</h1>
+    <p>Start trading and grow your income</p>
+</div>
+
+<div class="container">
+
+<!-- BASIC -->
+<div class="card">
+    <div class="coin">🪙</div>
+    <h2>Basic Trading Card</h2>
+
+    <div class="trading">
+        <span>Trading</span> <b>Card</b>
+    </div>
+
+    <div class="price">
+        <div class="old">$10</div>
+        <div class="new">Limited Time $6</div>
+    </div>
+
+    <div class="actions">
+        <button class="buy">Buy Now</button>
+        <button class="sell">Sell Now</button>
+    </div>
+</div>
+
+<!-- PREMIUM -->
+<div class="card">
+    <div class="coin">🪙</div>
+    <h2>Premium Trading Card</h2>
+
+    <div class="trading">
+        <span>Trading</span> <b>Card</b>
+    </div>
+
+    <div class="price">
+        <div class="old">$17</div>
+        <div class="new">Limited Time $10</div>
+    </div>
+
+    <div class="actions">
+        <button class="buy">Buy Now</button>
+        <button class="sell">Sell Now</button>
+    </div>
+</div>
+
+<!-- ELITE -->
+<div class="card">
+    <div class="coin">🪙</div>
+    <h2>Elite Trading Card</h2>
+
+    <div class="trading">
+        <span>Trading</span> <b>Card</b>
+    </div>
+
+    <div class="price">
+        <div class="old">$34</div>
+        <div class="new">Limited Time $18</div>
+    </div>
+
+    <div class="actions">
+        <button class="buy">Buy Now</button>
+        <button class="sell">Sell Now</button>
+    </div>
+</div>
+
+<!-- ELITE PREMIUM -->
+<div class="card">
+    <div class="coin">🪙</div>
+    <h2>Elite Premium Card</h2>
+
+    <div class="trading">
+        <span>Trading</span> <b>Card</b>
+    </div>
+
+    <div class="price">
+        <div class="old">$53</div>
+        <div class="new">Limited Time $37</div>
+    </div>
+
+    <div class="actions">
+        <button class="buy">Buy Now</button>
+        <button class="sell">Sell Now</button>
+    </div>
+</div>
+
+</div>
+
+</body>
+</html>
