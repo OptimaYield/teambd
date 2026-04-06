@@ -1,457 +1,395 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>Elite Investment Cards | Premium Access</title>
-  <!-- Ultra-premium fonts & minimal icon library (no emojis) -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optima Yield™ BD | Premium Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-green: #00ff88;
+            --brand-dark: #050b08;
+            --glass-bg: rgba(10, 15, 13, 0.65);
+            --glass-border: rgba(0, 255, 136, 0.15);
+            --text-main: #ffffff;
+            --text-muted: #a0aab2;
+            --input-bg: rgba(255, 255, 255, 0.03);
+        }
 
-    body {
-      background: radial-gradient(ellipse at 30% 20%, #0b1f12, #030a05);
-      font-family: 'Inter', sans-serif;
-      color: #f0faf0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2.5rem 1.8rem;
-      line-height: 1.3;
-    }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
 
-    /* main container — ultra premium glassmorphic frame */
-    .investment-hub {
-      max-width: 1440px;
-      width: 100%;
-      margin: 0 auto;
-      position: relative;
-    }
+        body {
+            background-color: var(--brand-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden; /* স্ক্রলবার লুকানোর জন্য */
+            position: relative;
+        }
 
-    /* Hero section — refined, no cheap emojis, pure elegance */
-    .hero {
-      text-align: center;
-      margin-bottom: 4rem;
-      position: relative;
-    }
-    .hero h1 {
-      font-size: 3.2rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #E6FFE0, #A3E635, #4ade80, #2ecc71);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
-      margin-bottom: 0.75rem;
-    }
-    .hero-sub {
-      font-size: 1.1rem;
-      font-weight: 500;
-      color: #c8f0d6;
-      background: rgba(34, 197, 94, 0.12);
-      backdrop-filter: blur(8px);
-      display: inline-block;
-      padding: 0.5rem 1.8rem;
-      border-radius: 60px;
-      border: 0.5px solid rgba(74,222,128,0.3);
-      letter-spacing: 0.2px;
-    }
+        /* ডাইনামিক এবং অ্যানিমেটেড ব্যাকগ্রাউন্ড (সুপার প্রিমিয়াম লুক) */
+        .bg-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: radial-gradient(circle at 15% 50%, rgba(0, 255, 136, 0.08), transparent 25%),
+                        radial-gradient(circle at 85% 30%, rgba(0, 200, 255, 0.05), transparent 25%);
+        }
 
-    /* 4-card grid — seamless, no empty gaps */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 2rem;
-      margin: 2rem 0 1rem;
-    }
+        .glowing-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            animation: float 20s infinite alternate ease-in-out;
+        }
 
-    /* ——— ABSOLUTE PREMIUM CARD DESIGN ——— */
-    .investment-card {
-      background: linear-gradient(145deg, #102e1a, #092011);
-      border-radius: 2.2rem;
-      padding: 1.8rem 1.6rem 2rem;
-      position: relative;
-      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-      box-shadow: 0 30px 35px -20px rgba(0,0,0,0.6), 0 0 0 1px rgba(74,222,128,0.2) inset, 0 0 0 2px rgba(255,255,245,0.02) inset;
-      backdrop-filter: blur(0px);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
+        .orb-1 { width: 400px; height: 400px; background: #004d28; top: -100px; left: -100px; }
+        .orb-2 { width: 300px; height: 300px; background: #002211; bottom: -50px; right: 10%; animation-delay: -5s; }
 
-    /* sophisticated border glow on hover */
-    .investment-card::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 2.2rem;
-      padding: 2px;
-      background: linear-gradient(125deg, rgba(74,222,128,0.5), rgba(20,200,80,0.1), rgba(74,222,128,0.5));
-      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: 0;
-      transition: opacity 0.4s;
-      pointer-events: none;
-    }
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 50px) scale(1.1); }
+        }
 
-    .investment-card:hover::after {
-      opacity: 1;
-    }
+        /* মূল কন্টেইনার (স্প্লিট স্ক্রিন ডিজাইন) */
+        .portal-container {
+            display: flex;
+            width: 90%;
+            max-width: 1200px;
+            height: 80vh;
+            min-height: 600px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.8), inset 0 0 0 1px rgba(255,255,255,0.05);
+            overflow: hidden;
+            position: relative;
+            z-index: 10;
+        }
 
-    .investment-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 40px 50px -18px black, 0 0 0 1px rgba(134,239,172,0.6) inset;
-      background: linear-gradient(145deg, #174f2a, #0c2e1a);
-    }
+        /* বাম দিকের ব্র্যান্ডিং সেকশন */
+        .brand-section {
+            flex: 1;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            background: linear-gradient(135deg, rgba(0,255,136,0.05) 0%, transparent 100%);
+            border-right: 1px solid rgba(255,255,255,0.05);
+        }
 
-    /* card header: name + premium coin icon (no cheap emoji) */
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 1rem;
-    }
-    .card-name {
-      font-size: 1.65rem;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-      background: linear-gradient(to bottom, #F9FCD5, #D2F7B0);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      line-height: 1.25;
-    }
-    .icon-badge {
-      background: rgba(251, 191, 36, 0.9);
-      width: 48px;
-      height: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 30px;
-      box-shadow: 0 10px 18px -6px black;
-      color: #1e2a1a;
-      font-size: 1.6rem;
-      transition: 0.2s;
-    }
+        .brand-logo h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
 
-    /* investment badge (red + green) */
-    .investment-badge {
-      background: rgba(20, 35, 20, 0.7);
-      backdrop-filter: blur(5px);
-      display: inline-flex;
-      align-items: baseline;
-      gap: 8px;
-      padding: 0.35rem 1rem;
-      border-radius: 50px;
-      font-weight: 800;
-      font-size: 0.85rem;
-      margin: 0.8rem 0 1rem 0;
-      width: fit-content;
-      border: 0.5px solid #2e7d5e;
-    }
-    .red-invest { color: #ff6b6b; text-shadow: 0 0 2px rgba(0,0,0,0.3); }
-    .green-invest { color: #6feb9e; text-shadow: 0 0 2px rgba(0,0,0,0.2); }
+        .logo-icon {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(45deg, var(--brand-green), #00a35c);
+            border-radius: 8px;
+            display: inline-block;
+            box-shadow: 0 0 20px rgba(0,255,136,0.4);
+        }
 
-    /* pricing section */
-    .pricing {
-      margin: 1rem 0 1.2rem;
-      border-top: 1px solid rgba(110, 231, 83, 0.25);
-      padding-top: 1rem;
-    }
-    .orig {
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: #a5c9b2;
-      text-decoration: line-through;
-      letter-spacing: 0.3px;
-    }
-    .present-price {
-      font-size: 2.1rem;
-      font-weight: 800;
-      color: #FACC15;
-      line-height: 1;
-      margin-top: 0.25rem;
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .present-price small {
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: #bbf7d0;
-      letter-spacing: 0.2px;
-    }
+        .brand-content h2 {
+            font-size: 48px;
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
 
-    /* action buttons group */
-    .actions {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      margin-top: 1.2rem;
-    }
-    .row-action {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(0, 0, 0, 0.3);
-      border-radius: 60px;
-      padding: 0.2rem 0.2rem 0.2rem 1rem;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-    .already-text {
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: #d9f0df;
-    }
-    .btn-buy {
-      background: linear-gradient(95deg, #22c55e, #16a34a);
-      border: none;
-      padding: 0.6rem 1.4rem;
-      border-radius: 60px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      letter-spacing: 0.3px;
-      color: #031a09;
-      cursor: pointer;
-      transition: 0.2s;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-      font-family: inherit;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .btn-buy i { font-size: 0.85rem; }
-    .btn-buy:hover {
-      background: linear-gradient(95deg, #2ecc71, #198f48);
-      transform: scale(1.02);
-      box-shadow: 0 8px 18px rgba(34,197,94,0.4);
-      color: white;
-    }
-    .btn-sell {
-      background: rgba(34, 197, 94, 0.2);
-      border: 1px solid #2ecc71;
-      backdrop-filter: blur(4px);
-      padding: 0.55rem;
-      border-radius: 60px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      color: #bef264;
-      cursor: pointer;
-      transition: 0.2s;
-      width: 100%;
-      text-align: center;
-      font-family: inherit;
-    }
-    .btn-sell:hover {
-      background: #2ecc71;
-      color: #0a2f1a;
-      border-color: transparent;
-    }
-    /* AYC button - premium & distinct */
-    .ayc-wrapper {
-      margin-top: 0.6rem;
-      text-align: center;
-    }
-    .btn-ayc {
-      background: rgba(255, 215, 0, 0.12);
-      border: 1px solid rgba(255, 200, 50, 0.6);
-      padding: 0.45rem 1rem;
-      border-radius: 50px;
-      font-weight: 700;
-      font-size: 0.75rem;
-      letter-spacing: 1px;
-      color: #FDE047;
-      cursor: pointer;
-      transition: all 0.2s;
-      width: 100%;
-      backdrop-filter: blur(4px);
-      font-family: inherit;
-    }
-    .btn-ayc:hover {
-      background: #eab308;
-      color: #071a0e;
-      border-color: #eab308;
-    }
+        .highlight {
+            color: var(--brand-green);
+            font-weight: 700;
+            font-family: 'Space Grotesk', sans-serif;
+        }
 
-    /* responsive: 4→2→1 */
-    @media (max-width: 1100px) {
-      .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 1.8rem; }
-      .hero h1 { font-size: 2.4rem; }
-    }
-    @media (max-width: 640px) {
-      .cards-grid { grid-template-columns: 1fr; }
-      body { padding: 1.2rem; }
-    }
+        .brand-content p {
+            color: var(--text-muted);
+            font-size: 18px;
+            max-width: 400px;
+            line-height: 1.6;
+        }
 
-    /* subtle footer / connect placeholder (no extra text) */
-    .meta-footer {
-      margin-top: 3rem;
-      text-align: center;
-      opacity: 0.7;
-      font-size: 0.7rem;
-      letter-spacing: 0.5px;
-    }
-  </style>
+        /* ডান দিকের লগইন/রেজিস্টার সেকশন */
+        .auth-section {
+            flex: 1;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: rgba(0,0,0,0.2);
+        }
+
+        /* ডাইনামিক ট্যাব সুইচ (Login / Register) */
+        .auth-tabs {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 15px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .tab-btn.active {
+            color: var(--text-main);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -16px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--brand-green);
+            box-shadow: 0 0 10px var(--brand-green);
+        }
+
+        /* ফর্ম ডিজাইন */
+        .auth-form {
+            display: none; /* ডিফল্টভাবে লুকানো, JS দিয়ে কন্ট্রোল হবে */
+            animation: fadeIn 0.5s ease;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 18px 20px;
+            background: var(--input-bg);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            transition: 0.3s;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: var(--brand-green);
+            background: rgba(0, 255, 136, 0.05);
+            box-shadow: 0 0 15px rgba(0,255,136,0.1);
+        }
+
+        .input-group label {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+            transition: 0.3s;
+            font-size: 15px;
+        }
+
+        /* ফ্লোটিং লেবেল ইফেক্ট */
+        .input-group input:focus ~ label,
+        .input-group input:valid ~ label {
+            top: -10px;
+            left: 15px;
+            font-size: 12px;
+            background: var(--brand-dark);
+            padding: 0 5px;
+            color: var(--brand-green);
+            border-radius: 4px;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .forgot-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .forgot-link:hover {
+            color: var(--brand-green);
+        }
+
+        /* সাবমিট বাটন (আল্ট্রা প্রো লুক) */
+        .btn-submit {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(90deg, #00b35f, var(--brand-green));
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 20px rgba(0,255,136,0.2);
+            text-align: center;
+            text-decoration: none;
+            display: block; /* লিংকের জন্য */
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,255,136,0.4);
+        }
+
+        /* রেসপনসিভ ডিজাইন (মোবাইলের জন্য) */
+        @media (max-width: 900px) {
+            .portal-container {
+                flex-direction: column;
+                height: auto;
+                min-height: auto;
+                overflow-y: auto;
+            }
+            .brand-section {
+                padding: 40px 30px;
+                border-right: none;
+                border-bottom: 1px solid rgba(255,255,255,0.05);
+            }
+            .brand-content h2 { font-size: 32px; }
+            .auth-section { padding: 40px 30px; }
+        }
+    </style>
 </head>
 <body>
-<div class="investment-hub">
-  <div class="hero">
-    <h1>Start invest & grow your income</h1>
-    <div class="hero-sub">Elite Investment Ecosystem · Next‑gen Yield Cards</div>
-  </div>
 
-  <div class="cards-grid">
-    <!-- CARD 1 - BASIC INVESTMENT CARD -->
-    <div class="investment-card">
-      <div class="card-header">
-        <div class="card-name">Basic<br>Investment Card</div>
-        <div class="icon-badge"><i class="fab fa-bitcoin"></i></div>
-      </div>
-      <div class="investment-badge">
-        <span class="red-invest">INVESTMENT</span>
-        <span class="green-invest">CARD</span>
-      </div>
-      <div class="pricing">
-        <div class="orig">Original Price $10</div>
-        <div class="present-price">$6 <small>Present Time</small></div>
-      </div>
-      <div class="actions">
-        <div class="row-action">
-          <span class="already-text">Already have a card,</span>
-          <button class="btn-buy buy-btn" data-card="Basic Investment Card" data-price="6"><i class="fas fa-arrow-right"></i> Buy Now</button>
-        </div>
-        <button class="btn-sell sell-btn" data-card="Basic Investment Card"><i class="fas fa-chart-line"></i> Sell Now</button>
-        <div class="ayc-wrapper">
-          <button class="btn-ayc ayc-btn" data-card="Basic Investment Card"><i class="fas fa-gem"></i> AYC · ACCELERATED YIELD</button>
-        </div>
-      </div>
+    <div class="bg-animation">
+        <div class="glowing-orb orb-1"></div>
+        <div class="glowing-orb orb-2"></div>
     </div>
 
-    <!-- CARD 2 - PREMIUM INVESTMENT CARD -->
-    <div class="investment-card">
-      <div class="card-header">
-        <div class="card-name">Premium<br>Investment Card</div>
-        <div class="icon-badge"><i class="fas fa-coins"></i></div>
-      </div>
-      <div class="investment-badge">
-        <span class="red-invest">INVESTMENT</span>
-        <span class="green-invest">CARD</span>
-      </div>
-      <div class="pricing">
-        <div class="orig">Original Price $17</div>
-        <div class="present-price">$10 <small>Present Time</small></div>
-      </div>
-      <div class="actions">
-        <div class="row-action">
-          <span class="already-text">Already have a card,</span>
-          <button class="btn-buy buy-btn" data-card="Premium Investment Card" data-price="10"><i class="fas fa-arrow-right"></i> Buy Now</button>
+    <div class="portal-container">
+        
+        <div class="brand-section">
+            <div class="brand-logo">
+                <div class="logo-icon"></div>
+                <h1>Optima Yield™ BD</h1>
+            </div>
+            <div class="brand-content">
+                <h2>Unlock the future of <br><span class="highlight">Elite Investment.</span></h2>
+                <p>Experience seamless asset management and premium trading cards tailored for high-tier investors.</p>
+            </div>
+            <div style="color: var(--text-muted); font-size: 12px;">© 2026 Optima Yield™ BD. All rights reserved.</div>
         </div>
-        <button class="btn-sell sell-btn" data-card="Premium Investment Card"><i class="fas fa-chart-line"></i> Sell Now</button>
-        <div class="ayc-wrapper">
-          <button class="btn-ayc ayc-btn" data-card="Premium Investment Card"><i class="fas fa-gem"></i> AYC · ACCELERATED YIELD</button>
+
+        <div class="auth-section">
+            
+            <div class="auth-tabs">
+                <button class="tab-btn active" onclick="switchTab('login')">Sign In</button>
+                <button class="tab-btn" onclick="switchTab('register')">Create Account</button>
+            </div>
+
+            <form id="loginForm" class="auth-form active" onsubmit="event.preventDefault(); window.location.href='dashboard.html';">
+                <div class="input-group">
+                    <input type="email" required>
+                    <label>Email Address</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" required>
+                    <label>Password</label>
+                </div>
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="#" class="forgot-link">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn-submit">Access Portal</button>
+            </form>
+
+            <form id="registerForm" class="auth-form" onsubmit="event.preventDefault(); window.location.href='dashboard.html';">
+                <div class="input-group">
+                    <input type="text" required>
+                    <label>Full Name</label>
+                </div>
+                <div class="input-group">
+                    <input type="email" required>
+                    <label>Email Address</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" required>
+                    <label>Create Password</label>
+                </div>
+                <button type="submit" class="btn-submit">Join the Elite</button>
+            </form>
+
         </div>
-      </div>
     </div>
 
-    <!-- CARD 3 - ELITE CARD -->
-    <div class="investment-card">
-      <div class="card-header">
-        <div class="card-name">Elite<br>Investment Card</div>
-        <div class="icon-badge"><i class="fas fa-crown"></i></div>
-      </div>
-      <div class="investment-badge">
-        <span class="red-invest">INVESTMENT</span>
-        <span class="green-invest">CARD</span>
-      </div>
-      <div class="pricing">
-        <div class="orig">Original Price $34</div>
-        <div class="present-price">$18 <small>Present Time</small></div>
-      </div>
-      <div class="actions">
-        <div class="row-action">
-          <span class="already-text">Already have a card,</span>
-          <button class="btn-buy buy-btn" data-card="Elite Investment Card" data-price="18"><i class="fas fa-arrow-right"></i> Buy Now</button>
-        </div>
-        <button class="btn-sell sell-btn" data-card="Elite Investment Card"><i class="fas fa-chart-line"></i> Sell Now</button>
-        <div class="ayc-wrapper">
-          <button class="btn-ayc ayc-btn" data-card="Elite Investment Card"><i class="fas fa-gem"></i> AYC · ACCELERATED YIELD</button>
-        </div>
-      </div>
-    </div>
+    <script>
+        function switchTab(tabName) {
+            // বাটনগুলোর একটিভ স্টেট পরিবর্তন
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
 
-    <!-- CARD 4 - ELITE PREMIUM CARD -->
-    <div class="investment-card">
-      <div class="card-header">
-        <div class="card-name">Elite Premium<br>Investment Card</div>
-        <div class="icon-badge"><i class="fas fa-diamond"></i></div>
-      </div>
-      <div class="investment-badge">
-        <span class="red-invest">INVESTMENT</span>
-        <span class="green-invest">CARD</span>
-      </div>
-      <div class="pricing">
-        <div class="orig">Original Price $53</div>
-        <div class="present-price">$37 <small>Present Time</small></div>
-      </div>
-      <div class="actions">
-        <div class="row-action">
-          <span class="already-text">Already have a card,</span>
-          <button class="btn-buy buy-btn" data-card="Elite Premium Investment Card" data-price="37"><i class="fas fa-arrow-right"></i> Buy Now</button>
-        </div>
-        <button class="btn-sell sell-btn" data-card="Elite Premium Investment Card"><i class="fas fa-chart-line"></i> Sell Now</button>
-        <div class="ayc-wrapper">
-          <button class="btn-ayc ayc-btn" data-card="Elite Premium Investment Card"><i class="fas fa-gem"></i> AYC · ACCELERATED YIELD</button>
-        </div>
-      </div>
-    </div>
-  </div>
+            // ফর্মগুলোর একটিভ স্টেট পরিবর্তন
+            document.getElementById('loginForm').classList.remove('active');
+            document.getElementById('registerForm').classList.remove('active');
 
-  <!-- invisible / pure structural -->
-  <div class="meta-footer"></div>
-</div>
+            if(tabName === 'login') {
+                document.getElementById('loginForm').classList.add('active');
+            } else {
+                document.getElementById('registerForm').classList.add('active');
+            }
+        }
+    </script>
 
-<script>
-  // Interactive premium actions: Buy Now, Sell Now, AYC button (demo alerts - professional)
-  const buyBtns = document.querySelectorAll('.buy-btn');
-  const sellBtns = document.querySelectorAll('.sell-btn');
-  const aycBtns = document.querySelectorAll('.ayc-btn');
-
-  buyBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const card = btn.getAttribute('data-card');
-      const price = btn.getAttribute('data-price');
-      alert(`⚡ ACTIVATE PREMIUM: ${card}\n💰 Investment amount: $${price} (Present Time offer)\n✓ Secure gateway ready · stake & earn yield.`);
-    });
-  });
-
-  sellBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const card = btn.getAttribute('data-card');
-      alert(`📈 SELL / LIQUIDITY ACCESS: ${card}\nMarket valuation active · instant settlement enabled.`);
-    });
-  });
-
-  aycBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const card = btn.getAttribute('data-card');
-      alert(`🏆 AYC (Accelerated Yield Certificate) for ${card}\nUnlock boosted APY + governance rewards. Activate now.`);
-    });
-  });
-</script>
 </body>
 </html>
-```
+
