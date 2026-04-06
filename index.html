@@ -1,276 +1,266 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Trading Cards</title>
+    <style>
+        /* ওয়েবসাইটের মূল ব্যাকগ্রাউন্ড এবং ফন্ট সেটিং */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f9f5; /* খুব হালকা একটা সবুজ/সাদা ব্যাকগ্রাউন্ড */
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
 
-<!-- PREMIUM FONT -->
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+        /* উপরের হেডলাইন ডিজাইন */
+        .header-title {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #0b3d1c, #1a8a41); /* গাঢ় সবুজ গ্রেডিয়েন্ট */
+            color: white;
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 28px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin-bottom: 40px;
+        }
 
-<title>Investment Cards</title>
+        /* কার্ডগুলো রাখার জায়গা (যাতে পাশাপাশি বা নিচে নিচে সুন্দর করে থাকে) */
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 20px;
+            max-width: 1200px;
+        }
 
-<style>
+        /* কার্ডের মূল ডিজাইন (প্রিমিয়াম লুক) */
+        .card {
+            background: linear-gradient(145deg, #ffffff, #e6f2eb);
+            width: 280px;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(26, 138, 65, 0.15); /* সবুজাভ শ্যাডো */
+            border: 1px solid #cce5d6;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family: 'Poppins', sans-serif;
-}
+        /* কার্ডের উপর মাউস নিলে যা হবে */
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(26, 138, 65, 0.3);
+        }
 
-body{
-    background: radial-gradient(circle at top,#0f2027,#0b141c);
-    color:white;
-}
+        /* কার্ডের উপরের কয়েন এবং নাম */
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 15px;
+        }
 
-/* HEADER */
-.header{
-    text-align:center;
-    padding:40px 20px;
-}
+        .coin-icon {
+            font-size: 28px;
+            color: #f39c12; /* গোল্ডেন কালার কয়েন */
+        }
 
-.header h1{
-    font-size:32px;
-    font-weight:600;
-    letter-spacing:1px;
-}
+        .card-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #0b3d1c;
+        }
 
-.header p{
-    margin-top:10px;
-    opacity:0.7;
-}
+        /* Trading Card লেখার ডিজাইন */
+        .trading-text {
+            font-size: 22px;
+            font-weight: 900;
+            text-align: center;
+            margin: 15px 0;
+            letter-spacing: 1px;
+        }
+        .text-red { color: #d32f2f; } /* লাল রং */
+        .text-green { color: #1a8a41; } /* সবুজ রং */
 
-/* GRID */
-.container{
-    display:grid;
-    grid-template-columns:1fr;
-    gap:25px;
-    padding:20px;
-}
+        /* দামের ডিজাইন */
+        .pricing {
+            text-align: center;
+            margin: 20px 0;
+            background: #f0f7f3;
+            padding: 15px;
+            border-radius: 10px;
+        }
 
-/* CARD */
-.card{
-    background: rgba(255,255,255,0.05);
-    backdrop-filter: blur(15px);
-    border-radius:20px;
-    padding:25px;
-    border:1px solid rgba(255,255,255,0.1);
-    box-shadow:0 10px 40px rgba(0,0,0,0.6);
-    transition:0.4s;
-}
+        .original-price {
+            font-size: 14px;
+            color: #777;
+            text-decoration: line-through; /* দাম কাটা থাকবে */
+            margin: 0 0 5px 0;
+        }
 
-.card:hover{
-    transform: translateY(-8px) scale(1.02);
-    box-shadow:0 20px 60px rgba(0,255,200,0.2);
-}
+        .limited-price {
+            font-size: 26px;
+            color: #0b3d1c;
+            font-weight: bold;
+            margin: 0;
+        }
 
-/* TOP */
-.top{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-}
+        /* বাটনগুলোর ডিজাইন */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none; /* লিংকের নিচের দাগ মুছতে */
+            box-sizing: border-box;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
 
-.title{
-    font-size:20px;
-    font-weight:600;
-}
+        .btn-buy {
+            background: linear-gradient(135deg, #1a8a41, #21ad52);
+            color: white;
+            box-shadow: 0 4px 10px rgba(26, 138, 65, 0.4);
+        }
 
-.coin{
-    width:45px;
-    height:45px;
-    border-radius:50%;
-    background:linear-gradient(135deg,#ffd700,#ff9900);
-}
+        .btn-buy:hover {
+            background: linear-gradient(135deg, #0b3d1c, #1a8a41);
+        }
 
-/* INVESTMENT TEXT */
-.type{
-    margin-top:15px;
-    font-weight:500;
-    font-size:15px;
-}
+        .btn-sell {
+            background: transparent;
+            color: #1a8a41;
+            border: 2px solid #1a8a41;
+        }
 
-.type span{
-    color:#ff4d4d;
-}
+        .btn-sell:hover {
+            background: #e6f2eb;
+        }
 
-.type b{
-    color:#00ffcc;
-}
+        /* Already have a card সেকশন */
+        .already-have {
+            text-align: center;
+            font-size: 13px;
+            color: #555;
+            margin-top: 20px;
+        }
 
-/* PRICE */
-.price{
-    margin-top:15px;
-}
-
-.old{
-    text-decoration:line-through;
-    opacity:0.5;
-}
-
-.new{
-    font-size:18px;
-    color:#00ffcc;
-}
-
-/* BUTTON AREA */
-.actions{
-    display:flex;
-    justify-content:space-between;
-    margin-top:20px;
-    gap:10px;
-}
-
-/* BUTTON */
-.btn{
-    flex:1;
-    padding:12px;
-    border-radius:10px;
-    border:none;
-    cursor:pointer;
-    font-weight:500;
-    transition:0.3s;
-}
-
-/* BUY */
-.buy{
-    background:linear-gradient(135deg,#00ffcc,#00b894);
-    color:#000;
-}
-
-.buy:hover{
-    opacity:0.85;
-}
-
-/* SELL */
-.sell{
-    background:transparent;
-    border:1px solid #00ffcc;
-    color:#00ffcc;
-}
-
-.sell:hover{
-    background:#00ffcc;
-    color:#000;
-}
-
-/* KYC BUTTON */
-.kyc{
-    margin-top:12px;
-    width:100%;
-    padding:10px;
-    border-radius:10px;
-    border:1px solid #ffd700;
-    color:#ffd700;
-    background:transparent;
-}
-
-.kyc:hover{
-    background:#ffd700;
-    color:#000;
-}
-
-</style>
-
+        .btn-active-now {
+            background: none;
+            border: none;
+            color: #1a8a41;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 14px;
+            padding: 0;
+            margin-left: 5px;
+        }
+    </style>
 </head>
-
 <body>
 
-<div class="header">
-    <h1>Card Buy & Earn Money Easily</h1>
-    <p>Start invest and grow your income</p>
-</div>
-
-<div class="container">
-
-<!-- BASIC -->
-<div class="card">
-    <div class="top">
-        <div class="title">Basic Investment Card</div>
-        <div class="coin"></div>
+    <div class="header-title">
+        Start Your Journey:<br> Buy Premium Cards & Earn Money Easily
     </div>
 
-    <div class="type">
-        <span>Investment</span> <b>Card</b>
+    <div class="card-container">
+
+        <div class="card">
+            <div class="card-header">
+                <span class="coin-icon">🪙</span> <span class="card-name">Basic Trading Card</span>
+            </div>
+            <div class="trading-text">
+                <span class="text-red">Trading</span> <span class="text-green">Card</span>
+            </div>
+            <div class="pricing">
+                <p class="original-price">Original Price: 10$</p>
+                <p class="limited-price">Limited Time: 6$</p>
+            </div>
+            
+            <a href="#" class="btn btn-buy">Buy Now</a>
+            <a href="#" class="btn btn-sell">Sell Now</a>
+            
+            <div class="already-have">
+                Already have a card? <button class="btn-active-now">Active Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="coin-icon">₿</span> <span class="card-name">Premium Trading Card</span>
+            </div>
+            <div class="trading-text">
+                <span class="text-red">Trading</span> <span class="text-green">Card</span>
+            </div>
+            <div class="pricing">
+                <p class="original-price">Original Price: 17$</p>
+                <p class="limited-price">Limited Time: 10$</p>
+            </div>
+            
+            <a href="#" class="btn btn-buy">Buy Now</a>
+            <a href="#" class="btn btn-sell">Sell Now</a>
+            
+            <div class="already-have">
+                Already have a card? <button class="btn-active-now">Active Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="coin-icon">👑</span> <span class="card-name">Elite Card</span>
+            </div>
+            <div class="trading-text">
+                <span class="text-red">Trading</span> <span class="text-green">Card</span>
+            </div>
+            <div class="pricing">
+                <p class="original-price">Original Price: 34$</p>
+                <p class="limited-price">Limited Time: 18$</p>
+            </div>
+            
+            <a href="#" class="btn btn-buy">Buy Now</a>
+            <a href="#" class="btn btn-sell">Sell Now</a>
+            
+            <div class="already-have">
+                Already have a card? <button class="btn-active-now">Active Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="coin-icon">💎</span> <span class="card-name">Elite Premium Card</span>
+            </div>
+            <div class="trading-text">
+                <span class="text-red">Trading</span> <span class="text-green">Card</span>
+            </div>
+            <div class="pricing">
+                <p class="original-price">Original Price: 53$</p>
+                <p class="limited-price">Limited Time: 37$</p>
+            </div>
+            
+            <a href="#" class="btn btn-buy">Buy Now</a>
+            <a href="#" class="btn btn-sell">Sell Now</a>
+            
+            <div class="already-have">
+                Already have a card? <button class="btn-active-now">Active Now</button>
+            </div>
+        </div>
+
     </div>
 
-    <div class="price">
-        <div class="old">$10</div>
-        <div class="new">Present Time $6</div>
-    </div>
-
-    <div class="actions">
-        <button class="btn buy">Buy Now</button>
-        <button class="btn sell">Sell Now</button>
-    </div>
-
-    <button class="kyc">KYC Verify</button>
-</div>
-
-<!-- PREMIUM -->
-<div class="card">
-    <div class="top">
-        <div class="title">Premium Investment Card</div>
-        <div class="coin"></div>
-    </div>
-
-    <div class="type">
-        <span>Investment</span> <b>Card</b>
-    </div>
-
-    <div class="price">
-        <div class="old">$17</div>
-        <div class="new">Present Time $10</div>
-    </div>
-
-    <div class="actions">
-        <button class="btn buy">Buy Now</button>
-        <button class="btn sell">Sell Now</button>
-    </div>
-
-    <button class="kyc">KYC Verify</button>
-</div>
-
-<!-- ELITE -->
-<div class="card">
-    <div class="top">
-        <div class="title">Elite Investment Card</div>
-        <div class="coin"></div>
-    </div>
-
-    <div class="type">
-        <span>Investment</span> <b>Card</b>
-    </div>
-
-    <div class="price">
-        <div class="old">$34</div>
-        <div class="new">Present Time $18</div>
-    </div>
-
-    <div class="actions">
-        <button class="btn buy">Buy Now</button>
-        <button class="btn sell">Sell Now</button>
-    </div>
-
-    <button class="kyc">KYC Verify</button>
-</div>
-
-<!-- ELITE PREMIUM -->
-<div class="card">
-    <div class="top">
-        <div class="title">Elite Premium Investment Card</div>
-        <div class="coin"></div>
-    </div>
-
-    <div class="type">
-        <span>Investment</span> <b>Card</b>
-    </div>
-
-    <div class="price">
-        <div class="old">$53</div>
-        <div class="new">Present Time $37</div>
-    </div>
-
-    <div class="actions">
-        <button class="btn buy">Buy Now</button>
-        <button class="btn sell">Sell Now</button>
+</body>
+</html>
