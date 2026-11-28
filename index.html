@@ -3,315 +3,405 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>StitchCraft | Premium Embroidery Designer</title>
+    <title>AuraStitch | Premium Embroidery Designer</title>
+    <meta name="description" content="Design stunning embroidery patterns live on your browser. Smart, fast, and mobile-optimized.">
+    
+    <!-- Google Fonts for Premium Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+
     <style>
-        /* Premium Light Theme Variables */
         :root {
-            --bg-color: #f8f9fa;
-            --surface-color: #ffffff;
-            --text-primary: #2b2d42;
-            --text-secondary: #8d99ae;
-            --accent-color: #4f46e5;
-            --accent-hover: #4338ca;
-            --border-color: #e9ecef;
+            --primary: #E07A5F; /* Terracotta */
+            --primary-hover: #D0694C;
+            --secondary: #3D405B; /* Deep Navy */
+            --bg-color: #F4F1DE; /* Soft Cream */
+            --surface: #FFFFFF;
+            --text-main: #333333;
+            --text-light: #6B7280;
+            --border: #E5E7EB;
+            --radius: 16px;
+            --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
         }
 
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
         }
 
         body {
+            font-family: 'Inter', sans-serif;
             background-color: var(--bg-color);
-            color: var(--text-primary);
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
+            color: var(--text-main);
+            overflow-x: hidden;
         }
 
-        /* Header */
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--secondary);
+        }
+
+        /* Navigation */
         header {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid var(--border-color);
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            padding: 1rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
         .logo {
-            font-size: 1.2rem;
+            font-size: 1.5rem;
             font-weight: 800;
-            color: var(--accent-color);
-            letter-spacing: 0.5px;
-        }
-
-        /* Main Content */
-        main {
-            flex: 1;
-            padding: 20px;
+            color: var(--primary);
+            letter-spacing: -0.5px;
             display: flex;
-            flex-direction: column;
-            gap: 20px;
-            max-width: 600px;
-            margin: 0 auto;
-            width: 100%;
+            align-items: center;
+            gap: 8px;
         }
 
-        .hero-text {
+        .logo svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
             text-align: center;
-            margin-bottom: 10px;
+            padding: 5rem 5% 4rem;
+            max-width: 900px;
+            margin: 0 auto;
+            animation: fadeIn 1s ease-out;
         }
 
-        .hero-text h1 {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-            color: var(--text-primary);
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
         }
 
-        .hero-text p {
-            font-size: 0.95rem;
-            color: var(--text-secondary);
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-inline: auto;
         }
 
-        /* Canvas Area */
-        .canvas-wrapper {
-            background: var(--surface-color);
-            border-radius: 20px;
-            padding: 10px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-            border: 1px solid var(--border-color);
-            position: relative;
-            overflow: hidden;
+        .cta-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(224, 122, 95, 0.3);
         }
 
-        canvas {
-            width: 100%;
-            height: 350px;
-            background: #fdfdfd;
-            border-radius: 12px;
-            border: 1px dashed #d1d5db;
-            touch-action: none; /* Prevents scrolling while drawing */
-            cursor: crosshair;
+        .cta-btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(224, 122, 95, 0.4);
         }
 
-        /* Controls */
-        .controls {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            background: var(--surface-color);
-            padding: 15px;
-            border-radius: 16px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
-            border: 1px solid var(--border-color);
+        /* Designer Tool Section */
+        .designer-section {
+            padding: 2rem 5% 5rem;
+            max-width: 1100px;
+            margin: 0 auto;
         }
 
-        .control-group {
+        .tool-container {
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            overflow: hidden;
+            border: 1px solid var(--border);
         }
 
-        .control-group label {
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--text-secondary);
+        @media (min-width: 768px) {
+            .tool-container {
+                flex-direction: row;
+                height: 600px;
+            }
         }
 
-        input[type="color"] {
-            -webkit-appearance: none;
-            border: none;
-            width: 100%;
-            height: 40px;
-            border-radius: 8px;
-            cursor: pointer;
-            background: none;
-        }
-        
-        input[type="color"]::-webkit-color-swatch-wrapper {
-            padding: 0;
-        }
-        input[type="color"]::-webkit-color-swatch {
-            border: 2px solid var(--border-color);
-            border-radius: 8px;
-        }
-
-        input[type="range"] {
-            width: 100%;
-            accent-color: var(--accent-color);
-            height: 40px;
-        }
-
-        /* Buttons */
-        .action-buttons {
+        /* Controls Panel */
+        .controls {
+            padding: 1.5rem;
+            background: #FAFAFA;
+            border-bottom: 1px solid var(--border);
             display: flex;
-            gap: 10px;
-            margin-top: 5px;
+            flex-direction: column;
+            gap: 1.5rem;
+            width: 100%;
         }
 
-        button {
-            flex: 1;
-            padding: 15px;
-            border: none;
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 1rem;
+        @media (min-width: 768px) {
+            .controls {
+                width: 300px;
+                border-bottom: none;
+                border-right: 1px solid var(--border);
+            }
+        }
+
+        .control-group h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .color-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .color-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 3px solid transparent;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: transform 0.2s;
+        }
+
+        .color-btn.active {
+            border-color: var(--secondary);
+            transform: scale(1.1);
+        }
+
+        .stats {
+            background: var(--surface);
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .stats span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .stats strong {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .action-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .btn {
+            padding: 0.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+            border: none;
+            font-family: 'Inter', sans-serif;
         }
 
         .btn-primary {
-            background: var(--accent-color);
+            background: var(--secondary);
             color: white;
-            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
-        }
-
-        .btn-primary:active {
-            transform: scale(0.98);
-            background: var(--accent-hover);
         }
 
         .btn-secondary {
-            background: #f1f3f5;
-            color: var(--text-primary);
+            background: transparent;
+            border: 2px solid var(--border);
+            color: var(--text-main);
         }
 
-        .btn-secondary:active {
-            background: #e9ecef;
-            transform: scale(0.98);
+        /* Canvas Area */
+        .canvas-area {
+            flex: 1;
+            position: relative;
+            background: #fdfdfd;
+            background-image: 
+                linear-gradient(#f0f0f0 1px, transparent 1px),
+                linear-gradient(90deg, #f0f0f0 1px, transparent 1px);
+            background-size: 20px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            touch-action: none; /* Prevents scrolling while drawing */
+        }
+
+        canvas {
+            background: transparent;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            cursor: crosshair;
+            border-radius: 8px;
         }
 
         /* Footer */
         footer {
             text-align: center;
-            padding: 20px;
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            margin-top: auto;
+            padding: 2rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body>
 
+    <!-- Header -->
     <header>
-        <div class="logo">StitchCraft</div>
-        <div style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary);">Beta v1.0</div>
+        <nav>
+            <div class="logo">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-3H8v-2h3v-3h2v3h3v2h-3v3h-2z"/></svg>
+                AuraStitch
+            </div>
+        </nav>
     </header>
 
-    <main>
-        <div class="hero-text">
-            <h1>Design Your Dream</h1>
-            <p>Live Embroidery Simulator</p>
-        </div>
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Design Your Masterpiece,<br>Stitch by Stitch.</h1>
+        <p>A premium, browser-based embroidery designer. Create unique patterns, preview them live, and export instantly. No downloads required.</p>
+        <button class="cta-btn" onclick="document.getElementById('designer').scrollIntoView({behavior: 'smooth'});">Start Designing Now</button>
+    </section>
 
-        <div class="canvas-wrapper">
-            <canvas id="embroideryCanvas"></canvas>
-        </div>
+    <!-- Designer Tool -->
+    <section id="designer" class="designer-section">
+        <div class="tool-container">
+            
+            <!-- Sidebar Controls -->
+            <div class="controls">
+                <div class="control-group">
+                    <h3>Thread Colors</h3>
+                    <div class="color-palette" id="palette">
+                        <!-- Colors injected by JS -->
+                    </div>
+                </div>
 
-        <div class="controls">
-            <div class="control-group">
-                <label>Thread Color</label>
-                <input type="color" id="colorPicker" value="#4f46e5">
+                <div class="control-group">
+                    <h3>Live Stats</h3>
+                    <div class="stats">
+                        <span>Total Stitches</span>
+                        <strong id="stitchCount">0</strong>
+                    </div>
+                </div>
+
+                <div class="action-btns">
+                    <button class="btn btn-primary" id="downloadBtn">Download Design (PNG)</button>
+                    <button class="btn btn-secondary" id="clearBtn">Clear Canvas</button>
+                </div>
             </div>
-            <div class="control-group">
-                <label>Stitch Size</label>
-                <input type="range" id="sizeSlider" min="1" max="20" value="5">
+
+            <!-- Canvas Area -->
+            <div class="canvas-area" id="canvasContainer">
+                <canvas id="embroideryCanvas"></canvas>
             </div>
-        </div>
 
-        <div class="action-buttons">
-            <button class="btn-secondary" id="clearBtn">Clear Canvas</button>
-            <button class="btn-primary" id="downloadBtn">Download Design</button>
         </div>
-    </main>
+    </section>
 
+    <!-- Footer -->
     <footer>
-        Powered by GitHub Pages
+        <p>&copy; 2024 AuraStitch. Crafted for premium designers.</p>
     </footer>
 
+    <!-- JavaScript Logic -->
     <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const canvas = document.getElementById("embroideryCanvas");
-            const ctx = canvas.getContext("2d");
-            const colorPicker = document.getElementById("colorPicker");
-            const sizeSlider = document.getElementById("sizeSlider");
-            const clearBtn = document.getElementById("clearBtn");
-            const downloadBtn = document.getElementById("downloadBtn");
-
+        document.addEventListener('DOMContentLoaded', () => {
+            const canvas = document.getElementById('embroideryCanvas');
+            const ctx = canvas.getContext('2d');
+            const container = document.getElementById('canvasContainer');
+            const stitchCountEl = document.getElementById('stitchCount');
+            const palette = document.getElementById('palette');
+            
             let isDrawing = false;
+            let currentColor = '#E07A5F'; // Default Terracotta
+            let stitchCount = 0;
             let lastX = 0;
             let lastY = 0;
 
-            // Fix Canvas Resolution for Mobile (Retina Displays)
+            // Premium Thread Colors
+            const colors = [
+                '#E07A5F', '#3D405B', '#81B29A', '#F2CC8F', 
+                '#D90429', '#2B2D42', '#8D99AE', '#EF233C',
+                '#457B9D', '#F4A261', '#E76F51', '#264653'
+            ];
+
+            // Init Palette
+            colors.forEach((color, index) => {
+                const btn = document.createElement('div');
+                btn.className = `color-btn ${index === 0 ? 'active' : ''}`;
+                btn.style.backgroundColor = color;
+                btn.onclick = () => {
+                    document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentColor = color;
+                };
+                palette.appendChild(btn);
+            });
+
+            // Responsive Canvas Setup
             function resizeCanvas() {
-                const rect = canvas.getBoundingClientRect();
-                const dpr = window.devicePixelRatio || 1;
-                
                 // Save current drawing
                 const tempCanvas = document.createElement('canvas');
                 tempCanvas.width = canvas.width;
                 tempCanvas.height = canvas.height;
                 tempCanvas.getContext('2d').drawImage(canvas, 0, 0);
 
-                canvas.width = rect.width * dpr;
-                canvas.height = rect.height * dpr;
+                // Set new size based on container
+                const rect = container.getBoundingClientRect();
+                canvas.width = rect.width;
+                canvas.height = rect.height;
+
+                // Restore drawing
+                ctx.drawImage(tempCanvas, 0, 0);
                 
-                ctx.scale(dpr, dpr);
-                canvas.style.width = `${rect.width}px`;
-                canvas.style.height = `${rect.height}px`;
-                
-                // Set default styles
-                ctx.lineCap = "round";
-                ctx.lineJoin = "round";
-
-                // Restore drawing if resizing
-                if(tempCanvas.width > 0) {
-                    ctx.drawImage(tempCanvas, 0, 0, tempCanvas.width, tempCanvas.height, 0, 0, rect.width, rect.height);
-                }
+                // Re-apply context settings
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.lineWidth = 4; // Stitch thickness
             }
 
-            window.addEventListener("resize", resizeCanvas);
-            resizeCanvas(); // Call on load
+            window.addEventListener('resize', resizeCanvas);
+            
+            // Initial setup after slight delay to ensure container is rendered
+            setTimeout(resizeCanvas, 100);
 
-            // Drawing Functions
-            function startDrawing(e) {
-                isDrawing = true;
-                const { x, y } = getCoordinates(e);
-                lastX = x;
-                lastY = y;
-                draw(e); // Draw a dot on single tap
-            }
-
-            function draw(e) {
-                if (!isDrawing) return;
-                e.preventDefault(); // Prevent scrolling on touch
-
-                const { x, y } = getCoordinates(e);
-                
-                ctx.beginPath();
-                ctx.moveTo(lastX, lastY);
-                ctx.lineTo(x, y);
-                ctx.strokeStyle = colorPicker.value;
-                ctx.lineWidth = sizeSlider.value;
-                ctx.stroke();
-
-                lastX = x;
-                lastY = y;
-            }
-
-            function stopDrawing() {
-                isDrawing = false;
-            }
-
+            // Drawing Logic (Supports Mouse & Touch)
             function getCoordinates(e) {
                 const rect = canvas.getBoundingClientRect();
                 let clientX, clientY;
@@ -330,37 +420,80 @@
                 };
             }
 
-            // Event Listeners for Mouse
-            canvas.addEventListener("mousedown", startDrawing);
-            canvas.addEventListener("mousemove", draw);
-            canvas.addEventListener("mouseup", stopDrawing);
-            canvas.addEventListener("mouseout", stopDrawing);
+            function startDrawing(e) {
+                e.preventDefault(); // Prevents scrolling on mobile
+                isDrawing = true;
+                const { x, y } = getCoordinates(e);
+                lastX = x;
+                lastY = y;
+                drawStitch(x, y, x, y);
+            }
 
-            // Event Listeners for Touch (Mobile)
-            canvas.addEventListener("touchstart", startDrawing, { passive: false });
-            canvas.addEventListener("touchmove", draw, { passive: false });
-            canvas.addEventListener("touchend", stopDrawing);
-            canvas.addEventListener("touchcancel", stopDrawing);
+            function draw(e) {
+                if (!isDrawing) return;
+                e.preventDefault();
+                const { x, y } = getCoordinates(e);
+                drawStitch(lastX, lastY, x, y);
+                lastX = x;
+                lastY = y;
+            }
 
-            // Controls Actions
-            clearBtn.addEventListener("click", () => {
+            function stopDrawing(e) {
+                if (isDrawing) {
+                    isDrawing = false;
+                }
+            }
+
+            function drawStitch(x1, y1, x2, y2) {
+                ctx.beginPath();
+                ctx.strokeStyle = currentColor;
+                ctx.moveTo(x1, y1);
+                // Add a slight curve for realistic stitch feel
+                ctx.quadraticCurveTo((x1+x2)/2, (y1+y2)/2, x2, y2);
+                ctx.stroke();
+                
+                // Update Live Stitch Count
+                stitchCount++;
+                stitchCountEl.innerText = stitchCount;
+            }
+
+            // Event Listeners
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('mouseout', stopDrawing);
+
+            canvas.addEventListener('touchstart', startDrawing, { passive: false });
+            canvas.addEventListener('touchmove', draw, { passive: false });
+            canvas.addEventListener('touchend', stopDrawing);
+            canvas.addEventListener('touchcancel', stopDrawing);
+
+            // Clear Button
+            document.getElementById('clearBtn').addEventListener('click', () => {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
+                stitchCount = 0;
+                stitchCountEl.innerText = stitchCount;
             });
 
-            downloadBtn.addEventListener("click", () => {
-                // Create a temporary canvas with a white background for downloading
-                const tempCanvas = document.createElement('canvas');
-                tempCanvas.width = canvas.width;
-                tempCanvas.height = canvas.height;
-                const tempCtx = tempCanvas.getContext('2d');
+            // Download Button (Exports as PNG)
+            document.getElementById('downloadBtn').addEventListener('click', () => {
+                // Create a temporary canvas to add a white background (since canvas is transparent)
+                const exportCanvas = document.createElement('canvas');
+                exportCanvas.width = canvas.width;
+                exportCanvas.height = canvas.height;
+                const exportCtx = exportCanvas.getContext('2d');
                 
-                tempCtx.fillStyle = "#ffffff";
-                tempCtx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
-                tempCtx.drawImage(canvas, 0, 0);
+                // Fill white background
+                exportCtx.fillStyle = '#FFFFFF';
+                exportCtx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+                
+                // Draw the design
+                exportCtx.drawImage(canvas, 0, 0);
 
+                // Trigger download
                 const link = document.createElement('a');
-                link.download = `embroidery-design-${Date.now()}.png`;
-                link.href = tempCanvas.toDataURL("image/png");
+                link.download = `AuraStitch-Design-${Date.now()}.png`;
+                link.href = exportCanvas.toDataURL('image/png');
                 link.click();
             });
         });
