@@ -2,22 +2,26 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>AuraStitch | The Art of Thread</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Threads | Premium Embroidery</title>
+    <meta name="description" content="Experience the future of embroidery design. Aesthetic, live, and premium.">
     
-    <!-- Premium Fonts -->
+    <!-- Premium Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --bg-color: #F7F4EB; /* Warm Cream/Off-white */
-            --text-main: #2C2A26; /* Soft Dark Brown */
-            --text-muted: #7A766E;
-            --accent: #C9A27E; /* Elegant Gold/Sand */
-            --glass-bg: rgba(255, 255, 255, 0.4);
-            --glass-border: rgba(255, 255, 255, 0.6);
+            --bg-light: #FDFBF7; /* Premium warm white */
+            --bg-accent: #F4EFE6; /* Soft cream */
+            --text-main: #2A2A2A;
+            --text-muted: #7A7A7A;
+            --gold: #C5A880; /* Premium gold */
+            --terracotta: #D08C74; /* Thread color */
+            --white: #FFFFFF;
+            --glass: rgba(255, 255, 255, 0.7);
+            --border: rgba(0, 0, 0, 0.05);
         }
 
         * {
@@ -28,296 +32,458 @@
         }
 
         body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: var(--bg-color);
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-light);
             color: var(--text-main);
-            overflow: hidden; /* Prevents scrolling, keeps it like an app */
-            height: 100vh;
-            width: 100vw;
-            position: relative;
+            overflow-x: hidden;
+            line-height: 1.6;
         }
 
-        /* Subtle Fabric Texture Overlay */
-        body::before {
-            content: "";
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
-            pointer-events: none;
-            z-index: 10;
+        /* --- Global Animations --- */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
-        /* The Live Canvas */
-        canvas {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
             width: 100%;
-            height: 100%;
-            z-index: 1;
-        }
-
-        /* UI Overlay Elements */
-        .ui-layer {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: 5;
-            pointer-events: none; /* Let clicks pass through to canvas if needed */
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 3rem;
-        }
-
-        @media (max-width: 768px) {
-            .ui-layer {
-                padding: 1.5rem;
-            }
-        }
-
-        /* Top Navigation / Logo */
-        .header {
+            padding: 1.2rem 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            pointer-events: auto;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
         }
 
         .logo {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 2rem;
-            font-weight: 600;
-            letter-spacing: 2px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 1px;
             color: var(--text-main);
-            text-transform: uppercase;
         }
 
         .logo span {
-            color: var(--accent);
+            color: var(--gold);
             font-style: italic;
         }
 
-        /* Floating Glass Cards (Aesthetic Only) */
-        .glass-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            padding: 1.5rem;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
-            pointer-events: auto;
-            animation: float 6s ease-in-out infinite;
+        .nav-links {
+            display: none;
         }
 
-        .card-1 {
-            position: absolute;
-            top: 20%;
-            right: 10%;
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+                gap: 2rem;
+            }
+            .nav-links a {
+                text-decoration: none;
+                color: var(--text-main);
+                font-weight: 500;
+                font-size: 0.9rem;
+                transition: color 0.3s;
+            }
+            .nav-links a:hover {
+                color: var(--gold);
+            }
         }
 
-        .card-2 {
-            position: absolute;
-            bottom: 20%;
-            left: 10%;
-            animation-delay: 3s;
-        }
-
-        @media (max-width: 768px) {
-            .card-1 { top: 15%; right: 5%; transform: scale(0.85); }
-            .card-2 { bottom: 15%; left: 5%; transform: scale(0.85); }
-        }
-
-        .card-title {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--text-muted);
-            margin-bottom: 0.5rem;
-        }
-
-        .card-value {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.8rem;
-            font-weight: 600;
-            color: var(--text-main);
-        }
-
-        .status-dot {
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            background: #4CAF50;
-            border-radius: 50%;
-            margin-right: 6px;
-            box-shadow: 0 0 10px #4CAF50;
-            animation: pulse 2s infinite;
-        }
-
-        /* Center Hero Text */
-        .hero-text {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             text-align: center;
-            width: 90%;
-            max-width: 800px;
-            pointer-events: auto;
-            z-index: 10;
+            padding: 6rem 5% 3rem;
+            position: relative;
+            background: radial-gradient(circle at center, var(--white) 0%, var(--bg-light) 100%);
         }
 
-        .hero-text h1 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(3rem, 8vw, 6rem);
-            font-weight: 400;
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 8vw, 5.5rem);
             line-height: 1.1;
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
             color: var(--text-main);
-            mix-blend-mode: multiply; /* Blends beautifully with the drawing behind */
+            max-width: 900px;
         }
 
-        .hero-text p {
-            font-size: clamp(0.9rem, 2vw, 1.1rem);
+        .hero-title span {
+            color: var(--terracotta);
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 3vw, 1.2rem);
             color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 2.5rem;
             font-weight: 300;
-            letter-spacing: 1px;
+        }
+
+        .cta-button {
+            background-color: var(--text-main);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+            background-color: var(--gold);
+        }
+
+        /* Hero Live Canvas (Aesthetic Only) */
+        .hero-canvas-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        #liveThreadCanvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* --- Marquee Section --- */
+        .marquee-section {
+            padding: 1.5rem 0;
+            background-color: var(--text-main);
+            color: var(--bg-light);
+            overflow: hidden;
+            white-space: nowrap;
+            display: flex;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
             text-transform: uppercase;
-            mix-blend-mode: multiply;
         }
 
-        /* Animations */
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-15px); }
-            100% { transform: translateY(0px); }
+        .marquee-content span {
+            margin: 0 2rem;
+            color: var(--gold);
         }
 
-        @keyframes pulse {
-            0% { opacity: 1; }
-            50% { opacity: 0.5; }
-            100% { opacity: 1; }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* --- Live Showcase Section --- */
+        .showcase {
+            padding: 5rem 5%;
+            background-color: var(--bg-accent);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .grid-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .design-card {
+            background: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.03);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 350px;
+        }
+
+        .design-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.08);
+        }
+
+        /* Animated SVG Stitching Effect */
+        .card-image {
+            height: 70%;
+            background: var(--bg-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-image svg {
+            width: 60%;
+            height: 60%;
+        }
+
+        .stitch-path {
+            fill: none;
+            stroke: var(--terracotta);
+            stroke-width: 3;
+            stroke-dasharray: 10 5;
+            stroke-linecap: round;
+            stroke-dashoffset: 1000;
+            animation: stitchDraw 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes stitchDraw {
+            0% { stroke-dashoffset: 1000; }
+            100% { stroke-dashoffset: 0; }
+        }
+
+        .card-info {
+            padding: 1.5rem;
+            height: 30%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .card-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .card-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            background: var(--bg-light);
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
         }
 
     </style>
 </head>
 <body>
 
-    <!-- The Live Embroidery Canvas -->
-    <canvas id="artCanvas"></canvas>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Lumina<span>Threads</span></div>
+        <div class="nav-links">
+            <a href="#showcase">Live Designs</a>
+            <a href="#showcase">Premium Quality</a>
+            <a href="#showcase">About</a>
+        </div>
+    </nav>
 
-    <!-- UI Overlay -->
-    <div class="ui-layer">
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-canvas-container">
+            <canvas id="liveThreadCanvas"></canvas>
+        </div>
         
-        <!-- Header -->
-        <div class="header">
-            <div class="logo">Aura<span>Stitch</span></div>
-        </div>
+        <h1 class="hero-title fade-up">The Art of Thread,<br><span>Reimagined.</span></h1>
+        <p class="hero-subtitle fade-up">Experience the aesthetics of live generative embroidery. Premium designs crafted for the modern era, right at your fingertips.</p>
+        <button class="cta-button fade-up" onclick="document.getElementById('showcase').scrollIntoView({behavior: 'smooth'});">Explore Live Aesthetics</button>
+    </section>
 
-        <!-- Floating Aesthetic Cards -->
-        <div class="glass-card card-1">
-            <div class="card-title">Live Algorithm</div>
-            <div class="card-value"><span class="status-dot"></span>Generating Motif</div>
+    <!-- Premium Marquee -->
+    <div class="marquee-section">
+        <div class="marquee-content">
+            PREMIUM SILK <span>•</span> LIVE EMBROIDERY <span>•</span> DIGITAL ARTISTRY <span>•</span> SMART DESIGNS <span>•</span> PREMIUM SILK <span>•</span> LIVE EMBROIDERY <span>•</span> DIGITAL ARTISTRY <span>•</span> SMART DESIGNS <span>•</span>
         </div>
-
-        <div class="glass-card card-2">
-            <div class="card-title">Thread Quality</div>
-            <div class="card-value">Premium Silk</div>
-        </div>
-
-        <!-- Hero Typography -->
-        <div class="hero-text">
-            <h1>The Art of Thread,<br>Reimagined.</h1>
-            <p>Experience the aesthetics of live generative embroidery.</p>
-        </div>
-
     </div>
 
-    <!-- Generative Art Script -->
+    <!-- Live Showcase Section -->
+    <section class="showcase" id="showcase">
+        <div class="section-header fade-up">
+            <h2>Live Embroidery Aesthetics</h2>
+            <p>Watch as digital threads weave into masterpieces.</p>
+        </div>
+
+        <div class="grid-container">
+            <!-- Card 1 -->
+            <div class="design-card fade-up">
+                <div class="card-image">
+                    <svg viewBox="0 0 100 100">
+                        <path class="stitch-path" d="M50 10 C 80 10, 90 40, 50 50 C 10 60, 20 90, 50 90 C 80 90, 90 60, 50 50 C 10 40, 20 10, 50 10 Z" />
+                    </svg>
+                </div>
+                <div class="card-info">
+                    <h3>Eternal Bloom</h3>
+                    <p>Generative Floral Motif</p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="design-card fade-up" style="transition-delay: 0.1s;">
+                <div class="card-image">
+                    <svg viewBox="0 0 100 100">
+                        <path class="stitch-path" d="M20 50 Q 50 10, 80 50 T 20 50" stroke="#C5A880" />
+                        <path class="stitch-path" d="M50 20 Q 90 50, 50 80 T 50 20" stroke="#D08C74" style="animation-delay: 1s;" />
+                    </svg>
+                </div>
+                <div class="card-info">
+                    <h3>Golden Weave</h3>
+                    <p>Parametric Stitch Pattern</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="design-card fade-up" style="transition-delay: 0.2s;">
+                <div class="card-image">
+                    <svg viewBox="0 0 100 100">
+                        <path class="stitch-path" d="M10 50 C 30 20, 70 80, 90 50" stroke="#8A9A5B" />
+                        <path class="stitch-path" d="M50 10 C 20 30, 80 70, 50 90" stroke="#D08C74" style="animation-delay: 0.5s;" />
+                    </svg>
+                </div>
+                <div class="card-info">
+                    <h3>Sage Harmony</h3>
+                    <p>Modern Organic Design</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Lumina Threads. Crafted with precision for premium aesthetics.</p>
+    </footer>
+
+    <!-- Scripts -->
     <script>
-        const canvas = document.getElementById('artCanvas');
+        // --- 1. Scroll Animation Logic ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-up').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // --- 2. Background Live Thread Canvas (Hero Section Only) ---
+        const canvas = document.getElementById('liveThreadCanvas');
         const ctx = canvas.getContext('2d');
-
         let width, height;
-        let time = 0;
-        const speed = 0.015; // Drawing speed
-
-        // Premium Color Palette for the Threads
-        const colors = [
-            '#D4A373', // Sand
-            '#CCD5AE', // Sage Green
-            '#E9EDC9', // Pale Green
-            '#FEFAE0', // Cream
-            '#FAEDCD', // Light Sand
-            '#B5838D', // Dusty Rose
-            '#6D6875', // Muted Mauve
-            '#E5989B'  // Soft Coral
-        ];
+        let particles = [];
 
         function resize() {
-            width = canvas.width = window.innerWidth * window.devicePixelRatio;
-            height = canvas.height = window.innerHeight * window.devicePixelRatio;
-            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
-            width = window.innerWidth;
-            height = window.innerHeight;
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
         }
-
         window.addEventListener('resize', resize);
         resize();
 
-        // Center of the screen
-        const cx = () => window.innerWidth / 2;
-        const cy = () => window.innerHeight / 2;
-
-        // Generative Drawing Logic
-        function draw() {
-            // Slight fade effect for a beautiful trailing look
-            ctx.fillStyle = 'rgba(247, 244, 235, 0.03)'; // Matches background color
-            ctx.fillRect(0, 0, width, height);
-
-            ctx.lineWidth = 1.5;
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-
-            // Mathematical parameters for the floral/mandala pattern
-            const maxRadius = Math.min(width, height) * 0.4;
-            
-            // Draw multiple symmetrical paths to simulate embroidery
-            for (let i = 0; i < 6; i++) {
-                const angleOffset = (Math.PI * 2 / 6) * i;
-                
-                // Complex parametric equation for beautiful flowing shapes
-                const r = maxRadius * Math.sin(time * 0.5 + i) * Math.cos(time * 0.3);
-                const theta = time + angleOffset;
-                
-                const x = cx() + Math.cos(theta) * r * Math.sin(time * 0.2);
-                const y = cy() + Math.sin(theta) * r * Math.cos(time * 0.2);
-
-                // Dynamic color selection
-                ctx.strokeStyle = colors[Math.floor(time * 0.5 + i) % colors.length];
-                
-                ctx.beginPath();
-                
-                // Draw "stitches" by drawing small lines
-                const stitchLength = 8;
-                const nextTheta = time + 0.02 + angleOffset;
-                const nextR = maxRadius * Math.sin((time + 0.02) * 0.5 + i) * Math.cos((time + 0.02) * 0.3);
-                const nextX = cx() + Math.cos(nextTheta) * nextR * Math.sin((time + 0.02) * 0.2);
-                const nextY = cy() + Math.sin(nextTheta) * nextR * Math.cos((time + 0.02) * 0.2);
-
-                ctx.moveTo(x, y);
-                // Add a slight curve to simulate thread tension
-                ctx.quadraticCurveTo((x+nextX)/2 + Math.random()*2, (y+nextY)/2 + Math.random()*2, nextX, nextY);
-                ctx.stroke();
-            }
-
-            time += speed;
-            requestAnimationFrame(draw);
+        // Create elegant floating thread particles
+        for (let i = 0; i < 30; i++) {
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 2 + 1,
+                speedX: (Math.random() - 0.5) * 0.5,
+                speedY: (Math.random() - 0.5) * 0.5,
+                color: Math.random() > 0.5 ? 'rgba(208, 140, 116, 0.3)' : 'rgba(197, 168, 128, 0.3)' // Terracotta & Gold
+            });
         }
 
-        // Start the endless live design
-        draw();
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            
+            // Draw subtle connecting threads
+            ctx.lineWidth = 0.5;
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 150) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(197, 168, 128, ${0.1 - distance/1500})`;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            // Move and draw particles
+            particles.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+
+                p.x += p.speedX;
+                p.y += p.speedY;
+
+                // Bounce off edges
+                if (p.x < 0 || p.x > width) p.speedX *= -1;
+                if (p.y < 0 || p.y > height) p.speedY *= -1;
+            });
+
+            requestAnimationFrame(animate);
+        }
+        animate();
 
     </script>
 </body>
