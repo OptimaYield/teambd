@@ -1,0 +1,165 @@
+/* ============================================
+   PAYMENT PAGE STYLES
+   ============================================ */
+.payment-page { background-color: var(--paper); }
+
+.payment-wrapper {
+  max-width: 900px;
+  margin: 4rem auto;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.payment-card {
+  background: var(--ivory);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  box-shadow: 0 10px 30px rgba(31, 35, 64, 0.05);
+  border: 1px solid var(--linen);
+}
+
+.payment-header { text-align: center; margin-bottom: 2.5rem; }
+.payment-header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+.payment-header p { color: var(--muted); font-size: 0.95rem; }
+
+.p-step {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+/* Dashed line between steps */
+.p-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 18px;
+  top: 40px;
+  bottom: -20px;
+  width: 2px;
+  border-left: 2px dashed var(--gold);
+  z-index: 0;
+}
+
+.p-step-num {
+  width: 36px;
+  height: 36px;
+  background: var(--ivory);
+  border: 2px solid var(--gold);
+  color: var(--indigo);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.p-step-content { flex: 1; }
+.p-step-content h3 { font-size: 1.1rem; margin-bottom: 0.8rem; font-family: var(--font-sans); font-weight: 600; }
+.p-step-hint { font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; }
+
+/* bKash Number Box */
+.bkash-number-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #e21b5a; /* bKash Pink */
+  color: white;
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+  font-size: 1.2rem;
+  font-family: monospace;
+  letter-spacing: 1px;
+}
+
+.btn-small {
+  background: white;
+  color: #e21b5a;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+  border-radius: 4px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-bkash {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #e21b5a;
+  color: white;
+  padding: 0.8rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 600;
+  width: max-content;
+  font-size: 0.95rem;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 0.9rem;
+  border: 1.5px solid var(--linen);
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  background: var(--paper);
+  outline: none;
+}
+.input-group input:focus { border-color: var(--terracotta); }
+
+.full-width { width: 100%; }
+
+/* Order Summary */
+.order-summary-card {
+  background: var(--indigo);
+  color: var(--ivory);
+  border-radius: var(--radius);
+  padding: 2rem;
+}
+.order-summary-card h3 {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(232, 223, 201, 0.1);
+}
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  font-family: var(--font-serif);
+  color: var(--gold);
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+}
+.summary-note {
+  font-size: 0.75rem;
+  color: var(--linen);
+  opacity: 0.7;
+  margin-top: 1.5rem;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .payment-wrapper {
+    grid-template-columns: 1fr;
+    margin: 2rem auto;
+  }
+  .payment-card { padding: 1.5rem; }
+}
