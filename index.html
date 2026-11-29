@@ -1,114 +1,128 @@
-/* বেসিক রিসেট */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
 
-body {
-  background-color: #f4f7f6;
-  color: #333;
-  line-height: 1.6;
-}
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <!-- মোবাইলে ফুল স্ক্রিনে দেখানোর জন্য অত্যন্ত জরুরি -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Payment Portal</title>
+  <style>
+    /* --- সুন্দর ও প্রফেশনাল ডিজাইন --- */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #f0f2f5; color: #333; padding: 20px 15px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+    
+    .payment-container { background: #ffffff; width: 100%; max-width: 450px; padding: 30px 20px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+    
+    .header { text-align: center; margin-bottom: 25px; }
+    .header h2 { color: #1a1a2e; font-size: 24px; margin-bottom: 5px; }
+    .header p { color: #666; font-size: 14px; }
+    
+    .bkash-box { background-color: #fff5f5; border: 2px dashed #e2136e; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 25px; }
+    .bkash-box p { font-size: 14px; margin-bottom: 8px; color: #555; }
+    .bkash-number { font-size: 22px; font-weight: bold; color: #e2136e; letter-spacing: 1px; }
+    .bkash-note { font-size: 12px; color: #777; margin-top: 8px; }
+    
+    .form-group { margin-bottom: 15px; text-align: left; }
+    .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #333; }
+    .form-group input, .form-group select { width: 100%; padding: 12px; font-size: 16px; border: 1px solid #ccc; border-radius: 8px; outline: none; transition: 0.3s; background: #fafafa; }
+    .form-group input:focus, .form-group select:focus { border-color: #1a1a2e; background: #fff; }
+    
+    .btn-submit { width: 100%; background-color: #25D366; color: white; padding: 15px; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; margin-top: 10px; display: flex; justify-content: center; align-items: center; gap: 8px; }
+    .btn-submit:hover { background-color: #1eb956; }
+    
+    .footer { text-align: center; margin-top: 20px; font-size: 12px; color: #999; }
+  </style>
+</head>
+<body>
 
-/* নেভিগেশন বার */
-header {
-  background-color: #1a1a2e;
-  padding: 15px;
-  text-align: center;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-header a {
-  color: #fff;
-  text-decoration: none;
-  margin: 0 10px;
-  font-size: 16px;
-  font-weight: 600;
-}
-header a:hover {
-  color: #e94560;
-}
+  <div class="payment-container">
+    
+    <div class="header">
+      <h2>🔒 সিকিউর পেমেন্ট পোর্টাল</h2>
+      <p>সব ধরনের অর্ডার বা সার্ভিসের পেমেন্ট এখান থেকে সম্পন্ন করুন</p>
+    </div>
 
-/* মূল কন্টেইনার */
-.container {
-  max-width: 600px;
-  margin: 20px auto;
-  padding: 15px;
-  background: #fff;
-  border-radius: 10px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-}
+    <!-- বিকাশ পেমেন্ট ইনফরমেশন -->
+    <div class="bkash-box">
+      <p>বিকাশ <b>Send Money</b> করুন</p>
+      <div class="bkash-number">01404579502</div>
+      <p class="bkash-note">টাকা পাঠানোর পর নিচের ফর্মটি পূরণ করুন</p>
+    </div>
 
-/* হিরো সেকশন (হোম পেজের জন্য) */
-.hero {
-  text-align: center;
-  padding: 30px 10px;
-}
-.hero h1 {
-  color: #1a1a2e;
-  margin-bottom: 10px;
-}
-.hero p {
-  color: #666;
-  margin-bottom: 20px;
-}
-.btn {
-  display: inline-block;
-  background-color: #e94560;
-  color: #fff;
-  padding: 12px 25px;
-  text-decoration: none;
-  border-radius: 5px;
-  font-weight: bold;
-  border: none;
-  cursor: pointer;
-  width: 100%;
-  font-size: 16px;
-}
+    <!-- পেমেন্ট ফর্ম -->
+    <form id="paymentForm">
+      
+      <div class="form-group">
+        <label>আপনার নাম</label>
+        <input type="text" id="name" placeholder="যেমন: রাকিব হাসান" required>
+      </div>
 
-/* ফর্ম ও ইনপুট ফিল্ড */
-.form-group {
-  margin-bottom: 15px;
-}
-.form-group label {
-  display: block;
-  margin-bottom: 5px;
-  font-weight: 600;
-  color: #444;
-}
-.form-group input, .form-group textarea {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  font-size: 16px;
-}
-.form-group input:focus, .form-group textarea:focus {
-  border-color: #1a1a2e;
-  outline: none;
-}
+      <div class="form-group">
+        <label>মোবাইল নম্বর</label>
+        <input type="tel" id="phone" placeholder="যে নম্বর থেকে টাকা পাঠিয়েছেন" required>
+      </div>
 
-/* পেমেন্ট বক্স */
-.payment-box {
-  background-color: #fff3cd;
-  border: 1px solid #ffeeba;
-  padding: 15px;
-  border-radius: 8px;
-  margin-bottom: 20px;
-  text-align: center;
-}
-.payment-box strong {
-  color: #d39e00;
-  font-size: 18px;
-}
+      <div class="form-group">
+        <label>টাকার পরিমাণ (৳)</label>
+        <input type="number" id="amount" placeholder="যেমন: 500" required>
+      </div>
 
-/* হোয়াটসঅ্যাপ বাটন */
-.whatsapp-btn {
-  background-color: #25D366;
-  color: white;
-  font-size: 18px;
-  margin-top: 10px;
-}
+      <div class="form-group">
+        <label>পেমেন্টের কারণ (কোন সাইট বা কাজের জন্য)</label>
+        <input type="text" id="purpose" placeholder="যেমন: ওয়েবসাইট কেনা, বা অর্ডার #১২৩" required>
+      </div>
+
+      <div class="form-group">
+        <label>বিকাশ ট্রানজেকশন আইডি (TrxID)</label>
+        <input type="text" id="trxId" placeholder="যেমন: 8N7A2B3C4D" required>
+      </div>
+
+      <button type="button" class="btn-submit" onclick="sendToWhatsApp()">
+        <span>✅</span> পেমেন্ট কনফার্ম করুন
+      </button>
+    </form>
+
+    <div class="footer">
+      Powered by Secure Gateway
+    </div>
+
+  </div>
+
+  <!-- জাভাস্ক্রিপ্ট লজিক -->
+  <script>
+    function sendToWhatsApp() {
+      // ফর্ম থেকে ডাটা নেওয়া
+      let name = document.getElementById('name').value.trim();
+      let phone = document.getElementById('phone').value.trim();
+      let amount = document.getElementById('amount').value.trim();
+      let purpose = document.getElementById('purpose').value.trim();
+      let trxId = document.getElementById('trxId').value.trim();
+
+      // ভ্যালিডেশন (সব ঘর পূরণ করা হয়েছে কিনা চেক করা)
+      if(name === "" || phone === "" || amount === "" || purpose === "" || trxId === "") {
+        alert("দয়া করে সব তথ্য সঠিকভাবে পূরণ করুন!");
+        return;
+      }
+
+      // আপনার হোয়াটসঅ্যাপ নম্বর
+      let myNumber = "8801404579502"; 
+      
+      // হোয়াটসঅ্যাপে পাঠানোর জন্য সুন্দর মেসেজ তৈরি (%0A মানে নতুন লাইন)
+      let message = "*--- নতুন পেমেন্ট রিসিভড ---*%0A%0A" + 
+                    "*নাম:* " + name + "%0A" +
+                    "*মোবাইল:* " + phone + "%0A" +
+                    "*টাকার পরিমাণ:* ৳" + amount + "%0A" +
+                    "*কারণ:* " + purpose + "%0A" +
+                    "*বিকাশ TrxID:* " + trxId + "%0A%0A" +
+                    "_অনুগ্রহ করে পেমেন্টটি ভেরিফাই করুন।_";
+
+      // হোয়াটসঅ্যাপ লিংক তৈরি
+      let url = "https://wa.me/" + myNumber + "?text=" + message;
+      
+      // নতুন ট্যাবে হোয়াটসঅ্যাপ ওপেন করা
+      window.open(url, '_blank');
+    }
+  </script>
+
+</body>
+</html>
