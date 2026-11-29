@@ -6,287 +6,353 @@
 <title>Optima Yield — Global Payment Infrastructure</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #FAFAFC; --surface: #FFFFFF; --surface-2: #F4F5F8;
-  --border: #E2E4EB; --border-2: #D1D5DF;
-  --text: #0F172A; --text-mid: #475569; --text-muted: #94A3B8;
-  --gold: #C5A059; --gold-light: #F4EBD8; --gold-hover: #B08B45;
-  --success: #10B981; --success-bg: #ECFDF5;
-  --warning: #F59E0B; --warning-bg: #FFFBEB;
-  --danger: #EF4444; --danger-bg: #FEF2F2;
-  --radius: 16px; --radius-sm: 10px;
-  --shadow-sm: 0 2px 8px rgba(15,23,42,0.04);
-  --shadow-md: 0 12px 32px -8px rgba(15,23,42,0.08);
-  --shadow-lg: 0 32px 64px -16px rgba(15,23,42,0.12);
-  --font: 'Plus Jakarta Sans', sans-serif;
+  --bg: #F8F9FA; --surface: #FFFFFF; --surface-glass: rgba(255, 255, 255, 0.85);
+  --border: #E2E8F0; --border-light: #F1F5F9;
+  --text-main: #0F172A; --text-sec: #475569; --text-muted: #94A3B8;
+  --gold: #D4AF37; --gold-light: #FEF3C7; --gold-dark: #B45309;
+  --success: #059669; --success-bg: #D1FAE5;
+  --danger: #DC2626; --danger-bg: #FEE2E2;
+  --warning: #D97706; --warning-bg: #FEF3C7;
+  --radius-sm: 12px; --radius-md: 20px; --radius-lg: 32px;
+  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 24px 64px rgba(15, 23, 42, 0.1);
+  --font-main: 'Manrope', sans-serif;
   --font-mono: 'Space Grotesk', monospace;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
+body { font-family: var(--font-main); background: var(--bg); color: var(--text-main); line-height: 1.5; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
 button { font-family: inherit; cursor: pointer; border: none; outline: none; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
-input, select { font-family: inherit; font-size: 14px; outline: none; transition: all 0.2s; }
-.view { display: none; animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
-.view.active { display: block; }
-@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }.nav { position: fixed; top: 0; left: 0; right: 0; height: 72px; background: rgba(250,250,252,0.85); backdrop-filter: blur(24px); border-bottom: 1px solid rgba(226,228,235,0.6); z-index: 1000; display: flex; align-items: center; }
-.nav-inner { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+input { font-family: inherit; outline: none; transition: all 0.2s; }.navbar { position: fixed; top: 0; left: 0; right: 0; height: 72px; background: var(--surface-glass); backdrop-filter: blur(24px); border-bottom: 1px solid var(--border-light); z-index: 1000; display: flex; align-items: center; }
+.nav-inner { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; }
 .brand { display: flex; align-items: center; gap: 12px; background: none; border: none; }
-.brand-logo { width: 40px; height: 40px; background: linear-gradient(135deg, var(--text), #334155); border-radius: 12px; display: grid; place-items: center; color: #fff; font-family: var(--font-mono); font-weight: 700; font-size: 20px; box-shadow: var(--shadow-md); }
-.brand-text { display: flex; flex-direction: column; text-align: left; }
-.brand-name { font-size: 18px; font-weight: 800; color: var(--text); letter-spacing: -0.04em; }
-.brand-tag { font-size: 9px; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
-.nav-links { display: flex; gap: 8px; background: var(--surface); padding: 6px; border-radius: 100px; border: 1px solid var(--border); }
-.nav-link { padding: 8px 20px; font-size: 13px; font-weight: 600; color: var(--text-mid); border-radius: 100px; background: transparent; }
-.nav-link.active { background: var(--text); color: #fff; }
-.container { max-width: 1200px; margin: 0 auto; padding: 100px 20px 80px; min-height: 100vh; }
-.hero { text-align: center; padding: 60px 0; max-width: 800px; margin: 0 auto; }
-.hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; background: var(--gold-light); color: var(--gold-hover); font-size: 12px; font-weight: 700; border-radius: 100px; margin-bottom: 24px; border: 1px solid rgba(197,160,89,0.3); }
-.hero h1 { font-size: clamp(36px, 6vw, 64px); margin-bottom: 20px; }
-.hero h1 span { background: linear-gradient(135deg, var(--gold), var(--gold-hover)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.hero p { font-size: 16px; color: var(--text-mid); max-width: 600px; margin: 0 auto 32px; }.btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 12px; font-size: 14px; font-weight: 700; }
-.btn-primary { background: var(--text); color: #fff; box-shadow: var(--shadow-md); }
+.brand-logo { width: 40px; height: 40px; background: linear-gradient(135deg, var(--text-main), #334155); border-radius: 12px; display: grid; place-items: center; color: #fff; font-family: var(--font-mono); font-weight: 700; font-size: 20px; box-shadow: var(--shadow-md); }
+.brand-name { font-size: 18px; font-weight: 800; color: var(--text-main); letter-spacing: -0.04em; }
+.brand-tag { font-size: 10px; color: var(--gold-dark); font-weight: 800; text-transform: uppercase; letter-spacing: 2px; }
+.nav-links { display: flex; gap: 4px; background: var(--surface); padding: 4px; border-radius: 100px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+.nav-link { padding: 8px 20px; font-size: 13px; font-weight: 700; color: var(--text-sec); border-radius: 100px; background: transparent; }
+.nav-link.active { background: var(--text-main); color: #fff; box-shadow: var(--shadow-sm); }
+
+/* Full Screen Step System */
+.view { display: none; min-height: 100vh; width: 100%; padding-top: 72px; }
+.view.active { display: flex; flex-direction: column; animation: fadeIn 0.4s ease-out; }
+.step-screen { display: none; flex: 1; flex-direction: column; justify-content: center; align-items: center; padding: 24px; width: 100%; max-width: 800px; margin: 0 auto; }
+.step-screen.active { display: flex; animation: slideRight 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.step-header { text-align: center; margin-bottom: 40px; width: 100%; }
+.step-header h2 { font-size: clamp(24px, 4vw, 32px); margin-bottom: 8px; }
+.step-header p { font-size: 15px; color: var(--text-sec); }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideLeft { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }.btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; padding: 16px 28px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 700; width: 100%; }
+.btn-primary { background: var(--text-main); color: #fff; box-shadow: var(--shadow-md); }
 .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
-.btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-hover)); color: #fff; box-shadow: 0 8px 24px -8px rgba(197,160,89,0.5); }
-.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 32px -8px rgba(197,160,89,0.7); }
-.btn-ghost { background: var(--surface); color: var(--text); border: 1.5px solid var(--border); }
-.btn-ghost:hover { border-color: var(--text); }
-.btn-block { width: 100%; }
+.btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #fff; box-shadow: 0 8px 24px -8px rgba(212, 175, 55, 0.6); }
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 32px -8px rgba(212, 175, 55, 0.8); }
+.btn-outline { background: transparent; color: var(--text-main); border: 2px solid var(--border); }
+.btn-outline:hover { border-color: var(--text-main); background: var(--surface); }
 .btn:disabled { opacity: 0.5; pointer-events: none; }
-.grid-methods { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; margin-bottom: 24px; }
-.method-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 16px 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; position: relative; overflow: hidden; transition: all 0.2s; }
-.method-card:hover { border-color: var(--border-2); }
-.method-card.active { border-color: var(--gold); background: var(--gold-light); box-shadow: 0 0 0 3px rgba(197,160,89,0.15); }
-.method-icon { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; font-weight: 800; font-size: 12px; color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-.method-name { font-size: 11px; font-weight: 700; color: var(--text); text-align: center; line-height: 1.2; }.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-md); }
-.stepper { display: flex; justify-content: space-between; margin-bottom: 32px; position: relative; }
-.stepper::before { content: ''; position: absolute; top: 16px; left: 0; right: 0; height: 2px; background: var(--border); z-index: 1; }
-.step { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px; background: var(--surface); padding: 0 10px; }
-.step-circle { width: 32px; height: 32px; border-radius: 50%; background: var(--surface-2); border: 2px solid var(--border); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--text-muted); }
-.step.active .step-circle { border-color: var(--gold); background: var(--gold); color: #fff; }
-.step.done .step-circle { border-color: var(--success); background: var(--success); color: #fff; }
-.step-label { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
-.step.active .step-label { color: var(--gold-hover); }
-.field { margin-bottom: 20px; }
-.field label { display: block; font-size: 11px; font-weight: 700; color: var(--text-mid); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
-.field input { width: 100%; padding: 14px 16px; background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 12px; font-size: 15px; font-weight: 600; color: var(--text); }
-.field input:focus { background: var(--surface); border-color: var(--gold); box-shadow: 0 0 0 4px var(--gold-light); }
-.upload-box { border: 2px dashed var(--border-2); border-radius: 16px; padding: 32px 20px; text-align: center; cursor: pointer; background: var(--surface-2); transition: all 0.2s; }
+
+.input-group { width: 100%; margin-bottom: 24px; }
+.input-group label { display: block; font-size: 12px; font-weight: 800; color: var(--text-sec); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+.input-field { width: 100%; padding: 18px 20px; background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius-sm); font-size: 18px; font-weight: 600; color: var(--text-main); box-shadow: var(--shadow-sm); }
+.input-field:focus { border-color: var(--gold); box-shadow: 0 0 0 4px var(--gold-light); }
+
+.method-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 12px; width: 100%; margin-bottom: 32px; }
+.method-card { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius-md); padding: 16px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; cursor: pointer; position: relative; box-shadow: var(--shadow-sm); transition: all 0.2s; }
+.method-card:hover { border-color: var(--text-muted); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.method-card.active { border-color: var(--gold); background: var(--gold-light); box-shadow: 0 0 0 4px var(--gold-light); }
+.method-logo { width: 48px; height: 48px; border-radius: 12px; object-fit: contain; background: #fff; padding: 6px; border: 1px solid var(--border-light); }
+.method-name { font-size: 12px; font-weight: 800; color: var(--text-main); text-align: center; }.payment-box { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius-lg); padding: 32px; text-align: center; width: 100%; margin-bottom: 24px; box-shadow: var(--shadow-md); position: relative; overflow: hidden; }
+.payment-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--gold), var(--gold-dark)); }
+.amount-display { font-size: 42px; font-weight: 800; color: var(--text-main); margin: 16px 0; font-family: var(--font-mono); }
+.account-display { font-size: 24px; font-weight: 800; color: var(--gold-dark); background: var(--gold-light); padding: 12px 24px; border-radius: 100px; display: inline-flex; align-items: center; gap: 12px; margin-bottom: 20px; font-family: var(--font-mono); }
+.copy-btn { background: rgba(255,255,255,0.5); border: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; font-size: 16px; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; margin-bottom: 24px; }
+.upload-box { border: 2px dashed var(--border); border-radius: var(--radius-md); padding: 32px 20px; text-align: center; cursor: pointer; background: var(--surface); transition: all 0.2s; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 180px; box-shadow: var(--shadow-sm); }
 .upload-box:hover { border-color: var(--gold); background: var(--gold-light); }
-.upload-icon { font-size: 32px; margin-bottom: 12px; }
-.upload-box h4 { font-size: 14px; margin-bottom: 4px; }
-.upload-box p { font-size: 12px; color: var(--text-muted); }
-.upload-preview { display: none; margin-top: 16px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); position: relative; }
-.upload-preview img { width: 100%; display: block; }
-.remove-btn { position: absolute; top: 8px; right: 8px; background: var(--danger); color: #fff; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 16px; font-weight: bold; }
-@media (max-width: 720px) { .nav-links { display: none; } .container { padding-top: 80px; } }
+.upload-box h4 { font-size: 14px; margin-top: 12px; }
+.upload-box p { font-size: 12px; color: var(--text-sec); }
+.preview-img { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-md); }
+.remove-btn { display: none; position: absolute; top: 10px; right: 10px; background: var(--danger); color: #fff; width: 30px; height: 30px; border-radius: 50%; z-index: 10; font-size: 18px; font-weight: bold; }
+
+.timer-box { background: var(--danger-bg); border: 1px solid #FECACA; border-radius: var(--radius-md); padding: 16px; text-align: center; margin-bottom: 24px; width: 100%; }
+.timer-text { font-size: 24px; font-weight: 800; color: var(--danger); font-family: var(--font-mono); }
+
+.tac-portal { width: 100%; max-width: 400px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 40px 32px; text-align: center; box-shadow: var(--shadow-lg); }
+.tac-input { width: 100%; padding: 20px; font-size: 32px; text-align: center; letter-spacing: 12px; font-weight: 800; font-family: var(--font-mono); border: 2px solid var(--border); border-radius: var(--radius-md); margin-bottom: 24px; background: var(--bg); text-transform: uppercase; }
+.tac-input:focus { border-color: var(--gold); background: #fff; }
+
+@media (max-width: 720px) {
+  .nav-links { display: none; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .amount-display { font-size: 32px; }
+  .account-display { font-size: 20px; }
+}
 </style>
 </head>
-<body><nav class="nav">
+<body><nav class="navbar">
   <div class="nav-inner">
     <button class="brand" onclick="go('home')">
       <div class="brand-logo">O</div>
-      <div class="brand-text">
+      <div style="display:flex; flex-direction:column; text-align:left;">
         <span class="brand-name">Optima Yield</span>
-        <span class="brand-tag">Global Payments</span>
+        <span class="brand-tag">Global Infrastructure</span>
       </div>
     </button>
     <div class="nav-links">
       <button class="nav-link active" data-v="home" onclick="go('home')">Home</button>
-      <button class="nav-link" data-v="checkout" onclick="go('checkout')">Payments</button>
-      <button class="nav-link" data-v="dashboard" onclick="go('dashboard')">Dashboard</button>
-      <button class="nav-link" data-v="admin" onclick="go('admin')">Admin</button>
+      <button class="nav-link" data-v="checkout" onclick="go('checkout')">Checkout</button>
+      <button class="nav-link" data-v="dashboard" onclick="go('dashboard')">Activity</button>
+      <button class="nav-link" data-v="admin" onclick="go('admin')">Portal</button>
     </div>
   </div>
 </nav>
 
-<main class="container">
-<section id="v-home" class="view active">
-  <div class="hero">
-    <div class="hero-badge">⚡ Trusted by 50,000+ users globally</div>
-    <h1>Advanced <span>Financial</span> Infrastructure</h1>
-    <p>Seamlessly process cross-border transactions with zero friction. Secure, compliant, and engineered for the future of digital finance.</p>
-    <button class="btn btn-gold" onclick="go('checkout')" style="padding: 16px 32px; font-size: 15px;">Initiate Payment</button>
+<main>
+<section id="v-home" class="view active" style="justify-content: center; align-items: center;">
+  <div style="text-align: center; max-width: 800px; padding: 20px; margin-top: 40px;">
+    <div style="display: inline-block; padding: 8px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 100px; font-size: 13px; font-weight: 700; color: var(--text-sec); margin-bottom: 24px; box-shadow: var(--shadow-sm);">
+      <span style="color: var(--success); font-size: 16px; margin-right: 4px;">●</span> Live Network: 100% Operational
+    </div>
+    <h1 style="font-size: clamp(40px, 6vw, 72px); margin-bottom: 24px;">Move Money <span style="color: var(--gold-dark);">Without Borders.</span></h1>
+    <p style="font-size: 18px; color: var(--text-sec); margin-bottom: 40px; max-width: 600px; margin-inline: auto;">Experience ultra-fast cross-border settlements with bank-grade security and complete KYC compliance.</p>
+    <button class="btn btn-gold" style="max-width: 300px; margin: 0 auto; padding: 20px; font-size: 16px;" onclick="go('checkout')">Initiate Transfer</button>
   </div>
-  <div class="card" style="max-width: 600px; margin: 0 auto;">
-    <h3 style="font-size: 14px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;"><span style="width:8px;height:8px;background:var(--success);border-radius:50%;display:inline-block;animation:pulse 1.5s infinite;"></span> Live Global Activity</h3>
-    <div id="feed" style="display: flex; flex-direction: column; gap: 10px;"></div>
+  
+  <div style="width: 100%; max-width: 900px; margin-top: 60px; background: var(--surface); border-top: 1px solid var(--border); padding: 20px; overflow: hidden; border-radius: var(--radius-lg); box-shadow: var(--shadow-md);">
+    <h3 style="font-size: 14px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;"><span style="width:10px;height:10px;background:var(--gold);border-radius:50%;display:inline-block;animation:pulse 1.5s infinite;"></span> Global Live Ledger</h3>
+    <div id="live-ticker" style="display: flex; flex-direction: column; gap: 10px;"></div>
   </div>
 </section><section id="v-checkout" class="view">
-  <div style="max-width: 680px; margin: 0 auto;">
-    <button class="btn btn-ghost" onclick="go('home')" style="margin-bottom: 20px; padding: 8px 16px; font-size: 12px;">← Back to Home</button>
-    <div class="stepper">
-      <div class="step active" data-s="1"><div class="step-circle">1</div><div class="step-label">Method</div></div>
-      <div class="step" data-s="2"><div class="step-circle">2</div><div class="step-label">Details</div></div>
-      <div class="step" data-s="3"><div class="step-circle">3</div><div class="step-label">Payment</div></div>
-      <div class="step" data-s="4"><div class="step-circle">4</div><div class="step-label">KYC</div></div>
-      <div class="step" data-s="5"><div class="step-circle">5</div><div class="step-label">Face ID</div></div>
-    </div>
-    <div class="card">
-      <div class="cs active" data-s="1">
-        <h2 style="font-size: 20px; margin-bottom: 8px;">Select Gateway</h2>
-        <p style="font-size: 13px; color: var(--text-mid); margin-bottom: 24px;">Choose your preferred payment network.</p>
-        <div class="grid-methods" id="mgrid">
-          <!-- BD -->
-          <div class="method-card" data-m="bkash"><div class="method-icon" style="background:#E2136E;">bK</div><div class="method-name">bKash</div></div>
-          <div class="method-card" data-m="nagad"><div class="method-icon" style="background:#EC1C24;">N</div><div class="method-name">Nagad</div></div>
-          <div class="method-card" data-m="rocket"><div class="method-icon" style="background:#8B2D9E;">R</div><div class="method-name">Rocket</div></div>
-          <div class="method-card" data-m="upay"><div class="method-icon" style="background:#F58220;">U</div><div class="method-name">Upay</div></div>
-          <div class="method-card" data-m="cellfin"><div class="method-icon" style="background:#0066CC;">CF</div><div class="method-name">CellFin</div></div>
-          <!-- IN -->
-          <div class="method-card" data-m="paytm"><div class="method-icon" style="background:#00B9F1;">PT</div><div class="method-name">Paytm</div></div>
-          <div class="method-card" data-m="phonepe"><div class="method-icon" style="background:#5F259F;">PP</div><div class="method-name">PhonePe</div></div>
-          <div class="method-card" data-m="gpay"><div class="method-icon" style="background:#4285F4;">GP</div><div class="method-name">GPay</div></div>
-          <div class="method-card" data-m="bhim"><div class="method-icon" style="background:#F26522;">BH</div><div class="method-name">BHIM</div></div>
-          <div class="method-card" data-m="amazonpay"><div class="method-icon" style="background:#FF9900;">AP</div><div class="method-name">Amazon Pay</div></div>
-          <!-- PK -->
-          <div class="method-card" data-m="jazzcash"><div class="method-icon" style="background:#EB1C24;">JC</div><div class="method-name">JazzCash</div></div>
-          <div class="method-card" data-m="easypaisa"><div class="method-icon" style="background:#00A651;">EP</div><div class="method-name">EasyPaisa</div></div>
-          <div class="method-card" data-m="sadapay"><div class="method-icon" style="background:#FF5A5F;">SP</div><div class="method-name">SadaPay</div></div>
-          <div class="method-card" data-m="nayapay"><div class="method-icon" style="background:#4A148C;">NP</div><div class="method-name">NayaPay</div></div>
-          <div class="method-card" data-m="upaisa"><div class="method-icon" style="background:#0066CC;">UP</div><div class="method-name">UPaisa</div></div>
-          <!-- NP -->
-          <div class="method-card" data-m="esewa"><div class="method-icon" style="background:#60BB46;">ES</div><div class="method-name">eSewa</div></div>
-          <div class="method-card" data-m="khalti"><div class="method-icon" style="background:#5C2D91;">KH</div><div class="method-name">Khalti</div></div>
-          <div class="method-card" data-m="imepay"><div class="method-icon" style="background:#ED1C24;">IM</div><div class="method-name">IME Pay</div></div>
-          <div class="method-card" data-m="connectips"><div class="method-icon" style="background:#004B87;">CI</div><div class="method-name">ConnectIPS</div></div>
-          <div class="method-card" data-m="fonepay"><div class="method-icon" style="background:#E31837;">FP</div><div class="method-name">Fonepay</div></div>
-          <!-- Global -->
-          <div class="method-card" data-m="paypal"><div class="method-icon" style="background:#003087;">PL</div><div class="method-name">PayPal</div></div>
-          <div class="method-card" data-m="wise"><div class="method-icon" style="background:#9FE870;color:#000;">W</div><div class="method-name">Wise</div></div>
-          <div class="method-card" data-m="skrill"><div class="method-icon" style="background:#6A1B9A;">SK</div><div class="method-name">Skrill</div></div>
-          <div class="method-card" data-m="payoneer"><div class="method-icon" style="background:#FF4800;">PY</div><div class="method-name">Payoneer</div></div>
-          <div class="method-card" data-m="usdt"><div class="method-icon" style="background:#26A17B;">U</div><div class="method-name">USDT</div></div>
-        </div>
-        <button class="btn btn-gold btn-block" id="mnext" onclick="step(2)" disabled>Continue →</button>
-      </div><div class="cs" data-s="2">
-  <h2 style="font-size: 20px; margin-bottom: 24px;">Transaction Details</h2>
-  <div class="field">
-    <label>Amount (USD equivalent)</label>
-    <input id="amt" placeholder="0.00" inputmode="decimal" style="font-size: 24px; font-weight: 700;">
-  </div>
-  <div class="field"><label>Full Legal Name</label><input id="nm" placeholder="John Doe"></div>
-  <div class="field"><label>WhatsApp Number</label><input id="ct" placeholder="+880 1700 000000" inputmode="tel"></div>
-  <div style="display: flex; gap: 10px; margin-top: 24px;">
-    <button class="btn btn-ghost" style="flex: 1;" onclick="step(1)">Back</button>
-    <button class="btn btn-gold" style="flex: 2;" onclick="v1()">Proceed</button>
-  </div>
-</div>
-<div class="cs" data-s="3">
-  <h2 style="font-size: 20px; margin-bottom: 24px;">Execute Payment</h2>
-  <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 24px; text-align: center; margin-bottom: 24px;">
-    <p style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">Send Exact Amount To</p>
-    <div style="font-size: 28px; font-weight: 800; color: var(--text); margin-bottom: 8px;" id="pamt">$0.00</div>
-    <div style="font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--gold-hover); background: var(--gold-light); padding: 8px 16px; border-radius: 8px; display: inline-block; margin-bottom: 16px;" id="pacc">01404579502</div>
-    <p style="font-size: 12px; color: var(--text-mid);">Network: <span id="pname" style="font-weight: 700; color: var(--text);">bKash</span></p>
-  </div>
-  <div style="background: var(--warning-bg); border: 1px solid #FDE68A; color: #92400E; padding: 12px 16px; border-radius: 12px; font-size: 12px; font-weight: 600; margin-bottom: 24px;">
-    ⚠️ Ensure the transaction amount and TRX ID are accurate. Fraudulent activities will be reported.
-  </div>
-  <div style="display: flex; gap: 10px;">
-    <button class="btn btn-ghost" style="flex: 1;" onclick="step(2)">Back</button>
-    <button class="btn btn-gold" style="flex: 2;" onclick="step(4)">I Have Paid</button>
-  </div>
-</div><div class="cs" data-s="4">
-  <h2 style="font-size: 20px; margin-bottom: 8px;">Identity Verification (KYC)</h2>
-  <p style="font-size: 13px; color: var(--text-mid); margin-bottom: 24px;">Upload a clear photo of your National ID or Passport.</p>
   
-  <div class="field">
-    <label>Transaction ID (TRX ID)</label>
-    <input id="trx" placeholder="e.g. 9F2K3L5M">
-  </div>
-
-  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px;">
-    <div>
-      <input type="file" id="file-front" accept="image/*" style="display:none" onchange="handleUpload(this,'front')">
-      <label class="upload-box" for="file-front" id="box-front" style="padding: 20px 10px;">
-        <div class="upload-icon" style="font-size:24px;">🪪</div>
-        <h4 style="font-size:12px;">ID Front</h4>
-      </label>
-      <div class="upload-preview" id="pv-front"><img id="img-front"><button class="remove-btn" onclick="rmvUpload(event,'front')">×</button></div>
+  <!-- STEP 1: METHOD -->
+  <div class="step-screen active" id="cs-1">
+    <div class="step-header">
+      <h2>Select Payment Gateway</h2>
+      <p>Choose from 25+ global & local networks</p>
     </div>
-    <div>
-      <input type="file" id="file-back" accept="image/*" style="display:none" onchange="handleUpload(this,'back')">
-      <label class="upload-box" for="file-back" id="box-back" style="padding: 20px 10px;">
-        <div class="upload-icon" style="font-size:24px;">🪪</div>
-        <h4 style="font-size:12px;">ID Back</h4>
-      </label>
-      <div class="upload-preview" id="pv-back"><img id="img-back"><button class="remove-btn" onclick="rmvUpload(event,'back')">×</button></div>
+    <div class="method-grid" id="mgrid">
+      <!-- BD -->
+      <div class="method-card" data-m="bkash"><img class="method-logo" src="https://logo.clearbit.com/bkash.com"><div class="method-name">bKash</div></div>
+      <div class="method-card" data-m="nagad"><img class="method-logo" src="https://logo.clearbit.com/nagad.com.bd"><div class="method-name">Nagad</div></div>
+      <div class="method-card" data-m="rocket"><img class="method-logo" src="https://logo.clearbit.com/rocket.com.bd"><div class="method-name">Rocket</div></div>
+      <div class="method-card" data-m="upay"><img class="method-logo" src="https://logo.clearbit.com/upaybd.com"><div class="method-name">Upay</div></div>
+      <div class="method-card" data-m="cellfin"><img class="method-logo" src="https://logo.clearbit.com/islamibankbd.com"><div class="method-name">CellFin</div></div>
+      <!-- IN -->
+      <div class="method-card" data-m="paytm"><img class="method-logo" src="https://logo.clearbit.com/paytm.com"><div class="method-name">Paytm</div></div>
+      <div class="method-card" data-m="phonepe"><img class="method-logo" src="https://logo.clearbit.com/phonepe.com"><div class="method-name">PhonePe</div></div>
+      <div class="method-card" data-m="gpay"><img class="method-logo" src="https://logo.clearbit.com/pay.google.com"><div class="method-name">GPay</div></div>
+      <div class="method-card" data-m="bhim"><img class="method-logo" src="https://logo.clearbit.com/bhim.org"><div class="method-name">BHIM</div></div>
+      <div class="method-card" data-m="amazonpay"><img class="method-logo" src="https://logo.clearbit.com/amazon.in"><div class="method-name">Amazon Pay</div></div>
+      <!-- PK -->
+      <div class="method-card" data-m="jazzcash"><img class="method-logo" src="https://logo.clearbit.com/jazzcash.com.pk"><div class="method-name">JazzCash</div></div>
+      <div class="method-card" data-m="easypaisa"><img class="method-logo" src="https://logo.clearbit.com/easypaisa.com.pk"><div class="method-name">EasyPaisa</div></div>
+      <div class="method-card" data-m="sadapay"><img class="method-logo" src="https://logo.clearbit.com/sadapay.pk"><div class="method-name">SadaPay</div></div>
+      <div class="method-card" data-m="nayapay"><img class="method-logo" src="https://logo.clearbit.com/nayapay.com"><div class="method-name">NayaPay</div></div>
+      <div class="method-card" data-m="upaisa"><img class="method-logo" src="https://logo.clearbit.com/upaisa.com.pk"><div class="method-name">UPaisa</div></div>
+      <!-- NP -->
+      <div class="method-card" data-m="esewa"><img class="method-logo" src="https://logo.clearbit.com/esewa.com.np"><div class="method-name">eSewa</div></div>
+      <div class="method-card" data-m="khalti"><img class="method-logo" src="https://logo.clearbit.com/khalti.com"><div class="method-name">Khalti</div></div>
+      <div class="method-card" data-m="imepay"><img class="method-logo" src="https://logo.clearbit.com/imepay.com.np"><div class="method-name">IME Pay</div></div>
+      <div class="method-card" data-m="connectips"><img class="method-logo" src="https://logo.clearbit.com/connectips.com"><div class="method-name">ConnectIPS</div></div>
+      <div class="method-card" data-m="fonepay"><img class="method-logo" src="https://logo.clearbit.com/fonepay.com"><div class="method-name">Fonepay</div></div>
+      <!-- Global -->
+      <div class="method-card" data-m="paypal"><img class="method-logo" src="https://logo.clearbit.com/paypal.com"><div class="method-name">PayPal</div></div>
+      <div class="method-card" data-m="wise"><img class="method-logo" src="https://logo.clearbit.com/wise.com"><div class="method-name">Wise</div></div>
+      <div class="method-card" data-m="skrill"><img class="method-logo" src="https://logo.clearbit.com/skrill.com"><div class="method-name">Skrill</div></div>
+      <div class="method-card" data-m="payoneer"><img class="method-logo" src="https://logo.clearbit.com/payoneer.com"><div class="method-name">Payoneer</div></div>
+      <div class="method-card" data-m="usdt"><img class="method-logo" src="https://logo.clearbit.com/tether.to"><div class="method-name">USDT</div></div>
     </div>
+    <button class="btn btn-primary" id="mnext" onclick="nextStep(2)" disabled>Continue to Details</button>
   </div>
 
-  <div style="display: flex; gap: 10px;">
-    <button class="btn btn-ghost" style="flex: 1;" onclick="step(3)">Back</button>
-    <button class="btn btn-gold" style="flex: 2;" onclick="v2()">Next</button>
-  </div>
-</div>
-<div class="cs" data-s="5">
-  <h2 style="font-size: 20px; margin-bottom: 8px;">Face Recognition</h2>
-  <p style="font-size: 13px; color: var(--text-mid); margin-bottom: 24px;">Take a live selfie to match with your ID.</p>
-  
-  <input type="file" id="file-face" accept="image/*" capture="user" style="display:none" onchange="handleUpload(this,'face')">
-  <label class="upload-box" for="file-face" id="box-face" style="padding: 40px 20px; margin-bottom: 24px;">
-    <div class="upload-icon" style="font-size:40px; margin-bottom:8px;">📸</div>
-    <h4>Tap to Capture Selfie</h4>
-    <p>Ensure good lighting and no hats/glasses</p>
-  </label>
-  <div class="upload-preview" id="pv-face" style="margin-bottom:24px;"><img id="img-face"><button class="remove-btn" onclick="rmvUpload(event,'face')">×</button></div>
-
-  <div style="display: flex; gap: 10px;">
-    <button class="btn btn-ghost" style="flex: 1;" onclick="step(4)">Back</button>
-    <button class="btn btn-gold" style="flex: 2;" onclick="submitFinal()">Submit Verification</button>
-  </div>
-</div>      <div class="cs" data-s="6" style="text-align: center; padding: 20px 0;">
-        <div style="width: 80px; height: 80px; background: var(--warning-bg); color: var(--warning); border-radius: 50%; display: grid; place-items: center; font-size: 36px; margin: 0 auto 20px; animation: pulse 2s infinite;">⏳</div>
-        <h2 style="font-size: 24px; margin-bottom: 8px;">Verification Pending</h2>
-        <p style="font-size: 14px; color: var(--text-mid); margin-bottom: 24px;">Your KYC and payment details have been securely transmitted. Our compliance team is reviewing your transaction.</p>
-        <div style="background: var(--surface-2); border-radius: 12px; padding: 16px; text-align: left; margin-bottom: 24px; font-size: 13px;">
-          <div style="display:flex; justify-content:space-between; margin-bottom:8px;"><span style="color:var(--text-muted);">TXID</span><span style="font-weight:700;" id="r1">—</span></div>
-          <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-muted);">Amount</span><span style="font-weight:700;" id="r3">—</span></div>
-        </div>
-        <button class="btn btn-primary btn-block" onclick="go('home')">Return to Dashboard</button>
+  <!-- STEP 2: DETAILS -->
+  <div class="step-screen" id="cs-2">
+    <div class="step-header">
+      <h2>Transaction Details</h2>
+      <p>Provide accurate information for settlement</p>
+    </div>
+    <div style="width: 100%; max-width: 500px; background: var(--surface); padding: 32px; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); border: 1px solid var(--border);">
+      <div class="input-group">
+        <label>Amount (USD)</label>
+        <input class="input-field" id="amt" placeholder="0.00" inputmode="decimal" style="font-size: 32px; font-weight: 800;">
+      </div>
+      <div class="input-group">
+        <label>Full Legal Name</label>
+        <input class="input-field" id="nm" placeholder="John Doe">
+      </div>
+      <div class="input-group">
+        <label>WhatsApp Number</label>
+        <input class="input-field" id="ct" placeholder="+1 234 567 8900" inputmode="tel">
+      </div>
+      <div style="display: flex; gap: 16px; margin-top: 32px;">
+        <button class="btn btn-outline" onclick="prevStep(1)">Back</button>
+        <button class="btn btn-gold" onclick="validateDetails()">Continue</button>
       </div>
     </div>
+  </div><!-- STEP 3: PAYMENT -->
+<div class="step-screen" id="cs-3">
+  <div class="step-header">
+    <h2>Execute Transfer</h2>
+    <p>Send the exact amount to the destination below</p>
+  </div>
+  <div class="payment-box" style="max-width: 500px;">
+    <p style="font-size: 12px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Destination Account</p>
+    <div class="account-display">
+      <span id="pacc">01700000000</span>
+      <button class="copy-btn" onclick="copyAcc()">📋</button>
+    </div>
+    <p style="font-size: 12px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Total Payable</p>
+    <div class="amount-display" id="pamt">$0.00</div>
+    <p style="font-size: 14px; font-weight: 700; color: var(--text-sec);">Via <span id="pname" style="color: var(--text-main); font-weight: 800;">bKash</span></p>
+  </div>
+  <div class="timer-box" style="max-width: 500px;">
+    <p style="font-size: 12px; font-weight: 800; text-transform: uppercase;">Time Remaining</p>
+    <div class="timer-text" id="timer">10:00</div>
+  </div>
+  <div style="display: flex; gap: 16px; width: 100%; max-width: 500px; margin-top: 16px;">
+    <button class="btn btn-outline" onclick="prevStep(2)">Back</button>
+    <button class="btn btn-gold" onclick="startKYC()">I Have Paid</button>
+  </div>
+</div>
+
+<!-- STEP 4: KYC TRX -->
+<div class="step-screen" id="cs-4">
+  <div class="step-header">
+    <h2>Verify Transaction</h2>
+    <p>Enter the TRX ID from your receipt</p>
+  </div>
+  <div style="width: 100%; max-width: 500px; background: var(--surface); padding: 32px; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); border: 1px solid var(--border);">
+    <div class="input-group">
+      <label>Transaction ID (TRX)</label>
+      <input class="input-field" id="trx" placeholder="e.g. 9F2K3L5M">
+    </div>
+    <div style="display: flex; gap: 16px; margin-top: 32px;">
+      <button class="btn btn-outline" onclick="prevStep(3)">Back</button>
+      <button class="btn btn-gold" onclick="validateTRX()">Continue to KYC</button>
+    </div>
+  </div>
+</div><!-- STEP 5: KYC FRONT -->
+<div class="step-screen" id="cs-5">
+  <div class="step-header">
+    <h2>Identity Verification (1/2)</h2>
+    <p>Upload the FRONT of your National ID or Passport</p>
+  </div>
+  <input type="file" id="file-front" accept="image/*" style="display:none" onchange="handleUpload(this,'front')">
+  <label class="upload-box" for="file-front" id="box-front" style="width: 100%; max-width: 500px;">
+    <div style="font-size: 48px; margin-bottom: 12px;">🪪</div>
+    <h4>Tap to Upload Front ID</h4>
+    <p>Clear, unobstructed view required</p>
+    <img id="img-front" class="preview-img">
+    <button class="remove-btn" id="rm-front" onclick="rmvUpload(event,'front')">×</button>
+  </label>
+  <div style="display: flex; gap: 16px; width: 100%; max-width: 500px; margin-top: 32px;">
+    <button class="btn btn-outline" onclick="prevStep(4)">Back</button>
+    <button class="btn btn-gold" onclick="nextStep(6)">Continue</button>
+  </div>
+</div>
+
+<!-- STEP 6: KYC BACK -->
+<div class="step-screen" id="cs-6">
+  <div class="step-header">
+    <h2>Identity Verification (2/2)</h2>
+    <p>Upload the BACK of your National ID</p>
+  </div>
+  <input type="file" id="file-back" accept="image/*" style="display:none" onchange="handleUpload(this,'back')">
+  <label class="upload-box" for="file-back" id="box-back" style="width: 100%; max-width: 500px;">
+    <div style="font-size: 48px; margin-bottom: 12px;">🪪</div>
+    <h4>Tap to Upload Back ID</h4>
+    <p>Clear, unobstructed view required</p>
+    <img id="img-back" class="preview-img">
+    <button class="remove-btn" id="rm-back" onclick="rmvUpload(event,'back')">×</button>
+  </label>
+  <div style="display: flex; gap: 16px; width: 100%; max-width: 500px; margin-top: 32px;">
+    <button class="btn btn-outline" onclick="prevStep(5)">Back</button>
+    <button class="btn btn-gold" onclick="nextStep(7)">Continue</button>
+  </div>
+</div>  <!-- STEP 7: FACE ID -->
+  <div class="step-screen" id="cs-7">
+    <div class="step-header">
+      <h2>Face Recognition</h2>
+      <p>Take a live selfie for biometric matching</p>
+    </div>
+    <input type="file" id="file-face" accept="image/*" capture="user" style="display:none" onchange="handleUpload(this,'face')">
+    <label class="upload-box" for="file-face" id="box-face" style="width: 100%; max-width: 400px; height: 300px; border-radius: 50%;">
+      <div style="font-size: 64px; margin-bottom: 12px;">📸</div>
+      <h4>Tap to Capture Selfie</h4>
+      <p>Ensure good lighting</p>
+      <img id="img-face" class="preview-img" style="border-radius: 50%;">
+      <button class="remove-btn" id="rm-face" onclick="rmvUpload(event,'face')" style="border-radius: 50%;">×</button>
+    </label>
+    <div style="display: flex; gap: 16px; width: 100%; max-width: 400px; margin-top: 32px;">
+      <button class="btn btn-outline" onclick="prevStep(6)">Back</button>
+      <button class="btn btn-gold" onclick="nextStep(8)">Review</button>
+    </div>
+  </div>
+
+  <!-- STEP 8: REVIEW & SUBMIT -->
+  <div class="step-screen" id="cs-8">
+    <div class="step-header">
+      <h2>Final Verification</h2>
+      <p>Review your submission before sending</p>
+    </div>
+    <div style="width: 100%; max-width: 500px; background: var(--surface); padding: 32px; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); border: 1px solid var(--border);">
+      <div style="display: flex; justify-content: space-between; margin-bottom: 16px;"><span style="color: var(--text-sec); font-weight: 600;">Amount</span><span style="font-weight: 800; font-size: 18px;" id="rev-amt">$0.00</span></div>
+      <div style="display: flex; justify-content: space-between; margin-bottom: 16px;"><span style="color: var(--text-sec); font-weight: 600;">Gateway</span><span style="font-weight: 800;" id="rev-method">—</span></div>
+      <div style="display: flex; justify-content: space-between; margin-bottom: 16px;"><span style="color: var(--text-sec); font-weight: 600;">TRX ID</span><span style="font-weight: 800;" id="rev-trx">—</span></div>
+      <div style="display: flex; justify-content: space-between; margin-bottom: 24px;"><span style="color: var(--text-sec); font-weight: 600;">Status</span><span style="font-weight: 800; color: var(--warning);">Pending Review</span></div>
+      <button class="btn btn-gold btn-block" onclick="submitToSystem()">Authorize Transfer</button>
+      <button class="btn btn-outline btn-block" style="margin-top: 12px;" onclick="prevStep(7)">Back</button>
+    </div>
+  </div>
+
+  <!-- STEP 9: PENDING -->
+  <div class="step-screen" id="cs-9">
+    <div style="text-align: center; max-width: 500px;">
+      <div style="width: 120px; height: 120px; background: var(--warning-bg); color: var(--warning); border-radius: 50%; display: grid; place-items: center; font-size: 56px; margin: 0 auto 32px; animation: pulse 2s infinite;">⏳</div>
+      <h2 style="font-size: 28px; margin-bottom: 12px;">Processing Transfer</h2>
+      <p style="font-size: 16px; color: var(--text-sec); margin-bottom: 32px;">Your KYC and transaction details are being verified. This usually takes 3-5 minutes.</p>
+      <button class="btn btn-primary" onclick="go('home')">Return to Home</button>
+    </div>
+  </div>
+</section><section id="v-dashboard" class="view" style="padding: 100px 24px 40px; align-items: center;">
+  <div style="width: 100%; max-width: 800px;">
+    <h2 style="font-size: 32px; margin-bottom: 24px;">Activity Ledger</h2>
+    <div style="background: var(--surface); padding: 32px; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); margin-bottom: 32px; border-left: 6px solid var(--gold);">
+      <p style="font-size: 12px; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Total Settled Volume</p>
+      <h1 style="font-size: 48px; color: var(--gold-dark);" id="dt">$0.00</h1>
+    </div>
+    <div id="txl" style="display: flex; flex-direction: column; gap: 16px;"></div>
   </div>
 </section>
 
-<section id="v-dashboard" class="view">
-  <h2 style="font-size: 28px; margin-bottom: 24px;">User Dashboard</h2>
-  <div class="card" style="margin-bottom: 24px;">
-    <p style="font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Total Volume</p>
-    <h1 style="font-size: 40px; color: var(--gold-hover);" id="dt">$0.00</h1>
+<section id="v-admin" class="view" style="align-items: center; justify-content: center;">
+  <div class="tac-portal" id="alock">
+    <div style="width: 72px; height: 72px; background: var(--bg); border-radius: 20px; display: grid; place-items: center; font-size: 32px; margin: 0 auto 24px;">🔐</div>
+    <h2 style="font-size: 24px; margin-bottom: 8px;">Authorization Portal</h2>
+    <p style="font-size: 14px; color: var(--text-sec); margin-bottom: 32px;">Enter your Transaction Approval Code (TAC) to redeem access.</p>
+    <input type="text" id="tac-input" class="tac-input" placeholder="••••••" maxlength="6">
+    <button class="btn btn-gold" onclick="redeemTAC()">Redeem Access</button>
   </div>
-  <h3 style="font-size: 16px; margin-bottom: 16px;">Transaction History</h3>
-  <div id="txl" style="display: flex; flex-direction: column; gap: 12px;"></div>
-</section>
-
-<section id="v-admin" class="view">
-  <div style="max-width: 400px; margin: 40px auto; text-align: center;" id="alock">
-    <div style="width: 64px; height: 64px; background: var(--surface-2); border-radius: 16px; display: grid; place-items: center; font-size: 28px; margin: 0 auto 20px;">🔐</div>
-    <h2 style="font-size: 24px; margin-bottom: 8px;">Admin Access</h2>
-    <p style="font-size: 13px; color: var(--text-mid); margin-bottom: 24px;">Enter your Transaction Approval Code (TAC) to authorize.</p>
-    <input type="text" id="tac" placeholder="Enter 6-digit TAC" style="width: 100%; padding: 16px; font-size: 20px; text-align: center; letter-spacing: 4px; font-weight: 700; border-radius: 12px; border: 2px solid var(--border); margin-bottom: 16px; text-transform: uppercase;">
-    <button class="btn btn-gold btn-block" onclick="redeemTAC()">Redeem Access</button>
-  </div>
-  <div id="acontent" style="display: none;">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
-      <h2 style="font-size: 24px;">Admin Terminal</h2>
-      <button class="btn btn-ghost" style="padding: 8px 16px;" onclick="lock()">Lock Terminal</button>
+  
+  <div id="acontent" style="display: none; width: 100%; max-width: 800px; padding: 100px 24px 40px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+      <h2 style="font-size: 24px;">Authorization Terminal</h2>
+      <button class="btn btn-outline" style="width: auto;" onclick="lockPortal()">Lock Session</button>
     </div>
     <div id="alist" style="display: flex; flex-direction: column; gap: 16px;"></div>
   </div>
 </section>
-</main>
-
-<nav class="mnav" style="display:none; position:fixed; bottom:0; left:0; right:0; background:var(--surface); border-top:1px solid var(--border); padding:12px; justify-content:space-around; z-index:1000;">
-  <button class="mnav-b active" data-v="home" onclick="go('home')" style="background:none; border:none; color:var(--text-muted); display:flex; flex-direction:column; align-items:center; font-size:10px; font-weight:700;"><span style="font-size:20px; margin-bottom:4px;">🏠</span>Home</button>
-  <button class="mnav-b" data-v="checkout" onclick="go('checkout')" style="background:none; border:none; color:var(--text-muted); display:flex; flex-direction:column; align-items:center; font-size:10px; font-weight:700;"><span style="font-size:20px; margin-bottom:4px;">💳</span>Pay</button>
-  <button class="mnav-b" data-v="dashboard" onclick="go('dashboard')" style="background:none; border:none; color:var(--text-muted); display:flex; flex-direction:column; align-items:center; font-size:10px; font-weight:700;"><span style="font-size:20px; margin-bottom:4px;">📊</span>Stats</button>
-  <button class="mnav-b" data-v="admin" onclick="go('admin')" style="background:none; border:none; color:var(--text-muted); display:flex; flex-direction:column; align-items:center; font-size:10px; font-weight:700;"><span style="font-size:20px; margin-bottom:4px;">🔐</span>Admin</button>
-</nav>
-<style>@media(max-width:720px){.mnav{display:flex!important;} .mnav-b.active{color:var(--gold)!important;}}</style><script>
+</main><script>
 const CFG = { owner: '8801404579502', brand: 'Optima Yield' };
+
+// 100 TAC CODES
 const TAC_CODES = [
 "829461","573028","194736","682915","407283","951624","318570","746192","205839","638471",
 "917352","460821","783604","129578","854203","392716","671845","508192","243967","896431",
@@ -301,243 +367,184 @@ const TAC_CODES = [
 ];
 
 const MET = {
-  bkash:{n:'bKash', t:'send', acc:'01700000000'}, nagad:{n:'Nagad', t:'send', acc:'01800000000'},
-  rocket:{n:'Rocket', t:'send', acc:'01900000000'}, upay:{n:'Upay', t:'send', acc:'01600000000'},
-  cellfin:{n:'CellFin', t:'send', acc:'01500000000'},
-  paytm:{n:'Paytm', t:'scan', acc:'paytm@ybl'}, phonepe:{n:'PhonePe', t:'scan', acc:'phonepe@ybl'},
-  gpay:{n:'GPay', t:'scan', acc:'gpay@okaxis'}, bhim:{n:'BHIM', t:'scan', acc:'bhim@upi'},
-  amazonpay:{n:'AmazonPay', t:'scan', acc:'amazon@apl'},
-  jazzcash:{n:'JazzCash', t:'send', acc:'03000000000'}, easypaisa:{n:'EasyPaisa', t:'send', acc:'03400000000'},
-  sadapay:{n:'SadaPay', t:'send', acc:'03200000000'}, nayapay:{n:'NayaPay', t:'send', acc:'03300000000'},
-  upaisa:{n:'UPaisa', t:'send', acc:'03100000000'},
-  esewa:{n:'eSewa', t:'send', acc:'9800000000'}, khalti:{n:'Khalti', t:'send', acc:'9700000000'},
-  imepay:{n:'IME Pay', t:'send', acc:'9600000000'}, connectips:{n:'ConnectIPS', t:'send', acc:'1234567890'},
-  fonepay:{n:'Fonepay', t:'scan', acc:'fonepay@merchant'},
-  paypal:{n:'PayPal', t:'email', acc:'pay@optimayield.com'}, wise:{n:'Wise', t:'email', acc:'wise@optimayield.com'},
-  skrill:{n:'Skrill', t:'email', acc:'skrill@optimayield.com'}, payoneer:{n:'Payoneer', t:'email', acc:'pay@optimayield.com'},
-  usdt:{n:'USDT (TRC20)', t:'wallet', acc:'TXyz9F2K3L5M7N'}
+  bkash:{n:'bKash', acc:'01700000000'}, nagad:{n:'Nagad', acc:'01800000000'},
+  rocket:{n:'Rocket', acc:'01900000000'}, upay:{n:'Upay', acc:'01600000000'},
+  cellfin:{n:'CellFin', acc:'01500000000'}, paytm:{n:'Paytm', acc:'paytm@ybl'},
+  phonepe:{n:'PhonePe', acc:'phonepe@ybl'}, gpay:{n:'GPay', acc:'gpay@okaxis'},
+  bhim:{n:'BHIM', acc:'bhim@upi'}, amazonpay:{n:'AmazonPay', acc:'amazon@apl'},
+  jazzcash:{n:'JazzCash', acc:'03000000000'}, easypaisa:{n:'EasyPaisa', acc:'03400000000'},
+  sadapay:{n:'SadaPay', acc:'03200000000'}, nayapay:{n:'NayaPay', acc:'03300000000'},
+  upaisa:{n:'UPaisa', acc:'03100000000'}, esewa:{n:'eSewa', acc:'9800000000'},
+  khalti:{n:'Khalti', acc:'9700000000'}, imepay:{n:'IME Pay', acc:'9600000000'},
+  connectips:{n:'ConnectIPS', acc:'1234567890'}, fonepay:{n:'Fonepay', acc:'fonepay@merchant'},
+  paypal:{n:'PayPal', acc:'pay@optimayield.com'}, wise:{n:'Wise', acc:'wise@optimayield.com'},
+  skrill:{n:'Skrill', acc:'skrill@optimayield.com'}, payoneer:{n:'Payoneer', acc:'pay@optimayield.com'},
+  usdt:{n:'USDT', acc:'TXyz9F2K3L5M7N'}
 };
 
-let S = { m: null, amt: 0, name: '', contact: '', trx: '', files: {}, cur: null, txs: [], unlocked: false };
-try { S.txs = JSON.parse(localStorage.getItem('oy_txs') || '[]'); } catch(e) {}
-const save = () => localStorage.setItem('oy_txs', JSON.stringify(S.txs));
+let S = { m: null, amt: 0, name: '', contact: '', trx: '', files: {}, cur: null, txs: [], unlocked: false, timerInt: null, timeLeft: 600 };
+try { S.txs = JSON.parse(localStorage.getItem('oy_txs_v2') || '[]'); } catch(e) {}
+const save = () => localStorage.setItem('oy_txs_v2', JSON.stringify(S.txs));
 
 function go(v) {
   document.querySelectorAll('.view').forEach(x => x.classList.remove('active'));
   document.getElementById('v-' + v).classList.add('active');
-  document.querySelectorAll('.nav-link, .mnav-b').forEach(n => n.classList.toggle('active', n.dataset.v === v));
+  document.querySelectorAll('.nav-link').forEach(n => n.classList.toggle('active', n.dataset.v === v));
   window.scrollTo(0, 0);
   if(v === 'dashboard') rDash();
   if(v === 'admin') { if(S.unlocked) rAdmin(); else { document.getElementById('alock').style.display = 'block'; document.getElementById('acontent').style.display = 'none'; } }
 }
 
-function step(n) {
-  document.querySelectorAll('.cs').forEach(s => s.classList.toggle('active', +s.dataset.s === n));
-  document.querySelectorAll('.step').forEach(p => { const i = +p.dataset.s; p.classList.toggle('active', i === n); p.classList.toggle('done', i < n); });
+function nextStep(n) {
+  document.querySelectorAll('.step-screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('cs-' + n).classList.add('active');
   window.scrollTo(0, 0);
-}document.getElementById('mgrid').onclick = e => {
+  if(n === 8) populateReview();
+}
+function prevStep(n) { nextStep(n); }
+
+document.getElementById('mgrid').onclick = e => {
   const c = e.target.closest('.method-card'); if(!c) return;
   document.querySelectorAll('.method-card').forEach(m => m.classList.remove('active'));
   c.classList.add('active'); S.m = c.dataset.m; document.getElementById('mnext').disabled = false;
 };
-
-document.getElementById('amt').oninput = e => { S.amt = parseFloat(e.target.value) || 0; };
-
-function v1() {
+document.getElementById('amt').oninput = e => { S.amt = parseFloat(e.target.value) || 0; };function validateDetails() {
   S.name = document.getElementById('nm').value.trim();
   S.contact = document.getElementById('ct').value.trim();
-  if(S.amt < 10) return alert('Minimum amount is $10');
-  if(!S.name) return alert('Enter full legal name');
-  if(!S.contact) return alert('Enter WhatsApp number');
+  if(S.amt < 10) return alert('Minimum transfer is $10');
+  if(!S.name) return alert('Enter Full Legal Name');
+  if(!S.contact) return alert('Enter WhatsApp Number');
   
   const m = MET[S.m];
   document.getElementById('pamt').textContent = '$' + S.amt.toFixed(2);
   document.getElementById('pname').textContent = m.n;
   document.getElementById('pacc').textContent = m.acc;
-  step(3);
+  nextStep(3);
+  startTimer();
+}
+
+function copyAcc() { navigator.clipboard.writeText(document.getElementById('pacc').textContent); alert('Account Copied'); }
+
+function startTimer() {
+  clearInterval(S.timerInt); S.timeLeft = 600;
+  S.timerInt = setInterval(() => {
+    S.timeLeft--;
+    const m = Math.floor(S.timeLeft / 60).toString().padStart(2, '0');
+    const s = (S.timeLeft % 60).toString().padStart(2, '0');
+    document.getElementById('timer').textContent = `${m}:${s}`;
+    if(S.timeLeft <= 0) clearInterval(S.timerInt);
+  }, 1000);
+}
+
+function startKYC() {
+  clearInterval(S.timerInt);
+  nextStep(4);
+}
+
+function validateTRX() {
+  S.trx = document.getElementById('trx').value.trim();
+  if(!S.trx) return alert('Enter Transaction ID (TRX)');
+  nextStep(5);
 }
 
 function handleUpload(input, type) {
   const file = input.files[0]; if(!file) return;
-  if(file.size > 5 * 1024 * 1024) return alert('Max size 5MB');
   const reader = new FileReader();
   reader.onload = ev => {
-    document.getElementById('img-' + type).src = ev.target.result;
-    document.getElementById('pv-' + type).style.display = 'block';
-    document.getElementById('box-' + type).style.display = 'none';
+    const img = document.getElementById('img-' + type);
+    const box = document.getElementById('box-' + type);
+    const btn = document.getElementById('rm-' + type);
+    img.src = ev.target.result; img.style.display = 'block';
+    btn.style.display = 'grid';
     S.files[type] = ev.target.result;
   };
   reader.readAsDataURL(file);
 }
 
 function rmvUpload(e, type) {
-  e.preventDefault();
+  e.preventDefault(); e.stopPropagation();
   document.getElementById('file-' + type).value = '';
-  document.getElementById('pv-' + type).style.display = 'none';
-  document.getElementById('box-' + type).style.display = 'block';
+  document.getElementById('img-' + type).style.display = 'none';
+  document.getElementById('rm-' + type).style.display = 'none';
   delete S.files[type];
 }
 
-function v2() {
-  S.trx = document.getElementById('trx').value.trim();
-  if(!S.trx) return alert('Enter Transaction ID');
-  if(!S.files.front || !S.files.back) return alert('Upload both ID Front and Back');
-  step(5);
+function populateReview() {
+  if(!S.files.face) return alert('Capture Face ID first');
+  document.getElementById('rev-amt').textContent = '$' + S.amt.toFixed(2);
+  document.getElementById('rev-method').textContent = MET[S.m].n;
+  document.getElementById('rev-trx').textContent = S.trx;
 }
 
-function submitFinal() {
-  if(!S.files.face) return alert('Capture your selfie for verification');
+function submitToSystem() {
+  const tx = { id: 'OY-' + Date.now().toString(36).toUpperCase().slice(-6), method: S.m, amount: S.amt, trxId: S.trx, name: S.name, contact: S.contact, status: 'pending', date: new Date().toISOString() };
+  S.txs.push(tx); save(); nextStep(9);
   
-  const tx = {
-    id: 'OY-' + Date.now().toString(36).toUpperCase().slice(-6),
-    method: S.m, methodName: MET[S.m].n, amount: S.amt,
-    name: S.name, contact: S.contact, trxId: S.trx,
-    status: 'pending', createdAt: new Date().toISOString()
-  };
-  
-  S.cur = tx; S.txs.push(tx); save();
-  step(6);
-  document.getElementById('r1').textContent = tx.id;
-  document.getElementById('r3').textContent = '$' + tx.amount.toFixed(2);
-
-  const msg = `🔔 *NEW PAYMENT REQUEST*\n\n` +
-              `🆔 TXID: ${tx.id}\n` +
-              `💵 Amount: $${tx.amount.toFixed(2)}\n` +
-              `💳 Method: ${tx.methodName}\n` +
-              `👤 Name: ${tx.name}\n` +
-              `📱 WhatsApp: ${tx.contact}\n` +
-              `🔢 TRX ID: ${tx.trxId}\n` +
-              `🛡️ KYC: Verified (ID + Face)\n\n` +
-              `⏳ Status: PENDING APPROVAL\n\n` +
-              `✅ Reply with TAC to approve.`;
-              
+  const msg = `🔔 *NEW TRANSFER*\n\n🆔 ${tx.id}\n💵 $${tx.amount.toFixed(2)}\n👤 ${tx.name}\n📱 ${tx.contact}\n🔢 TRX: ${tx.trxId}\n\n⏳ PENDING AUTHORIZATION\n\nKYC & Face ID Verified.`;
   window.open('https://wa.me/' + CFG.owner + '?text=' + encodeURIComponent(msg), '_blank');
-}function rDash() {
+}
+
+function rDash() {
   const tot = S.txs.reduce((s,t) => s + t.amount, 0);
   document.getElementById('dt').textContent = '$' + tot.toFixed(2);
-  const l = document.getElementById('txl');
-  if(!S.txs.length) { l.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">No transactions yet.</p>'; return; }
-  l.innerHTML = S.txs.slice().reverse().map(t => `
-    <div class="card" style="padding: 16px; display: flex; justify-content: space-between; align-items: center;">
-      <div>
-        <h4 style="font-size: 14px;">${t.name}</h4>
-        <p style="font-size: 11px; color: var(--text-muted); font-family: var(--font-mono);">${t.trxId}</p>
-      </div>
-      <div style="text-align: right;">
-        <div style="font-weight: 700; font-size: 15px;">$${t.amount.toFixed(2)}</div>
-        <span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: var(--${t.status === 'pending' ? 'warning' : t.status === 'approved' ? 'success' : 'danger'}-bg); color: var(--${t.status === 'pending' ? 'warning' : t.status === 'approved' ? 'success' : 'danger'}); text-transform: uppercase;">${t.status}</span>
-      </div>
-    </div>
-  `).join('');
+  document.getElementById('txl').innerHTML = S.txs.length ? S.txs.slice().reverse().map(t => `
+    <div style="background: var(--surface); padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; box-shadow: var(--shadow-sm);">
+      <div><h4 style="font-size: 16px;">${t.name}</h4><p style="font-size: 12px; color: var(--text-muted); font-family: var(--font-mono);">${t.trxId}</p></div>
+      <div style="text-align: right;"><div style="font-weight: 800; font-size: 18px;">$${t.amount.toFixed(2)}</div><span style="font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 4px; background: var(--${t.status==='pending'?'warning':t.status==='approved'?'success':'danger'}-bg); color: var(--${t.status==='pending'?'warning':t.status==='approved'?'success':'danger'}); text-transform: uppercase;">${t.status}</span></div>
+    </div>`).join('') : '<p style="color: var(--text-sec);">No transactions found.</p>';
 }
 
 function redeemTAC() {
-  const code = document.getElementById('tac').value.trim();
+  const code = document.getElementById('tac-input').value.trim();
   if(TAC_CODES.includes(code)) {
-    S.unlocked = true;
-    document.getElementById('alock').style.display = 'none';
-    document.getElementById('acontent').style.display = 'block';
-    rAdmin();
-  } else {
-    alert('Invalid TAC Code. Access Denied.');
-  }
+    S.unlocked = true; document.getElementById('alock').style.display = 'none'; document.getElementById('acontent').style.display = 'block'; rAdmin();
+  } else alert('Invalid Authorization Code.');
 }
 
-function lock() {
-  S.unlocked = false;
-  document.getElementById('tac').value = '';
-  go('home');
-}
+function lockPortal() { S.unlocked = false; document.getElementById('tac-input').value = ''; go('home'); }
 
 function rAdmin() {
-  const l = document.getElementById('alist');
-  if(!S.txs.length) { l.innerHTML = '<p style="text-align: center; color: var(--text-muted);">No pending requests.</p>'; return; }
-  
-  l.innerHTML = S.txs.slice().reverse().map(t => `
-    <div class="card" style="border-left: 4px solid var(--${t.status==='pending'?'warning':t.status==='approved'?'success':'danger'});">
-      <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
-        <div>
-          <h4 style="font-size: 16px;">${t.name}</h4>
-          <p style="font-size: 12px; color: var(--text-muted);">${t.id} • ${new Date(t.createdAt).toLocaleDateString()}</p>
-        </div>
-        <div style="text-align: right;">
-          <h4 style="font-size: 18px; color: var(--gold-hover);">$${t.amount.toFixed(2)}</h4>
-          <p style="font-size: 11px; font-weight: 700; color: var(--text-mid);">${t.methodName}</p>
-        </div>
+  document.getElementById('alist').innerHTML = S.txs.length ? S.txs.slice().reverse().map(t => `
+    <div style="background: var(--surface); border-left: 4px solid var(--${t.status==='pending'?'warning':t.status==='approved'?'success':'danger'}); padding: 24px; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
+      <div style="display: flex; justify-content: space-between; margin-bottom: 16px;">
+        <div><h4 style="font-size: 18px;">${t.name}</h4><p style="font-size: 12px; color: var(--text-sec);">${t.id} • ${t.contact}</p></div>
+        <div style="text-align: right;"><h4 style="font-size: 20px; color: var(--gold-dark);">$${t.amount.toFixed(2)}</h4><p style="font-size: 11px; font-weight: 800; color: var(--text-muted);">${MET[t.method].n}</p></div>
       </div>
-      <div style="background: var(--surface-2); padding: 12px; border-radius: 8px; margin-bottom: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px;">
-        <div><span style="color: var(--text-muted);">TRX ID:</span> <strong>${t.trxId}</strong></div>
-        <div><span style="color: var(--text-muted);">WhatsApp:</span> <strong>${t.contact}</strong></div>
+      <div style="display: flex; gap: 12px; margin-top: 16px;">
+        ${t.status === 'pending' ? `<button class="btn btn-primary" style="background: var(--success);" onclick="appr('${t.id}')">Approve</button><button class="btn btn-primary" style="background: var(--danger);" onclick="rej('${t.id}')">Reject</button>` : `<div style="font-weight: 800; color: var(--${t.status==='approved'?'success':'danger'}); text-transform: uppercase;">${t.status}</div>`}
       </div>
-      <div style="display: flex; gap: 8px;">
-        ${t.status === 'pending' ? `
-          <button class="btn btn-success" style="flex: 1; padding: 10px;" onclick="appr('${t.id}')">Approve</button>
-          <button class="btn btn-danger" style="flex: 1; padding: 10px;" onclick="rej('${t.id}')">Reject</button>
-        ` : `
-          <div style="flex: 1; text-align: center; font-weight: 700; font-size: 12px; color: var(--${t.status==='approved'?'success':'danger'}); text-transform: uppercase;">${t.status}</div>
-        `}
-      </div>
-    </div>
-  `).join('');
+    </div>`).join('') : '<p style="color: var(--text-sec);">No pending authorizations.</p>';
 }
 
-function appr(id) {
-  const t = S.txs.find(x => x.id === id); if(!t) return;
-  t.status = 'approved'; save(); rAdmin();
-  notifyUser(t, 'approved');
-}
+function appr(id) { const t = S.txs.find(x => x.id === id); if(!t) return; t.status = 'approved'; save(); rAdmin(); notify(t, 'approved'); }
+function rej(id) { const t = S.txs.find(x => x.id === id); if(!t) return; t.status = 'rejected'; save(); rAdmin(); notify(t, 'rejected'); }
 
-function rej(id) {
-  const t = S.txs.find(x => x.id === id); if(!t) return;
-  t.status = 'rejected'; save(); rAdmin();
-  notifyUser(t, 'rejected');
-}
-
-function notifyUser(t, st) {
-  let p = t.contact.replace(/[^0-9]/g, '');
-  if(!p.startsWith('880') && p.length === 11) p = '880' + p.slice(1);
-  const msg = st === 'approved' 
-    ? `✅ *PAYMENT APPROVED*\n\nHello ${t.name},\nYour transaction of $${t.amount.toFixed(2)} (ID: ${t.id}) has been successfully verified and approved.`
-    : `❌ *PAYMENT REJECTED*\n\nHello ${t.name},\nYour transaction (ID: ${t.id}) could not be verified. Please contact support.`;
+function notify(t, st) {
+  let p = t.contact.replace(/[^0-9]/g, ''); if(p.length === 11 && !p.startsWith('880')) p = '880' + p.slice(1);
+  const msg = st === 'approved' ? `✅ *TRANSFER APPROVED*\n\n$${t.amount.toFixed(2)} has been successfully settled to your account.` : `❌ *TRANSFER REJECTED*\n\nTransaction could not be verified. Please contact support.`;
   window.open('https://wa.me/' + p + '?text=' + encodeURIComponent(msg), '_blank');
 }
 
-const intlNames = [
-  'Arjun S. (IN)', 'Rahim U. (BD)', 'Fatima K. (PK)', 'Sujata T. (NP)', 
-  'Vikram R. (IN)', 'Tanvir A. (BD)', 'Bilal M. (PK)', 'Prakash S. (NP)',
-  'Ananya D. (IN)', 'Sadia K. (BD)', 'Zaid A. (PK)', 'Rita G. (NP)'
-];
-const intlMethods = ['paytm', 'bkash', 'jazzcash', 'esewa', 'phonepe', 'nagad', 'easypaisa', 'khalti', 'gpay', 'rocket'];
+// Live Ticker
+const NAMES = ['Arjun S. (IN)', 'Rahim U. (BD)', 'Fatima K. (PK)', 'Sujata T. (NP)', 'Vikram R. (IN)', 'Tanvir A. (BD)', 'Bilal M. (PK)', 'Prakash S. (NP)', 'Ananya D. (IN)', 'Sadia K. (BD)', 'Zaid A. (PK)', 'Rita G. (NP)'];
+const METHOD_KEYS = ['paytm', 'bkash', 'jazzcash', 'esewa', 'phonepe', 'nagad', 'easypaisa', 'khalti', 'gpay', 'rocket'];
 
-function startFeed() {
-  const f = document.getElementById('feed'); if(!f) return;
+function startLive() {
+  const f = document.getElementById('live-ticker'); if(!f) return;
   const add = () => {
-    const n = intlNames[Math.floor(Math.random() * intlNames.length)];
-    const m = intlMethods[Math.floor(Math.random() * intlMethods.length)];
+    const n = NAMES[Math.floor(Math.random() * NAMES.length)];
+    const m = METHOD_KEYS[Math.floor(Math.random() * METHOD_KEYS.length)];
     const a = (Math.random() * 5000 + 100).toFixed(2);
     const el = document.createElement('div');
-    el.style.cssText = 'display:flex; justify-content:space-between; align-items:center; padding:12px; background:var(--surface-2); border-radius:8px; border:1px solid var(--border); animation: slideUp 0.3s ease-out;';
-    el.innerHTML = `
-      <div style="display:flex; align-items:center; gap:12px;">
-        <div style="width:32px; height:32px; border-radius:50%; background:var(--text); color:#fff; display:grid; place-items:center; font-weight:700; font-size:12px;">${n.charAt(0)}</div>
-        <div>
-          <div style="font-size:12px; font-weight:700;">${n}</div>
-          <div style="font-size:10px; color:var(--text-muted);">via ${MET[m].n}</div>
-        </div>
-      </div>
-      <div style="font-size:13px; font-weight:800; color:var(--success);">+$${a}</div>
-    `;
+    el.style.cssText = 'display:flex; justify-content:space-between; align-items:center; padding:16px; background:var(--bg); border-radius:12px; border:1px solid var(--border); animation: slideRight 0.4s ease-out;';
+    el.innerHTML = `<div style="display:flex; align-items:center; gap:12px;"><div style="width:36px; height:36px; border-radius:50%; background:var(--text-main); color:#fff; display:grid; place-items:center; font-weight:800; font-size:14px;">${n.charAt(0)}</div><div><div style="font-size:13px; font-weight:800;">${n}</div><div style="font-size:11px; color:var(--text-sec);">via ${MET[m].n}</div></div></div><div style="font-size:14px; font-weight:800; color:var(--success);">+$${a}</div>`;
     f.insertBefore(el, f.firstChild);
     if(f.children.length > 4) f.removeChild(f.lastChild);
   };
-  for(let i=0; i<3; i++) add();
-  setInterval(add, 3500);
+  for(let i=0; i<3; i++) add(); setInterval(add, 4000);
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  if(window.innerWidth <= 720) document.querySelector('.mnav').style.display = 'flex';
-  startFeed();
-});
+document.addEventListener('DOMContentLoaded', () => { startLive(); });
 </script>
 </body>
 </html>
