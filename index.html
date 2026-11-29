@@ -3,24 +3,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#07080C">
-<title>NexusPay — Premium Payment Infrastructure</title>
+<meta name="theme-color" content="#FAF7F2">
+<title>Optima Yield — Premium Payment Infrastructure</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* ============ DESIGN TOKENS ============ */
 :root {
-  --bg: #07080C; --bg-2: #0A0C12; --surface: #0E1119; --surface-2: #141824;
-  --surface-3: #1A1F2E; --border: #1F2534; --border-2: #2A3247;
-  --text: #EEF1F7; --text-mid: #A8B0C2; --text-muted: #6B7488;
-  --gold: #C9A961; --gold-2: #E5C97D; --gold-3: #F0DFAE;
-  --gold-glow: rgba(201,169,97,0.15);
-  --success: #10B981; --success-2: #34D399;
-  --danger: #EF4444; --info: #60A5FA; --purple: #A78BFA;
-  --radius: 14px; --radius-lg: 20px;
-  --shadow-lg: 0 30px 80px -20px rgba(0,0,0,0.6);
-  --shadow-gold: 0 20px 60px -20px rgba(201,169,97,0.3);
+  --bg: #FAF7F2;
+  --bg-2: #F5EFE6;
+  --surface: #FFFFFF;
+  --surface-2: #FDFBF7;
+  --surface-3: #F7F2E8;
+  --border: #E8DFD0;
+  --border-2: #D4C7B0;
+  --text: #1A1512;
+  --text-mid: #5A5048;
+  --text-muted: #8B7E6F;
+  --gold: #B8935A;
+  --gold-2: #C9A961;
+  --gold-3: #D4B87A;
+  --gold-soft: #F4EBD8;
+  --success: #2D7A4F;
+  --success-soft: #E3F2EA;
+  --danger: #C0392B;
+  --danger-soft: #F8E4E1;
+  --warning: #B8860B;
+  --warning-soft: #FBF3DC;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 1px 3px rgba(90,60,20,0.06);
+  --shadow-md: 0 4px 16px -4px rgba(90,60,20,0.1);
+  --shadow-lg: 0 20px 50px -20px rgba(90,60,20,0.18);
   --font-display: 'Fraunces', serif;
   --font-body: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
@@ -28,73 +42,94 @@
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { scroll-behavior: smooth; }
 body {
-  font-family: var(--font-body); background: var(--bg); color: var(--text);
-  min-height: 100vh; overflow-x: hidden; -webkit-font-smoothing: antialiased; line-height: 1.5;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
 }
 body::before {
-  content: ''; position: fixed; inset: 0;
+  content: '';
+  position: fixed; inset: 0;
   background:
-    radial-gradient(ellipse 800px 500px at 20% -10%, rgba(201,169,97,0.08), transparent 60%),
-    radial-gradient(ellipse 600px 400px at 90% 20%, rgba(96,165,250,0.06), transparent 60%),
-    radial-gradient(ellipse 700px 500px at 50% 110%, rgba(167,139,250,0.05), transparent 60%);
+    radial-gradient(ellipse 900px 600px at 15% 0%, rgba(201,169,97,0.08), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 100% 40%, rgba(184,147,90,0.05), transparent 60%);
   pointer-events: none; z-index: 0;
 }
 
-/* ============ NAVIGATION ============ */
+/* NAV */
 .nav {
   position: sticky; top: 0; z-index: 100;
-  background: rgba(7,8,12,0.75); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  background: rgba(250,247,242,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border);
 }
 .nav-inner {
-  max-width: 1240px; margin: 0 auto; padding: 16px 24px;
+  max-width: 1240px; margin: 0 auto; padding: 14px 24px;
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
 }
 .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; text-decoration: none; }
 .brand-mark {
-  width: 38px; height: 38px; border-radius: 10px;
+  width: 40px; height: 40px; border-radius: 12px;
   background: linear-gradient(135deg, var(--gold) 0%, var(--gold-2) 100%);
-  display: grid; place-items: center; font-family: var(--font-display);
-  font-weight: 600; color: #0A0C12; font-size: 19px;
-  box-shadow: 0 8px 24px -8px var(--gold-glow), inset 0 1px 0 rgba(255,255,255,0.4);
+  display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 600;
+  color: #FFFFFF; font-size: 18px;
+  box-shadow: 0 6px 20px -6px rgba(184,147,90,0.5), inset 0 1px 0 rgba(255,255,255,0.3);
 }
 .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
-.brand-name { font-family: var(--font-display); font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
-.brand-tag { font-size: 10px; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; font-weight: 500; margin-top: 2px; }
-
+.brand-name {
+  font-family: var(--font-display); font-size: 19px;
+  font-weight: 600; letter-spacing: -0.01em; color: var(--text);
+}
+.brand-tag {
+  font-size: 9px; color: var(--text-muted); letter-spacing: 2px;
+  text-transform: uppercase; font-weight: 600; margin-top: 2px;
+}
 .nav-links {
-  display: flex; align-items: center; gap: 6px;
-  background: var(--surface); border: 1px solid var(--border); padding: 5px; border-radius: 999px;
+  display: flex; align-items: center; gap: 4px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 4px; border-radius: 999px;
 }
 .nav-link {
-  padding: 9px 18px; font-size: 13px; font-weight: 500; color: var(--text-mid);
-  text-decoration: none; border-radius: 999px; cursor: pointer; transition: all 0.25s;
-  white-space: nowrap; display: flex; align-items: center; gap: 6px; background: transparent; border: none;
-  font-family: inherit;
+  padding: 8px 16px; font-size: 13px; font-weight: 500;
+  color: var(--text-mid); border-radius: 999px; cursor: pointer;
+  transition: all 0.2s; display: flex; align-items: center; gap: 6px;
+  background: transparent; border: none; font-family: inherit;
 }
 .nav-link:hover { color: var(--text); }
-.nav-link.active { background: var(--surface-3); color: var(--text); box-shadow: inset 0 1px 0 rgba(255,255,255,0.05); }
+.nav-link.active {
+  background: linear-gradient(135deg, var(--gold-soft), #F9F3E6);
+  color: var(--gold);
+  box-shadow: inset 0 0 0 1px rgba(184,147,90,0.15);
+}
 .nav-link.active svg { color: var(--gold); }
-
-.nav-cta { display: flex; align-items: center; gap: 12px; }
+.nav-cta { display: flex; align-items: center; gap: 10px; }
 .status-pill {
-  display: flex; align-items: center; gap: 8px; padding: 8px 14px;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 14px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 999px;
   font-size: 12px; color: var(--text-mid); font-weight: 500;
 }
 .pulse {
-  width: 8px; height: 8px; border-radius: 50%; background: var(--success);
-  box-shadow: 0 0 0 0 rgba(16,185,129,0.6); animation: pulse 2s infinite;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 0 0 rgba(45,122,79,0.5);
+  animation: pulse 2s infinite;
 }
 @keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.6); }
-  70% { box-shadow: 0 0 0 8px rgba(16,185,129,0); }
-  100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+  0% { box-shadow: 0 0 0 0 rgba(45,122,79,0.5); }
+  70% { box-shadow: 0 0 0 8px rgba(45,122,79,0); }
+  100% { box-shadow: 0 0 0 0 rgba(45,122,79,0); }
 }
 
-/* ============ LAYOUT ============ */
+/* LAYOUT */
 .container {
-  max-width: 1240px; margin: 0 auto; padding: 40px 24px 80px;
+  max-width: 1240px; margin: 0 auto;
+  padding: 40px 24px 100px;
   position: relative; z-index: 1;
 }
 .view { display: none; animation: viewIn 0.5s cubic-bezier(0.16,1,0.3,1); }
@@ -104,166 +139,299 @@ body::before {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ============ TYPOGRAPHY ============ */
+/* TYPOGRAPHY */
 .eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
-  font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
-  color: var(--gold); margin-bottom: 16px; padding: 6px 12px;
-  background: rgba(201,169,97,0.08); border: 1px solid rgba(201,169,97,0.2); border-radius: 999px;
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 16px; padding: 6px 14px;
+  background: var(--gold-soft); border: 1px solid rgba(184,147,90,0.25);
+  border-radius: 999px;
 }
-.eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
-
+.eyebrow::before {
+  content: ''; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--gold);
+}
 h1.hero {
-  font-family: var(--font-display); font-size: clamp(36px, 5vw, 58px);
-  font-weight: 500; line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 20px;
-  background: linear-gradient(180deg, #FFFFFF 0%, #A8B0C2 100%);
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 5vw, 56px);
+  font-weight: 500; line-height: 1.08;
+  letter-spacing: -0.02em; margin-bottom: 20px;
+  color: var(--text);
 }
 h1.hero em {
-  font-style: italic; font-weight: 400;
+  font-style: italic; font-weight: 500;
   background: linear-gradient(135deg, var(--gold) 0%, var(--gold-3) 100%);
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
-.hero-sub { font-size: 16px; color: var(--text-mid); max-width: 560px; line-height: 1.6; }
-
+.hero-sub {
+  font-size: 16px; color: var(--text-mid);
+  max-width: 560px; line-height: 1.6;
+}
 h2.section-title {
-  font-family: var(--font-display); font-size: clamp(26px, 3vw, 34px);
-  font-weight: 500; letter-spacing: -0.02em; margin-bottom: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 500; letter-spacing: -0.02em;
+  margin-bottom: 10px; color: var(--text);
 }
-.section-sub { color: var(--text-mid); font-size: 14px; margin-bottom: 32px; }
-.section-head { margin-bottom: 28px; }
+.section-sub { color: var(--text-mid); font-size: 14px; margin-bottom: 28px; }
 
-/* ============ BUTTONS ============ */
+/* BUTTONS */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 13px 22px; border-radius: 10px; font-size: 14px; font-weight: 600;
-  cursor: pointer; transition: all 0.25s cubic-bezier(0.16,1,0.3,1);
-  border: none; font-family: inherit; letter-spacing: -0.01em; white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; padding: 13px 22px; border-radius: 11px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.16,1,0.3,1);
+  border: none; font-family: inherit;
+  letter-spacing: -0.01em; white-space: nowrap;
 }
 .btn:active { transform: scale(0.98); }
-.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn-gold {
-  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-2) 100%); color: #0A0C12;
-  box-shadow: 0 10px 30px -10px rgba(201,169,97,0.5), inset 0 1px 0 rgba(255,255,255,0.4);
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-2) 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px -8px rgba(184,147,90,0.5),
+              inset 0 1px 0 rgba(255,255,255,0.3);
 }
-.btn-gold:hover { box-shadow: 0 14px 40px -10px rgba(201,169,97,0.7), inset 0 1px 0 rgba(255,255,255,0.5); transform: translateY(-1px); }
-.btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-.btn-ghost:hover { background: var(--surface-3); border-color: var(--border-2); }
+.btn-gold:hover:not(:disabled) {
+  box-shadow: 0 12px 32px -8px rgba(184,147,90,0.65),
+              inset 0 1px 0 rgba(255,255,255,0.4);
+  transform: translateY(-1px);
+}
+.btn-ghost {
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-3); border-color: var(--border-2);
+}
+.btn-wa {
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px -8px rgba(37,211,102,0.5);
+}
+.btn-danger {
+  background: var(--danger); color: #FFFFFF;
+  box-shadow: 0 8px 24px -8px rgba(192,57,43,0.4);
+}
+.btn-success {
+  background: var(--success); color: #FFFFFF;
+  box-shadow: 0 8px 24px -8px rgba(45,122,79,0.4);
+}
 .btn-block { width: 100%; }
 .btn-lg { padding: 16px 26px; font-size: 15px; }
-.btn-sm { padding: 9px 14px; font-size: 13px; }
+.btn-sm { padding: 8px 14px; font-size: 12px; }
 .btn svg { width: 16px; height: 16px; }
 
-/* ============ CARDS ============ */
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; position: relative; overflow: hidden; }
-
-/* ============ HOME ============ */
-.home-hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 60px; align-items: center; margin-bottom: 80px; }
+/* CARDS */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 24px;
+  position: relative; overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}/* HOME HERO */
+.home-hero {
+  display: grid; grid-template-columns: 1.15fr 0.85fr;
+  gap: 60px; align-items: center;
+  margin-bottom: 72px; padding-top: 20px;
+}
 .home-actions { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
 .trust-bar {
-  display: flex; align-items: center; gap: 24px; margin-top: 36px;
-  padding-top: 28px; border-top: 1px solid var(--border); flex-wrap: wrap;
+  display: flex; align-items: center; gap: 24px;
+  margin-top: 32px; padding-top: 24px;
+  border-top: 1px solid var(--border); flex-wrap: wrap;
 }
-.trust-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); }
+.trust-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--text-muted); font-weight: 500;
+}
 .trust-item svg { width: 15px; height: 15px; color: var(--gold); }
 
+/* LIVE PANEL */
 .live-panel {
-  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
-  border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px;
-  box-shadow: var(--shadow-lg); position: relative;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 22px;
+  box-shadow: var(--shadow-md);
+  position: relative; overflow: hidden;
 }
 .live-panel::before {
-  content: ''; position: absolute; top: -1px; left: 20%; right: 20%; height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0.6;
+  content: ''; position: absolute;
+  top: 0; left: 20%; right: 20%; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.7;
 }
-.live-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-.live-title { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
-.live-badge { font-size: 11px; color: var(--success); font-family: var(--font-mono); font-weight: 500; }
-.live-feed { display: flex; flex-direction: column; gap: 10px; }
+.live-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.live-title {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.2px;
+}
+.live-badge {
+  font-size: 11px; color: var(--success);
+  font-family: var(--font-mono); font-weight: 600;
+}
+.live-feed { display: flex; flex-direction: column; gap: 8px; }
 .feed-item {
-  display: flex; align-items: center; gap: 12px; padding: 12px;
-  background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 10px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px; background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: 10px;
   animation: feedIn 0.4s ease-out;
 }
-@keyframes feedIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
-.feed-avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: #0A0C12; flex-shrink: 0; }
-.feed-body { flex: 1; min-width: 0; }
-.feed-name { font-size: 12px; font-weight: 500; }
-.feed-meta { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
-.feed-amount { font-family: var(--font-mono); font-size: 13px; color: var(--success); font-weight: 600; }
-
-.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 64px; }
-.stat {
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 22px; transition: all 0.3s;
+@keyframes feedIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
 }
-.stat:hover { border-color: var(--border-2); transform: translateY(-2px); }
-.stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); font-weight: 600; margin-bottom: 12px; }
-.stat-value { font-family: var(--font-display); font-size: 30px; font-weight: 500; letter-spacing: -0.02em; line-height: 1; }
-.stat-delta { font-size: 12px; color: var(--success); margin-top: 10px; display: flex; align-items: center; gap: 4px; font-weight: 500; }
+.feed-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 12px; font-weight: 700; color: #FFFFFF;
+  flex-shrink: 0;
+}
+.feed-body { flex: 1; min-width: 0; }
+.feed-name { font-size: 12px; font-weight: 600; color: var(--text); }
+.feed-meta { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+.feed-amount {
+  font-family: var(--font-mono); font-size: 12px;
+  color: var(--success); font-weight: 600;
+}
+
+/* STATS */
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 16px; margin-bottom: 56px;
+}
+.stat {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 22px;
+  transition: all 0.25s;
+}
+.stat:hover {
+  border-color: var(--gold-soft);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.stat-label {
+  font-size: 10px; text-transform: uppercase;
+  letter-spacing: 1.5px; color: var(--text-muted);
+  font-weight: 700; margin-bottom: 10px;
+}
+.stat-value {
+  font-family: var(--font-display); font-size: 28px;
+  font-weight: 500; letter-spacing: -0.02em;
+  line-height: 1; color: var(--text);
+}
+.stat-delta {
+  font-size: 11px; color: var(--success);
+  margin-top: 10px; display: flex; align-items: center;
+  gap: 4px; font-weight: 600;
+}
 .stat-delta svg { width: 12px; height: 12px; }
 
-.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.feature {
-  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
-  border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px;
-  transition: all 0.3s; position: relative; overflow: hidden;
+/* FEATURES */
+.feature-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
 }
-.feature:hover { border-color: var(--border-2); transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.feature {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 26px;
+  transition: all 0.25s; position: relative;
+}
+.feature:hover {
+  border-color: var(--gold-soft);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
 .feature-icon {
-  width: 44px; height: 44px; border-radius: 11px;
-  background: linear-gradient(135deg, rgba(201,169,97,0.15), rgba(201,169,97,0.05));
-  border: 1px solid rgba(201,169,97,0.3); display: grid; place-items: center;
-  color: var(--gold); margin-bottom: 18px;
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--gold-soft);
+  border: 1px solid rgba(184,147,90,0.2);
+  display: grid; place-items: center;
+  color: var(--gold); margin-bottom: 16px;
 }
 .feature-icon svg { width: 20px; height: 20px; }
-.feature h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+.feature h3 {
+  font-size: 15px; font-weight: 600;
+  margin-bottom: 8px; color: var(--text);
+}
 .feature p { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
 
-/* ============ CHECKOUT ============ */
-.checkout-wrap { max-width: 720px; margin: 0 auto; }
-.checkout-head { text-align: center; margin-bottom: 28px; }
-.checkout-head h2 { margin-bottom: 6px; }
+/* CHECKOUT */
+.checkout-wrap { max-width: 680px; margin: 0 auto; }
+.checkout-head { text-align: center; margin-bottom: 24px; }
 .back-link {
-  display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-muted);
-  background: transparent; border: none; cursor: pointer; margin-bottom: 16px; font-family: inherit;
-  padding: 6px 0; transition: color 0.2s;
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; color: var(--text-muted);
+  background: transparent; border: none; cursor: pointer;
+  margin-bottom: 16px; font-family: inherit;
+  padding: 6px 0; transition: color 0.2s; font-weight: 500;
 }
 .back-link:hover { color: var(--gold); }
 .back-link svg { width: 14px; height: 14px; }
 
-.stepper { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
-.step-pill {
-  display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
-  font-size: 12px; font-weight: 500; color: var(--text-muted);
-  background: var(--surface); border: 1px solid var(--border); transition: all 0.3s;
+.stepper {
+  display: flex; align-items: center; justify-content: center;
+  gap: 4px; margin-bottom: 22px; flex-wrap: wrap;
 }
-.step-pill.active { background: linear-gradient(135deg, rgba(201,169,97,0.15), rgba(201,169,97,0.05)); border-color: rgba(201,169,97,0.4); color: var(--gold-3); }
-.step-pill.done { background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.3); color: var(--success); }
-.step-num { width: 20px; height: 20px; border-radius: 50%; background: var(--surface-3); display: grid; place-items: center; font-size: 11px; font-weight: 600; flex-shrink: 0; }
-.step-pill.active .step-num { background: var(--gold); color: #0A0C12; }
-.step-pill.done .step-num { background: var(--success); color: #0A0C12; }
-.step-sep { width: 16px; height: 1px; background: var(--border); }
+.step-pill {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 12px; border-radius: 999px;
+  font-size: 11px; font-weight: 600;
+  color: var(--text-muted); background: var(--surface);
+  border: 1px solid var(--border);
+  transition: all 0.3s;
+}
+.step-pill.active {
+  background: var(--gold-soft); border-color: rgba(184,147,90,0.4);
+  color: var(--gold);
+}
+.step-pill.done {
+  background: var(--success-soft); border-color: rgba(45,122,79,0.3);
+  color: var(--success);
+}
+.step-num {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--surface-3); display: grid;
+  place-items: center; font-size: 10px;
+  font-weight: 700; flex-shrink: 0;
+}
+.step-pill.active .step-num { background: var(--gold); color: #FFF; }
+.step-pill.done .step-num { background: var(--success); color: #FFF; }
+.step-sep { width: 14px; height: 1px; background: var(--border-2); }
 
 .checkout-panel {
   background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-lg);
+  border-radius: var(--radius-lg); padding: 28px;
+  box-shadow: var(--shadow-lg);
 }
-.checkout-step { display: none; animation: viewIn 0.4s ease-out; }
+.checkout-step { display: none; animation: viewIn 0.35s ease-out; }
 .checkout-step.active { display: block; }
-.step-heading { font-family: var(--font-display); font-size: 20px; font-weight: 500; margin-bottom: 6px; }
-.step-desc { font-size: 13px; color: var(--text-mid); margin-bottom: 22px; }
+.step-heading {
+  font-family: var(--font-display); font-size: 20px;
+  font-weight: 500; margin-bottom: 6px;
+}
+.step-desc { font-size: 13px; color: var(--text-mid); margin-bottom: 20px; }
 
-.method-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+.method-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 10px; margin-bottom: 22px;
+}
 .method {
-  background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 14px;
-  padding: 18px 12px; cursor: pointer; transition: all 0.25s; text-align: center; position: relative;
+  background: var(--surface-2); border: 1.5px solid var(--border);
+  border-radius: 12px; padding: 16px 10px;
+  cursor: pointer; transition: all 0.2s; text-align: center;
 }
 .method:hover { border-color: var(--border-2); transform: translateY(-2px); }
-.method.active { border-color: var(--gold); background: linear-gradient(180deg, rgba(201,169,97,0.08), rgba(201,169,97,0.02)); box-shadow: 0 0 0 3px rgba(201,169,97,0.12); }
+.method.active {
+  border-color: var(--gold);
+  background: linear-gradient(180deg, var(--gold-soft), var(--surface-2));
+  box-shadow: 0 0 0 3px rgba(184,147,90,0.12);
+}
 .method-logo {
-  width: 42px; height: 42px; margin: 0 auto 10px; border-radius: 11px;
-  display: grid; place-items: center; font-weight: 700; font-size: 14px; color: #fff;
+  width: 40px; height: 40px; margin: 0 auto 8px;
+  border-radius: 10px; display: grid; place-items: center;
+  font-weight: 700; font-size: 13px; color: #FFF;
 }
 .m-bkash { background: linear-gradient(135deg, #E2136E, #B0004F); }
 .m-nagad { background: linear-gradient(135deg, #EC1C24, #A50F14); }
@@ -271,225 +439,549 @@ h2.section-title {
 .m-bank { background: linear-gradient(135deg, #3B82F6, #1E40AF); }
 .m-card { background: linear-gradient(135deg, #4F46E5, #312E81); }
 .m-usdt { background: linear-gradient(135deg, #26A17B, #1A7A5C); }
-.method-name { font-size: 13px; font-weight: 600; }
+.method-name { font-size: 12px; font-weight: 600; }
 .method-sub { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
 
-.amount-box { background: linear-gradient(180deg, var(--surface-2), var(--surface)); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 18px; }
-.amount-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); font-weight: 600; margin-bottom: 12px; }
-.amount-input-wrap { display: flex; align-items: center; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
-.amount-currency { font-family: var(--font-display); font-size: 22px; font-weight: 500; color: var(--text-muted); }
-.amount-input {
-  flex: 1; background: transparent; border: none; outline: none;
-  font-family: var(--font-display); font-size: 36px; font-weight: 500;
-  color: var(--text); letter-spacing: -0.02em; width: 100%;
+.amount-box {
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px; margin-bottom: 16px;
 }
-.amount-input::placeholder { color: var(--surface-3); }
-.quick-amounts { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.amount-label {
+  font-size: 10px; text-transform: uppercase;
+  letter-spacing: 1.5px; color: var(--text-muted);
+  font-weight: 700; margin-bottom: 10px;
+}
+.amount-input-wrap {
+  display: flex; align-items: center; gap: 8px;
+  padding-bottom: 12px; border-bottom: 1px solid var(--border);
+}
+.amount-currency {
+  font-family: var(--font-display); font-size: 20px;
+  font-weight: 500; color: var(--text-muted);
+}
+.amount-input {
+  flex: 1; background: transparent; border: none;
+  outline: none; font-family: var(--font-display);
+  font-size: 32px; font-weight: 500; color: var(--text);
+  letter-spacing: -0.02em; width: 100%;
+}
+.amount-input::placeholder { color: var(--border-2); }
+.quick-amounts { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
 .quick-amt {
-  padding: 8px 14px; background: var(--surface-3); border: 1px solid var(--border);
-  border-radius: 8px; font-size: 12px; font-weight: 500; color: var(--text-mid);
+  padding: 7px 12px; background: var(--surface-3);
+  border: 1px solid var(--border); border-radius: 8px;
+  font-size: 11px; font-weight: 600; color: var(--text-mid);
   cursor: pointer; transition: all 0.2s; font-family: inherit;
 }
 .quick-amt:hover { border-color: var(--gold); color: var(--gold); }
 
-.fee-summary { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 22px; }
-.fee-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-mid); padding: 5px 0; }
-.fee-row.total { padding-top: 10px; margin-top: 6px; border-top: 1px dashed var(--border); color: var(--text); font-weight: 600; font-size: 14px; }
-.fee-row.total span:last-child { color: var(--gold); }
-
-.field { margin-bottom: 16px; }
-.field label { display: block; font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 8px; }
+.fee-summary {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px; margin-bottom: 20px;
+}
+.fee-row {
+  display: flex; justify-content: space-between;
+  font-size: 13px; color: var(--text-mid); padding: 4px 0;
+}
+.fee-row.total {
+  padding-top: 10px; margin-top: 6px;
+  border-top: 1px dashed var(--border);
+  color: var(--text); font-weight: 700; font-size: 14px;
+}
+.fee-row.total span:last-child { color: var(--gold); }.field { margin-bottom: 14px; }
+.field label {
+  display: block; font-size: 10px; font-weight: 700;
+  color: var(--text-muted); text-transform: uppercase;
+  letter-spacing: 1.2px; margin-bottom: 7px;
+}
 .field input, .field select, .field textarea {
-  width: 100%; padding: 13px 16px; background: var(--surface-2); border: 1px solid var(--border);
-  border-radius: 10px; font-family: var(--font-body); font-size: 14px; color: var(--text);
-  outline: none; transition: all 0.2s;
+  width: 100%; padding: 12px 14px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 10px; font-family: var(--font-body);
+  font-size: 14px; color: var(--text); outline: none;
+  transition: all 0.2s;
 }
 .field input:focus, .field select:focus, .field textarea:focus {
-  border-color: var(--gold); background: var(--surface-3); box-shadow: 0 0 0 3px rgba(201,169,97,0.1);
+  border-color: var(--gold); background: var(--surface);
+  box-shadow: 0 0 0 3px rgba(184,147,90,0.1);
 }
 .field input::placeholder { color: var(--text-muted); }
-.field-hint { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
 
-.pay-info { background: linear-gradient(135deg, var(--surface-2), var(--surface)); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 16px; text-align: center; position: relative; overflow: hidden; }
-.pay-info::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-.pay-info-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 10px; font-weight: 600; }
-.pay-method-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; background: var(--surface-3); border-radius: 999px; margin-bottom: 14px; font-size: 12px; font-weight: 600; }
-.pay-method-badge .method-logo { width: 22px; height: 22px; margin: 0; font-size: 10px; border-radius: 6px; }
-.pay-info-number { font-family: var(--font-mono); font-size: 22px; font-weight: 600; letter-spacing: 1px; display: inline-flex; align-items: center; gap: 10px; word-break: break-all; justify-content: center; }
-.copy-btn {
-  width: 32px; height: 32px; border-radius: 8px; background: var(--surface-3);
-  border: 1px solid var(--border); display: inline-grid; place-items: center;
-  cursor: pointer; color: var(--text-mid); transition: all 0.2s; flex-shrink: 0;
+.pay-info {
+  background: linear-gradient(135deg, var(--gold-soft), var(--surface-2));
+  border: 1px solid rgba(184,147,90,0.3);
+  border-radius: 14px; padding: 22px;
+  margin-bottom: 16px; text-align: center;
+  position: relative; overflow: hidden;
 }
-.copy-btn:hover { background: var(--gold); color: #0A0C12; border-color: var(--gold); }
+.pay-info::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.pay-info-label {
+  font-size: 10px; text-transform: uppercase;
+  letter-spacing: 1.5px; color: var(--gold);
+  margin-bottom: 10px; font-weight: 700;
+}
+.pay-method-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 12px; background: var(--surface);
+  border: 1px solid rgba(184,147,90,0.3);
+  border-radius: 999px; margin-bottom: 14px;
+  font-size: 12px; font-weight: 600;
+}
+.pay-method-badge .method-logo {
+  width: 20px; height: 20px; margin: 0;
+  font-size: 9px; border-radius: 6px;
+}
+.pay-info-number {
+  font-family: var(--font-mono); font-size: 22px;
+  font-weight: 700; letter-spacing: 1px;
+  display: inline-flex; align-items: center; gap: 10px;
+  word-break: break-all; justify-content: center;
+  color: var(--text);
+}
+.copy-btn {
+  width: 34px; height: 34px; border-radius: 8px;
+  background: var(--surface); border: 1px solid var(--border);
+  display: inline-grid; place-items: center;
+  cursor: pointer; color: var(--text-mid);
+  transition: all 0.2s; flex-shrink: 0;
+}
+.copy-btn:hover {
+  background: var(--gold); color: #FFF; border-color: var(--gold);
+}
 .copy-btn svg { width: 13px; height: 13px; }
-.pay-amount-display { font-family: var(--font-display); font-size: 28px; font-weight: 500; color: var(--gold-2); margin-top: 12px; }
+.pay-amount-display {
+  font-family: var(--font-display); font-size: 26px;
+  font-weight: 500; color: var(--gold); margin-top: 10px;
+}
 
-.pay-extras { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
-.timer-box, .qr-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 16px; text-align: center; }
-.timer-label, .qr-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 8px; font-weight: 600; }
-.timer-value { font-family: var(--font-mono); font-size: 26px; font-weight: 600; color: var(--gold); letter-spacing: 1px; }
+.pay-extras {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px; margin-bottom: 18px;
+}
+.timer-box, .qr-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px; text-align: center;
+}
+.timer-label, .qr-label {
+  font-size: 9px; text-transform: uppercase;
+  letter-spacing: 1.5px; color: var(--text-muted);
+  margin-bottom: 6px; font-weight: 700;
+}
+.timer-value {
+  font-family: var(--font-mono); font-size: 22px;
+  font-weight: 700; color: var(--gold); letter-spacing: 1px;
+}
 .timer-value.danger { color: var(--danger); }
-.qr-img { width: 100px; height: 100px; border-radius: 8px; display: block; margin: 0 auto; background: #fff; padding: 4px; }
+.qr-img {
+  width: 90px; height: 90px; border-radius: 8px;
+  display: block; margin: 0 auto;
+  background: #FFF; padding: 4px; border: 1px solid var(--border);
+}
+
+.note-box {
+  background: var(--warning-soft);
+  border: 1px solid rgba(184,134,11,0.25);
+  border-radius: 12px; padding: 12px 14px;
+  font-size: 12px; color: var(--text-mid);
+  line-height: 1.5; margin-bottom: 16px;
+}
 
 .upload-zone {
-  display: block; border: 1.5px dashed var(--border-2); border-radius: 12px; padding: 26px 16px;
-  text-align: center; cursor: pointer; transition: all 0.25s; background: var(--surface-2);
+  display: block; border: 1.5px dashed var(--border-2);
+  border-radius: 12px; padding: 24px 16px;
+  text-align: center; cursor: pointer;
+  transition: all 0.2s; background: var(--surface-2);
 }
-.upload-zone:hover { border-color: var(--gold); background: rgba(201,169,97,0.03); }
-.upload-zone svg { width: 26px; height: 26px; color: var(--gold); margin-bottom: 10px; }
-.upload-zone p { font-size: 13px; font-weight: 500; }
-.upload-zone small { font-size: 11px; color: var(--text-muted); display: block; margin-top: 4px; }
-.upload-preview { margin-top: 14px; position: relative; display: none; }
-.upload-preview img { width: 100%; border-radius: 10px; border: 1px solid var(--border); display: block; }
+.upload-zone:hover {
+  border-color: var(--gold); background: var(--gold-soft);
+}
+.upload-zone svg {
+  width: 26px; height: 26px; color: var(--gold);
+  margin-bottom: 8px;
+}
+.upload-zone p { font-size: 13px; font-weight: 600; }
+.upload-zone small { font-size: 11px; color: var(--text-muted); display: block; margin-top: 3px; }
+.upload-preview { margin-top: 12px; position: relative; display: none; }
+.upload-preview img {
+  width: 100%; border-radius: 10px;
+  border: 1px solid var(--border); display: block;
+}
 .remove-proof {
-  position: absolute; top: 8px; right: 8px; width: 30px; height: 30px;
-  border-radius: 50%; background: var(--danger); color: #fff; border: none;
-  cursor: pointer; font-size: 16px; display: grid; place-items: center; font-weight: 700;
+  position: absolute; top: 8px; right: 8px;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--danger); color: #FFF;
+  border: none; cursor: pointer; font-size: 16px;
+  display: grid; place-items: center; font-weight: 700;
 }
-.btn-row { display: flex; gap: 10px; margin-top: 20px; }
+.btn-row { display: flex; gap: 10px; margin-top: 18px; }
 .btn-row .btn { flex: 1; }
 
-/* SUCCESS */
-.success-wrap { text-align: center; padding: 20px 0; }
-.success-icon {
-  width: 90px; height: 90px; margin: 0 auto 24px;
-  display: grid; place-items: center; color: var(--success);
-  animation: successPop 0.6s cubic-bezier(0.34,1.56,0.64,1);
+/* PENDING STATE */
+.pending-wrap { text-align: center; padding: 20px 0; }
+.pending-icon {
+  width: 90px; height: 90px; margin: 0 auto 22px;
+  border-radius: 50%;
+  background: var(--warning-soft);
+  border: 2px solid rgba(184,134,11,0.3);
+  display: grid; place-items: center;
+  color: var(--warning);
+  animation: pendingPulse 2s ease-in-out infinite;
 }
-@keyframes successPop { 0% { transform: scale(0); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-.success-check { width: 90px; height: 90px; color: var(--success); }
-.success-check circle { stroke-dasharray: 151; stroke-dashoffset: 151; animation: drawCircle 0.7s ease-out forwards; }
-.success-check path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: drawCheck 0.4s 0.5s ease-out forwards; }
-@keyframes drawCircle { to { stroke-dashoffset: 0; } }
-@keyframes drawCheck { to { stroke-dashoffset: 0; } }
-.success-title { font-family: var(--font-display); font-size: 26px; font-weight: 500; margin-bottom: 8px; }
-.success-sub { font-size: 14px; color: var(--text-mid); margin-bottom: 28px; }
+@keyframes pendingPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+.pending-icon svg { width: 44px; height: 44px; }
+.pending-title {
+  font-family: var(--font-display); font-size: 26px;
+  font-weight: 500; margin-bottom: 8px;
+}
+.pending-sub {
+  font-size: 14px; color: var(--text-mid);
+  margin-bottom: 24px; line-height: 1.6;
+}
+.pending-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px; background: var(--warning-soft);
+  border: 1px solid rgba(184,134,11,0.3);
+  color: var(--warning); border-radius: 999px;
+  font-size: 12px; font-weight: 700;
+  margin-bottom: 20px;
+}
+
 .receipt {
-  background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px;
-  padding: 20px; text-align: left; margin-bottom: 22px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px;
+  text-align: left; margin-bottom: 20px;
 }
-.receipt-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 13px; }
+.receipt-row {
+  display: flex; justify-content: space-between;
+  padding: 7px 0; font-size: 13px;
+}
 .receipt-row span:first-child { color: var(--text-muted); }
 .receipt-row span:last-child { font-weight: 600; }
-.receipt-row .mono { font-family: var(--font-mono); font-size: 12px; }
-
-/* ============ DASHBOARD ============ */
+.receipt-row .mono {
+  font-family: var(--font-mono); font-size: 12px;
+}/* DASHBOARD */
 .dash-hero {
-  background: linear-gradient(135deg, var(--surface-2) 0%, var(--surface) 100%);
-  border: 1px solid var(--border); border-radius: var(--radius-lg);
-  padding: 32px; margin-bottom: 24px; position: relative; overflow: hidden;
+  background: linear-gradient(135deg, var(--gold-soft) 0%, var(--surface) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px; margin-bottom: 22px;
+  position: relative; overflow: hidden;
 }
 .dash-hero::before {
-  content: ''; position: absolute; top: -50%; right: -10%; width: 400px; height: 400px;
-  background: radial-gradient(circle, rgba(201,169,97,0.12), transparent 60%); pointer-events: none;
+  content: ''; position: absolute;
+  top: -50%; right: -10%; width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(184,147,90,0.15), transparent 65%);
+  pointer-events: none;
 }
-.dash-hero-label { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); font-weight: 600; margin-bottom: 10px; }
-.dash-hero-value { font-family: var(--font-display); font-size: clamp(36px, 6vw, 52px); font-weight: 500; letter-spacing: -0.02em; line-height: 1; margin-bottom: 8px; }
+.dash-hero-label {
+  font-size: 11px; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--gold);
+  font-weight: 700; margin-bottom: 8px;
+}
+.dash-hero-value {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 6vw, 46px);
+  font-weight: 500; letter-spacing: -0.02em;
+  line-height: 1; margin-bottom: 6px;
+}
 .dash-hero-sub { font-size: 13px; color: var(--text-mid); }
-.dash-mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--border); }
-.dash-mini-stat .l { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; }
-.dash-mini-stat .v { font-family: var(--font-mono); font-size: 16px; font-weight: 600; }
+.dash-mini-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 12px; margin-top: 20px; padding-top: 20px;
+  border-top: 1px solid rgba(184,147,90,0.2);
+}
+.dash-mini-stat .l {
+  font-size: 10px; text-transform: uppercase;
+  letter-spacing: 1.5px; color: var(--text-muted);
+  font-weight: 700; margin-bottom: 3px;
+}
+.dash-mini-stat .v {
+  font-family: var(--font-mono); font-size: 15px; font-weight: 700;
+}
 
-.tx-section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-.tx-section-title { font-family: var(--font-display); font-size: 20px; font-weight: 500; }
-.tx-list { display: flex; flex-direction: column; gap: 10px; }
+.tx-section-head {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-bottom: 14px;
+}
+.tx-section-title {
+  font-family: var(--font-display); font-size: 20px; font-weight: 500;
+}
+.tx-list { display: flex; flex-direction: column; gap: 8px; }
 .tx-item {
-  display: flex; align-items: center; gap: 14px; padding: 16px;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 12px;
   transition: all 0.2s;
 }
 .tx-item:hover { border-color: var(--border-2); }
-.tx-avatar { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; font-size: 13px; color: #fff; flex-shrink: 0; }
+.tx-avatar {
+  width: 38px; height: 38px; border-radius: 10px;
+  display: grid; place-items: center;
+  font-weight: 700; font-size: 12px;
+  color: #FFF; flex-shrink: 0;
+}
 .tx-body { flex: 1; min-width: 0; }
 .tx-name { font-size: 13px; font-weight: 600; }
 .tx-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 .tx-right { text-align: right; }
-.tx-amount { font-family: var(--font-mono); font-size: 14px; font-weight: 600; }
-.tx-status { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 3px; padding: 2px 8px; border-radius: 999px; display: inline-block; }
-.tx-status.completed { background: rgba(16,185,129,0.12); color: var(--success); }
-.tx-status.pending { background: rgba(234,179,8,0.12); color: #EAB308; }
+.tx-amount { font-family: var(--font-mono); font-size: 13px; font-weight: 700; }
+.tx-status {
+  font-size: 9px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  margin-top: 3px; padding: 3px 8px;
+  border-radius: 999px; display: inline-block;
+}
+.tx-status.pending { background: var(--warning-soft); color: var(--warning); }
+.tx-status.approved, .tx-status.completed { background: var(--success-soft); color: var(--success); }
+.tx-status.rejected { background: var(--danger-soft); color: var(--danger); }
 
-.empty-state { text-align: center; padding: 60px 20px; background: var(--surface); border: 1px dashed var(--border); border-radius: 16px; }
-.empty-state svg { width: 48px; height: 48px; color: var(--text-muted); margin-bottom: 16px; }
-.empty-state h3 { font-family: var(--font-display); font-size: 20px; font-weight: 500; margin-bottom: 6px; }
-.empty-state p { font-size: 13px; color: var(--text-mid); margin-bottom: 20px; }
+.empty-state {
+  text-align: center; padding: 50px 20px;
+  background: var(--surface-2);
+  border: 1px dashed var(--border-2);
+  border-radius: 14px;
+}
+.empty-state svg {
+  width: 44px; height: 44px;
+  color: var(--text-muted); margin-bottom: 14px;
+}
+.empty-state h3 {
+  font-family: var(--font-display); font-size: 18px;
+  font-weight: 500; margin-bottom: 6px;
+}
+.empty-state p {
+  font-size: 13px; color: var(--text-mid); margin-bottom: 16px;
+}
 
-/* ============ FOOTER ============ */
-.footer { border-top: 1px solid var(--border); margin-top: 80px; padding: 40px 24px; position: relative; z-index: 1; }
-.footer-inner { max-width: 1240px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+/* ADMIN */
+.admin-wrap { max-width: 900px; margin: 0 auto; }
+.admin-lock {
+  max-width: 380px; margin: 60px auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 32px;
+  text-align: center; box-shadow: var(--shadow-lg);
+}
+.admin-lock-icon {
+  width: 60px; height: 60px; margin: 0 auto 16px;
+  border-radius: 14px; background: var(--gold-soft);
+  display: grid; place-items: center; color: var(--gold);
+}
+.admin-lock-icon svg { width: 28px; height: 28px; }
+.admin-lock h2 {
+  font-family: var(--font-display); font-size: 22px;
+  font-weight: 500; margin-bottom: 6px;
+}
+.admin-lock p {
+  font-size: 13px; color: var(--text-mid); margin-bottom: 20px;
+}
+.admin-tabs {
+  display: flex; gap: 6px; margin-bottom: 16px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 4px; border-radius: 999px; overflow-x: auto;
+}
+.admin-tab {
+  flex: 1; padding: 9px 14px;
+  background: transparent; border: none;
+  border-radius: 999px; font-family: inherit;
+  font-size: 12px; font-weight: 600;
+  color: var(--text-mid); cursor: pointer;
+  transition: all 0.2s; white-space: nowrap;
+}
+.admin-tab.active {
+  background: var(--gold-soft); color: var(--gold);
+}
+.admin-tx {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 18px;
+  margin-bottom: 12px; box-shadow: var(--shadow-sm);
+}
+.admin-tx-head {
+  display: flex; justify-content: space-between;
+  align-items: flex-start; gap: 12px;
+  margin-bottom: 12px; flex-wrap: wrap;
+}
+.admin-tx-id {
+  font-family: var(--font-mono); font-size: 12px;
+  font-weight: 700; color: var(--text);
+}
+.admin-tx-amount {
+  font-family: var(--font-display); font-size: 22px;
+  font-weight: 600; color: var(--gold);
+}
+.admin-tx-details {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px; margin-bottom: 12px;
+  padding: 12px; background: var(--surface-2);
+  border-radius: 10px;
+}
+.admin-tx-detail {
+  font-size: 12px; color: var(--text-mid);
+}
+.admin-tx-detail strong {
+  display: block; color: var(--text);
+  font-weight: 600; margin-bottom: 2px;
+  font-size: 10px; text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.admin-tx-actions {
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+.admin-tx-actions .btn { flex: 1; min-width: 100px; }
+
+/* CONTACT FLOAT */
+.contact-float {
+  position: fixed; bottom: 24px; right: 20px;
+  z-index: 90; display: flex; flex-direction: column; gap: 10px;
+}
+.contact-float-btn {
+  width: 54px; height: 54px; border-radius: 50%;
+  border: none; cursor: pointer;
+  display: grid; place-items: center;
+  box-shadow: 0 8px 24px -6px rgba(0,0,0,0.25);
+  transition: all 0.25s;
+}
+.contact-float-btn:hover { transform: scale(1.08); }
+.contact-float-btn svg { width: 24px; height: 24px; color: #FFF; }
+.contact-float-wa { background: linear-gradient(135deg, #25D366, #128C7E); }
+.contact-float-top { background: var(--gold); }
+
+/* FOOTER */
+.footer {
+  border-top: 1px solid var(--border);
+  margin-top: 60px; padding: 32px 24px;
+  position: relative; z-index: 1;
+  background: var(--surface-2);
+}
+.footer-inner {
+  max-width: 1240px; margin: 0 auto;
+  display: flex; justify-content: space-between;
+  align-items: center; gap: 20px; flex-wrap: wrap;
+}
 .footer-copy { font-size: 12px; color: var(--text-muted); }
-.footer-links { display: flex; gap: 20px; font-size: 12px; color: var(--text-muted); }
-.footer-links a { color: inherit; text-decoration: none; }
-.footer-links a:hover { color: var(--gold); }
+.footer-links { display: flex; gap: 18px; font-size: 12px; flex-wrap: wrap; }
+.footer-links button, .footer-links a {
+  color: var(--text-muted); text-decoration: none;
+  background: transparent; border: none;
+  cursor: pointer; font-family: inherit;
+  font-size: 12px; font-weight: 500;
+  transition: color 0.2s;
+}
+.footer-links button:hover, .footer-links a:hover { color: var(--gold); }
 
-/* ============ TOAST ============ */
+/* MODAL */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(26,21,18,0.5);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 200; display: none;
+  align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.active { display: flex; }
+.modal {
+  background: var(--surface); border-radius: var(--radius-lg);
+  padding: 28px; max-width: 400px; width: 100%;
+  box-shadow: var(--shadow-lg);
+  animation: modalIn 0.3s ease-out;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+.modal h3 {
+  font-family: var(--font-display); font-size: 22px;
+  font-weight: 500; margin-bottom: 6px;
+}
+.modal p {
+  font-size: 13px; color: var(--text-mid);
+  margin-bottom: 20px;
+}
+.modal-actions { display: flex; flex-direction: column; gap: 10px; }
+
+/* TOAST */
 #toastContainer {
-  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
-  z-index: 9999; display: flex; flex-direction: column; gap: 8px; pointer-events: none;
-  width: calc(100% - 32px); max-width: 360px;
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999; display: flex; flex-direction: column;
+  gap: 8px; pointer-events: none;
+  width: calc(100% - 32px); max-width: 340px;
 }
 .toast {
-  background: var(--surface-3); color: var(--text); padding: 12px 18px;
-  border-radius: 10px; font-size: 13px; font-weight: 500;
-  box-shadow: var(--shadow-lg); border: 1px solid var(--border-2);
-  opacity: 0; transform: translateY(20px); transition: all 0.3s; text-align: center;
+  background: var(--text); color: #FFF;
+  padding: 12px 18px; border-radius: 10px;
+  font-size: 13px; font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  opacity: 0; transform: translateY(20px);
+  transition: all 0.3s; text-align: center;
 }
 .toast.show { opacity: 1; transform: translateY(0); }
-.toast.success { border-color: rgba(16,185,129,0.5); }
-.toast.error { border-color: rgba(239,68,68,0.5); }
+.toast.success { background: var(--success); }
+.toast.error { background: var(--danger); }
 
-/* ============ MOBILE BOTTOM NAV ============ */
+/* MOBILE NAV */
 .mobile-nav { display: none; }
-@media (max-width: 720px) {
-  .mobile-nav {
-    display: flex; position: fixed; bottom: 0; left: 0; right: 0;
-    background: rgba(10,12,18,0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border-top: 1px solid var(--border); padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
-    z-index: 100; justify-content: space-around;
-  }
-  .mobile-nav-item {
-    display: flex; flex-direction: column; align-items: center; gap: 4px;
-    background: transparent; border: none; color: var(--text-muted);
-    font-family: inherit; font-size: 10px; font-weight: 500; cursor: pointer;
-    padding: 8px 16px; border-radius: 10px; transition: all 0.2s;
-  }
-  .mobile-nav-item svg { width: 20px; height: 20px; }
-  .mobile-nav-item.active { color: var(--gold); background: rgba(201,169,97,0.08); }
-}
 
-/* ============ RESPONSIVE ============ */
+/* RESPONSIVE */
 @media (max-width: 960px) {
-  .home-hero { grid-template-columns: 1fr; gap: 40px; margin-bottom: 60px; }
+  .home-hero { grid-template-columns: 1fr; gap: 40px; margin-bottom: 56px; }
   .feature-grid { grid-template-columns: 1fr; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 720px) {
-  .nav-inner { padding: 12px 16px; gap: 12px; }
+  .nav-inner { padding: 12px 16px; }
   .nav-links { display: none; }
   .brand-tag { display: none; }
-  .container { padding: 24px 16px 100px; }
-  body { padding-bottom: 60px; }
+  .status-pill { padding: 6px 10px; font-size: 11px; }
+  .container { padding: 24px 16px 90px; }
   .checkout-panel { padding: 22px 18px; }
   .method-grid { grid-template-columns: repeat(2, 1fr); }
   .pay-info-number { font-size: 18px; }
-  .dash-hero { padding: 24px 20px; }
+  .dash-hero { padding: 22px 18px; }
   .dash-mini-stats { grid-template-columns: 1fr 1fr; }
-  .footer { margin-top: 60px; padding: 30px 16px 100px; }
+  .footer { padding: 24px 16px 90px; }
   .footer-inner { flex-direction: column; text-align: center; }
-  .step-sep { display: none; }
-  .step-label { display: none; }
-  .step-pill.active .step-label { display: inline; }
-  .step-pill { padding: 8px 10px; }
-  .step-pill.active { padding: 8px 14px; }
-  #toastContainer { bottom: 90px; }
-  .amount-input { font-size: 30px; }
-  .hero-sub { font-size: 15px; }
-  .stat-value { font-size: 24px; }
+  .step-sep, .step-label { display: none; }
+  .step-pill { padding: 7px 10px; }
+  .amount-input { font-size: 28px; }
+  .contact-float { bottom: 80px; right: 14px; }
+  .contact-float-btn { width: 48px; height: 48px; }
+  #toastContainer { bottom: 140px; }
+  .admin-tx-details { grid-template-columns: 1fr; }
+  .mobile-nav {
+    display: flex; position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(250,247,242,0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    z-index: 95; justify-content: space-around;
+  }
+  .mobile-nav-item {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 3px;
+    background: transparent; border: none;
+    color: var(--text-muted);
+    font-family: inherit; font-size: 10px;
+    font-weight: 600; cursor: pointer;
+    padding: 6px 14px; border-radius: 10px;
+    transition: all 0.2s;
+  }
+  .mobile-nav-item svg { width: 20px; height: 20px; }
+  .mobile-nav-item.active {
+    color: var(--gold); background: var(--gold-soft);
+  }
 }
 @media (max-width: 420px) {
-  .trust-bar { gap: 14px; }
-  .trust-item { font-size: 12px; }
   .pay-extras { grid-template-columns: 1fr; }
   .dash-mini-stats { grid-template-columns: 1fr; }
 }
@@ -497,14 +989,13 @@ h2.section-title {
 </head>
 <body>
 
-<!-- NAV -->
 <nav class="nav">
   <div class="nav-inner">
     <a class="brand" onclick="go('home')">
-      <div class="brand-mark">N</div>
+      <div class="brand-mark">O</div>
       <div class="brand-text">
-        <span class="brand-name">NexusPay</span>
-        <span class="brand-tag">Premium Infrastructure</span>
+        <span class="brand-name">Optima Yield</span>
+        <span class="brand-tag">Premium Payments</span>
       </div>
     </a>
     <div class="nav-links">
@@ -525,396 +1016,380 @@ h2.section-title {
       <div class="status-pill"><span class="pulse"></span> All systems operational</div>
     </div>
   </div>
-</nav>
+</nav><main class="container">
 
-<main class="container">
-
-  <!-- ============ HOME ============ -->
-  <section id="view-home" class="view active">
-    <div class="home-hero">
-      <div>
-        <span class="eyebrow">Trusted by 12,000+ merchants</span>
-        <h1 class="hero">The future of <em>money movement</em> is here.</h1>
-        <p class="hero-sub">Accept payments from bKash, Nagad, Rocket, cards and crypto — through a single, elegant API. Built for scale, obsessed with detail.</p>
-        <div class="home-actions">
-          <button class="btn btn-gold btn-lg" onclick="go('checkout')">
-            Start a payment
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </button>
-          <button class="btn btn-ghost btn-lg" onclick="go('dashboard')">View dashboard</button>
+<!-- HOME -->
+<section id="view-home" class="view active">
+  <div class="home-hero">
+    <div>
+      <span class="eyebrow">Trusted by 12,000+ merchants</span>
+      <h1 class="hero">The future of <em>money movement</em> is here.</h1>
+      <p class="hero-sub">Accept payments from bKash, Nagad, Rocket, cards and crypto — through a single, elegant platform. Built for scale, obsessed with detail.</p>
+      <div class="home-actions">
+        <button class="btn btn-gold btn-lg" onclick="go('checkout')">
+          Start a payment
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+        <button class="btn btn-ghost btn-lg" onclick="go('dashboard')">View dashboard</button>
+      </div>
+      <div class="trust-bar">
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          PCI-DSS L1
         </div>
-        <div class="trust-bar">
-          <div class="trust-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            PCI-DSS L1
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          99.99% uptime
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Instant settlement
+        </div>
+      </div>
+    </div>
+    <div class="live-panel">
+      <div class="live-head">
+        <div class="live-title"><span class="pulse"></span> Live Activity</div>
+        <div class="live-badge">● LIVE</div>
+      </div>
+      <div class="live-feed" id="liveFeed"></div>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat">
+      <div class="stat-label">Volume Processed</div>
+      <div class="stat-value">৳2.4Cr+</div>
+      <div class="stat-delta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+        +18.2% this month
+      </div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Active Merchants</div>
+      <div class="stat-value">12,847</div>
+      <div class="stat-delta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+        +342 this week
+      </div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Success Rate</div>
+      <div class="stat-value">99.7%</div>
+      <div class="stat-delta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+        Industry leading
+      </div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Avg. Settlement</div>
+      <div class="stat-value">1.2s</div>
+      <div class="stat-delta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+        Real-time rails
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-bottom: 28px;">
+    <span class="eyebrow">Capabilities</span>
+    <h2 class="section-title">Everything you need. Nothing you don't.</h2>
+    <p class="section-sub">Engineered for merchants who refuse to compromise on quality.</p>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      </div>
+      <h3>Instant Settlement</h3>
+      <p>Funds land in your account in under 2 seconds — real-time rails, no batching delays.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <h3>Bank-Grade Security</h3>
+      <p>PCI-DSS Level 1, end-to-end encryption, and AI-driven fraud detection on every transaction.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <h3>WhatsApp Approvals</h3>
+      <p>Every payment is verified manually by our team via WhatsApp before confirmation.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <h3>Global Reach</h3>
+      <p>Accept payments in BDT, USD, USDT and more — with automatic currency conversion at real rates.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <h3>24/7 WhatsApp Support</h3>
+      <p>Direct WhatsApp support. Median first response under 4 minutes, every day.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+      </div>
+      <h3>Smart Analytics</h3>
+      <p>Real-time dashboards, cohort analysis, and revenue forecasting — out of the box.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKOUT -->
+<section id="view-checkout" class="view">
+  <div class="checkout-wrap">
+    <button class="back-link" onclick="go('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      Back to home
+    </button>
+    <div class="checkout-head">
+      <span class="eyebrow">Secure Checkout</span>
+      <h2 class="section-title">Complete your payment</h2>
+    </div>
+
+    <div class="stepper" id="stepper">
+      <div class="step-pill active" data-step="1"><span class="step-num">1</span><span class="step-label">Method</span></div>
+      <div class="step-sep"></div>
+      <div class="step-pill" data-step="2"><span class="step-num">2</span><span class="step-label">Details</span></div>
+      <div class="step-sep"></div>
+      <div class="step-pill" data-step="3"><span class="step-num">3</span><span class="step-label">Pay</span></div>
+      <div class="step-sep"></div>
+      <div class="step-pill" data-step="4"><span class="step-num">4</span><span class="step-label">Verify</span></div>
+      <div class="step-sep"></div>
+      <div class="step-pill" data-step="5"><span class="step-num">5</span><span class="step-label">Done</span></div>
+    </div>
+
+    <div class="checkout-panel">
+
+      <div class="checkout-step active" data-step="1">
+        <div class="step-heading">Choose payment method</div>
+        <div class="step-desc">Select how you'd like to complete this transaction.</div>
+        <div class="method-grid" id="methodGrid">
+          <div class="method" data-method="bkash"><div class="method-logo m-bkash">bK</div><div class="method-name">bKash</div><div class="method-sub">Instant</div></div>
+          <div class="method" data-method="nagad"><div class="method-logo m-nagad">N</div><div class="method-name">Nagad</div><div class="method-sub">Instant</div></div>
+          <div class="method" data-method="rocket"><div class="method-logo m-rocket">R</div><div class="method-name">Rocket</div><div class="method-sub">Instant</div></div>
+          <div class="method" data-method="bank"><div class="method-logo m-bank">BK</div><div class="method-name">Bank</div><div class="method-sub">Contact Admin</div></div>
+          <div class="method" data-method="card"><div class="method-logo m-card">CC</div><div class="method-name">Card</div><div class="method-sub">Contact Admin</div></div>
+          <div class="method" data-method="usdt"><div class="method-logo m-usdt">U</div><div class="method-name">USDT</div><div class="method-sub">Contact Admin</div></div>
+        </div>
+        <button class="btn btn-gold btn-block btn-lg" id="methodContinue" onclick="goStep(2)" disabled>
+          Continue
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+
+      <div class="checkout-step" data-step="2">
+        <div class="step-heading">Payment details</div>
+        <div class="step-desc">Enter the amount and your details to continue.</div>
+
+        <div class="amount-box">
+          <div class="amount-label">Amount to pay</div>
+          <div class="amount-input-wrap">
+            <span class="amount-currency">৳</span>
+            <input type="text" class="amount-input" id="amountInput" inputmode="decimal" placeholder="0.00" autocomplete="off">
           </div>
-          <div class="trust-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            99.99% uptime
+          <div class="quick-amounts">
+            <button class="quick-amt" onclick="setAmount(500)">৳500</button>
+            <button class="quick-amt" onclick="setAmount(1000)">৳1,000</button>
+            <button class="quick-amt" onclick="setAmount(2500)">৳2,500</button>
+            <button class="quick-amt" onclick="setAmount(5000)">৳5,000</button>
           </div>
-          <div class="trust-item">
+        </div>
+
+        <div class="fee-summary">
+          <div class="fee-row"><span>Amount</span><span id="feeAmount">৳0.00</span></div>
+          <div class="fee-row"><span>Processing fee (1.5%)</span><span id="feeFee">৳0.00</span></div>
+          <div class="fee-row total"><span>Total payable</span><span id="feeTotal">৳0.00</span></div>
+        </div>
+
+        <div class="field">
+          <label>Your name</label>
+          <input type="text" id="customerName" placeholder="e.g. Rahim Uddin" autocomplete="name">
+        </div>
+        <div class="field">
+          <label>Phone / Email</label>
+          <input type="text" id="customerContact" placeholder="For receipt delivery" inputmode="tel" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label>Order reference (optional)</label>
+          <input type="text" id="customerRef" placeholder="e.g. ORD-2048" autocomplete="off">
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-ghost" onclick="goStep(1)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Back
+          </button>
+          <button class="btn btn-gold" onclick="validateAndPay()">Continue</button>
+        </div>
+      </div>
+
+      <div class="checkout-step" data-step="3">
+        <div class="step-heading">Complete payment</div>
+        <div class="step-desc">Send the exact amount using the details below.</div>
+
+        <div class="pay-info" id="payInfoBox">
+          <div class="pay-info-label">Send payment to this account</div>
+          <div class="pay-method-badge">
+            <div class="method-logo" id="payMethodLogo">bK</div>
+            <span id="payMethodName">bKash</span>
+          </div>
+          <div class="pay-info-number" id="payNumberWrap">
+            <span id="payAccount">01404579502</span>
+            <button class="copy-btn" onclick="copyAccount()" title="Copy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+          <div class="pay-amount-display" id="payAmountDisplay">৳0.00</div>
+        </div>
+
+        <div class="pay-extras">
+          <div class="timer-box">
+            <div class="timer-label">Time remaining</div>
+            <div class="timer-value" id="timerValue">10:00</div>
+          </div>
+          <div class="qr-box">
+            <div class="qr-label">Scan to pay</div>
+            <img src="" alt="QR" class="qr-img" id="qrImg">
+          </div>
+        </div>
+
+        <div class="note-box">
+          ⚡ <strong>Important:</strong> Send the exact amount shown above. Keep your transaction screenshot — you'll upload it in the next step.
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-ghost" onclick="goStep(2)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Back
+          </button>
+          <button class="btn btn-gold" id="paidBtn" onclick="goStep(4)">I have paid</button>
+        </div>
+      </div>
+
+      <div class="checkout-step" data-step="4">
+        <div class="step-heading">Verify your payment</div>
+        <div class="step-desc">Upload a screenshot of your transaction to confirm.</div>
+
+        <input type="file" id="proofInput" accept="image/*" style="display:none">
+        <label class="upload-zone" for="proofInput" id="uploadZone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <p>Tap to upload screenshot</p>
+          <small>PNG, JPG — up to 5MB</small>
+        </label>
+        <div class="upload-preview" id="uploadPreview">
+          <img id="previewImg" alt="Preview">
+          <button class="remove-proof" onclick="removeProof(event)">×</button>
+        </div>
+
+        <div style="margin-top:16px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; font-size: 13px;">
+          <div class="fee-row"><span>Amount</span><span id="verifyAmount">৳0.00</span></div>
+          <div class="fee-row"><span>Method</span><span id="verifyMethod">—</span></div>
+          <div class="fee-row"><span>Reference</span><span class="mono" id="verifyRef">—</span></div>
+        </div>
+
+        <div class="note-box" style="margin-top:16px; background: var(--success-soft); border-color: rgba(45,122,79,0.25); color: var(--success);">
+          ✓ After submitting, your payment will be sent to our team via WhatsApp for verification. You'll be notified once approved.
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-ghost" onclick="goStep(3)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Back
+          </button>
+          <button class="btn btn-gold" onclick="confirmPayment()">
+            Submit for approval
+          </button>
+        </div>
+      </div>
+
+      <div class="checkout-step" data-step="5">
+        <div class="pending-wrap">
+          <div class="pending-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            Instant settlement
           </div>
-        </div>
-      </div>
-      <div class="live-panel">
-        <div class="live-head">
-          <div class="live-title"><span class="pulse"></span> Live Activity</div>
-          <div class="live-badge" id="liveBadge">● LIVE</div>
-        </div>
-        <div class="live-feed" id="liveFeed"></div>
-      </div>
-    </div>
-
-    <div class="stats-grid">
-      <div class="stat">
-        <div class="stat-label">Volume Processed</div>
-        <div class="stat-value">৳2.4Cr+</div>
-        <div class="stat-delta">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-          +18.2% this month
-        </div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">Active Merchants</div>
-        <div class="stat-value">12,847</div>
-        <div class="stat-delta">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-          +342 this week
-        </div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">Success Rate</div>
-        <div class="stat-value">99.7%</div>
-        <div class="stat-delta">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-          Industry leading
-        </div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">Avg. Settlement</div>
-        <div class="stat-value">1.2s</div>
-        <div class="stat-delta">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-          Real-time rails
-        </div>
-      </div>
-    </div>
-
-    <div class="section-head">
-      <span class="eyebrow">Capabilities</span>
-      <h2 class="section-title">Everything you need. Nothing you don't.</h2>
-      <p class="section-sub">Engineered for developers who refuse to compromise on quality.</p>
-    </div>
-
-    <div class="feature-grid">
-      <div class="feature">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        </div>
-        <h3>Instant Settlement</h3>
-        <p>Funds land in your account in under 2 seconds — real-time rails, no batching delays.</p>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-        </div>
-        <h3>Bank-Grade Security</h3>
-        <p>PCI-DSS Level 1, end-to-end encryption, and AI-driven fraud detection on every transaction.</p>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-        </div>
-        <h3>Developer-First API</h3>
-        <p>One elegant API. Seven payment methods. Zero friction. Ship in an afternoon, not a sprint.</p>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        </div>
-        <h3>Global Reach</h3>
-        <p>Accept payments in BDT, USD, USDT and more — with automatic currency conversion at real rates.</p>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        </div>
-        <h3>24/7 Support</h3>
-        <p>Human support that actually responds. Median first response under 4 minutes, every day.</p>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-        </div>
-        <h3>Smart Analytics</h3>
-        <p>Real-time dashboards, cohort analysis, and revenue forecasting — out of the box.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CHECKOUT ============ -->
-  <section id="view-checkout" class="view">
-    <div class="checkout-wrap">
-      <button class="back-link" onclick="go('home')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-        Back to home
-      </button>
-      <div class="checkout-head">
-        <span class="eyebrow">Secure Checkout</span>
-        <h2 class="section-title">Complete your payment</h2>
-      </div>
-
-      <div class="stepper" id="stepper">
-        <div class="step-pill active" data-step="1"><span class="step-num">1</span><span class="step-label">Method</span></div>
-        <div class="step-sep"></div>
-        <div class="step-pill" data-step="2"><span class="step-num">2</span><span class="step-label">Details</span></div>
-        <div class="step-sep"></div>
-        <div class="step-pill" data-step="3"><span class="step-num">3</span><span class="step-label">Pay</span></div>
-        <div class="step-sep"></div>
-        <div class="step-pill" data-step="4"><span class="step-num">4</span><span class="step-label">Verify</span></div>
-        <div class="step-sep"></div>
-        <div class="step-pill" data-step="5"><span class="step-num">5</span><span class="step-label">Done</span></div>
-      </div>
-
-      <div class="checkout-panel">
-
-        <!-- STEP 1 -->
-        <div class="checkout-step active" data-step="1">
-          <div class="step-heading">Choose payment method</div>
-          <div class="step-desc">Select how you'd like to complete this transaction.</div>
-          <div class="method-grid" id="methodGrid">
-            <div class="method" data-method="bkash">
-              <div class="method-logo m-bkash">bK</div>
-              <div class="method-name">bKash</div>
-              <div class="method-sub">Instant</div>
-            </div>
-            <div class="method" data-method="nagad">
-              <div class="method-logo m-nagad">N</div>
-              <div class="method-name">Nagad</div>
-              <div class="method-sub">Instant</div>
-            </div>
-            <div class="method" data-method="rocket">
-              <div class="method-logo m-rocket">R</div>
-              <div class="method-name">Rocket</div>
-              <div class="method-sub">Instant</div>
-            </div>
-            <div class="method" data-method="bank">
-              <div class="method-logo m-bank">BK</div>
-              <div class="method-name">Bank</div>
-              <div class="method-sub">1-2 hrs</div>
-            </div>
-            <div class="method" data-method="card">
-              <div class="method-logo m-card">CC</div>
-              <div class="method-name">Card</div>
-              <div class="method-sub">3D Secure</div>
-            </div>
-            <div class="method" data-method="usdt">
-              <div class="method-logo m-usdt">U</div>
-              <div class="method-name">USDT</div>
-              <div class="method-sub">TRC20</div>
-            </div>
+          <div class="pending-badge">
+            <span style="width:6px;height:6px;border-radius:50%;background:currentColor;"></span>
+            Pending Approval
           </div>
-          <button class="btn btn-gold btn-block btn-lg" id="methodContinue" onclick="goStep(2)" disabled>
-            Continue
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </button>
-        </div>
-
-        <!-- STEP 2 -->
-        <div class="checkout-step" data-step="2">
-          <div class="step-heading">Payment details</div>
-          <div class="step-desc">Enter the amount and your details to continue.</div>
-
-          <div class="amount-box">
-            <div class="amount-label">Amount to pay</div>
-            <div class="amount-input-wrap">
-              <span class="amount-currency">৳</span>
-              <input type="text" class="amount-input" id="amountInput" inputmode="decimal" placeholder="0.00" autocomplete="off">
-            </div>
-            <div class="quick-amounts">
-              <button class="quick-amt" onclick="setAmount(500)">৳500</button>
-              <button class="quick-amt" onclick="setAmount(1000)">৳1,000</button>
-              <button class="quick-amt" onclick="setAmount(2500)">৳2,500</button>
-              <button class="quick-amt" onclick="setAmount(5000)">৳5,000</button>
-            </div>
+          <div class="pending-title">Payment submitted for review</div>
+          <div class="pending-sub">
+            Your payment details have been sent to our team via WhatsApp.<br>
+            We'll confirm within a few minutes.
           </div>
 
-          <div class="fee-summary">
-            <div class="fee-row"><span>Amount</span><span id="feeAmount">৳0.00</span></div>
-            <div class="fee-row"><span>Processing fee (1.5%)</span><span id="feeFee">৳0.00</span></div>
-            <div class="fee-row total"><span>Total payable</span><span id="feeTotal">৳0.00</span></div>
+          <div class="receipt">
+            <div class="receipt-row"><span>Transaction ID</span><span class="mono" id="receiptId">—</span></div>
+            <div class="receipt-row"><span>Amount</span><span id="receiptAmount">৳0.00</span></div>
+            <div class="receipt-row"><span>Method</span><span id="receiptMethod">—</span></div>
+            <div class="receipt-row"><span>Status</span><span style="color: var(--warning);">⏳ Pending</span></div>
           </div>
 
-          <div class="field">
-            <label>Your name</label>
-            <input type="text" id="customerName" placeholder="e.g. Rahim Uddin" autocomplete="name">
-          </div>
-          <div class="field">
-            <label>Phone / Email</label>
-            <input type="text" id="customerContact" placeholder="For receipt delivery" inputmode="tel" autocomplete="tel">
-          </div>
-          <div class="field">
-            <label>Order reference (optional)</label>
-            <input type="text" id="customerRef" placeholder="e.g. ORD-2048" autocomplete="off">
-          </div>
-
-          <div class="btn-row">
-            <button class="btn btn-ghost" onclick="goStep(1)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-              Back
+          <div class="btn-row" style="flex-direction: column;">
+            <button class="btn btn-wa btn-lg" onclick="openWhatsAppAgain()">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Open WhatsApp
             </button>
-            <button class="btn btn-gold" onclick="validateAndPay()">Continue</button>
+            <button class="btn btn-ghost" onclick="go('dashboard')">View my dashboard</button>
+            <button class="btn btn-ghost" onclick="resetCheckout(); go('home')">Start new payment</button>
           </div>
         </div>
-
-        <!-- STEP 3 -->
-        <div class="checkout-step" data-step="3">
-          <div class="step-heading">Complete payment</div>
-          <div class="step-desc">Send the exact amount using the details below.</div>
-
-          <div class="pay-info">
-            <div class="pay-info-label">Send to this account</div>
-            <div class="pay-method-badge">
-              <div class="method-logo" id="payMethodLogo">bK</div>
-              <span id="payMethodName">bKash</span>
-            </div>
-            <div class="pay-info-number">
-              <span id="payAccount">01712-345-678</span>
-              <button class="copy-btn" onclick="copyAccount()" title="Copy">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              </button>
-            </div>
-            <div class="pay-amount-display" id="payAmountDisplay">৳0.00</div>
-          </div>
-
-          <div class="pay-extras">
-            <div class="timer-box">
-              <div class="timer-label">Time remaining</div>
-              <div class="timer-value" id="timerValue">10:00</div>
-            </div>
-            <div class="qr-box">
-              <div class="qr-label">Scan to pay</div>
-              <img src="" alt="QR" class="qr-img" id="qrImg">
-            </div>
-          </div>
-
-          <div style="background: rgba(201,169,97,0.06); border: 1px solid rgba(201,169,97,0.2); border-radius: 12px; padding: 14px; font-size: 12px; color: var(--text-mid); line-height: 1.5; margin-bottom: 18px;">
-            ⚡ After sending the payment, keep your transaction screenshot ready. You'll upload it on the next step to verify.
-          </div>
-
-          <div class="btn-row">
-            <button class="btn btn-ghost" onclick="goStep(2)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-              Back
-            </button>
-            <button class="btn btn-gold" id="paidBtn" onclick="goStep(4)">I have paid</button>
-          </div>
-        </div>
-
-        <!-- STEP 4 -->
-        <div class="checkout-step" data-step="4">
-          <div class="step-heading">Verify your payment</div>
-          <div class="step-desc">Upload a screenshot of your transaction to confirm.</div>
-
-          <input type="file" id="proofInput" accept="image/*" style="display:none">
-          <label class="upload-zone" for="proofInput" id="uploadZone">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            <p>Tap to upload screenshot</p>
-            <small>PNG, JPG — up to 5MB</small>
-          </label>
-          <div class="upload-preview" id="uploadPreview">
-            <img id="previewImg" alt="Preview">
-            <button class="remove-proof" onclick="removeProof(event)">×</button>
-          </div>
-
-          <div style="margin-top:20px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; font-size: 13px;">
-            <div class="fee-row"><span>Amount</span><span id="verifyAmount">৳0.00</span></div>
-            <div class="fee-row"><span>Method</span><span id="verifyMethod">—</span></div>
-            <div class="fee-row"><span>Reference</span><span class="mono" id="verifyRef">—</span></div>
-          </div>
-
-          <div class="btn-row">
-            <button class="btn btn-ghost" onclick="goStep(3)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-              Back
-            </button>
-            <button class="btn btn-gold" onclick="confirmPayment()">Confirm payment</button>
-          </div>
-        </div>
-
-        <!-- STEP 5 -->
-        <div class="checkout-step" data-step="5">
-          <div class="success-wrap">
-            <div class="success-icon">
-              <svg class="success-check" viewBox="0 0 52 52">
-                <circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="3"/>
-                <path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M14 27l8 8 16-16"/>
-              </svg>
-            </div>
-            <div class="success-title">Payment received</div>
-            <div class="success-sub">Your transaction has been successfully processed.</div>
-
-            <div class="receipt">
-              <div class="receipt-row"><span>Transaction ID</span><span class="mono" id="receiptId">—</span></div>
-              <div class="receipt-row"><span>Amount paid</span><span id="receiptAmount">৳0.00</span></div>
-              <div class="receipt-row"><span>Method</span><span id="receiptMethod">—</span></div>
-              <div class="receipt-row"><span>Status</span><span style="color: var(--success);">✓ Completed</span></div>
-            </div>
-
-            <div class="btn-row">
-              <button class="btn btn-ghost" onclick="resetCheckout(); go('home')">New payment</button>
-              <button class="btn btn-gold" onclick="go('dashboard')">View dashboard</button>
-            </div>
-          </div>
-        </div>
-
       </div>
+
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============ DASHBOARD ============ -->
-  <section id="view-dashboard" class="view">
-    <div class="dash-hero">
-      <div class="dash-hero-label">Total volume received</div>
-      <div class="dash-hero-value" id="dashTotal">৳0.00</div>
-      <div class="dash-hero-sub">Across all successful transactions</div>
-      <div class="dash-mini-stats">
-        <div class="dash-mini-stat"><div class="l">Transactions</div><div class="v" id="dashCount">0</div></div>
-        <div class="dash-mini-stat"><div class="l">Avg. ticket</div><div class="v" id="dashAvg">৳0</div></div>
-        <div class="dash-mini-stat"><div class="l">Success rate</div><div class="v" style="color: var(--success);">100%</div></div>
-      </div>
+<!-- DASHBOARD -->
+<section id="view-dashboard" class="view">
+  <div class="dash-hero">
+    <div class="dash-hero-label">Total volume received</div>
+    <div class="dash-hero-value" id="dashTotal">৳0.00</div>
+    <div class="dash-hero-sub">Across all transactions on this device</div>
+    <div class="dash-mini-stats">
+      <div class="dash-mini-stat"><div class="l">Transactions</div><div class="v" id="dashCount">0</div></div>
+      <div class="dash-mini-stat"><div class="l">Pending</div><div class="v" id="dashPending" style="color: var(--warning);">0</div></div>
+      <div class="dash-mini-stat"><div class="l">Approved</div><div class="v" id="dashApproved" style="color: var(--success);">0</div></div>
     </div>
+  </div>
 
-    <div class="tx-section-head">
-      <div class="tx-section-title">Recent transactions</div>
-    </div>
-    <div class="tx-list" id="txList"></div>
-  </section>
+  <div class="tx-section-head">
+    <div class="tx-section-title">Your transactions</div>
+  </div>
+  <div class="tx-list" id="txList"></div>
+</section>
 
-</main>
-
-<footer class="footer">
+<!-- ADMIN -->
+<section id="view-admin" class="view">
+  <div class="admin-wrap">
+    <div id="adminLock" class="admin-lock">
+      <div <footer class="footer">
   <div class="footer-inner">
     <a class="brand" onclick="go('home')">
-      <div class="brand-mark">N</div>
+      <div class="brand-mark">O</div>
       <div class="brand-text">
-        <span class="brand-name">NexusPay</span>
-        <span class="brand-tag">Premium Infrastructure</span>
+        <span class="brand-name">Optima Yield</span>
+        <span class="brand-tag">Premium Payments</span>
       </div>
     </a>
     <div class="footer-links">
-      <a href="#">Security</a>
-      <a href="#">API Docs</a>
-      <a href="#">Status</a>
-      <a href="#">Contact</a>
+      <button onclick="openContact()">Contact</button>
+      <button onclick="openWhatsAppChat()">WhatsApp Support</button>
+      <button onclick="go('dashboard')">Dashboard</button>
+      <button onclick="go('admin')">Admin</button>
     </div>
-    <div class="footer-copy">© 2025 NexusPay. All rights reserved.</div>
+    <div class="footer-copy">© 2025 Optima Yield. All rights reserved.</div>
   </div>
 </footer>
 
-<!-- MOBILE NAV -->
 <nav class="mobile-nav">
   <button class="mobile-nav-item active" data-view="home" onclick="go('home')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -930,17 +1405,45 @@ h2.section-title {
   </button>
 </nav>
 
+<div class="contact-float">
+  <button class="contact-float-btn contact-float-wa" onclick="openWhatsAppChat()" title="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </button>
+</div>
+
+<div class="modal-overlay" id="contactModal">
+  <div class="modal">
+    <h3>Contact Us</h3>
+    <p>Reach out to us directly on WhatsApp for the fastest response.</p>
+    <div class="modal-actions">
+      <button class="btn btn-wa btn-lg" onclick="openWhatsAppChat()">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+        Message on WhatsApp
+      </button>
+      <button class="btn btn-ghost" onclick="copyText('01404579502'); closeContact();">Copy Phone Number</button>
+      <button class="btn btn-ghost" onclick="closeContact()">Cancel</button>
+    </div>
+  </div>
+</div>
+
 <div id="toastContainer"></div>
 
 <script>
-// ============ STATE ============
+// ================= CONFIG =================
+const CONFIG = {
+  brandName: 'Optima Yield',
+  whatsappNumber: '8801404579502',
+  paymentNumber: '01404579502',
+  adminPassword: 'optima2025',
+};
+
 const methods = {
-  bkash:  { name: 'bKash',  cls: 'm-bkash',  account: '01712-345-678', logo: 'bK' },
-  nagad:  { name: 'Nagad',  cls: 'm-nagad',  account: '01912-345-678', logo: 'N' },
-  rocket: { name: 'Rocket', cls: 'm-rocket', account: '017123456789', logo: 'R' },
-  bank:   { name: 'Bank Transfer', cls: 'm-bank', account: 'NexusPay / 1234567890', logo: 'BK' },
-  card:   { name: 'Card',   cls: 'm-card',   account: 'Secure 3D checkout', logo: 'CC' },
-  usdt:   { name: 'USDT (TRC20)', cls: 'm-usdt', account: 'TXyz...abc9F', logo: 'U' },
+  bkash:  { name: 'bKash',  cls: 'm-bkash',  account: CONFIG.paymentNumber, type: 'number', logo: 'bK' },
+  nagad:  { name: 'Nagad',  cls: 'm-nagad',  account: CONFIG.paymentNumber, type: 'number', logo: 'N' },
+  rocket: { name: 'Rocket', cls: 'm-rocket', account: CONFIG.paymentNumber, type: 'number', logo: 'R' },
+  bank:   { name: 'Bank Transfer', cls: 'm-bank', account: 'Contact admin for bank details', type: 'wa', logo: 'BK' },
+  card:   { name: 'Card',   cls: 'm-card',   account: 'Contact admin for card link', type: 'wa', logo: 'CC' },
+  usdt:   { name: 'USDT (TRC20)', cls: 'm-usdt', account: 'Contact admin for wallet address', type: 'wa', logo: 'U' },
 };
 
 const state = {
@@ -953,13 +1456,21 @@ const state = {
   proofFile: null,
   transactions: [],
   currentTx: null,
+  adminFilter: 'all',
+  adminUnlocked: false,
 };
 
 try {
-  state.transactions = JSON.parse(localStorage.getItem('nexuspay_txs') || '[]');
+  state.transactions = JSON.parse(localStorage.getItem('optima_txs') || '[]');
 } catch (e) { state.transactions = []; }
 
-// ============ NAVIGATION ============
+function saveTxs() {
+  try {
+    localStorage.setItem('optima_txs', JSON.stringify(state.transactions));
+  } catch (e) {}
+}
+
+// ================= NAV =================
 function go(view) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   const target = document.getElementById('view-' + view);
@@ -970,9 +1481,16 @@ function go(view) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if (view === 'dashboard') renderDashboard();
   if (view === 'home') ensureFeed();
+  if (view === 'admin') {
+    if (state.adminUnlocked) renderAdmin();
+    else {
+      document.getElementById('adminLock').style.display = 'block';
+      document.getElementById('adminContent').style.display = 'none';
+    }
+  }
 }
 
-// ============ CHECKOUT STEPS ============
+// ================= CHECKOUT STEPS =================
 function goStep(step) {
   document.querySelectorAll('.checkout-step').forEach(s => {
     s.classList.toggle('active', Number(s.dataset.step) === step);
@@ -983,18 +1501,12 @@ function goStep(step) {
     p.classList.toggle('done', n < step);
   });
   window.scrollTo({ top: 0, behavior: 'smooth' });
-
-  if (step === 3) {
-    renderPaymentInfo();
-    startTimer();
-  } else {
-    stopTimer();
-  }
+  if (step === 3) { renderPaymentInfo(); startTimer(); }
+  else stopTimer();
   if (step === 4) renderVerify();
-  if (step === 5) renderSuccess();
 }
 
-// ============ METHOD SELECTION ============
+// ================= METHOD =================
 document.getElementById('methodGrid').addEventListener('click', (e) => {
   const card = e.target.closest('.method');
   if (!card) return;
@@ -1004,7 +1516,7 @@ document.getElementById('methodGrid').addEventListener('click', (e) => {
   document.getElementById('methodContinue').disabled = false;
 });
 
-// ============ AMOUNT ============
+// ================= AMOUNT =================
 const amountInput = document.getElementById('amountInput');
 amountInput.addEventListener('input', (e) => {
   let v = e.target.value.replace(/[^0-9.]/g, '');
@@ -1041,7 +1553,7 @@ function validateAndPay() {
   goStep(3);
 }
 
-// ============ PAYMENT INFO ============
+// ================= PAYMENT INFO =================
 function renderPaymentInfo() {
   const m = methods[state.method];
   const logo = document.getElementById('payMethodLogo');
@@ -1051,20 +1563,34 @@ function renderPaymentInfo() {
   document.getElementById('payAccount').textContent = m.account;
   document.getElementById('payAmountDisplay').textContent = '৳' + state.total.toFixed(2);
 
+  const numberWrap = document.getElementById('payNumberWrap');
+  const numberSpan = document.getElementById('payAccount');
+  if (m.type === 'wa') {
+    numberSpan.style.fontFamily = 'var(--font-body)';
+    numberSpan.style.fontSize = '13px';
+  } else {
+    numberSpan.style.fontFamily = 'var(--font-mono)';
+    numberSpan.style.fontSize = '22px';
+  }
+
   const ref = document.getElementById('customerRef').value.trim();
-  const qrData = `NexusPay | ${m.name} | ${m.account} | ৳${state.total.toFixed(2)} | Ref:${ref || 'N/A'}`;
-  const qr = document.getElementById('qrImg');
-  qr.src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=4&data=' + encodeURIComponent(qrData);
+  const qrData = `${CONFIG.brandName} | ${m.name} | ${m.account} | ৳${state.total.toFixed(2)} | Ref:${ref || 'N/A'}`;
+  document.getElementById('qrImg').src =
+    'https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=4&data=' + encodeURIComponent(qrData);
 }
 
 function copyAccount() {
   const m = methods[state.method];
+  if (m.type === 'wa') {
+    openWhatsAppChat();
+    return;
+  }
   copyText(m.account);
 }
 
 function copyText(text) {
   if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(text).then(() => toast('Copied to clipboard', 'success'))
+    navigator.clipboard.writeText(text).then(() => toast('Copied ✓', 'success'))
       .catch(() => fallbackCopy(text));
   } else fallbackCopy(text);
 }
@@ -1072,12 +1598,12 @@ function fallbackCopy(text) {
   const ta = document.createElement('textarea');
   ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
   document.body.appendChild(ta); ta.select();
-  try { document.execCommand('copy'); toast('Copied', 'success'); }
+  try { document.execCommand('copy'); toast('Copied ✓', 'success'); }
   catch (e) { toast('Copy failed', 'error'); }
   document.body.removeChild(ta);
 }
 
-// ============ TIMER ============
+// ================= TIMER =================
 function startTimer() {
   stopTimer();
   state.timerSeconds = 600;
@@ -1095,9 +1621,7 @@ function updateTimerDisplay() {
   const el = document.getElementById('timerValue');
   if (!el) return;
   const s = Math.max(0, state.timerSeconds);
-  const m = Math.floor(s / 60);
-  const sec = s % 60;
-  el.textContent = String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  el.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
   el.classList.toggle('danger', s <= 60);
   const payBtn = document.getElementById('paidBtn');
   if (payBtn) {
@@ -1105,8 +1629,7 @@ function updateTimerDisplay() {
     else { payBtn.disabled = false; payBtn.textContent = 'I have paid'; }
   }
 }
-
-// ============ VERIFY / UPLOAD ============
+// ================= UPLOAD =================
 document.getElementById('proofInput').addEventListener('change', (e) => {
   const file = e.target.files[0];
   if (!file) return;
@@ -1123,7 +1646,7 @@ document.getElementById('proofInput').addEventListener('change', (e) => {
 });
 
 function removeProof(e) {
-  e.preventDefault();
+  if (e) e.preventDefault();
   document.getElementById('proofInput').value = '';
   document.getElementById('uploadPreview').style.display = 'none';
   document.getElementById('uploadZone').style.display = 'block';
@@ -1133,44 +1656,74 @@ function removeProof(e) {
 function renderVerify() {
   document.getElementById('verifyAmount').textContent = '৳' + state.total.toFixed(2);
   document.getElementById('verifyMethod').textContent = methods[state.method].name;
-  const ref = document.getElementById('customerRef').value.trim() || 'N/A';
-  document.getElementById('verifyRef').textContent = ref;
+  document.getElementById('verifyRef').textContent = document.getElementById('customerRef').value.trim() || '—';
 }
 
-// ============ CONFIRM PAYMENT ============
+// ================= SUBMIT (PENDING) =================
 function confirmPayment() {
   if (!state.proofFile) return toast('Please upload payment screenshot', 'error');
 
+  const m = methods[state.method];
   const tx = {
-    id: 'NP-' + Date.now().toString(36).toUpperCase().slice(-8),
+    id: 'OY-' + Date.now().toString(36).toUpperCase().slice(-8),
     method: state.method,
-    methodName: methods[state.method].name,
+    methodName: m.name,
     amount: state.total,
     fee: state.fee,
     name: document.getElementById('customerName').value.trim(),
     contact: document.getElementById('customerContact').value.trim(),
     ref: document.getElementById('customerRef').value.trim() || '—',
-    status: 'completed',
+    status: 'pending',
     createdAt: new Date().toISOString(),
   };
+
   state.currentTx = tx;
   state.transactions.push(tx);
-  try {
-    localStorage.setItem('nexuspay_txs', JSON.stringify(state.transactions));
-  } catch (e) {}
+  saveTxs();
 
-  goStep(5);
-  toast('Payment confirmed ✓', 'success');
-}
+  sendToWhatsApp(tx);
 
-function renderSuccess() {
-  const tx = state.currentTx;
-  if (!tx) return;
   document.getElementById('receiptId').textContent = tx.id;
   document.getElementById('receiptAmount').textContent = '৳' + tx.amount.toFixed(2);
   document.getElementById('receiptMethod').textContent = tx.methodName;
+
+  goStep(5);
+  toast('Submitted for approval ✓', 'success');
 }
 
+function buildWhatsAppMessage(tx) {
+  return `🔔 *NEW PAYMENT REQUEST*\n\n` +
+    `📋 *ID:* ${tx.id}\n` +
+    `💰 *Amount:* ৳${tx.amount.toFixed(2)}\n` +
+    `💳 *Method:* ${tx.methodName}\n` +
+    `👤 *Customer:* ${tx.name}\n` +
+    `📱 *Contact:* ${tx.contact}\n` +
+    `📝 *Reference:* ${tx.ref}\n\n` +
+    `⏳ *Status:* PENDING APPROVAL\n\n` +
+    `📸 I'm sending the payment screenshot next.\n\n` +
+    `Please verify and reply with confirmation.`;
+}
+
+function sendToWhatsApp(tx) {
+  const msg = encodeURIComponent(buildWhatsAppMessage(tx));
+  const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${msg}`;
+  window.open(url, '_blank');
+}
+
+function openWhatsAppAgain() {
+  if (state.currentTx) {
+    sendToWhatsApp(state.currentTx);
+  } else {
+    openWhatsAppChat();
+  }
+}
+
+function openWhatsAppChat() {
+  const msg = encodeURIComponent(`Hi ${CONFIG.brandName}, I need help with my payment.`);
+  window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${msg}`, '_blank');
+}
+
+// ================= RESET =================
 function resetCheckout() {
   state.method = null;
   state.amount = 0;
@@ -1179,7 +1732,6 @@ function resetCheckout() {
   state.proofFile = null;
   state.currentTx = null;
   stopTimer();
-
   document.querySelectorAll('.method').forEach(m => m.classList.remove('active'));
   document.getElementById('methodContinue').disabled = true;
   document.getElementById('amountInput').value = '';
@@ -1187,38 +1739,31 @@ function resetCheckout() {
   document.getElementById('customerContact').value = '';
   document.getElementById('customerRef').value = '';
   updateFeeSummary();
-  removeProofSilent();
+  removeProof(null);
   goStep(1);
 }
 
-function removeProofSilent() {
-  const pi = document.getElementById('proofInput');
-  if (pi) pi.value = '';
-  document.getElementById('uploadPreview').style.display = 'none';
-  document.getElementById('uploadZone').style.display = 'block';
-  state.proofFile = null;
-}
-
-// ============ DASHBOARD ============
+// ================= DASHBOARD =================
 function renderDashboard() {
   const txs = state.transactions.slice().reverse();
   const total = txs.reduce((sum, t) => sum + (t.amount || 0), 0);
   const count = txs.length;
-  const avg = count ? total / count : 0;
+  const pending = txs.filter(t => t.status === 'pending').length;
+  const approved = txs.filter(t => t.status === 'approved' || t.status === 'completed').length;
 
   document.getElementById('dashTotal').textContent = '৳' + total.toFixed(2);
   document.getElementById('dashCount').textContent = count;
-  document.getElementById('dashAvg').textContent = '৳' + avg.toFixed(0);
+  document.getElementById('dashPending').textContent = pending;
+  document.getElementById('dashApproved').textContent = approved;
 
   const list = document.getElementById('txList');
   if (!txs.length) {
-    list.innerHTML = `
-      <div class="empty-state">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-        <h3>No transactions yet</h3>
-        <p>Complete your first payment to see it here.</p>
-        <button class="btn btn-gold" onclick="go('checkout')">Start a payment</button>
-      </div>`;
+    list.innerHTML = `<div class="empty-state">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      <h3>No transactions yet</h3>
+      <p>Complete your first payment to see it here.</p>
+      <button class="btn btn-gold" onclick="go('checkout')">Start a payment</button>
+    </div>`;
     return;
   }
 
@@ -1226,22 +1771,136 @@ function renderDashboard() {
     const m = methods[t.method] || { cls: 'm-card', logo: 'N' };
     const date = new Date(t.createdAt);
     const dateStr = date.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-    return `
-      <div class="tx-item">
-        <div class="tx-avatar ${m.cls}">${m.logo}</div>
-        <div class="tx-body">
-          <div class="tx-name">${t.name || 'Customer'}</div>
-          <div class="tx-meta">${t.methodName} · ${dateStr}</div>
-        </div>
-        <div class="tx-right">
-          <div class="tx-amount">৳${(t.amount || 0).toFixed(2)}</div>
-          <span class="tx-status ${t.status}">${t.status}</span>
-        </div>
-      </div>`;
+    return `<div class="tx-item">
+      <div class="tx-avatar ${m.cls}">${m.logo}</div>
+      <div class="tx-body">
+        <div class="tx-name">${t.name || 'Customer'}</div>
+        <div class="tx-meta">${t.methodName} · ${dateStr}</div>
+      </div>
+      <div class="tx-right">
+        <div class="tx-amount">৳${(t.amount || 0).toFixed(2)}</div>
+        <span class="tx-status ${t.status}">${t.status}</span>
+      </div>
+    </div>`;
   }).join('');
 }
 
-// ============ LIVE FEED ============
+// ================= ADMIN =================
+function unlockAdmin() {
+  const pass = document.getElementById('adminPass').value;
+  if (pass === CONFIG.adminPassword) {
+    state.adminUnlocked = true;
+    document.getElementById('adminLock').style.display = 'none';
+    document.getElementById('adminContent').style.display = 'block';
+    document.getElementById('adminPass').value = '';
+    renderAdmin();
+    toast('Admin unlocked ✓', 'success');
+  } else {
+    toast('Invalid password', 'error');
+  }
+}
+
+function lockAdmin() {
+  state.adminUnlocked = false;
+  document.getElementById('adminLock').style.display = 'block';
+  document.getElementById('adminContent').style.display = 'none';
+  go('home');
+}
+
+function setAdminFilter(f) {
+  state.adminFilter = f;
+  document.querySelectorAll('.admin-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.filter === f);
+  });
+  renderAdmin();
+}
+
+function renderAdmin() {
+  const list = document.getElementById('adminList');
+  let txs = state.transactions.slice().reverse();
+  if (state.adminFilter !== 'all') {
+    txs = txs.filter(t => t.status === state.adminFilter);
+  }
+
+  if (!txs.length) {
+    list.innerHTML = `<div class="empty-state">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <h3>No ${state.adminFilter === 'all' ? '' : state.adminFilter} transactions</h3>
+      <p>Transactions matching this filter will appear here.</p>
+    </div>`;
+    return;
+  }
+
+  list.innerHTML = txs.map(t => {
+    const m = methods[t.method] || { cls: 'm-card', logo: 'N' };
+    const date = new Date(t.createdAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    const isPending = t.status === 'pending';
+    return `<div class="admin-tx">
+      <div class="admin-tx-head">
+        <div>
+          <div class="admin-tx-id">${t.id}</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">${date}</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="admin-tx-amount">৳${t.amount.toFixed(2)}</div>
+          <span class="tx-status ${t.status}">${t.status}</span>
+        </div>
+      </div>
+      <div class="admin-tx-details">
+        <div class="admin-tx-detail"><strong>Customer</strong>${t.name || '—'}</div>
+        <div class="admin-tx-detail"><strong>Contact</strong>${t.contact || '—'}</div>
+        <div class="admin-tx-detail"><strong>Method</strong>${t.methodName}</div>
+        <div class="admin-tx-detail"><strong>Reference</strong>${t.ref || '—'}</div>
+      </div>
+      ${isPending ? `<div class="admin-tx-actions">
+        <button class="btn btn-success btn-sm" onclick="approveTx('${t.id}')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Approve
+        </button>
+        <button class="btn btn-danger btn-sm" onclick="rejectTx('${t.id}')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          Reject
+        </button>
+        <button class="btn btn-wa btn-sm" onclick="notifyCustomer('${t.id}', 'approved')">Notify</button>
+      </div>` : `<div class="admin-tx-actions">
+        <button class="btn btn-ghost btn-sm" onclick="notifyCustomer('${t.id}', '${t.status}')">Message Customer</button>
+      </div>`}
+    </div>`;
+  }).join('');
+}
+
+function approveTx(id) {
+  const tx = state.transactions.find(t => t.id === id);
+  if (!tx) return;
+  tx.status = 'approved';
+  saveTxs();
+  renderAdmin();
+  toast('Transaction approved ✓', 'success');
+  notifyCustomer(id, 'approved');
+}
+
+function rejectTx(id) {
+  const tx = state.transactions.find(t => t.id === id);
+  if (!tx) return;
+  tx.status = 'rejected';
+  saveTxs();
+  renderAdmin();
+  toast('Transaction rejected', 'error');
+}
+
+function notifyCustomer(id, status) {
+  const tx = state.transactions.find(t => t.id === id);
+  if (!tx || !tx.contact) return toast('No contact info', 'error');
+  const phone = tx.contact.replace(/[^0-9]/g, '');
+  if (phone.length < 10) return toast('Contact is not a phone number', 'error');
+  const fullPhone = phone.startsWith('880') ? phone : '880' + phone.replace(/^0+/, '');
+  const msg = status === 'approved'
+    ? `✅ *Payment Approved*\n\nHi ${tx.name},\n\nYour payment of ৳${tx.amount.toFixed(2)} (ID: ${tx.id}) has been approved.\n\nThank you for choosing ${CONFIG.brandName}.`
+    : `❌ *Payment Rejected*\n\nHi ${tx.name},\n\nYour payment (ID: ${tx.id}) could not be verified. Please contact support for assistance.`;
+  window.open(`https://wa.me/${fullPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// ================= LIVE FEED =================
 const feedNames = ['Rahim U.', 'Sadia K.', 'Tanvir A.', 'Nusrat J.', 'Farhan M.', 'Ayesha R.', 'Imran H.', 'Priya S.', 'Karim B.', 'Mehedi H.'];
 const feedMethods = ['bkash', 'nagad', 'rocket', 'card', 'usdt'];
 const feedColors = ['#E2136E', '#EC1C24', '#8B2D9E', '#4F46E5', '#26A17B'];
@@ -1252,7 +1911,7 @@ function randomFeedItem() {
   const methodKey = feedMethods[Math.floor(Math.random() * feedMethods.length)];
   const methodName = methods[methodKey].name;
   const amount = (Math.random() * 4900 + 100).toFixed(0);
-  const color = feedColors[feedMethods.indexOf(methodKey)] || '#C9A961';
+  const color = feedColors[feedMethods.indexOf(methodKey)] || '#B8935A';
   return { name, methodName, amount, color };
 }
 
@@ -1262,8 +1921,7 @@ function addFeedItem() {
   const item = randomFeedItem();
   const el = document.createElement('div');
   el.className = 'feed-item';
-  el.innerHTML = `
-    <div class="feed-avatar" style="background:${item.color}">${item.name.charAt(0)}</div>
+  el.innerHTML = `<div class="feed-avatar" style="background:${item.color}">${item.name.charAt(0)}</div>
     <div class="feed-body">
       <div class="feed-name">${item.name}</div>
       <div class="feed-meta">paid via ${item.methodName}</div>
@@ -1282,7 +1940,18 @@ function ensureFeed() {
   setInterval(addFeedItem, 4500);
 }
 
-// ============ TOAST ============
+// ================= CONTACT MODAL =================
+function openContact() {
+  document.getElementById('contactModal').classList.add('active');
+}
+function closeContact() {
+  document.getElementById('contactModal').classList.remove('active');
+}
+document.getElementById('contactModal').addEventListener('click', (e) => {
+  if (e.target.id === 'contactModal') closeContact();
+});
+
+// ================= TOAST =================
 function toast(msg, type = 'info') {
   const container = document.getElementById('toastContainer');
   const el = document.createElement('div');
@@ -1296,15 +1965,10 @@ function toast(msg, type = 'info') {
   }, 2800);
 }
 
-// ============ INIT ============
+// ================= INIT =================
 ensureFeed();
 updateFeeSummary();
 renderDashboard();
-
-// Prevent amount input from losing focus on mobile scroll
-amountInput.addEventListener('focus', () => {
-  setTimeout(() => amountInput.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
-});
 </script>
 </body>
 </html>
