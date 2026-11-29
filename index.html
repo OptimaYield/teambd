@@ -1,258 +1,391 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ultra Secure Pay | Central Gateway</title>
+  <title>NexusPay | Premium Payment Infrastructure</title>
   <style>
-    /* --- ULTRA TECH DARK THEME --- */
-    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Hind+Siliguri:wght@400;600&display=swap');
+    /* --- PREMIUM LIGHT THEME --- */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@600&display=swap');
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg-color: #F8F9FA;
+      --surface-color: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --accent-gold: #C5A880;
+      --accent-hover: #B3936B;
+      --border-color: #E2E8F0;
+      --shadow-soft: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
     
     body { 
-      background-color: #050505; 
-      color: #e0e0e0; 
-      font-family: 'Hind Siliguri', sans-serif;
-      padding: 20px 15px; 
-      display: flex; 
-      justify-content: center; 
-      align-items: center; 
+      background-color: var(--bg-color); 
+      color: var(--text-main); 
       min-height: 100vh;
-      /* ব্যাকগ্রাউন্ডে একটি হালকা টেক গ্রিড */
-      background-image: linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 20px 20px;
-    }
-    
-    .payment-container { 
-      background: rgba(15, 20, 25, 0.85); 
-      backdrop-filter: blur(15px);
-      -webkit-backdrop-filter: blur(15px);
-      width: 100%; 
-      max-width: 480px; 
-      padding: 30px 25px; 
-      border-radius: 15px; 
-      border: 1px solid rgba(0, 255, 255, 0.2);
-      box-shadow: 0 0 20px rgba(0, 255, 255, 0.1), inset 0 0 20px rgba(0, 255, 255, 0.05);
-    }
-    
-    .header { text-align: center; margin-bottom: 25px; }
-    .header h2 { 
-      font-family: 'Orbitron', sans-serif;
-      color: #00f3ff; 
-      font-size: 22px; 
-      letter-spacing: 2px;
-      text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
-      margin-bottom: 5px; 
-    }
-    .header p { color: #8892b0; font-size: 14px; }
-    
-    /* --- পেমেন্ট মেথড ট্যাব সিস্টেম --- */
-    .payment-tabs {
       display: flex;
-      justify-content: space-between;
-      margin-bottom: 20px;
-      gap: 10px;
-    }
-    .tab-btn {
-      flex: 1;
-      padding: 10px;
-      background: #0a0f18;
-      border: 1px solid #1a2a3a;
-      color: #8892b0;
-      font-size: 16px;
-      font-weight: bold;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-    .tab-btn.active {
-      background: rgba(0, 243, 255, 0.1);
-      border-color: #00f3ff;
-      color: #00f3ff;
-      box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+      flex-direction: column;
     }
 
-    .info-box { 
-      background: #0a0f18; 
-      border-left: 4px solid #00f3ff; 
-      padding: 20px; 
-      border-radius: 8px; 
-      text-align: center; 
-      margin-bottom: 25px; 
-      transition: all 0.3s;
+    /* --- NAVIGATION --- */
+    nav {
+      background: var(--surface-color);
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
-    .info-box p { font-size: 14px; color: #8892b0; margin-bottom: 8px; }
-    .number-display { font-family: 'Orbitron', sans-serif; font-size: 24px; font-weight: bold; color: #fff; letter-spacing: 1px; text-shadow: 0 0 8px rgba(255,255,255,0.3); }
-    .account-type { font-size: 12px; color: #00f3ff; margin-top: 5px; display: inline-block; padding: 2px 8px; border: 1px solid #00f3ff; border-radius: 12px; }
-    
-    .form-group { margin-bottom: 15px; text-align: left; }
-    .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #8892b0; }
-    .form-group input, .form-group select, .form-group textarea { 
-      width: 100%; 
-      padding: 12px; 
-      font-size: 16px; 
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid #233042; 
-      border-radius: 8px; 
-      color: #fff;
-      outline: none; 
-      transition: 0.3s; 
-      font-family: 'Hind Siliguri', sans-serif;
-    }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { 
-      border-color: #00f3ff; 
-      box-shadow: 0 0 10px rgba(0, 243, 255, 0.2); 
-    }
-    
-    .btn-submit { 
-      width: 100%; 
-      background: linear-gradient(90deg, #00f3ff 0%, #0066ff 100%); 
-      color: #000; 
-      padding: 15px; 
-      border: none; 
-      border-radius: 8px; 
-      font-size: 18px; 
-      font-weight: bold; 
-      font-family: 'Orbitron', sans-serif;
-      cursor: pointer; 
-      margin-top: 15px; 
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 14px;
       text-transform: uppercase;
       letter-spacing: 1px;
-      transition: all 0.3s ease;
+      cursor: pointer;
+      transition: color 0.3s;
     }
-    .btn-submit:hover { 
-      transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(0, 243, 255, 0.4);
+    nav a:hover, nav a.active { color: var(--text-main); border-bottom: 2px solid var(--accent-gold); padding-bottom: 5px; }
+
+    /* --- MAIN CONTAINER --- */
+    .container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .view-section {
+      width: 100%;
+      max-width: 500px;
+      display: none;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+    .view-section.active { display: block; }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* --- TYPOGRAPHY & HEADERS --- */
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .hero-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 30px;
+    }
+
+    /* --- CARDS & FORMS --- */
+    .premium-card {
+      background: var(--surface-color);
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-color);
+      margin-bottom: 20px;
+    }
+
+    /* --- PAYMENT TABS --- */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 15px;
+    }
+    .tab {
+      flex: 1;
+      padding: 12px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-radius: 8px;
+      transition: 0.3s;
+      border: 1px solid transparent;
+    }
+    .tab.active {
+      background: var(--bg-color);
+      color: var(--text-main);
+      border-color: var(--border-color);
     }
     
-    .footer { text-align: center; margin-top: 25px; font-size: 12px; color: #4a5568; font-family: 'Orbitron', sans-serif; }
+    .payment-details {
+      text-align: center;
+      margin-bottom: 25px;
+      padding: 15px;
+      background: var(--bg-color);
+      border-radius: 8px;
+    }
+    .payment-details p { font-size: 13px; color: var(--text-muted); margin-bottom: 5px; }
+    .account-number { font-size: 22px; font-weight: 600; color: var(--text-main); letter-spacing: 1px; }
+
+    /* --- INPUT FIELDS --- */
+    .input-group { margin-bottom: 20px; }
+    .input-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .input-group input, .input-group select {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 15px;
+      color: var(--text-main);
+      background: var(--surface-color);
+      outline: none;
+      transition: 0.3s;
+    }
+    .input-group input:focus { border-color: var(--accent-gold); }
+
+    /* --- BUTTONS --- */
+    .btn-primary {
+      width: 100%;
+      background: var(--text-main);
+      color: #fff;
+      padding: 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      letter-spacing: 1px;
+    }
+    .btn-primary:hover { background: #1E293B; }
+
+    .btn-gold {
+      width: 100%;
+      background: var(--accent-gold);
+      color: #fff;
+      padding: 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn-gold:hover { background: var(--accent-hover); }
+
+    /* --- CODE SNIPPET BOX --- */
+    .code-box {
+      background: #0F172A;
+      color: #38BDF8;
+      padding: 15px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      margin-top: 15px;
+    }
+
+    /* --- ICONS --- */
+    .icon { width: 20px; height: 20px; fill: currentColor; vertical-align: middle; margin-right: 5px; }
   </style>
 </head>
 <body>
 
-  <div class="payment-container">
-    
-    <div class="header">
-      <h2>ULTRA SECURE PAY</h2>
-      <p>Global Payment Gateway for All Services</p>
-    </div>
+  <!-- NAVIGATION MENU -->
+  <nav>
+    <a onclick="showView('home', this)" class="active">Home</a>
+    <a onclick="showView('checkout', this)">Checkout</a>
+    <a onclick="showView('merchant', this)">Merchant</a>
+    <a onclick="showView('integration', this)">Integration</a>
+  </nav>
 
-    <!-- পেমেন্ট মেথড ট্যাব -->
-    <div class="payment-tabs">
-      <button class="tab-btn active" onclick="switchTab('bkash', this)">বিকাশ</button>
-      <button class="tab-btn" onclick="switchTab('nagad', this)">নগদ</button>
-      <button class="tab-btn" onclick="switchTab('rocket', this)">রকেট</button>
-    </div>
+  <div class="container">
 
-    <!-- পেমেন্ট ইনফরমেশন বক্স -->
-    <div class="info-box">
-      <p><span id="method-name">বিকাশ</span> <b>Send Money</b> করুন</p>
-      <div class="number-display" id="payment-number">01404579502</div>
-      <div class="account-type">Personal Account</div>
-    </div>
-
-    <!-- পেমেন্ট ফর্ম -->
-    <form id="paymentForm">
+    <!-- VIEW 1: HOME -->
+    <div id="view-home" class="view-section active">
+      <h1 class="hero-title">Secure Payment Infrastructure for Modern Businesses.</h1>
+      <p class="hero-subtitle">A centralized, high-end gateway to receive payments across all your digital assets securely.</p>
       
-      <div class="form-group">
-        <label>আপনার নাম (Your Name)</label>
-        <input type="text" id="name" placeholder="যেমন: রাকিব হাসান" required>
+      <div class="premium-card">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">
+          <span style="font-weight: 600; font-size: 14px;">System Status</span>
+          <span style="color: #10B981; font-size: 14px; font-weight: 600;">Operational</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+          <span style="color: var(--text-muted); font-size: 14px;">Encryption</span>
+          <span style="font-weight: 600; font-size: 14px;">AES-256 (Demo)</span>
+        </div>
+        <div style="display: flex; justify-content: space-between;">
+          <span style="color: var(--text-muted); font-size: 14px;">Accepted Methods</span>
+          <span style="font-weight: 600; font-size: 14px;">Mobile & Finance</span>
+        </div>
       </div>
+      <button class="btn-gold" onclick="showView('checkout', document.querySelector('nav a:nth-child(2)'))">Proceed to Payment</button>
+    </div>
 
-      <div class="form-group">
-        <label>আপনার মোবাইল নম্বর</label>
-        <input type="tel" id="phone" placeholder="যে নম্বর থেকে টাকা পাঠিয়েছেন" required>
+    <!-- VIEW 2: CHECKOUT -->
+    <div id="view-checkout" class="view-section">
+      <h2 class="hero-title" style="font-size: 26px;">Secure Checkout</h2>
+      <p class="hero-subtitle">Complete your transaction safely.</p>
+      
+      <div class="premium-card">
+        <!-- Payment Tabs -->
+        <div class="tabs">
+          <div class="tab active" onclick="switchPayment('bkash', this)">Mobile</div>
+          <div class="tab" onclick="switchPayment('bank', this)">Bank Transfer</div>
+          <div class="tab" onclick="switchPayment('card', this)">Card</div>
+        </div>
+
+        <!-- Payment Info Display -->
+        <div class="payment-details" id="payment-info">
+          <p>Send Money to Personal Account</p>
+          <div class="account-number" id="pay-number">01404579502</div>
+        </div>
+
+        <!-- Form -->
+        <form id="paymentForm">
+          <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" id="custName" placeholder="John Doe" required>
+          </div>
+          <div class="input-group">
+            <label>Amount (BDT)</label>
+            <input type="number" id="amount" placeholder="1000" required>
+          </div>
+          <div class="input-group">
+            <label>Transaction ID / Reference</label>
+            <input type="text" id="trxId" placeholder="e.g. 8N7A2B3C4D" required>
+          </div>
+          <button type="button" class="btn-primary" onclick="submitPayment()">Confirm Payment</button>
+        </form>
       </div>
+    </div>
 
-      <div class="form-group">
-        <label>টাকার পরিমাণ (Amount ৳)</label>
-        <input type="number" id="amount" placeholder="যেমন: 500" required>
+    <!-- VIEW 3: MERCHANT -->
+    <div id="view-merchant" class="view-section">
+      <h2 class="hero-title" style="font-size: 26px;">Merchant Portal</h2>
+      <p class="hero-subtitle">Accept payments globally with zero technical overhead.</p>
+      
+      <div class="premium-card">
+        <h3 style="font-size: 16px; margin-bottom: 10px;">Why use NexusPay?</h3>
+        <ul style="color: var(--text-muted); font-size: 14px; line-height: 1.8; margin-left: 15px; margin-bottom: 20px;">
+          <li>Centralized payment hub for all your websites.</li>
+          <li>Instant verification via secure channels.</li>
+          <li>No monthly fees or hidden charges.</li>
+          <li>Supports Mobile Finance and Bank Transfers.</li>
+        </ul>
+        <button class="btn-primary" onclick="showView('integration', document.querySelector('nav a:nth-child(4)'))">Get Integration Code</button>
       </div>
+    </div>
 
-      <div class="form-group">
-        <label>পেমেন্টের কারণ / প্রজেক্টের নাম</label>
-        <input type="text" id="purpose" placeholder="যেমন: ওয়েবসাইট কেনা, বা অর্ডার #১২৩" required>
+    <!-- VIEW 4: INTEGRATION -->
+    <div id="view-integration" class="view-section">
+      <h2 class="hero-title" style="font-size: 26px;">Developer Integration</h2>
+      <p class="hero-subtitle">Copy and paste this link to redirect your customers to this payment portal.</p>
+      
+      <div class="premium-card">
+        <div class="input-group">
+          <label>Payment Gateway URL</label>
+          <input type="text" id="gatewayLink" value="https://your-username.github.io/nexuspay/" readonly style="background: var(--bg-color); color: var(--text-muted);">
+        </div>
+        <button class="btn-gold" onclick="copyLink()">Copy Link</button>
+
+        <div style="margin-top: 25px;">
+          <label style="font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">HTML Button Code</label>
+          <div class="code-box">
+            &lt;a href="https://your-username.github.io/nexuspay/" target="_blank" style="padding:10px 20px; background:#0F172A; color:#fff; text-decoration:none; border-radius:5px;"&gt;Pay Now&lt;/a&gt;
+          </div>
+        </div>
       </div>
-
-      <div class="form-group">
-        <label>ট্রানজেকশন আইডি (TrxID)</label>
-        <input type="text" id="trxId" placeholder="যেমন: 8N7A2B3C4D" required>
-      </div>
-
-      <button type="button" class="btn-submit" onclick="sendToWhatsApp()">
-        Verify Payment
-      </button>
-    </form>
-
-    <div class="footer">
-      SYSTEM SECURED BY ENCRYPTION
     </div>
 
   </div>
 
-  <!-- জাভাস্ক্রিপ্ট লজিক -->
+  <!-- JAVASCRIPT LOGIC -->
   <script>
-    // পেমেন্ট মেথড পরিবর্তনের লজিক
-    let currentMethod = "বিকাশ";
-    let currentNumber = "01404579502";
+    let currentMethod = "Mobile Finance";
 
-    function switchTab(method, element) {
-      // সব বাটন থেকে active ক্লাস সরিয়ে নেওয়া
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-      // ক্লিক করা বাটনে active ক্লাস যোগ করা
-      element.classList.add('active');
-
-      // ডাটা আপডেট করা
-      if(method === 'bkash') {
-        currentMethod = "বিকাশ";
-        currentNumber = "01404579502";
-      } else if(method === 'nagad') {
-        currentMethod = "নগদ";
-        currentNumber = "01404579502"; // এখানে আপনার নগদ নম্বর দিন
-      } else if(method === 'rocket') {
-        currentMethod = "রকেট";
-        currentNumber = "014045795020"; // এখানে আপনার রকেট নম্বর দিন (শেষে চেক ডিজিট সহ)
-      }
-
-      document.getElementById('method-name').innerText = currentMethod;
-      document.getElementById('payment-number').innerText = currentNumber;
+    // Navigation Logic
+    function showView(viewId, navElement) {
+      // Hide all sections
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      // Show target section
+      document.getElementById('view-' + viewId).classList.add('active');
+      
+      // Update Nav UI
+      document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+      if(navElement) navElement.classList.add('active');
+      
+      window.scrollTo(0, 0);
     }
 
-    function sendToWhatsApp() {
-      // ফর্ম থেকে ডাটা নেওয়া
-      let name = document.getElementById('name').value.trim();
-      let phone = document.getElementById('phone').value.trim();
+    // Tab Switching Logic
+    function switchPayment(method, element) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      element.classList.add('active');
+      
+      let infoDiv = document.getElementById('payment-info');
+      let numDisplay = document.getElementById('pay-number');
+
+      if (method === 'bkash') {
+        currentMethod = "Mobile Finance";
+        infoDiv.innerHTML = `<p>Send Money to Personal Account</p><div class="account-number" id="pay-number">01404579502</div>`;
+      } else if (method === 'bank') {
+        currentMethod = "Bank Transfer";
+        infoDiv.innerHTML = `<p>Bank: City Bank<br>Acc: 1234567890</p><div class="account-number" style="font-size:16px;">Routing: 2252612</div>`;
+      } else if (method === 'card') {
+        currentMethod = "Card Payment (Demo)";
+        infoDiv.innerHTML = `<p>Secure Card Gateway</p><div class="account-number" style="font-size:16px;">Click Confirm to simulate</div>`;
+      }
+    }
+
+    // Payment Submit Logic
+    function submitPayment() {
+      let name = document.getElementById('custName').value.trim();
       let amount = document.getElementById('amount').value.trim();
-      let purpose = document.getElementById('purpose').value.trim();
       let trxId = document.getElementById('trxId').value.trim();
 
-      // ভ্যালিডেশন
-      if(name === "" || phone === "" || amount === "" || purpose === "" || trxId === "") {
-        alert("সিস্টেম এরর: দয়া করে সব তথ্য সঠিকভাবে পূরণ করুন!");
+      if(!name || !amount || !trxId) {
+        alert("Please fill in all required fields accurately.");
         return;
       }
 
-      // আপনার হোয়াটসঅ্যাপ নম্বর
-      let myNumber = "8801404579502"; 
-      
-      // হোয়াটসঅ্যাপে পাঠানোর জন্য হাই-টেক মেসেজ ফরম্যাট
-      let message = "🚨 *NEW PAYMENT RECEIVED* 🚨%0A" +
-                    "---------------------------%0A" +
-                    "*নাম:* " + name + "%0A" +
-                    "*মোবাইল:* " + phone + "%0A" +
-                    "*পেমেন্ট মেথড:* " + currentMethod + "%0A" +
-                    "*টাকার পরিমাণ:* ৳" + amount + "%0A" +
-                    "*কারণ/প্রজেক্ট:* " + purpose + "%0A" +
-                    "*TrxID:* " + trxId + "%0A" +
-                    "---------------------------%0A" +
-                    "✅ _অনুগ্রহ করে পেমেন্টটি ভেরিফাই করুন।_";
-
-      let url = "https://wa.me/" + myNumber + "?text=" + message;
-      
-      // নতুন ট্যাবে হোয়াটসঅ্যাপ ওপেন করা
+      // WhatsApp Integration (No Emojis, Premium Formatting)
+      let myNumber = "8801404579502";
+      let message = `--- SECURE PAYMENT RECEIPT ---%0A%0A` +
+                    `Customer Name: ${name}%0A` +
+                    `Amount: BDT ${amount}%0A` +
+                    `Payment Method: ${currentMethod}%0A` +
+                    `Transaction ID: ${trxId}%0A%0A` +
+                    `Status: Pending Verification`;
+                    
+      let url = `https://wa.me/${myNumber}?text=${message}`;
       window.open(url, '_blank');
+    }
+
+    // Copy Link Logic
+    function copyLink() {
+      let copyText = document.getElementById("gatewayLink");
+      copyText.select();
+      copyText.setSelectionRange(0, 99999); 
+      navigator.clipboard.writeText(copyText.value).then(() => {
+        alert("Gateway link copied to clipboard.");
+      });
     }
   </script>
 
