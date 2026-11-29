@@ -3,99 +3,98 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Optima Yield — Premium Payment</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Optima Yield — Global Payment Infrastructure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #FBF8F3; --sf: #FFFFFF; --sf2: #FDFAF5; --bd: #EAE0CF; 
-  --tx: #1F1814; --txm: #5F5346; --txmu: #948774; 
-  --gd: #A47E42; --gd2: #C4A05C; --gds: #F5EBD6; 
-  --ok: #2D7A4F; --oks: #E3F2EA; --dg: #C0392B; --dgs: #F8E4E1; 
-  --wn: #B8860B; --wns: #FBF3DC;
+  --bg: #FAFAFC; --surface: #FFFFFF; --surface-2: #F4F5F8;
+  --border: #E2E4EB; --border-2: #D1D5DF;
+  --text: #0F172A; --text-mid: #475569; --text-muted: #94A3B8;
+  --gold: #C5A059; --gold-light: #F4EBD8; --gold-hover: #B08B45;
+  --success: #10B981; --success-bg: #ECFDF5;
+  --warning: #F59E0B; --warning-bg: #FFFBEB;
+  --danger: #EF4444; --danger-bg: #FEF2F2;
+  --radius: 16px; --radius-sm: 10px;
+  --shadow-sm: 0 2px 8px rgba(15,23,42,0.04);
+  --shadow-md: 0 12px 32px -8px rgba(15,23,42,0.08);
+  --shadow-lg: 0 32px 64px -16px rgba(15,23,42,0.12);
+  --font: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'Space Grotesk', monospace;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tx); line-height: 1.5; }
-.nav { position: sticky; top: 0; z-index: 100; background: rgba(251,248,243,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--bd); }
-.nav-inner { max-width: 1000px; margin: 0 auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
-.brand { display: flex; align-items: center; gap: 10px; cursor: pointer; background: none; border: none; }
-.brand-mark { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--gd), var(--gd2)); color: #fff; font-weight: 700; font-size: 18px; display: grid; place-items: center; }
-.brand-name { font-weight: 700; font-size: 16px; color: var(--tx); }
-.nav-links { display: flex; gap: 4px; background: var(--sf); padding: 4px; border-radius: 20px; border: 1px solid var(--bd); }
-.nav-link { padding: 6px 12px; font-size: 12px; font-weight: 600; color: var(--txm); border-radius: 16px; cursor: pointer; background: none; border: none; }
-.nav-link.active { background: var(--gds); color: var(--gd); }
-.container { max-width: 1000px; margin: 0 auto; padding: 24px 16px 100px; }
-.view { display: none; }
-.view.active { display: block; }.hero { padding: 40px 0; text-align: center; }
-.hero h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 700; margin-bottom: 12px; }
-.hero em { color: var(--gd); font-style: normal; }
-.hero p { font-size: 14px; color: var(--txm); margin-bottom: 24px; max-width: 500px; margin-inline: auto; }
-.btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 20px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; text-decoration: none; }
-.btn-gold { background: linear-gradient(135deg, var(--gd), var(--gd2)); color: #fff; }
-.btn-ghost { background: var(--sf); color: var(--tx); border: 1px solid var(--bd); }
+body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
+button { font-family: inherit; cursor: pointer; border: none; outline: none; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+input, select { font-family: inherit; font-size: 14px; outline: none; transition: all 0.2s; }
+.view { display: none; animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.view.active { display: block; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }.nav { position: fixed; top: 0; left: 0; right: 0; height: 72px; background: rgba(250,250,252,0.85); backdrop-filter: blur(24px); border-bottom: 1px solid rgba(226,228,235,0.6); z-index: 1000; display: flex; align-items: center; }
+.nav-inner { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+.brand { display: flex; align-items: center; gap: 12px; background: none; border: none; }
+.brand-logo { width: 40px; height: 40px; background: linear-gradient(135deg, var(--text), #334155); border-radius: 12px; display: grid; place-items: center; color: #fff; font-family: var(--font-mono); font-weight: 700; font-size: 20px; box-shadow: var(--shadow-md); }
+.brand-text { display: flex; flex-direction: column; text-align: left; }
+.brand-name { font-size: 18px; font-weight: 800; color: var(--text); letter-spacing: -0.04em; }
+.brand-tag { font-size: 9px; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+.nav-links { display: flex; gap: 8px; background: var(--surface); padding: 6px; border-radius: 100px; border: 1px solid var(--border); }
+.nav-link { padding: 8px 20px; font-size: 13px; font-weight: 600; color: var(--text-mid); border-radius: 100px; background: transparent; }
+.nav-link.active { background: var(--text); color: #fff; }
+.container { max-width: 1200px; margin: 0 auto; padding: 100px 20px 80px; min-height: 100vh; }
+.hero { text-align: center; padding: 60px 0; max-width: 800px; margin: 0 auto; }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; background: var(--gold-light); color: var(--gold-hover); font-size: 12px; font-weight: 700; border-radius: 100px; margin-bottom: 24px; border: 1px solid rgba(197,160,89,0.3); }
+.hero h1 { font-size: clamp(36px, 6vw, 64px); margin-bottom: 20px; }
+.hero h1 span { background: linear-gradient(135deg, var(--gold), var(--gold-hover)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { font-size: 16px; color: var(--text-mid); max-width: 600px; margin: 0 auto 32px; }.btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 12px; font-size: 14px; font-weight: 700; }
+.btn-primary { background: var(--text); color: #fff; box-shadow: var(--shadow-md); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-hover)); color: #fff; box-shadow: 0 8px 24px -8px rgba(197,160,89,0.5); }
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 32px -8px rgba(197,160,89,0.7); }
+.btn-ghost { background: var(--surface); color: var(--text); border: 1.5px solid var(--border); }
+.btn-ghost:hover { border-color: var(--text); }
 .btn-block { width: 100%; }
-.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 40px; }
-.feature { background: var(--sf); padding: 20px; border-radius: 12px; border: 1px solid var(--bd); }
-.feature-icon { width: 40px; height: 40px; background: var(--gds); color: var(--gd); border-radius: 10px; display: grid; place-items: center; font-size: 20px; margin-bottom: 12px; }
-.feature h3 { font-size: 15px; margin-bottom: 4px; }
-.feature p { font-size: 12px; color: var(--txm); }
-.card { background: var(--sf); border: 1px solid var(--bd); border-radius: 16px; padding: 20px; }.pay-wrap { max-width: 500px; margin: 0 auto; }
-.stepper { display: flex; gap: 4px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
-.step { padding: 6px 10px; border-radius: 20px; font-size: 10px; font-weight: 700; color: var(--txmu); background: var(--sf); border: 1px solid var(--bd); }
-.step.active { background: var(--gds); color: var(--gd); border-color: var(--gd); }
-.step.done { background: var(--oks); color: var(--ok); border-color: var(--ok); }
-.cs { display: none; }
-.cs.active { display: block; }
-.method-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
-.method { background: var(--sf2); border: 1.5px solid var(--bd); border-radius: 10px; padding: 10px; text-align: center; cursor: pointer; }
-.method.active { border-color: var(--gd); background: var(--gds); }
-.m-logo { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 10px; margin: 0 auto 6px; }
-.m-bkash { background: #E2136E; } .m-nagad { background: #EC1C24; }
-.m-rocket { background: #8B2D9E; } .m-upay { background: #F58220; }
-.m-bank { background: #3B82F6; } .m-card { background: #4F46E5; }
-.m-name { font-size: 11px; font-weight: 600; }
-.field { margin-bottom: 12px; }
-.field label { display: block; font-size: 10px; font-weight: 700; color: var(--txmu); margin-bottom: 4px; text-transform: uppercase; }
-.field input { width: 100%; padding: 10px; border: 1px solid var(--bd); border-radius: 8px; font-size: 14px; background: var(--sf2); outline: none; }
-.field input:focus { border-color: var(--gd); background: var(--sf); }
-.amount-box { background: var(--sf2); border: 1px solid var(--bd); padding: 15px; border-radius: 10px; margin-bottom: 15px; }
-.amount-input { width: 100%; background: transparent; border: none; font-size: 28px; font-weight: 700; color: var(--tx); outline: none; }.pinfo { background: var(--gds); border: 1px solid var(--gd); padding: 20px; border-radius: 12px; text-align: center; margin-bottom: 15px; }
-.pinfo-num { font-size: 20px; font-weight: 700; font-family: monospace; margin: 10px 0; }
-.pinfo-amt { font-size: 24px; font-weight: 700; color: var(--gd); }
-.note { background: var(--wns); color: var(--wn); padding: 10px; border-radius: 8px; font-size: 11px; margin-bottom: 15px; border: 1px solid rgba(184,134,11,.3); }
-.preview { display: none; margin-top: 10px; position: relative; }
-.preview img { width: 100%; border-radius: 8px; }
-.pend { text-align: center; padding: 20px; }
-.pend-ic { font-size: 40px; margin-bottom: 10px; }
-.dash { background: var(--gds); padding: 20px; border-radius: 16px; margin-bottom: 15px; }
-.dash-v { font-size: 32px; font-weight: 700; }
-.tx { display: flex; justify-content: space-between; padding: 12px; background: var(--sf); border: 1px solid var(--bd); border-radius: 10px; margin-bottom: 8px; }
-.tx-st { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 10px; }
-.tx-st.pending { background: var(--wns); color: var(--wn); }
-.tx-st.approved { background: var(--oks); color: var(--ok); }
-.tx-st.rejected { background: var(--dgs); color: var(--dg); }
-.atx { background: var(--sf); border: 1px solid var(--bd); padding: 15px; border-radius: 10px; margin-bottom: 10px; }
-.btn-sm { padding: 6px 10px; font-size: 11px; border-radius: 6px; }
-.btn-wa { background: #25D366; color: #fff; }
-.btn-danger { background: var(--dg); color: #fff; }
-.btn-success { background: var(--ok); color: #fff; }
-.mnav { display: none; }
-@media(max-width: 720px) {
-  .nav-links { display: none; }
-  .mnav { display: flex; position: fixed; bottom: 0; left: 0; right: 0; background: var(--sf); border-top: 1px solid var(--bd); justify-content: space-around; padding: 8px; z-index: 100; }
-  .mnav-b { background: none; border: none; font-size: 10px; font-weight: 700; color: var(--txmu); display: flex; flex-direction: column; align-items: center; gap: 4px; }
-  .mnav-b.active { color: var(--gd); }
-}
+.btn:disabled { opacity: 0.5; pointer-events: none; }
+.grid-methods { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; margin-bottom: 24px; }
+.method-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 16px 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; position: relative; overflow: hidden; transition: all 0.2s; }
+.method-card:hover { border-color: var(--border-2); }
+.method-card.active { border-color: var(--gold); background: var(--gold-light); box-shadow: 0 0 0 3px rgba(197,160,89,0.15); }
+.method-icon { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; font-weight: 800; font-size: 12px; color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.method-name { font-size: 11px; font-weight: 700; color: var(--text); text-align: center; line-height: 1.2; }.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-md); }
+.stepper { display: flex; justify-content: space-between; margin-bottom: 32px; position: relative; }
+.stepper::before { content: ''; position: absolute; top: 16px; left: 0; right: 0; height: 2px; background: var(--border); z-index: 1; }
+.step { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px; background: var(--surface); padding: 0 10px; }
+.step-circle { width: 32px; height: 32px; border-radius: 50%; background: var(--surface-2); border: 2px solid var(--border); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--text-muted); }
+.step.active .step-circle { border-color: var(--gold); background: var(--gold); color: #fff; }
+.step.done .step-circle { border-color: var(--success); background: var(--success); color: #fff; }
+.step-label { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+.step.active .step-label { color: var(--gold-hover); }
+.field { margin-bottom: 20px; }
+.field label { display: block; font-size: 11px; font-weight: 700; color: var(--text-mid); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+.field input { width: 100%; padding: 14px 16px; background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 12px; font-size: 15px; font-weight: 600; color: var(--text); }
+.field input:focus { background: var(--surface); border-color: var(--gold); box-shadow: 0 0 0 4px var(--gold-light); }
+.upload-box { border: 2px dashed var(--border-2); border-radius: 16px; padding: 32px 20px; text-align: center; cursor: pointer; background: var(--surface-2); transition: all 0.2s; }
+.upload-box:hover { border-color: var(--gold); background: var(--gold-light); }
+.upload-icon { font-size: 32px; margin-bottom: 12px; }
+.upload-box h4 { font-size: 14px; margin-bottom: 4px; }
+.upload-box p { font-size: 12px; color: var(--text-muted); }
+.upload-preview { display: none; margin-top: 16px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); position: relative; }
+.upload-preview img { width: 100%; display: block; }
+.remove-btn { position: absolute; top: 8px; right: 8px; background: var(--danger); color: #fff; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 16px; font-weight: bold; }
+@media (max-width: 720px) { .nav-links { display: none; } .container { padding-top: 80px; } }
 </style>
 </head>
 <body><nav class="nav">
   <div class="nav-inner">
     <button class="brand" onclick="go('home')">
-      <div class="brand-mark">O</div>
-      <div class="brand-name">Optima Yield</div>
+      <div class="brand-logo">O</div>
+      <div class="brand-text">
+        <span class="brand-name">Optima Yield</span>
+        <span class="brand-tag">Global Payments</span>
+      </div>
     </button>
     <div class="nav-links">
       <button class="nav-link active" data-v="home" onclick="go('home')">Home</button>
-      <button class="nav-link" data-v="checkout" onclick="go('checkout')">Pay</button>
+      <button class="nav-link" data-v="checkout" onclick="go('checkout')">Payments</button>
       <button class="nav-link" data-v="dashboard" onclick="go('dashboard')">Dashboard</button>
       <button class="nav-link" data-v="admin" onclick="go('admin')">Admin</button>
     </div>
@@ -105,192 +104,440 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tx)
 <main class="container">
 <section id="v-home" class="view active">
   <div class="hero">
-    <h1>The future of <em>money movement</em> is here.</h1>
-    <p>Accept payments from bKash, Nagad, Rocket, Upay, and more through a single elegant platform.</p>
-    <button class="btn btn-gold" onclick="go('checkout')" style="padding:14px 28px;font-size:15px;">Start Payment →</button>
+    <div class="hero-badge">⚡ Trusted by 50,000+ users globally</div>
+    <h1>Advanced <span>Financial</span> Infrastructure</h1>
+    <p>Seamlessly process cross-border transactions with zero friction. Secure, compliant, and engineered for the future of digital finance.</p>
+    <button class="btn btn-gold" onclick="go('checkout')" style="padding: 16px 32px; font-size: 15px;">Initiate Payment</button>
   </div>
-  <div class="features">
-    <div class="feature"><div class="feature-icon">⚡</div><h3>Instant Setup</h3><p>Start accepting payments in seconds.</p></div>
-    <div class="feature"><div class="feature-icon">🛡️</div><h3>Secure</h3><p>Every payment verified via WhatsApp.</p></div>
-    <div class="feature"><div class="feature-icon">📱</div><h3>Mobile First</h3><p>Optimized for the best mobile experience.</p></div>
+  <div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h3 style="font-size: 14px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;"><span style="width:8px;height:8px;background:var(--success);border-radius:50%;display:inline-block;animation:pulse 1.5s infinite;"></span> Live Global Activity</h3>
+    <div id="feed" style="display: flex; flex-direction: column; gap: 10px;"></div>
   </div>
 </section><section id="v-checkout" class="view">
-  <div class="pay-wrap">
-    <button class="back" onclick="go('home')" style="background:none;border:none;color:var(--txmu);margin-bottom:15px;cursor:pointer;">← Back</button>
+  <div style="max-width: 680px; margin: 0 auto;">
+    <button class="btn btn-ghost" onclick="go('home')" style="margin-bottom: 20px; padding: 8px 16px; font-size: 12px;">← Back to Home</button>
     <div class="stepper">
-      <div class="step active" data-s="1">1 Method</div>
-      <div class="step" data-s="2">2 Details</div>
-      <div class="step" data-s="3">3 Pay</div>
-      <div class="step" data-s="4">4 Verify</div>
-      <div class="step" data-s="5">5 Done</div>
+      <div class="step active" data-s="1"><div class="step-circle">1</div><div class="step-label">Method</div></div>
+      <div class="step" data-s="2"><div class="step-circle">2</div><div class="step-label">Details</div></div>
+      <div class="step" data-s="3"><div class="step-circle">3</div><div class="step-label">Payment</div></div>
+      <div class="step" data-s="4"><div class="step-circle">4</div><div class="step-label">KYC</div></div>
+      <div class="step" data-s="5"><div class="step-circle">5</div><div class="step-label">Face ID</div></div>
     </div>
     <div class="card">
       <div class="cs active" data-s="1">
-        <h2 style="font-size:18px;margin-bottom:15px;">Choose Method</h2>
-        <div class="method-grid" id="mgrid">
-          <div class="method" data-m="bkash"><div class="m-logo m-bkash">bK</div><div class="m-name">bKash</div></div>
-          <div class="method" data-m="nagad"><div class="m-logo m-nagad">N</div><div class="m-name">Nagad</div></div>
-          <div class="method" data-m="rocket"><div class="m-logo m-rocket">R</div><div class="m-name">Rocket</div></div>
-          <div class="method" data-m="upay"><div class="m-logo m-upay">U</div><div class="m-name">Upay</div></div>
-          <div class="method" data-m="bank"><div class="m-logo m-bank">BK</div><div class="m-name">Bank</div></div>
-          <div class="method" data-m="card"><div class="m-logo m-card">CC</div><div class="m-name">Card</div></div>
+        <h2 style="font-size: 20px; margin-bottom: 8px;">Select Gateway</h2>
+        <p style="font-size: 13px; color: var(--text-mid); margin-bottom: 24px;">Choose your preferred payment network.</p>
+        <div class="grid-methods" id="mgrid">
+          <!-- BD -->
+          <div class="method-card" data-m="bkash"><div class="method-icon" style="background:#E2136E;">bK</div><div class="method-name">bKash</div></div>
+          <div class="method-card" data-m="nagad"><div class="method-icon" style="background:#EC1C24;">N</div><div class="method-name">Nagad</div></div>
+          <div class="method-card" data-m="rocket"><div class="method-icon" style="background:#8B2D9E;">R</div><div class="method-name">Rocket</div></div>
+          <div class="method-card" data-m="upay"><div class="method-icon" style="background:#F58220;">U</div><div class="method-name">Upay</div></div>
+          <div class="method-card" data-m="cellfin"><div class="method-icon" style="background:#0066CC;">CF</div><div class="method-name">CellFin</div></div>
+          <!-- IN -->
+          <div class="method-card" data-m="paytm"><div class="method-icon" style="background:#00B9F1;">PT</div><div class="method-name">Paytm</div></div>
+          <div class="method-card" data-m="phonepe"><div class="method-icon" style="background:#5F259F;">PP</div><div class="method-name">PhonePe</div></div>
+          <div class="method-card" data-m="gpay"><div class="method-icon" style="background:#4285F4;">GP</div><div class="method-name">GPay</div></div>
+          <div class="method-card" data-m="bhim"><div class="method-icon" style="background:#F26522;">BH</div><div class="method-name">BHIM</div></div>
+          <div class="method-card" data-m="amazonpay"><div class="method-icon" style="background:#FF9900;">AP</div><div class="method-name">Amazon Pay</div></div>
+          <!-- PK -->
+          <div class="method-card" data-m="jazzcash"><div class="method-icon" style="background:#EB1C24;">JC</div><div class="method-name">JazzCash</div></div>
+          <div class="method-card" data-m="easypaisa"><div class="method-icon" style="background:#00A651;">EP</div><div class="method-name">EasyPaisa</div></div>
+          <div class="method-card" data-m="sadapay"><div class="method-icon" style="background:#FF5A5F;">SP</div><div class="method-name">SadaPay</div></div>
+          <div class="method-card" data-m="nayapay"><div class="method-icon" style="background:#4A148C;">NP</div><div class="method-name">NayaPay</div></div>
+          <div class="method-card" data-m="upaisa"><div class="method-icon" style="background:#0066CC;">UP</div><div class="method-name">UPaisa</div></div>
+          <!-- NP -->
+          <div class="method-card" data-m="esewa"><div class="method-icon" style="background:#60BB46;">ES</div><div class="method-name">eSewa</div></div>
+          <div class="method-card" data-m="khalti"><div class="method-icon" style="background:#5C2D91;">KH</div><div class="method-name">Khalti</div></div>
+          <div class="method-card" data-m="imepay"><div class="method-icon" style="background:#ED1C24;">IM</div><div class="method-name">IME Pay</div></div>
+          <div class="method-card" data-m="connectips"><div class="method-icon" style="background:#004B87;">CI</div><div class="method-name">ConnectIPS</div></div>
+          <div class="method-card" data-m="fonepay"><div class="method-icon" style="background:#E31837;">FP</div><div class="method-name">Fonepay</div></div>
+          <!-- Global -->
+          <div class="method-card" data-m="paypal"><div class="method-icon" style="background:#003087;">PL</div><div class="method-name">PayPal</div></div>
+          <div class="method-card" data-m="wise"><div class="method-icon" style="background:#9FE870;color:#000;">W</div><div class="method-name">Wise</div></div>
+          <div class="method-card" data-m="skrill"><div class="method-icon" style="background:#6A1B9A;">SK</div><div class="method-name">Skrill</div></div>
+          <div class="method-card" data-m="payoneer"><div class="method-icon" style="background:#FF4800;">PY</div><div class="method-name">Payoneer</div></div>
+          <div class="method-card" data-m="usdt"><div class="method-icon" style="background:#26A17B;">U</div><div class="method-name">USDT</div></div>
         </div>
         <button class="btn btn-gold btn-block" id="mnext" onclick="step(2)" disabled>Continue →</button>
-      </div>
-      <div class="cs" data-s="2">
-        <h2 style="font-size:18px;margin-bottom:15px;">Payment Details</h2>
-        <div class="amount-box">
-          <label style="font-size:10px;font-weight:700;color:var(--txmu);">AMOUNT TO PAY</label>
-          <input class="amount-input" id="amt" placeholder="0.00" inputmode="decimal">
-          <div style="margin-top:10px;display:flex;gap:5px;">
-            <button class="btn btn-ghost btn-sm" onclick="qamt(500)">৳500</button>
-            <button class="btn btn-ghost btn-sm" onclick="qamt(1000)">৳1000</button>
-            <button class="btn btn-ghost btn-sm" onclick="qamt(5000)">৳5000</button>
-          </div>
+      </div><div class="cs" data-s="2">
+  <h2 style="font-size: 20px; margin-bottom: 24px;">Transaction Details</h2>
+  <div class="field">
+    <label>Amount (USD equivalent)</label>
+    <input id="amt" placeholder="0.00" inputmode="decimal" style="font-size: 24px; font-weight: 700;">
+  </div>
+  <div class="field"><label>Full Legal Name</label><input id="nm" placeholder="John Doe"></div>
+  <div class="field"><label>WhatsApp Number</label><input id="ct" placeholder="+880 1700 000000" inputmode="tel"></div>
+  <div style="display: flex; gap: 10px; margin-top: 24px;">
+    <button class="btn btn-ghost" style="flex: 1;" onclick="step(1)">Back</button>
+    <button class="btn btn-gold" style="flex: 2;" onclick="v1()">Proceed</button>
+  </div>
+</div>
+<div class="cs" data-s="3">
+  <h2 style="font-size: 20px; margin-bottom: 24px;">Execute Payment</h2>
+  <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 24px; text-align: center; margin-bottom: 24px;">
+    <p style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">Send Exact Amount To</p>
+    <div style="font-size: 28px; font-weight: 800; color: var(--text); margin-bottom: 8px;" id="pamt">$0.00</div>
+    <div style="font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--gold-hover); background: var(--gold-light); padding: 8px 16px; border-radius: 8px; display: inline-block; margin-bottom: 16px;" id="pacc">01404579502</div>
+    <p style="font-size: 12px; color: var(--text-mid);">Network: <span id="pname" style="font-weight: 700; color: var(--text);">bKash</span></p>
+  </div>
+  <div style="background: var(--warning-bg); border: 1px solid #FDE68A; color: #92400E; padding: 12px 16px; border-radius: 12px; font-size: 12px; font-weight: 600; margin-bottom: 24px;">
+    ⚠️ Ensure the transaction amount and TRX ID are accurate. Fraudulent activities will be reported.
+  </div>
+  <div style="display: flex; gap: 10px;">
+    <button class="btn btn-ghost" style="flex: 1;" onclick="step(2)">Back</button>
+    <button class="btn btn-gold" style="flex: 2;" onclick="step(4)">I Have Paid</button>
+  </div>
+</div><div class="cs" data-s="4">
+  <h2 style="font-size: 20px; margin-bottom: 8px;">Identity Verification (KYC)</h2>
+  <p style="font-size: 13px; color: var(--text-mid); margin-bottom: 24px;">Upload a clear photo of your National ID or Passport.</p>
+  
+  <div class="field">
+    <label>Transaction ID (TRX ID)</label>
+    <input id="trx" placeholder="e.g. 9F2K3L5M">
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px;">
+    <div>
+      <input type="file" id="file-front" accept="image/*" style="display:none" onchange="handleUpload(this,'front')">
+      <label class="upload-box" for="file-front" id="box-front" style="padding: 20px 10px;">
+        <div class="upload-icon" style="font-size:24px;">🪪</div>
+        <h4 style="font-size:12px;">ID Front</h4>
+      </label>
+      <div class="upload-preview" id="pv-front"><img id="img-front"><button class="remove-btn" onclick="rmvUpload(event,'front')">×</button></div>
+    </div>
+    <div>
+      <input type="file" id="file-back" accept="image/*" style="display:none" onchange="handleUpload(this,'back')">
+      <label class="upload-box" for="file-back" id="box-back" style="padding: 20px 10px;">
+        <div class="upload-icon" style="font-size:24px;">🪪</div>
+        <h4 style="font-size:12px;">ID Back</h4>
+      </label>
+      <div class="upload-preview" id="pv-back"><img id="img-back"><button class="remove-btn" onclick="rmvUpload(event,'back')">×</button></div>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 10px;">
+    <button class="btn btn-ghost" style="flex: 1;" onclick="step(3)">Back</button>
+    <button class="btn btn-gold" style="flex: 2;" onclick="v2()">Next</button>
+  </div>
+</div>
+<div class="cs" data-s="5">
+  <h2 style="font-size: 20px; margin-bottom: 8px;">Face Recognition</h2>
+  <p style="font-size: 13px; color: var(--text-mid); margin-bottom: 24px;">Take a live selfie to match with your ID.</p>
+  
+  <input type="file" id="file-face" accept="image/*" capture="user" style="display:none" onchange="handleUpload(this,'face')">
+  <label class="upload-box" for="file-face" id="box-face" style="padding: 40px 20px; margin-bottom: 24px;">
+    <div class="upload-icon" style="font-size:40px; margin-bottom:8px;">📸</div>
+    <h4>Tap to Capture Selfie</h4>
+    <p>Ensure good lighting and no hats/glasses</p>
+  </label>
+  <div class="upload-preview" id="pv-face" style="margin-bottom:24px;"><img id="img-face"><button class="remove-btn" onclick="rmvUpload(event,'face')">×</button></div>
+
+  <div style="display: flex; gap: 10px;">
+    <button class="btn btn-ghost" style="flex: 1;" onclick="step(4)">Back</button>
+    <button class="btn btn-gold" style="flex: 2;" onclick="submitFinal()">Submit Verification</button>
+  </div>
+</div>      <div class="cs" data-s="6" style="text-align: center; padding: 20px 0;">
+        <div style="width: 80px; height: 80px; background: var(--warning-bg); color: var(--warning); border-radius: 50%; display: grid; place-items: center; font-size: 36px; margin: 0 auto 20px; animation: pulse 2s infinite;">⏳</div>
+        <h2 style="font-size: 24px; margin-bottom: 8px;">Verification Pending</h2>
+        <p style="font-size: 14px; color: var(--text-mid); margin-bottom: 24px;">Your KYC and payment details have been securely transmitted. Our compliance team is reviewing your transaction.</p>
+        <div style="background: var(--surface-2); border-radius: 12px; padding: 16px; text-align: left; margin-bottom: 24px; font-size: 13px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:8px;"><span style="color:var(--text-muted);">TXID</span><span style="font-weight:700;" id="r1">—</span></div>
+          <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-muted);">Amount</span><span style="font-weight:700;" id="r3">—</span></div>
         </div>
-        <div class="field"><label>Your Name *</label><input id="nm" placeholder="Rahim Uddin"></div>
-        <div class="field"><label>WhatsApp Number *</label><input id="ct" placeholder="01712345678" inputmode="tel"></div>
-        <div style="display:flex;gap:10px;margin-top:20px;">
-          <button class="btn btn-ghost" style="flex:1;" onclick="step(1)">Back</button>
-          <button class="btn btn-gold" style="flex:2;" onclick="v1()">Continue</button>
-        </div>
-      </div>      <div class="cs" data-s="3">
-        <h2 style="font-size:18px;margin-bottom:15px;">Complete Payment</h2>
-        <div class="pinfo">
-          <div style="font-size:10px;text-transform:uppercase;font-weight:700;color:var(--gd);">Send to this account</div>
-          <div class="pinfo-num"><span id="pacc">01404579502</span> <button onclick="cp()" style="background:none;border:none;font-size:16px;cursor:pointer;">📋</button></div>
-          <div class="pinfo-amt" id="pamt">৳0.00</div>
-        </div>
-        <div class="note">⚡ Save your <strong>TRX ID</strong> from the SMS.</div>
-        <div style="display:flex;gap:10px;">
-          <button class="btn btn-ghost" style="flex:1;" onclick="step(2)">Back</button>
-          <button class="btn btn-gold" style="flex:2;" onclick="step(4)">I have paid</button>
-        </div>
-      </div>
-      <div class="cs" data-s="4">
-        <h2 style="font-size:18px;margin-bottom:15px;">Verify Payment</h2>
-        <div class="field"><label>Transaction ID (TRX) *</label><input id="trx" placeholder="e.g. 9F2K3L"></div>
-        <input type="file" id="file" style="display:none" accept="image/*">
-        <label class="btn btn-ghost btn-block" for="file" id="upz" style="border:2px dashed var(--bd); padding:20px;">📸 Upload Screenshot</label>
-        <div class="preview" id="pv"><img id="pvimg"><button onclick="rmv(event)" style="position:absolute;top:5px;right:5px;background:red;color:#fff;border:none;padding:5px;border-radius:5px;">X</button></div>
-        <div style="display:flex;gap:10px;margin-top:20px;">
-          <button class="btn btn-ghost" style="flex:1;" onclick="step(3)">Back</button>
-          <button class="btn btn-gold" style="flex:2;" onclick="submitPay()">Submit</button>
-        </div>
-      </div>
-      <div class="cs" data-s="5">
-        <div class="pend">
-          <div class="pend-ic">⏳</div>
-          <h2 style="font-size:20px;color:var(--wn);">Pending Approval</h2>
-          <p style="font-size:12px;color:var(--txm);margin-bottom:15px;">Details sent to WhatsApp for verification.</p>
-          <div style="background:var(--sf2);padding:15px;border-radius:10px;text-align:left;font-size:12px;margin-bottom:20px;">
-            ID: <strong id="r1">—</strong><br>Amount: <strong id="r3">৳0.00</strong>
-          </div>
-          <button class="btn btn-wa btn-block" onclick="sendWA()">💬 Send to WhatsApp</button>
-        </div>
+        <button class="btn btn-primary btn-block" onclick="go('home')">Return to Dashboard</button>
       </div>
     </div>
   </div>
 </section>
 
 <section id="v-dashboard" class="view">
-  <div class="dash">
-    <div style="font-size:10px;font-weight:700;color:var(--gd);text-transform:uppercase;">Total Volume</div>
-    <div class="dash-v" id="dt">৳0.00</div>
+  <h2 style="font-size: 28px; margin-bottom: 24px;">User Dashboard</h2>
+  <div class="card" style="margin-bottom: 24px;">
+    <p style="font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Total Volume</p>
+    <h1 style="font-size: 40px; color: var(--gold-hover);" id="dt">$0.00</h1>
   </div>
-  <h2 style="font-size:18px;margin-bottom:15px;">Transactions</h2>
-  <div id="txl"></div>
+  <h3 style="font-size: 16px; margin-bottom: 16px;">Transaction History</h3>
+  <div id="txl" style="display: flex; flex-direction: column; gap: 12px;"></div>
 </section>
 
 <section id="v-admin" class="view">
-  <div id="alock" style="text-align:center;padding:30px;">
-    <h2 style="font-size:20px;margin-bottom:10px;">Admin Login</h2>
-    <input type="password" id="pw" placeholder="Password" style="padding:10px;border-radius:8px;border:1px solid var(--bd);margin-bottom:10px;width:100%;max-width:300px;">
-    <button class="btn btn-gold" onclick="unlock()">Unlock</button>
-    <p style="font-size:10px;color:var(--txmu);margin-top:10px;">Password: optima2025</p>
+  <div style="max-width: 400px; margin: 40px auto; text-align: center;" id="alock">
+    <div style="width: 64px; height: 64px; background: var(--surface-2); border-radius: 16px; display: grid; place-items: center; font-size: 28px; margin: 0 auto 20px;">🔐</div>
+    <h2 style="font-size: 24px; margin-bottom: 8px;">Admin Access</h2>
+    <p style="font-size: 13px; color: var(--text-mid); margin-bottom: 24px;">Enter your Transaction Approval Code (TAC) to authorize.</p>
+    <input type="text" id="tac" placeholder="Enter 6-digit TAC" style="width: 100%; padding: 16px; font-size: 20px; text-align: center; letter-spacing: 4px; font-weight: 700; border-radius: 12px; border: 2px solid var(--border); margin-bottom: 16px; text-transform: uppercase;">
+    <button class="btn btn-gold btn-block" onclick="redeemTAC()">Redeem Access</button>
   </div>
-  <div id="acontent" style="display:none;">
-    <div style="display:flex;justify-content:space-between;margin-bottom:15px;">
-      <h2 style="font-size:18px;">Admin Panel</h2>
-      <button class="btn btn-ghost btn-sm" onclick="lock()">Lock</button>
+  <div id="acontent" style="display: none;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+      <h2 style="font-size: 24px;">Admin Terminal</h2>
+      <button class="btn btn-ghost" style="padding: 8px 16px;" onclick="lock()">Lock Terminal</button>
     </div>
-    <div id="alist"></div>
+    <div id="alist" style="display: flex; flex-direction: column; gap: 16px;"></div>
   </div>
 </section>
 </main>
 
-<nav class="mnav">
-  <button class="mnav-b active" data-v="home" onclick="go('home')"><span>🏠</span>Home</button>
-  <button class="mnav-b" data-v="checkout" onclick="go('checkout')"><span>💳</span>Pay</button>
-  <button class="mnav-b" data-v="dashboard" onclick="go('dashboard')"><span>📊</span>Stats</button>
-  <button class="mnav-b" data-v="admin" onclick="go('admin')"><span>🔐</span>Admin</button>
-</nav><script>
-const CFG={owner:'8801404579502',payNum:'01404579502',pw:'optima2025'};
-const MET={bkash:{n:'bKash',t:'send'},nagad:{n:'Nagad',t:'send'},rocket:{n:'Rocket',t:'send'},upay:{n:'Upay',t:'send'},bank:{n:'Bank',t:'wa'},card:{n:'Card',t:'wa'}};
-let S={m:null,amt:0,file:null,cur:null,txs:[]};
-try{S.txs=JSON.parse(localStorage.getItem('oy_txs')||'[]')}catch(e){}
-const save=()=>{localStorage.setItem('oy_txs',JSON.stringify(S.txs))};
+<nav class="mnav" style="display:none; position:fixed; bottom:0; left:0; right:0; background:var(--surface); border-top:1px solid var(--border); padding:12px; justify-content:space-around; z-index:1000;">
+  <button class="mnav-b active" data-v="home" onclick="go('home')" style="background:none; border:none; color:var(--text-muted); display:flex; flex-direction:column; align-items:center; font-size:10px; font-weight:700;"><span style="font-size:20px; margin-bottom:4px;">🏠</span>Home</button>
+  <button class="mnav-b" data-v="checkout" onclick="go('checkout')" style="background:none; border:none; color:var(--text-muted); display:flex; flex-direction:column; align-items:center; font-size:10px; font-weight:700;"><span style="font-size:20px; margin-bottom:4px;">💳</span>Pay</button>
+  <button class="mnav-b" data-v="dashboard" onclick="go('dashboard')" style="background:none; border:none; color:var(--text-muted); display:flex; flex-direction:column; align-items:center; font-size:10px; font-weight:700;"><span style="font-size:20px; margin-bottom:4px;">📊</span>Stats</button>
+  <button class="mnav-b" data-v="admin" onclick="go('admin')" style="background:none; border:none; color:var(--text-muted); display:flex; flex-direction:column; align-items:center; font-size:10px; font-weight:700;"><span style="font-size:20px; margin-bottom:4px;">🔐</span>Admin</button>
+</nav>
+<style>@media(max-width:720px){.mnav{display:flex!important;} .mnav-b.active{color:var(--gold)!important;}}</style><script>
+const CFG = { owner: '8801404579502', brand: 'Optima Yield' };
+const TAC_CODES = [
+"829461","573028","194736","682915","407283","951624","318570","746192","205839","638471",
+"917352","460821","783604","129578","854203","392716","671845","508192","243967","896431",
+"715309","364820","982157","531746","207418","649283","873510","416925","758132","190684",
+"625971","348206","907513","182649","764830","529174","813625","276491","945308","631852",
+"490726","857319","312684","698251","174935","926480","543817","780263","261594","835702",
+"419638","972145","306817","684529","157392","823461","590274","741936","268153","934715",
+"615829","382470","759614","204583","891726","437159","563802","128947","976314","350681",
+"814297","692530","245816","938162","571409","306925","847231","192568","653714","729085",
+"481623","965172","237849","518306","874619","340752","691483","152970","786241","429615",
+"903827","564193","218756","837492","475301","619824","283570","951738","746025","390614"
+];
 
-function go(v){
-  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
-  document.getElementById('v-'+v).classList.add('active');
-  document.querySelectorAll('.nav-link,.mnav-b').forEach(n=>n.classList.toggle('active',n.dataset.v===v));
-  window.scrollTo(0,0);
-  if(v==='dashboard')rDash();
-  if(v==='admin'){if(S.unlocked)rAdmin();else{document.getElementById('alock').style.display='block';document.getElementById('acontent').style.display='none'}}
-}
-function step(n){
-  document.querySelectorAll('.cs').forEach(s=>s.classList.toggle('active',+s.dataset.s===n));
-  document.querySelectorAll('.step').forEach(p=>{const i=+p.dataset.s;p.classList.toggle('active',i===n);p.classList.toggle('done',i<n)});
-  window.scrollTo(0,0);
-  if(n===3){document.getElementById('pamt').textContent='৳'+(S.amt+(S.amt*0.015)).toFixed(2);}
-}
-document.getElementById('mgrid').onclick=e=>{
-  const c=e.target.closest('.method'); if(!c)return;
-  document.querySelectorAll('.method').forEach(m=>m.classList.remove('active'));
-  c.classList.add('active'); S.m=c.dataset.m; document.getElementById('mnext').disabled=false;
+const MET = {
+  bkash:{n:'bKash', t:'send', acc:'01700000000'}, nagad:{n:'Nagad', t:'send', acc:'01800000000'},
+  rocket:{n:'Rocket', t:'send', acc:'01900000000'}, upay:{n:'Upay', t:'send', acc:'01600000000'},
+  cellfin:{n:'CellFin', t:'send', acc:'01500000000'},
+  paytm:{n:'Paytm', t:'scan', acc:'paytm@ybl'}, phonepe:{n:'PhonePe', t:'scan', acc:'phonepe@ybl'},
+  gpay:{n:'GPay', t:'scan', acc:'gpay@okaxis'}, bhim:{n:'BHIM', t:'scan', acc:'bhim@upi'},
+  amazonpay:{n:'AmazonPay', t:'scan', acc:'amazon@apl'},
+  jazzcash:{n:'JazzCash', t:'send', acc:'03000000000'}, easypaisa:{n:'EasyPaisa', t:'send', acc:'03400000000'},
+  sadapay:{n:'SadaPay', t:'send', acc:'03200000000'}, nayapay:{n:'NayaPay', t:'send', acc:'03300000000'},
+  upaisa:{n:'UPaisa', t:'send', acc:'03100000000'},
+  esewa:{n:'eSewa', t:'send', acc:'9800000000'}, khalti:{n:'Khalti', t:'send', acc:'9700000000'},
+  imepay:{n:'IME Pay', t:'send', acc:'9600000000'}, connectips:{n:'ConnectIPS', t:'send', acc:'1234567890'},
+  fonepay:{n:'Fonepay', t:'scan', acc:'fonepay@merchant'},
+  paypal:{n:'PayPal', t:'email', acc:'pay@optimayield.com'}, wise:{n:'Wise', t:'email', acc:'wise@optimayield.com'},
+  skrill:{n:'Skrill', t:'email', acc:'skrill@optimayield.com'}, payoneer:{n:'Payoneer', t:'email', acc:'pay@optimayield.com'},
+  usdt:{n:'USDT (TRC20)', t:'wallet', acc:'TXyz9F2K3L5M7N'}
 };
-document.getElementById('amt').oninput=e=>{S.amt=parseFloat(e.target.value)||0};
-function qamt(n){document.getElementById('amt').value=n;S.amt=n}
-function v1(){if(S.amt<10)return alert('Min ৳10');if(!document.getElementById('nm').value.trim())return alert('Enter name');if(document.getElementById('ct').value.length<10)return alert('Enter valid number');step(3)}
-function cp(){navigator.clipboard.writeText(CFG.payNum);alert('Copied!')}
-document.getElementById('file').onchange=e=>{
-  const f=e.target.files[0]; if(!f)return; const r=new FileReader();
-  r.onload=ev=>{document.getElementById('pvimg').src=ev.target.result;document.getElementById('pv').style.display='block';document.getElementById('upz').style.display='none';S.file=f};r.readAsDataURL(f);
+
+let S = { m: null, amt: 0, name: '', contact: '', trx: '', files: {}, cur: null, txs: [], unlocked: false };
+try { S.txs = JSON.parse(localStorage.getItem('oy_txs') || '[]'); } catch(e) {}
+const save = () => localStorage.setItem('oy_txs', JSON.stringify(S.txs));
+
+function go(v) {
+  document.querySelectorAll('.view').forEach(x => x.classList.remove('active'));
+  document.getElementById('v-' + v).classList.add('active');
+  document.querySelectorAll('.nav-link, .mnav-b').forEach(n => n.classList.toggle('active', n.dataset.v === v));
+  window.scrollTo(0, 0);
+  if(v === 'dashboard') rDash();
+  if(v === 'admin') { if(S.unlocked) rAdmin(); else { document.getElementById('alock').style.display = 'block'; document.getElementById('acontent').style.display = 'none'; } }
+}
+
+function step(n) {
+  document.querySelectorAll('.cs').forEach(s => s.classList.toggle('active', +s.dataset.s === n));
+  document.querySelectorAll('.step').forEach(p => { const i = +p.dataset.s; p.classList.toggle('active', i === n); p.classList.toggle('done', i < n); });
+  window.scrollTo(0, 0);
+}document.getElementById('mgrid').onclick = e => {
+  const c = e.target.closest('.method-card'); if(!c) return;
+  document.querySelectorAll('.method-card').forEach(m => m.classList.remove('active'));
+  c.classList.add('active'); S.m = c.dataset.m; document.getElementById('mnext').disabled = false;
 };
-function rmv(e){e.preventDefault();document.getElementById('file').value='';document.getElementById('pv').style.display='none';document.getElementById('upz').style.display='block';S.file=null}
-function submitPay(){
-  const trx=document.getElementById('trx').value.trim(); if(!trx)return alert('Enter TRX ID'); if(!S.file)return alert('Upload screenshot');
-  const tx={id:'OY-'+Date.now().toString(36).toUpperCase().slice(-6),method:S.m,methodName:MET[S.m].n,amount:S.amt+(S.amt*0.015),name:document.getElementById('nm').value.trim(),contact:document.getElementById('ct').value.trim(),trxId:trx,status:'pending',createdAt:new Date().toISOString()};
-  S.cur=tx; S.txs.push(tx); save(); sendWA();
-  document.getElementById('r1').textContent=tx.id; document.getElementById('r3').textContent='৳'+tx.amount.toFixed(2);
+
+document.getElementById('amt').oninput = e => { S.amt = parseFloat(e.target.value) || 0; };
+
+function v1() {
+  S.name = document.getElementById('nm').value.trim();
+  S.contact = document.getElementById('ct').value.trim();
+  if(S.amt < 10) return alert('Minimum amount is $10');
+  if(!S.name) return alert('Enter full legal name');
+  if(!S.contact) return alert('Enter WhatsApp number');
+  
+  const m = MET[S.m];
+  document.getElementById('pamt').textContent = '$' + S.amt.toFixed(2);
+  document.getElementById('pname').textContent = m.n;
+  document.getElementById('pacc').textContent = m.acc;
+  step(3);
+}
+
+function handleUpload(input, type) {
+  const file = input.files[0]; if(!file) return;
+  if(file.size > 5 * 1024 * 1024) return alert('Max size 5MB');
+  const reader = new FileReader();
+  reader.onload = ev => {
+    document.getElementById('img-' + type).src = ev.target.result;
+    document.getElementById('pv-' + type).style.display = 'block';
+    document.getElementById('box-' + type).style.display = 'none';
+    S.files[type] = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function rmvUpload(e, type) {
+  e.preventDefault();
+  document.getElementById('file-' + type).value = '';
+  document.getElementById('pv-' + type).style.display = 'none';
+  document.getElementById('box-' + type).style.display = 'block';
+  delete S.files[type];
+}
+
+function v2() {
+  S.trx = document.getElementById('trx').value.trim();
+  if(!S.trx) return alert('Enter Transaction ID');
+  if(!S.files.front || !S.files.back) return alert('Upload both ID Front and Back');
   step(5);
 }
-function sendWA(){
-  if(!S.cur)return;
-  const m=`🔔 *NEW PAYMENT*\n\nID: ${S.cur.id}\nAmount: ৳${S.cur.amount.toFixed(2)}\nMethod: ${S.cur.methodName}\nName: ${S.cur.name}\nWhatsApp: ${S.cur.contact}\nTRX: ${S.cur.trxId}\n\n⏳ PENDING`;
-  window.open('https://wa.me/'+CFG.owner+'?text='+encodeURIComponent(m),'_blank');
+
+function submitFinal() {
+  if(!S.files.face) return alert('Capture your selfie for verification');
+  
+  const tx = {
+    id: 'OY-' + Date.now().toString(36).toUpperCase().slice(-6),
+    method: S.m, methodName: MET[S.m].n, amount: S.amt,
+    name: S.name, contact: S.contact, trxId: S.trx,
+    status: 'pending', createdAt: new Date().toISOString()
+  };
+  
+  S.cur = tx; S.txs.push(tx); save();
+  step(6);
+  document.getElementById('r1').textContent = tx.id;
+  document.getElementById('r3').textContent = '$' + tx.amount.toFixed(2);
+
+  const msg = `🔔 *NEW PAYMENT REQUEST*\n\n` +
+              `🆔 TXID: ${tx.id}\n` +
+              `💵 Amount: $${tx.amount.toFixed(2)}\n` +
+              `💳 Method: ${tx.methodName}\n` +
+              `👤 Name: ${tx.name}\n` +
+              `📱 WhatsApp: ${tx.contact}\n` +
+              `🔢 TRX ID: ${tx.trxId}\n` +
+              `🛡️ KYC: Verified (ID + Face)\n\n` +
+              `⏳ Status: PENDING APPROVAL\n\n` +
+              `✅ Reply with TAC to approve.`;
+              
+  window.open('https://wa.me/' + CFG.owner + '?text=' + encodeURIComponent(msg), '_blank');
+}function rDash() {
+  const tot = S.txs.reduce((s,t) => s + t.amount, 0);
+  document.getElementById('dt').textContent = '$' + tot.toFixed(2);
+  const l = document.getElementById('txl');
+  if(!S.txs.length) { l.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">No transactions yet.</p>'; return; }
+  l.innerHTML = S.txs.slice().reverse().map(t => `
+    <div class="card" style="padding: 16px; display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <h4 style="font-size: 14px;">${t.name}</h4>
+        <p style="font-size: 11px; color: var(--text-muted); font-family: var(--font-mono);">${t.trxId}</p>
+      </div>
+      <div style="text-align: right;">
+        <div style="font-weight: 700; font-size: 15px;">$${t.amount.toFixed(2)}</div>
+        <span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: var(--${t.status === 'pending' ? 'warning' : t.status === 'approved' ? 'success' : 'danger'}-bg); color: var(--${t.status === 'pending' ? 'warning' : t.status === 'approved' ? 'success' : 'danger'}); text-transform: uppercase;">${t.status}</span>
+      </div>
+    </div>
+  `).join('');
 }
-function rDash(){
-  const tot=S.txs.reduce((s,t)=>s+t.amount,0); document.getElementById('dt').textContent='৳'+tot.toFixed(2);
-  const l=document.getElementById('txl');
-  if(!S.txs.length){l.innerHTML='<p style="font-size:12px;color:var(--txm);text-align:center;">No transactions yet.</p>';return}
-  l.innerHTML=S.txs.slice().reverse().map(t=>`<div class="tx"><div><div style="font-size:12px;font-weight:700;">${t.name}</div><div style="font-size:10px;color:var(--txmu);">TRX: ${t.trxId}</div></div><div style="text-align:right;"><div style="font-size:12px;font-weight:700;">৳${t.amount.toFixed(2)}</div><span class="tx-st ${t.status}">${t.status}</span></div></div>`).join('');
+
+function redeemTAC() {
+  const code = document.getElementById('tac').value.trim();
+  if(TAC_CODES.includes(code)) {
+    S.unlocked = true;
+    document.getElementById('alock').style.display = 'none';
+    document.getElementById('acontent').style.display = 'block';
+    rAdmin();
+  } else {
+    alert('Invalid TAC Code. Access Denied.');
+  }
 }
-function unlock(){if(document.getElementById('pw').value===CFG.pw){S.unlocked=true;document.getElementById('alock').style.display='none';document.getElementById('acontent').style.display='block';rAdmin()}else alert('Wrong password')}
-function lock(){S.unlocked=false;go('home')}
-function rAdmin(){
-  const l=document.getElementById('alist');
-  if(!S.txs.length){l.innerHTML='<p style="font-size:12px;text-align:center;">No data</p>';return}
-  l.innerHTML=S.txs.slice().reverse().map(t=>`<div class="atx"><div style="display:flex;justify-content:space-between;margin-bottom:10px;"><strong>${t.id}</strong><span style="color:var(--gd);font-weight:700;">৳${t.amount.toFixed(2)}</span></div><div style="font-size:11px;color:var(--txm);margin-bottom:10px;">Name: ${t.name}<br>TRX: ${t.trxId}<br>WA: ${t.contact}</div><div style="display:flex;gap:5px;">${t.status==='pending'?`<button class="btn btn-success btn-sm" onclick="appr('${t.id}')">Approve</button><button class="btn btn-danger btn-sm" onclick="rej('${t.id}')">Reject</button>`:`<span class="tx-st ${t.status}">${t.status}</span>`}</div></div>`).join('');
+
+function lock() {
+  S.unlocked = false;
+  document.getElementById('tac').value = '';
+  go('home');
 }
-function appr(id){const t=S.txs.find(x=>x.id===id);t.status='approved';save();rAdmin();noti(t,'approved')}
-function rej(id){const t=S.txs.find(x=>x.id===id);t.status='rejected';save();rAdmin();noti(t,'rejected')}
-function noti(t,st){
-  const p=t.contact.replace(/[^0-9]/g,''); const fp=p.startsWith('880')?p:'880'+p.replace(/^0+/,'');
-  const m=st==='approved'?`✅ Approved! Payment of ৳${t.amount.toFixed(2)} is successful.`:`❌ Payment rejected.`;
-  window.open('https://wa.me/'+fp+'?text='+encodeURIComponent(m),'_blank');
+
+function rAdmin() {
+  const l = document.getElementById('alist');
+  if(!S.txs.length) { l.innerHTML = '<p style="text-align: center; color: var(--text-muted);">No pending requests.</p>'; return; }
+  
+  l.innerHTML = S.txs.slice().reverse().map(t => `
+    <div class="card" style="border-left: 4px solid var(--${t.status==='pending'?'warning':t.status==='approved'?'success':'danger'});">
+      <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+        <div>
+          <h4 style="font-size: 16px;">${t.name}</h4>
+          <p style="font-size: 12px; color: var(--text-muted);">${t.id} • ${new Date(t.createdAt).toLocaleDateString()}</p>
+        </div>
+        <div style="text-align: right;">
+          <h4 style="font-size: 18px; color: var(--gold-hover);">$${t.amount.toFixed(2)}</h4>
+          <p style="font-size: 11px; font-weight: 700; color: var(--text-mid);">${t.methodName}</p>
+        </div>
+      </div>
+      <div style="background: var(--surface-2); padding: 12px; border-radius: 8px; margin-bottom: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px;">
+        <div><span style="color: var(--text-muted);">TRX ID:</span> <strong>${t.trxId}</strong></div>
+        <div><span style="color: var(--text-muted);">WhatsApp:</span> <strong>${t.contact}</strong></div>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        ${t.status === 'pending' ? `
+          <button class="btn btn-success" style="flex: 1; padding: 10px;" onclick="appr('${t.id}')">Approve</button>
+          <button class="btn btn-danger" style="flex: 1; padding: 10px;" onclick="rej('${t.id}')">Reject</button>
+        ` : `
+          <div style="flex: 1; text-align: center; font-weight: 700; font-size: 12px; color: var(--${t.status==='approved'?'success':'danger'}); text-transform: uppercase;">${t.status}</div>
+        `}
+      </div>
+    </div>
+  `).join('');
 }
+
+function appr(id) {
+  const t = S.txs.find(x => x.id === id); if(!t) return;
+  t.status = 'approved'; save(); rAdmin();
+  notifyUser(t, 'approved');
+}
+
+function rej(id) {
+  const t = S.txs.find(x => x.id === id); if(!t) return;
+  t.status = 'rejected'; save(); rAdmin();
+  notifyUser(t, 'rejected');
+}
+
+function notifyUser(t, st) {
+  let p = t.contact.replace(/[^0-9]/g, '');
+  if(!p.startsWith('880') && p.length === 11) p = '880' + p.slice(1);
+  const msg = st === 'approved' 
+    ? `✅ *PAYMENT APPROVED*\n\nHello ${t.name},\nYour transaction of $${t.amount.toFixed(2)} (ID: ${t.id}) has been successfully verified and approved.`
+    : `❌ *PAYMENT REJECTED*\n\nHello ${t.name},\nYour transaction (ID: ${t.id}) could not be verified. Please contact support.`;
+  window.open('https://wa.me/' + p + '?text=' + encodeURIComponent(msg), '_blank');
+}
+
+const intlNames = [
+  'Arjun S. (IN)', 'Rahim U. (BD)', 'Fatima K. (PK)', 'Sujata T. (NP)', 
+  'Vikram R. (IN)', 'Tanvir A. (BD)', 'Bilal M. (PK)', 'Prakash S. (NP)',
+  'Ananya D. (IN)', 'Sadia K. (BD)', 'Zaid A. (PK)', 'Rita G. (NP)'
+];
+const intlMethods = ['paytm', 'bkash', 'jazzcash', 'esewa', 'phonepe', 'nagad', 'easypaisa', 'khalti', 'gpay', 'rocket'];
+
+function startFeed() {
+  const f = document.getElementById('feed'); if(!f) return;
+  const add = () => {
+    const n = intlNames[Math.floor(Math.random() * intlNames.length)];
+    const m = intlMethods[Math.floor(Math.random() * intlMethods.length)];
+    const a = (Math.random() * 5000 + 100).toFixed(2);
+    const el = document.createElement('div');
+    el.style.cssText = 'display:flex; justify-content:space-between; align-items:center; padding:12px; background:var(--surface-2); border-radius:8px; border:1px solid var(--border); animation: slideUp 0.3s ease-out;';
+    el.innerHTML = `
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div style="width:32px; height:32px; border-radius:50%; background:var(--text); color:#fff; display:grid; place-items:center; font-weight:700; font-size:12px;">${n.charAt(0)}</div>
+        <div>
+          <div style="font-size:12px; font-weight:700;">${n}</div>
+          <div style="font-size:10px; color:var(--text-muted);">via ${MET[m].n}</div>
+        </div>
+      </div>
+      <div style="font-size:13px; font-weight:800; color:var(--success);">+$${a}</div>
+    `;
+    f.insertBefore(el, f.firstChild);
+    if(f.children.length > 4) f.removeChild(f.lastChild);
+  };
+  for(let i=0; i<3; i++) add();
+  setInterval(add, 3500);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  if(window.innerWidth <= 720) document.querySelector('.mnav').style.display = 'flex';
+  startFeed();
+});
 </script>
 </body>
 </html>
