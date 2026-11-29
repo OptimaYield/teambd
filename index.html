@@ -3,27 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#FAF7F2">
-<title>Optima Yield — Premium Payment Infrastructure</title>
+<meta name="theme-color" content="#FBF8F3">
+<title>Optima Yield — Premium Payment Platform</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #FAF7F2;
-  --bg-2: #F5EFE6;
+  --bg: #FBF8F3;
   --surface: #FFFFFF;
-  --surface-2: #FDFBF7;
-  --surface-3: #F7F2E8;
-  --border: #E8DFD0;
-  --border-2: #D4C7B0;
-  --text: #1A1512;
-  --text-mid: #5A5048;
-  --text-muted: #8B7E6F;
-  --gold: #B8935A;
-  --gold-2: #C9A961;
+  --surface-2: #FDFAF5;
+  --surface-3: #F7F1E5;
+  --border: #EAE0CF;
+  --border-2: #D6C7AB;
+  --text: #1F1814;
+  --text-mid: #5F5346;
+  --text-muted: #948774;
+  --gold: #A47E42;
+  --gold-2: #C4A05C;
   --gold-3: #D4B87A;
-  --gold-soft: #F4EBD8;
+  --gold-soft: #F5EBD6;
   --success: #2D7A4F;
   --success-soft: #E3F2EA;
   --danger: #C0392B;
@@ -54,84 +53,62 @@ body::before {
   content: '';
   position: fixed; inset: 0;
   background:
-    radial-gradient(ellipse 900px 600px at 15% 0%, rgba(201,169,97,0.08), transparent 60%),
-    radial-gradient(ellipse 700px 500px at 100% 40%, rgba(184,147,90,0.05), transparent 60%);
+    radial-gradient(ellipse 900px 600px at 15% 0%, rgba(196,160,92,0.08), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 100% 40%, rgba(164,126,66,0.05), transparent 60%);
   pointer-events: none; z-index: 0;
 }
 
-/* NAV */
 .nav {
   position: sticky; top: 0; z-index: 100;
-  background: rgba(250,247,242,0.92);
+  background: rgba(251,248,243,0.94);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border);
 }
 .nav-inner {
-  max-width: 1240px; margin: 0 auto; padding: 14px 24px;
-  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  max-width: 1240px; margin: 0 auto; padding: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
-.brand { display: flex; align-items: center; gap: 12px; cursor: pointer; text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none; background: none; border: none; font-family: inherit; }
 .brand-mark {
-  width: 40px; height: 40px; border-radius: 12px;
+  width: 38px; height: 38px; border-radius: 11px;
   background: linear-gradient(135deg, var(--gold) 0%, var(--gold-2) 100%);
   display: grid; place-items: center;
   font-family: var(--font-display); font-weight: 600;
-  color: #FFFFFF; font-size: 18px;
-  box-shadow: 0 6px 20px -6px rgba(184,147,90,0.5), inset 0 1px 0 rgba(255,255,255,0.3);
+  color: #FFFFFF; font-size: 17px;
+  box-shadow: 0 6px 20px -6px rgba(164,126,66,0.5);
 }
-.brand-text { display: flex; flex-direction: column; line-height: 1.1; }
-.brand-name {
-  font-family: var(--font-display); font-size: 19px;
-  font-weight: 600; letter-spacing: -0.01em; color: var(--text);
-}
-.brand-tag {
-  font-size: 9px; color: var(--text-muted); letter-spacing: 2px;
-  text-transform: uppercase; font-weight: 600; margin-top: 2px;
-}
-.nav-links {
-  display: flex; align-items: center; gap: 4px;
-  background: var(--surface); border: 1px solid var(--border);
-  padding: 4px; border-radius: 999px;
-}
+.brand-text { display: flex; flex-direction: column; line-height: 1.1; text-align: left; }
+.brand-name { font-family: var(--font-display); font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
+.brand-tag { font-size: 9px; color: var(--text-muted); letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; margin-top: 1px; }
+.nav-links { display: flex; align-items: center; gap: 3px; background: var(--surface); border: 1px solid var(--border); padding: 3px; border-radius: 999px; }
 .nav-link {
-  padding: 8px 16px; font-size: 13px; font-weight: 500;
+  padding: 7px 14px; font-size: 12px; font-weight: 600;
   color: var(--text-mid); border-radius: 999px; cursor: pointer;
-  transition: all 0.2s; display: flex; align-items: center; gap: 6px;
+  transition: all 0.2s; display: flex; align-items: center; gap: 5px;
   background: transparent; border: none; font-family: inherit;
 }
 .nav-link:hover { color: var(--text); }
-.nav-link.active {
-  background: linear-gradient(135deg, var(--gold-soft), #F9F3E6);
-  color: var(--gold);
-  box-shadow: inset 0 0 0 1px rgba(184,147,90,0.15);
-}
-.nav-link.active svg { color: var(--gold); }
-.nav-cta { display: flex; align-items: center; gap: 10px; }
+.nav-link.active { background: var(--gold-soft); color: var(--gold); }
 .status-pill {
-  display: flex; align-items: center; gap: 8px;
-  padding: 8px 14px; background: var(--surface);
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 12px; background: var(--surface);
   border: 1px solid var(--border); border-radius: 999px;
-  font-size: 12px; color: var(--text-mid); font-weight: 500;
+  font-size: 11px; color: var(--text-mid); font-weight: 600;
 }
 .pulse {
-  width: 8px; height: 8px; border-radius: 50%;
+  width: 7px; height: 7px; border-radius: 50%;
   background: var(--success);
   box-shadow: 0 0 0 0 rgba(45,122,79,0.5);
   animation: pulse 2s infinite;
 }
 @keyframes pulse {
   0% { box-shadow: 0 0 0 0 rgba(45,122,79,0.5); }
-  70% { box-shadow: 0 0 0 8px rgba(45,122,79,0); }
+  70% { box-shadow: 0 0 0 7px rgba(45,122,79,0); }
   100% { box-shadow: 0 0 0 0 rgba(45,122,79,0); }
 }
 
-/* LAYOUT */
-.container {
-  max-width: 1240px; margin: 0 auto;
-  padding: 40px 24px 100px;
-  position: relative; z-index: 1;
-}
+.container { max-width: 1240px; margin: 0 auto; padding: 32px 20px 100px; position: relative; z-index: 1; }
 .view { display: none; animation: viewIn 0.5s cubic-bezier(0.16,1,0.3,1); }
 .view.active { display: block; }
 @keyframes viewIn {
@@ -139,25 +116,19 @@ body::before {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* TYPOGRAPHY */
 .eyebrow {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 10px; font-weight: 700; letter-spacing: 2px;
   text-transform: uppercase; color: var(--gold);
-  margin-bottom: 16px; padding: 6px 14px;
-  background: var(--gold-soft); border: 1px solid rgba(184,147,90,0.25);
+  margin-bottom: 14px; padding: 5px 12px;
+  background: var(--gold-soft); border: 1px solid rgba(164,126,66,0.25);
   border-radius: 999px;
 }
-.eyebrow::before {
-  content: ''; width: 6px; height: 6px;
-  border-radius: 50%; background: var(--gold);
-}
+.eyebrow::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
 h1.hero {
-  font-family: var(--font-display);
-  font-size: clamp(34px, 5vw, 56px);
-  font-weight: 500; line-height: 1.08;
-  letter-spacing: -0.02em; margin-bottom: 20px;
-  color: var(--text);
+  font-family: var(--font-display); font-size: clamp(32px, 5vw, 52px);
+  font-weight: 500; line-height: 1.1; letter-spacing: -0.02em;
+  margin-bottom: 16px; color: var(--text);
 }
 h1.hero em {
   font-style: italic; font-weight: 500;
@@ -165,858 +136,366 @@ h1.hero em {
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-.hero-sub {
-  font-size: 16px; color: var(--text-mid);
-  max-width: 560px; line-height: 1.6;
-}
+.hero-sub { font-size: 15px; color: var(--text-mid); max-width: 560px; line-height: 1.6; }
 h2.section-title {
-  font-family: var(--font-display);
-  font-size: clamp(24px, 3vw, 32px);
-  font-weight: 500; letter-spacing: -0.02em;
-  margin-bottom: 10px; color: var(--text);
+  font-family: var(--font-display); font-size: clamp(22px, 3vw, 30px);
+  font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; color: var(--text);
 }
-.section-sub { color: var(--text-mid); font-size: 14px; margin-bottom: 28px; }
+.section-sub { color: var(--text-mid); font-size: 13px; margin-bottom: 24px; }
 
-/* BUTTONS */
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
-  gap: 8px; padding: 13px 22px; border-radius: 11px;
-  font-size: 14px; font-weight: 600; cursor: pointer;
-  transition: all 0.22s cubic-bezier(0.16,1,0.3,1);
+  gap: 7px; padding: 12px 20px; border-radius: 10px;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16,1,0.3,1);
   border: none; font-family: inherit;
   letter-spacing: -0.01em; white-space: nowrap;
 }
 .btn:active { transform: scale(0.98); }
-.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .btn-gold {
   background: linear-gradient(135deg, var(--gold) 0%, var(--gold-2) 100%);
   color: #FFFFFF;
-  box-shadow: 0 8px 24px -8px rgba(184,147,90,0.5),
-              inset 0 1px 0 rgba(255,255,255,0.3);
+  box-shadow: 0 6px 20px -6px rgba(164,126,66,0.5);
 }
 .btn-gold:hover:not(:disabled) {
-  box-shadow: 0 12px 32px -8px rgba(184,147,90,0.65),
-              inset 0 1px 0 rgba(255,255,255,0.4);
+  box-shadow: 0 10px 28px -6px rgba(164,126,66,0.65);
   transform: translateY(-1px);
 }
-.btn-ghost {
-  background: var(--surface); color: var(--text);
-  border: 1px solid var(--border);
-}
-.btn-ghost:hover:not(:disabled) {
-  background: var(--surface-3); border-color: var(--border-2);
-}
+.btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+.btn-ghost:hover:not(:disabled) { background: var(--surface-3); border-color: var(--border-2); }
 .btn-wa {
   background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
-  color: #FFFFFF;
-  box-shadow: 0 8px 24px -8px rgba(37,211,102,0.5);
+  color: #FFFFFF; box-shadow: 0 6px 20px -6px rgba(37,211,102,0.5);
 }
-.btn-danger {
-  background: var(--danger); color: #FFFFFF;
-  box-shadow: 0 8px 24px -8px rgba(192,57,43,0.4);
-}
-.btn-success {
-  background: var(--success); color: #FFFFFF;
-  box-shadow: 0 8px 24px -8px rgba(45,122,79,0.4);
-}
+.btn-danger { background: var(--danger); color: #FFFFFF; box-shadow: 0 6px 20px -6px rgba(192,57,43,0.4); }
+.btn-success { background: var(--success); color: #FFFFFF; box-shadow: 0 6px 20px -6px rgba(45,122,79,0.4); }
 .btn-block { width: 100%; }
-.btn-lg { padding: 16px 26px; font-size: 15px; }
-.btn-sm { padding: 8px 14px; font-size: 12px; }
-.btn svg { width: 16px; height: 16px; }
+.btn-lg { padding: 14px 24px; font-size: 14px; }
+.btn-sm { padding: 7px 12px; font-size: 11px; }
+.btn svg { width: 15px; height: 15px; }/* HOME */
+.home-hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; margin-bottom: 56px; padding-top: 12px; }
+.home-actions { display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+.trust-bar { display: flex; align-items: center; gap: 20px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+.trust-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); font-weight: 600; }
+.trust-item svg { width: 14px; height: 14px; color: var(--gold); }
 
-/* CARDS */
-.card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius-lg); padding: 24px;
-  position: relative; overflow: hidden;
-  box-shadow: var(--shadow-sm);
-}/* HOME HERO */
-.home-hero {
-  display: grid; grid-template-columns: 1.15fr 0.85fr;
-  gap: 60px; align-items: center;
-  margin-bottom: 72px; padding-top: 20px;
-}
-.home-actions { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
-.trust-bar {
-  display: flex; align-items: center; gap: 24px;
-  margin-top: 32px; padding-top: 24px;
-  border-top: 1px solid var(--border); flex-wrap: wrap;
-}
-.trust-item {
-  display: flex; align-items: center; gap: 8px;
-  font-size: 13px; color: var(--text-muted); font-weight: 500;
-}
-.trust-item svg { width: 15px; height: 15px; color: var(--gold); }
-
-/* LIVE PANEL */
 .live-panel {
   background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius-lg); padding: 22px;
-  box-shadow: var(--shadow-md);
-  position: relative; overflow: hidden;
+  border-radius: var(--radius-lg); padding: 20px;
+  box-shadow: var(--shadow-md); position: relative; overflow: hidden;
 }
 .live-panel::before {
-  content: ''; position: absolute;
-  top: 0; left: 20%; right: 20%; height: 2px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  opacity: 0.7;
+  content: ''; position: absolute; top: 0; left: 20%; right: 20%; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0.7;
 }
-.live-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-.live-title {
-  display: flex; align-items: center; gap: 10px;
-  font-size: 12px; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 1.2px;
-}
-.live-badge {
-  font-size: 11px; color: var(--success);
-  font-family: var(--font-mono); font-weight: 600;
-}
-.live-feed { display: flex; flex-direction: column; gap: 8px; }
+.live-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.live-title { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; }
+.live-badge { font-size: 10px; color: var(--success); font-family: var(--font-mono); font-weight: 600; }
+.live-feed { display: flex; flex-direction: column; gap: 7px; }
 .feed-item {
-  display: flex; align-items: center; gap: 12px;
-  padding: 11px; background: var(--surface-2);
-  border: 1px solid var(--border); border-radius: 10px;
-  animation: feedIn 0.4s ease-out;
+  display: flex; align-items: center; gap: 10px; padding: 10px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 10px; animation: feedIn 0.4s ease-out;
 }
-@keyframes feedIn {
-  from { opacity: 0; transform: translateX(-8px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-.feed-avatar {
-  width: 32px; height: 32px; border-radius: 50%;
-  display: grid; place-items: center;
-  font-size: 12px; font-weight: 700; color: #FFFFFF;
-  flex-shrink: 0;
-}
+@keyframes feedIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
+.feed-avatar { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #FFFFFF; flex-shrink: 0; }
 .feed-body { flex: 1; min-width: 0; }
-.feed-name { font-size: 12px; font-weight: 600; color: var(--text); }
-.feed-meta { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
-.feed-amount {
-  font-family: var(--font-mono); font-size: 12px;
-  color: var(--success); font-weight: 600;
-}
+.feed-name { font-size: 11px; font-weight: 600; color: var(--text); }
+.feed-meta { font-size: 10px; color: var(--text-muted); margin-top: 1px; }
+.feed-amount { font-family: var(--font-mono); font-size: 11px; color: var(--success); font-weight: 700; }
 
-/* STATS */
-.stats-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  gap: 16px; margin-bottom: 56px;
-}
-.stat {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 22px;
-  transition: all 0.25s;
-}
-.stat:hover {
-  border-color: var(--gold-soft);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-}
-.stat-label {
-  font-size: 10px; text-transform: uppercase;
-  letter-spacing: 1.5px; color: var(--text-muted);
-  font-weight: 700; margin-bottom: 10px;
-}
-.stat-value {
-  font-family: var(--font-display); font-size: 28px;
-  font-weight: 500; letter-spacing: -0.02em;
-  line-height: 1; color: var(--text);
-}
-.stat-delta {
-  font-size: 11px; color: var(--success);
-  margin-top: 10px; display: flex; align-items: center;
-  gap: 4px; font-weight: 600;
-}
-.stat-delta svg { width: 12px; height: 12px; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 44px; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; transition: all 0.25s; }
+.stat:hover { border-color: var(--gold-soft); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.stat-label { font-size: 9px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--text-muted); font-weight: 700; margin-bottom: 8px; }
+.stat-value { font-family: var(--font-display); font-size: 24px; font-weight: 500; letter-spacing: -0.02em; line-height: 1; color: var(--text); }
+.stat-delta { font-size: 10px; color: var(--success); margin-top: 8px; display: flex; align-items: center; gap: 3px; font-weight: 600; }
+.stat-delta svg { width: 11px; height: 11px; }
 
-/* FEATURES */
-.feature-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-.feature {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius-lg); padding: 26px;
-  transition: all 0.25s; position: relative;
-}
-.feature:hover {
-  border-color: var(--gold-soft);
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-}
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.feature { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px; transition: all 0.25s; }
+.feature:hover { border-color: var(--gold-soft); transform: translateY(-3px); box-shadow: var(--shadow-md); }
 .feature-icon {
-  width: 44px; height: 44px; border-radius: 12px;
-  background: var(--gold-soft);
-  border: 1px solid rgba(184,147,90,0.2);
-  display: grid; place-items: center;
-  color: var(--gold); margin-bottom: 16px;
+  width: 40px; height: 40px; border-radius: 11px;
+  background: var(--gold-soft); border: 1px solid rgba(164,126,66,0.2);
+  display: grid; place-items: center; color: var(--gold); margin-bottom: 14px;
 }
-.feature-icon svg { width: 20px; height: 20px; }
-.feature h3 {
-  font-size: 15px; font-weight: 600;
-  margin-bottom: 8px; color: var(--text);
-}
-.feature p { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+.feature-icon svg { width: 18px; height: 18px; }
+.feature h3 { font-size: 14px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+.feature p { font-size: 12px; color: var(--text-mid); line-height: 1.6; }
 
 /* CHECKOUT */
-.checkout-wrap { max-width: 680px; margin: 0 auto; }
-.checkout-head { text-align: center; margin-bottom: 24px; }
+.checkout-wrap { max-width: 640px; margin: 0 auto; }
+.checkout-head { text-align: center; margin-bottom: 20px; }
 .back-link {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 13px; color: var(--text-muted);
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12px; color: var(--text-muted);
   background: transparent; border: none; cursor: pointer;
-  margin-bottom: 16px; font-family: inherit;
-  padding: 6px 0; transition: color 0.2s; font-weight: 500;
+  margin-bottom: 14px; font-family: inherit; padding: 5px 0;
+  transition: color 0.2s; font-weight: 600;
 }
 .back-link:hover { color: var(--gold); }
-.back-link svg { width: 14px; height: 14px; }
+.back-link svg { width: 13px; height: 13px; }
 
-.stepper {
-  display: flex; align-items: center; justify-content: center;
-  gap: 4px; margin-bottom: 22px; flex-wrap: wrap;
-}
+.stepper { display: flex; align-items: center; justify-content: center; gap: 3px; margin-bottom: 20px; flex-wrap: wrap; }
 .step-pill {
-  display: flex; align-items: center; gap: 8px;
-  padding: 7px 12px; border-radius: 999px;
-  font-size: 11px; font-weight: 600;
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 11px; border-radius: 999px;
+  font-size: 10px; font-weight: 700;
   color: var(--text-muted); background: var(--surface);
-  border: 1px solid var(--border);
-  transition: all 0.3s;
+  border: 1px solid var(--border); transition: all 0.3s;
 }
-.step-pill.active {
-  background: var(--gold-soft); border-color: rgba(184,147,90,0.4);
-  color: var(--gold);
-}
-.step-pill.done {
-  background: var(--success-soft); border-color: rgba(45,122,79,0.3);
-  color: var(--success);
-}
-.step-num {
-  width: 18px; height: 18px; border-radius: 50%;
-  background: var(--surface-3); display: grid;
-  place-items: center; font-size: 10px;
-  font-weight: 700; flex-shrink: 0;
-}
+.step-pill.active { background: var(--gold-soft); border-color: rgba(164,126,66,0.4); color: var(--gold); }
+.step-pill.done { background: var(--success-soft); border-color: rgba(45,122,79,0.3); color: var(--success); }
+.step-num { width: 16px; height: 16px; border-radius: 50%; background: var(--surface-3); display: grid; place-items: center; font-size: 9px; font-weight: 700; flex-shrink: 0; }
 .step-pill.active .step-num { background: var(--gold); color: #FFF; }
 .step-pill.done .step-num { background: var(--success); color: #FFF; }
-.step-sep { width: 14px; height: 1px; background: var(--border-2); }
+.step-sep { width: 12px; height: 1px; background: var(--border-2); }
 
 .checkout-panel {
   background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius-lg); padding: 28px;
-  box-shadow: var(--shadow-lg);
+  border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-lg);
 }
 .checkout-step { display: none; animation: viewIn 0.35s ease-out; }
 .checkout-step.active { display: block; }
-.step-heading {
-  font-family: var(--font-display); font-size: 20px;
-  font-weight: 500; margin-bottom: 6px;
-}
-.step-desc { font-size: 13px; color: var(--text-mid); margin-bottom: 20px; }
+.step-heading { font-family: var(--font-display); font-size: 19px; font-weight: 500; margin-bottom: 5px; }
+.step-desc { font-size: 12px; color: var(--text-mid); margin-bottom: 18px; }
 
-.method-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  gap: 10px; margin-bottom: 22px;
-}
+.method-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
 .method {
   background: var(--surface-2); border: 1.5px solid var(--border);
-  border-radius: 12px; padding: 16px 10px;
-  cursor: pointer; transition: all 0.2s; text-align: center;
+  border-radius: 12px; padding: 14px 8px; cursor: pointer;
+  transition: all 0.2s; text-align: center;
 }
 .method:hover { border-color: var(--border-2); transform: translateY(-2px); }
-.method.active {
-  border-color: var(--gold);
-  background: linear-gradient(180deg, var(--gold-soft), var(--surface-2));
-  box-shadow: 0 0 0 3px rgba(184,147,90,0.12);
-}
+.method.active { border-color: var(--gold); background: linear-gradient(180deg, var(--gold-soft), var(--surface-2)); box-shadow: 0 0 0 3px rgba(164,126,66,0.12); }
 .method-logo {
-  width: 40px; height: 40px; margin: 0 auto 8px;
-  border-radius: 10px; display: grid; place-items: center;
-  font-weight: 700; font-size: 13px; color: #FFF;
+  width: 36px; height: 36px; margin: 0 auto 6px; border-radius: 9px;
+  display: grid; place-items: center; font-weight: 700; font-size: 11px; color: #FFF;
 }
 .m-bkash { background: linear-gradient(135deg, #E2136E, #B0004F); }
 .m-nagad { background: linear-gradient(135deg, #EC1C24, #A50F14); }
 .m-rocket { background: linear-gradient(135deg, #8B2D9E, #5B1A6B); }
+.m-upay { background: linear-gradient(135deg, #F58220, #C4600B); }
 .m-bank { background: linear-gradient(135deg, #3B82F6, #1E40AF); }
-.m-card { background: linear-gradient(135deg, #4F46E5, #312E81); }
+.m-paypal { background: linear-gradient(135deg, #0070BA, #003087); }
+.m-wise { background: linear-gradient(135deg, #9FE870, #163300); }
 .m-usdt { background: linear-gradient(135deg, #26A17B, #1A7A5C); }
-.method-name { font-size: 12px; font-weight: 600; }
-.method-sub { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+.m-card { background: linear-gradient(135deg, #4F46E5, #312E81); }
+.method-name { font-size: 11px; font-weight: 700; }
+.method-sub { font-size: 9px; color: var(--text-muted); margin-top: 1px; }
 
-.amount-box {
-  background: linear-gradient(180deg, var(--surface-2), var(--surface));
-  border: 1px solid var(--border);
-  border-radius: 12px; padding: 20px; margin-bottom: 16px;
-}
-.amount-label {
-  font-size: 10px; text-transform: uppercase;
-  letter-spacing: 1.5px; color: var(--text-muted);
-  font-weight: 700; margin-bottom: 10px;
-}
-.amount-input-wrap {
-  display: flex; align-items: center; gap: 8px;
-  padding-bottom: 12px; border-bottom: 1px solid var(--border);
-}
-.amount-currency {
-  font-family: var(--font-display); font-size: 20px;
-  font-weight: 500; color: var(--text-muted);
-}
+.amount-box { background: linear-gradient(180deg, var(--surface-2), var(--surface)); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 14px; }
+.amount-label { font-size: 9px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--text-muted); font-weight: 700; margin-bottom: 8px; }
+.amount-input-wrap { display: flex; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.amount-currency { font-family: var(--font-display); font-size: 18px; font-weight: 500; color: var(--text-muted); }
 .amount-input {
-  flex: 1; background: transparent; border: none;
-  outline: none; font-family: var(--font-display);
-  font-size: 32px; font-weight: 500; color: var(--text);
-  letter-spacing: -0.02em; width: 100%;
+  flex: 1; background: transparent; border: none; outline: none;
+  font-family: var(--font-display); font-size: 30px; font-weight: 500;
+  color: var(--text); letter-spacing: -0.02em; width: 100%;
 }
 .amount-input::placeholder { color: var(--border-2); }
-.quick-amounts { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+.quick-amounts { display: flex; gap: 5px; margin-top: 10px; flex-wrap: wrap; }
 .quick-amt {
-  padding: 7px 12px; background: var(--surface-3);
-  border: 1px solid var(--border); border-radius: 8px;
-  font-size: 11px; font-weight: 600; color: var(--text-mid);
+  padding: 6px 11px; background: var(--surface-3); border: 1px solid var(--border);
+  border-radius: 7px; font-size: 10px; font-weight: 700; color: var(--text-mid);
   cursor: pointer; transition: all 0.2s; font-family: inherit;
 }
 .quick-amt:hover { border-color: var(--gold); color: var(--gold); }
 
-.fee-summary {
-  background: var(--surface-2); border: 1px solid var(--border);
-  border-radius: 12px; padding: 14px; margin-bottom: 20px;
-}
-.fee-row {
-  display: flex; justify-content: space-between;
-  font-size: 13px; color: var(--text-mid); padding: 4px 0;
-}
-.fee-row.total {
-  padding-top: 10px; margin-top: 6px;
-  border-top: 1px dashed var(--border);
-  color: var(--text); font-weight: 700; font-size: 14px;
-}
-.fee-row.total span:last-child { color: var(--gold); }.field { margin-bottom: 14px; }
-.field label {
-  display: block; font-size: 10px; font-weight: 700;
-  color: var(--text-muted); text-transform: uppercase;
-  letter-spacing: 1.2px; margin-bottom: 7px;
-}
+.fee-summary { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 16px; }
+.fee-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-mid); padding: 3px 0; }
+.fee-row.total { padding-top: 8px; margin-top: 5px; border-top: 1px dashed var(--border); color: var(--text); font-weight: 700; font-size: 13px; }
+.fee-row.total span:last-child { color: var(--gold); }
+
+.field { margin-bottom: 12px; }
+.field label { display: block; font-size: 9px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 6px; }
+.field .req { color: var(--danger); margin-left: 2px; }
 .field input, .field select, .field textarea {
-  width: 100%; padding: 12px 14px;
-  background: var(--surface-2); border: 1px solid var(--border);
-  border-radius: 10px; font-family: var(--font-body);
-  font-size: 14px; color: var(--text); outline: none;
-  transition: all 0.2s;
+  width: 100%; padding: 11px 13px; background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: 10px;
+  font-family: var(--font-body); font-size: 13px; color: var(--text);
+  outline: none; transition: all 0.2s;
 }
 .field input:focus, .field select:focus, .field textarea:focus {
   border-color: var(--gold); background: var(--surface);
-  box-shadow: 0 0 0 3px rgba(184,147,90,0.1);
+  box-shadow: 0 0 0 3px rgba(164,126,66,0.1);
 }
 .field input::placeholder { color: var(--text-muted); }
 
 .pay-info {
   background: linear-gradient(135deg, var(--gold-soft), var(--surface-2));
-  border: 1px solid rgba(184,147,90,0.3);
-  border-radius: 14px; padding: 22px;
-  margin-bottom: 16px; text-align: center;
-  position: relative; overflow: hidden;
+  border: 1px solid rgba(164,126,66,0.3);
+  border-radius: 14px; padding: 18px; margin-bottom: 14px;
+  text-align: center; position: relative; overflow: hidden;
 }
-.pay-info::before {
-  content: ''; position: absolute;
-  top: 0; left: 0; right: 0; height: 2px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-}
-.pay-info-label {
-  font-size: 10px; text-transform: uppercase;
-  letter-spacing: 1.5px; color: var(--gold);
-  margin-bottom: 10px; font-weight: 700;
-}
+.pay-info::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.pay-info-label { font-size: 9px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--gold); margin-bottom: 8px; font-weight: 700; }
 .pay-method-badge {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 5px 12px; background: var(--surface);
-  border: 1px solid rgba(184,147,90,0.3);
-  border-radius: 999px; margin-bottom: 14px;
-  font-size: 12px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; background: var(--surface);
+  border: 1px solid rgba(164,126,66,0.3); border-radius: 999px;
+  margin-bottom: 12px; font-size: 11px; font-weight: 700;
 }
-.pay-method-badge .method-logo {
-  width: 20px; height: 20px; margin: 0;
-  font-size: 9px; border-radius: 6px;
-}
+.pay-method-badge .method-logo { width: 18px; height: 18px; margin: 0; font-size: 8px; border-radius: 5px; }
 .pay-info-number {
-  font-family: var(--font-mono); font-size: 22px;
-  font-weight: 700; letter-spacing: 1px;
-  display: inline-flex; align-items: center; gap: 10px;
-  word-break: break-all; justify-content: center;
+  font-family: var(--font-mono); font-size: 20px; font-weight: 700;
+  letter-spacing: 1px; display: inline-flex; align-items: center;
+  gap: 8px; word-break: break-all; justify-content: center;
   color: var(--text);
 }
 .copy-btn {
-  width: 34px; height: 34px; border-radius: 8px;
+  width: 30px; height: 30px; border-radius: 7px;
   background: var(--surface); border: 1px solid var(--border);
-  display: inline-grid; place-items: center;
-  cursor: pointer; color: var(--text-mid);
-  transition: all 0.2s; flex-shrink: 0;
+  display: inline-grid; place-items: center; cursor: pointer;
+  color: var(--text-mid); transition: all 0.2s; flex-shrink: 0;
 }
-.copy-btn:hover {
-  background: var(--gold); color: #FFF; border-color: var(--gold);
-}
-.copy-btn svg { width: 13px; height: 13px; }
-.pay-amount-display {
-  font-family: var(--font-display); font-size: 26px;
-  font-weight: 500; color: var(--gold); margin-top: 10px;
-}
+.copy-btn:hover { background: var(--gold); color: #FFF; border-color: var(--gold); }
+.copy-btn svg { width: 12px; height: 12px; }
+.pay-amount-display { font-family: var(--font-display); font-size: 22px; font-weight: 500; color: var(--gold); margin-top: 8px; }
 
-.pay-extras {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 10px; margin-bottom: 18px;
-}
-.timer-box, .qr-box {
-  background: var(--surface-2); border: 1px solid var(--border);
-  border-radius: 12px; padding: 14px; text-align: center;
-}
-.timer-label, .qr-label {
-  font-size: 9px; text-transform: uppercase;
-  letter-spacing: 1.5px; color: var(--text-muted);
-  margin-bottom: 6px; font-weight: 700;
-}
-.timer-value {
-  font-family: var(--font-mono); font-size: 22px;
-  font-weight: 700; color: var(--gold); letter-spacing: 1px;
-}
+.pay-extras { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+.timer-box, .qr-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
+.timer-label, .qr-label { font-size: 8px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--text-muted); margin-bottom: 5px; font-weight: 700; }
+.timer-value { font-family: var(--font-mono); font-size: 19px; font-weight: 700; color: var(--gold); letter-spacing: 1px; }
 .timer-value.danger { color: var(--danger); }
-.qr-img {
-  width: 90px; height: 90px; border-radius: 8px;
-  display: block; margin: 0 auto;
-  background: #FFF; padding: 4px; border: 1px solid var(--border);
-}
+.qr-img { width: 80px; height: 80px; border-radius: 8px; display: block; margin: 0 auto; background: #FFF; padding: 4px; border: 1px solid var(--border); }
 
-.note-box {
-  background: var(--warning-soft);
-  border: 1px solid rgba(184,134,11,0.25);
-  border-radius: 12px; padding: 12px 14px;
-  font-size: 12px; color: var(--text-mid);
-  line-height: 1.5; margin-bottom: 16px;
-}
+.note-box { background: var(--warning-soft); border: 1px solid rgba(184,134,11,0.25); border-radius: 10px; padding: 10px 12px; font-size: 11px; color: var(--text-mid); line-height: 1.5; margin-bottom: 14px; }
 
 .upload-zone {
   display: block; border: 1.5px dashed var(--border-2);
-  border-radius: 12px; padding: 24px 16px;
-  text-align: center; cursor: pointer;
-  transition: all 0.2s; background: var(--surface-2);
+  border-radius: 12px; padding: 20px 14px;
+  text-align: center; cursor: pointer; transition: all 0.2s;
+  background: var(--surface-2);
 }
-.upload-zone:hover {
-  border-color: var(--gold); background: var(--gold-soft);
-}
-.upload-zone svg {
-  width: 26px; height: 26px; color: var(--gold);
-  margin-bottom: 8px;
-}
-.upload-zone p { font-size: 13px; font-weight: 600; }
-.upload-zone small { font-size: 11px; color: var(--text-muted); display: block; margin-top: 3px; }
-.upload-preview { margin-top: 12px; position: relative; display: none; }
-.upload-preview img {
-  width: 100%; border-radius: 10px;
-  border: 1px solid var(--border); display: block;
-}
+.upload-zone:hover { border-color: var(--gold); background: var(--gold-soft); }
+.upload-zone svg { width: 24px; height: 24px; color: var(--gold); margin-bottom: 6px; }
+.upload-zone p { font-size: 12px; font-weight: 600; }
+.upload-zone small { font-size: 10px; color: var(--text-muted); display: block; margin-top: 2px; }
+.upload-preview { margin-top: 10px; position: relative; display: none; }
+.upload-preview img { width: 100%; border-radius: 10px; border: 1px solid var(--border); display: block; }
 .remove-proof {
-  position: absolute; top: 8px; right: 8px;
-  width: 30px; height: 30px; border-radius: 50%;
-  background: var(--danger); color: #FFF;
-  border: none; cursor: pointer; font-size: 16px;
+  position: absolute; top: 6px; right: 6px; width: 26px; height: 26px;
+  border-radius: 50%; background: var(--danger); color: #FFF;
+  border: none; cursor: pointer; font-size: 14px;
   display: grid; place-items: center; font-weight: 700;
 }
-.btn-row { display: flex; gap: 10px; margin-top: 18px; }
+.btn-row { display: flex; gap: 8px; margin-top: 16px; }
 .btn-row .btn { flex: 1; }
 
-/* PENDING STATE */
-.pending-wrap { text-align: center; padding: 20px 0; }
+.pending-wrap { text-align: center; padding: 16px 0; }
 .pending-icon {
-  width: 90px; height: 90px; margin: 0 auto 22px;
-  border-radius: 50%;
-  background: var(--warning-soft);
-  border: 2px solid rgba(184,134,11,0.3);
-  display: grid; place-items: center;
-  color: var(--warning);
+  width: 80px; height: 80px; margin: 0 auto 18px; border-radius: 50%;
+  background: var(--warning-soft); border: 2px solid rgba(184,134,11,0.3);
+  display: grid; place-items: center; color: var(--warning);
   animation: pendingPulse 2s ease-in-out infinite;
 }
-@keyframes pendingPulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-}
-.pending-icon svg { width: 44px; height: 44px; }
-.pending-title {
-  font-family: var(--font-display); font-size: 26px;
-  font-weight: 500; margin-bottom: 8px;
-}
-.pending-sub {
-  font-size: 14px; color: var(--text-mid);
-  margin-bottom: 24px; line-height: 1.6;
-}
+@keyframes pendingPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.pending-icon svg { width: 40px; height: 40px; }
+.pending-title { font-family: var(--font-display); font-size: 24px; font-weight: 500; margin-bottom: 6px; }
+.pending-sub { font-size: 13px; color: var(--text-mid); margin-bottom: 20px; line-height: 1.6; }
 .pending-badge {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 6px 14px; background: var(--warning-soft);
-  border: 1px solid rgba(184,134,11,0.3);
-  color: var(--warning); border-radius: 999px;
-  font-size: 12px; font-weight: 700;
-  margin-bottom: 20px;
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; background: var(--warning-soft);
+  border: 1px solid rgba(184,134,11,0.3); color: var(--warning);
+  border-radius: 999px; font-size: 11px; font-weight: 700; margin-bottom: 16px;
 }
 
-.receipt {
-  background: var(--surface-2); border: 1px solid var(--border);
-  border-radius: 12px; padding: 18px;
-  text-align: left; margin-bottom: 20px;
-}
-.receipt-row {
-  display: flex; justify-content: space-between;
-  padding: 7px 0; font-size: 13px;
-}
+.receipt { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: left; margin-bottom: 16px; }
+.receipt-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 12px; }
 .receipt-row span:first-child { color: var(--text-muted); }
 .receipt-row span:last-child { font-weight: 600; }
-.receipt-row .mono {
-  font-family: var(--font-mono); font-size: 12px;
-}/* DASHBOARD */
-.dash-hero {
-  background: linear-gradient(135deg, var(--gold-soft) 0%, var(--surface) 100%);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 28px; margin-bottom: 22px;
-  position: relative; overflow: hidden;
-}
-.dash-hero::before {
-  content: ''; position: absolute;
-  top: -50%; right: -10%; width: 400px; height: 400px;
-  background: radial-gradient(circle, rgba(184,147,90,0.15), transparent 65%);
-  pointer-events: none;
-}
-.dash-hero-label {
-  font-size: 11px; text-transform: uppercase;
-  letter-spacing: 2px; color: var(--gold);
-  font-weight: 700; margin-bottom: 8px;
-}
-.dash-hero-value {
-  font-family: var(--font-display);
-  font-size: clamp(32px, 6vw, 46px);
-  font-weight: 500; letter-spacing: -0.02em;
-  line-height: 1; margin-bottom: 6px;
-}
-.dash-hero-sub { font-size: 13px; color: var(--text-mid); }
-.dash-mini-stats {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  gap: 12px; margin-top: 20px; padding-top: 20px;
-  border-top: 1px solid rgba(184,147,90,0.2);
-}
-.dash-mini-stat .l {
-  font-size: 10px; text-transform: uppercase;
-  letter-spacing: 1.5px; color: var(--text-muted);
-  font-weight: 700; margin-bottom: 3px;
-}
-.dash-mini-stat .v {
-  font-family: var(--font-mono); font-size: 15px; font-weight: 700;
-}
+.receipt-row .mono { font-family: var(--font-mono); font-size: 11px; }
 
-.tx-section-head {
-  display: flex; justify-content: space-between;
-  align-items: center; margin-bottom: 14px;
+/* DASHBOARD */
+.dash-hero { background: linear-gradient(135deg, var(--gold-soft) 0%, var(--surface) 100%); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px; margin-bottom: 18px; position: relative; overflow: hidden; }
+.dash-hero::before { content: ''; position: absolute; top: -50%; right: -10%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(164,126,66,0.15), transparent 65%); pointer-events: none; }
+.dash-hero-label { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: var(--gold); font-weight: 700; margin-bottom: 6px; }
+.dash-hero-value { font-family: var(--font-display); font-size: clamp(28px, 6vw, 42px); font-weight: 500; letter-spacing: -0.02em; line-height: 1; margin-bottom: 4px; }
+.dash-hero-sub { font-size: 12px; color: var(--text-mid); }
+.dash-mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(164,126,66,0.2); }
+.dash-mini-stat .l { font-size: 9px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--text-muted); font-weight: 700; margin-bottom: 2px; }
+.dash-mini-stat .v { font-family: var(--font-mono); font-size: 14px; font-weight: 700; }
+
+/* TODAY CARD */
+.today-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 18px; margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
 }
-.tx-section-title {
-  font-family: var(--font-display); font-size: 20px; font-weight: 500;
+.today-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.today-title { font-family: var(--font-display); font-size: 16px; font-weight: 500; }
+.today-date { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+.today-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.today-stat {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 8px; text-align: center;
 }
+.today-stat .tv { font-family: var(--font-mono); font-size: 18px; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+.today-stat .tl { font-size: 9px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 700; }
+.today-stat.completed .tv { color: var(--success); }
+.today-stat.pending .tv { color: var(--warning); }
+.today-stat.rejected .tv { color: var(--danger); }
+.today-stat.volume .tv { color: var(--gold); font-size: 14px; }
+
+.tx-section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
+.tx-section-title { font-family: var(--font-display); font-size: 18px; font-weight: 500; }
 .tx-list { display: flex; flex-direction: column; gap: 8px; }
-.tx-item {
-  display: flex; align-items: center; gap: 12px;
-  padding: 14px; background: var(--surface);
-  border: 1px solid var(--border); border-radius: 12px;
-  transition: all 0.2s;
-}
+.tx-item { display: flex; align-items: center; gap: 10px; padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; transition: all 0.2s; }
 .tx-item:hover { border-color: var(--border-2); }
-.tx-avatar {
-  width: 38px; height: 38px; border-radius: 10px;
-  display: grid; place-items: center;
-  font-weight: 700; font-size: 12px;
-  color: #FFF; flex-shrink: 0;
-}
+.tx-avatar { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; font-weight: 700; font-size: 11px; color: #FFF; flex-shrink: 0; }
 .tx-body { flex: 1; min-width: 0; }
-.tx-name { font-size: 13px; font-weight: 600; }
-.tx-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.tx-name { font-size: 12px; font-weight: 600; }
+.tx-meta { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
 .tx-right { text-align: right; }
-.tx-amount { font-family: var(--font-mono); font-size: 13px; font-weight: 700; }
+.tx-amount { font-family: var(--font-mono); font-size: 12px; font-weight: 700; }
 .tx-status {
-  font-size: 9px; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 0.5px;
-  margin-top: 3px; padding: 3px 8px;
+  font-size: 8px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.5px; margin-top: 2px; padding: 2px 6px;
   border-radius: 999px; display: inline-block;
 }
 .tx-status.pending { background: var(--warning-soft); color: var(--warning); }
 .tx-status.approved, .tx-status.completed { background: var(--success-soft); color: var(--success); }
 .tx-status.rejected { background: var(--danger-soft); color: var(--danger); }
 
-.empty-state {
-  text-align: center; padding: 50px 20px;
-  background: var(--surface-2);
-  border: 1px dashed var(--border-2);
-  border-radius: 14px;
-}
-.empty-state svg {
-  width: 44px; height: 44px;
-  color: var(--text-muted); margin-bottom: 14px;
-}
-.empty-state h3 {
-  font-family: var(--font-display); font-size: 18px;
-  font-weight: 500; margin-bottom: 6px;
-}
-.empty-state p {
-  font-size: 13px; color: var(--text-mid); margin-bottom: 16px;
-}
+.empty-state { text-align: center; padding: 44px 20px; background: var(--surface-2); border: 1px dashed var(--border-2); border-radius: 14px; }
+.empty-state svg { width: 40px; height: 40px; color: var(--text-muted); margin-bottom: 12px; }
+.empty-state h3 { font-family: var(--font-display); font-size: 17px; font-weight: 500; margin-bottom: 5px; }
+.empty-state p { font-size: 12px; color: var(--text-mid); margin-bottom: 14px; }
 
 /* ADMIN */
 .admin-wrap { max-width: 900px; margin: 0 auto; }
-.admin-lock {
-  max-width: 380px; margin: 60px auto;
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius-lg); padding: 32px;
-  text-align: center; box-shadow: var(--shadow-lg);
-}
-.admin-lock-icon {
-  width: 60px; height: 60px; margin: 0 auto 16px;
-  border-radius: 14px; background: var(--gold-soft);
-  display: grid; place-items: center; color: var(--gold);
-}
-.admin-lock-icon svg { width: 28px; height: 28px; }
-.admin-lock h2 {
-  font-family: var(--font-display); font-size: 22px;
-  font-weight: 500; margin-bottom: 6px;
-}
-.admin-lock p {
-  font-size: 13px; color: var(--text-mid); margin-bottom: 20px;
-}
-.admin-tabs {
-  display: flex; gap: 6px; margin-bottom: 16px;
-  background: var(--surface); border: 1px solid var(--border);
-  padding: 4px; border-radius: 999px; overflow-x: auto;
-}
-.admin-tab {
-  flex: 1; padding: 9px 14px;
-  background: transparent; border: none;
-  border-radius: 999px; font-family: inherit;
-  font-size: 12px; font-weight: 600;
-  color: var(--text-mid); cursor: pointer;
-  transition: all 0.2s; white-space: nowrap;
-}
-.admin-tab.active {
-  background: var(--gold-soft); color: var(--gold);
-}
-.admin-tx {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 14px; padding: 18px;
-  margin-bottom: 12px; box-shadow: var(--shadow-sm);
-}
-.admin-tx-head {
-  display: flex; justify-content: space-between;
-  align-items: flex-start; gap: 12px;
-  margin-bottom: 12px; flex-wrap: wrap;
-}
-.admin-tx-id {
-  font-family: var(--font-mono); font-size: 12px;
-  font-weight: 700; color: var(--text);
-}
-.admin-tx-amount {
-  font-family: var(--font-display); font-size: 22px;
-  font-weight: 600; color: var(--gold);
-}
-.admin-tx-details {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 8px; margin-bottom: 12px;
-  padding: 12px; background: var(--surface-2);
-  border-radius: 10px;
-}
-.admin-tx-detail {
-  font-size: 12px; color: var(--text-mid);
-}
-.admin-tx-detail strong {
-  display: block; color: var(--text);
-  font-weight: 600; margin-bottom: 2px;
-  font-size: 10px; text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-.admin-tx-actions {
-  display: flex; gap: 8px; flex-wrap: wrap;
-}
-.admin-tx-actions .btn { flex: 1; min-width: 100px; }
+.admin-lock { max-width: 360px; margin: 40px auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; text-align: center; box-shadow: var(--shadow-lg); }
+.admin-lock-icon { width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 13px; background: var(--gold-soft); display: grid; place-items: center; color: var(--gold); }
+.admin-lock-icon svg { width: 26px; height: 26px; }
+.admin-lock h2 { font-family: var(--font-display); font-size: 20px; font-weight: 500; margin-bottom: 5px; }
+.admin-lock p { font-size: 12px; color: var(--text-mid); margin-bottom: 18px; }
+.admin-hint { font-size: 10px; color: var(--text-muted); margin-top: 10px; }
 
-/* CONTACT FLOAT */
-.contact-float {
-  position: fixed; bottom: 24px; right: 20px;
-  z-index: 90; display: flex; flex-direction: column; gap: 10px;
-}
-.contact-float-btn {
-  width: 54px; height: 54px; border-radius: 50%;
-  border: none; cursor: pointer;
-  display: grid; place-items: center;
-  box-shadow: 0 8px 24px -6px rgba(0,0,0,0.25);
-  transition: all 0.25s;
-}
-.contact-float-btn:hover { transform: scale(1.08); }
-.contact-float-btn svg { width: 24px; height: 24px; color: #FFF; }
-.contact-float-wa { background: linear-gradient(135deg, #25D366, #128C7E); }
-.contact-float-top { background: var(--gold); }
-
-/* FOOTER */
-.footer {
-  border-top: 1px solid var(--border);
-  margin-top: 60px; padding: 32px 24px;
-  position: relative; z-index: 1;
-  background: var(--surface-2);
-}
-.footer-inner {
-  max-width: 1240px; margin: 0 auto;
-  display: flex; justify-content: space-between;
-  align-items: center; gap: 20px; flex-wrap: wrap;
-}
-.footer-copy { font-size: 12px; color: var(--text-muted); }
-.footer-links { display: flex; gap: 18px; font-size: 12px; flex-wrap: wrap; }
-.footer-links button, .footer-links a {
-  color: var(--text-muted); text-decoration: none;
-  background: transparent; border: none;
-  cursor: pointer; font-family: inherit;
-  font-size: 12px; font-weight: 500;
-  transition: color 0.2s;
-}
-.footer-links button:hover, .footer-links a:hover { color: var(--gold); }
-
-/* MODAL */
-.modal-overlay {
-  position: fixed; inset: 0;
-  background: rgba(26,21,18,0.5);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  z-index: 200; display: none;
-  align-items: center; justify-content: center;
-  padding: 20px;
-}
-.modal-overlay.active { display: flex; }
-.modal {
-  background: var(--surface); border-radius: var(--radius-lg);
-  padding: 28px; max-width: 400px; width: 100%;
-  box-shadow: var(--shadow-lg);
-  animation: modalIn 0.3s ease-out;
-}
-@keyframes modalIn {
-  from { opacity: 0; transform: scale(0.94); }
-  to { opacity: 1; transform: scale(1); }
-}
-.modal h3 {
-  font-family: var(--font-display); font-size: 22px;
-  font-weight: 500; margin-bottom: 6px;
-}
-.modal p {
-  font-size: 13px; color: var(--text-mid);
-  margin-bottom: 20px;
-}
-.modal-actions { display: flex; flex-direction: column; gap: 10px; }
-
-/* TOAST */
-#toastContainer {
-  position: fixed; bottom: 24px; left: 50%;
-  transform: translateX(-50%);
-  z-index: 9999; display: flex; flex-direction: column;
-  gap: 8px; pointer-events: none;
-  width: calc(100% - 32px); max-width: 340px;
-}
-.toast {
-  background: var(--text); color: #FFF;
-  padding: 12px 18px; border-radius: 10px;
-  font-size: 13px; font-weight: 500;
-  box-shadow: var(--shadow-lg);
-  opacity: 0; transform: translateY(20px);
-  transition: all 0.3s; text-align: center;
-}
-.toast.show { opacity: 1; transform: translateY(0); }
-.toast.success { background: var(--success); }
-.toast.error { background: var(--danger); }
-
-/* MOBILE NAV */
-.mobile-nav { display: none; }
-
-/* RESPONSIVE */
-@media (max-width: 960px) {
-  .home-hero { grid-template-columns: 1fr; gap: 40px; margin-bottom: 56px; }
-  .feature-grid { grid-template-columns: 1fr; }
-  .stats-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 720px) {
-  .nav-inner { padding: 12px 16px; }
-  .nav-links { display: none; }
-  .brand-tag { display: none; }
-  .status-pill { padding: 6px 10px; font-size: 11px; }
-  .container { padding: 24px 16px 90px; }
-  .checkout-panel { padding: 22px 18px; }
-  .method-grid { grid-template-columns: repeat(2, 1fr); }
-  .pay-info-number { font-size: 18px; }
-  .dash-hero { padding: 22px 18px; }
-  .dash-mini-stats { grid-template-columns: 1fr 1fr; }
-  .footer { padding: 24px 16px 90px; }
-  .footer-inner { flex-direction: column; text-align: center; }
-  .step-sep, .step-label { display: none; }
-  .step-pill { padding: 7px 10px; }
-  .amount-input { font-size: 28px; }
-  .contact-float { bottom: 80px; right: 14px; }
-  .contact-float-btn { width: 48px; height: 48px; }
-  #toastContainer { bottom: 140px; }
-  .admin-tx-details { grid-template-columns: 1fr; }
-  .mobile-nav {
-    display: flex; position: fixed;
-    bottom: 0; left: 0; right: 0;
-    background: rgba(250,247,242,0.96);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-top: 1px solid var(--border);
-    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
-    z-index: 95; justify-content: space-around;
-  }
-  .mobile-nav-item {
-    display: flex; flex-direction: column;
-    align-items: center; gap: 3px;
-    background: transparent; border: none;
-    color: var(--text-muted);
-    font-family: inherit; font-size: 10px;
-    font-weight: 600; cursor: pointer;
-    padding: 6px 14px; border-radius: 10px;
-    transition: all 0.2s;
-  }
-  .mobile-nav-item svg { width: 20px; height: 20px; }
-  .mobile-nav-item.active {
-    color: var(--gold); background: var(--gold-soft);
-  }
-}
-@media (max-width: 420px) {
-  .pay-extras { grid-template-columns: 1fr; }
-  .dash-mini-stats { grid-template-columns: 1fr; }
-}
-</style>
-</head>
-<body>
+.admin-tabs { display: flex; gap: 4px; margin-bottom: 14px; background: var(--surface); border: 1px solid var(--border); padding: 3px; border-radius: 999px; overflow-x: auto; }
+.admin-tab { flex: 1; padding: 8px 10px; background: transparent; border: none; border-radius: 999px; font-family: inherit; font-size: 11px; font-weight: 700; color: var(--text-mid); cursor: pointer; transition: a<body>
 
 <nav class="nav">
   <div class="nav-inner">
-    <a class="brand" onclick="go('home')">
+    <button class="brand" onclick="go('home')">
       <div class="brand-mark">O</div>
       <div class="brand-text">
         <span class="brand-name">Optima Yield</span>
         <span class="brand-tag">Premium Payments</span>
       </div>
-    </a>
+    </button>
     <div class="nav-links">
-      <button class="nav-link active" data-view="home" onclick="go('home')">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        Home
-      </button>
-      <button class="nav-link" data-view="checkout" onclick="go('checkout')">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-        Checkout
-      </button>
-      <button class="nav-link" data-view="dashboard" onclick="go('dashboard')">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        Dashboard
-      </button>
+      <button class="nav-link active" data-view="home" onclick="go('home')">Home</button>
+      <button class="nav-link" data-view="checkout" onclick="go('checkout')">Checkout</button>
+      <button class="nav-link" data-view="dashboard" onclick="go('dashboard')">Dashboard</button>
     </div>
-    <div class="nav-cta">
-      <div class="status-pill"><span class="pulse"></span> All systems operational</div>
-    </div>
+    <div class="status-pill"><span class="pulse"></span> All systems operational</div>
   </div>
-</nav><main class="container">
+</nav>
+
+<main class="container">
 
 <!-- HOME -->
 <section id="view-home" class="view active">
@@ -1024,7 +503,7 @@ h2.section-title {
     <div>
       <span class="eyebrow">Trusted by 12,000+ merchants</span>
       <h1 class="hero">The future of <em>money movement</em> is here.</h1>
-      <p class="hero-sub">Accept payments from bKash, Nagad, Rocket, cards and crypto — through a single, elegant platform. Built for scale, obsessed with detail.</p>
+      <p class="hero-sub">Accept payments from bKash, Nagad, Rocket, Upay, PayPal, Wise, USDT and more — through a single elegant platform.</p>
       <div class="home-actions">
         <button class="btn btn-gold btn-lg" onclick="go('checkout')">
           Start a payment
@@ -1091,7 +570,7 @@ h2.section-title {
     </div>
   </div>
 
-  <div style="margin-bottom: 28px;">
+  <div style="margin-bottom: 22px;">
     <span class="eyebrow">Capabilities</span>
     <h2 class="section-title">Everything you need. Nothing you don't.</h2>
     <p class="section-sub">Engineered for merchants who refuse to compromise on quality.</p>
@@ -1099,46 +578,34 @@ h2.section-title {
 
   <div class="feature-grid">
     <div class="feature">
-      <div class="feature-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-      </div>
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
       <h3>Instant Settlement</h3>
       <p>Funds land in your account in under 2 seconds — real-time rails, no batching delays.</p>
     </div>
     <div class="feature">
-      <div class="feature-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-      </div>
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
       <h3>Bank-Grade Security</h3>
-      <p>PCI-DSS Level 1, end-to-end encryption, and AI-driven fraud detection on every transaction.</p>
+      <p>PCI-DSS Level 1, end-to-end encryption, and fraud detection on every transaction.</p>
     </div>
     <div class="feature">
-      <div class="feature-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-      </div>
-      <h3>WhatsApp Approvals</h3>
-      <p>Every payment is verified manually by our team via WhatsApp before confirmation.</p>
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+      <h3>Manual Verification</h3>
+      <p>Every payment is verified manually via WhatsApp with TRX ID for maximum security.</p>
     </div>
     <div class="feature">
-      <div class="feature-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-      </div>
-      <h3>Global Reach</h3>
-      <p>Accept payments in BDT, USD, USDT and more — with automatic currency conversion at real rates.</p>
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+      <h3>Global & Local</h3>
+      <p>Accept bKash, Nagad, Upay, Rocket, bank, PayPal, Wise, USDT and cards in one place.</p>
     </div>
     <div class="feature">
-      <div class="feature-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      </div>
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
       <h3>24/7 WhatsApp Support</h3>
-      <p>Direct WhatsApp support. Median first response under 4 minutes, every day.</p>
+      <p>Direct WhatsApp support with median first response under 4 minutes, every day.</p>
     </div>
     <div class="feature">
-      <div class="feature-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-      </div>
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
       <h3>Smart Analytics</h3>
-      <p>Real-time dashboards, cohort analysis, and revenue forecasting — out of the box.</p>
+      <p>Real-time dashboards with today's stats, approval tracking and volume insights.</p>
     </div>
   </div>
 </section>
@@ -1176,9 +643,12 @@ h2.section-title {
           <div class="method" data-method="bkash"><div class="method-logo m-bkash">bK</div><div class="method-name">bKash</div><div class="method-sub">Instant</div></div>
           <div class="method" data-method="nagad"><div class="method-logo m-nagad">N</div><div class="method-name">Nagad</div><div class="method-sub">Instant</div></div>
           <div class="method" data-method="rocket"><div class="method-logo m-rocket">R</div><div class="method-name">Rocket</div><div class="method-sub">Instant</div></div>
-          <div class="method" data-method="bank"><div class="method-logo m-bank">BK</div><div class="method-name">Bank</div><div class="method-sub">Contact Admin</div></div>
-          <div class="method" data-method="card"><div class="method-logo m-card">CC</div><div class="method-name">Card</div><div class="method-sub">Contact Admin</div></div>
-          <div class="method" data-method="usdt"><div class="method-logo m-usdt">U</div><div class="method-name">USDT</div><div class="method-sub">Contact Admin</div></div>
+          <div class="method" data-method="upay"><div class="method-logo m-upay">U</div><div class="method-name">Upay</div><div class="method-sub">Instant</div></div>
+          <div class="method" data-method="bank"><div class="method-logo m-bank">BK</div><div class="method-name">Bank</div><div class="method-sub">Contact</div></div>
+          <div class="method" data-method="paypal"><div class="method-logo m-paypal">PP</div><div class="method-name">PayPal</div><div class="method-sub">Contact</div></div>
+          <div class="method" data-method="wise"><div class="method-logo m-wise">W</div><div class="method-name">Wise</div><div class="method-sub">Contact</div></div>
+          <div class="method" data-method="usdt"><div class="method-logo m-usdt">U</div><div class="method-name">USDT</div><div class="method-sub">TRC20</div></div>
+          <div class="method" data-method="card"><div class="method-logo m-card">CC</div><div class="method-name">Card</div><div class="method-sub">Contact</div></div>
         </div>
         <button class="btn btn-gold btn-block btn-lg" id="methodContinue" onclick="goStep(2)" disabled>
           Continue
@@ -1188,7 +658,7 @@ h2.section-title {
 
       <div class="checkout-step" data-step="2">
         <div class="step-heading">Payment details</div>
-        <div class="step-desc">Enter the amount and your details to continue.</div>
+        <div class="step-desc">Enter the amount and your contact info.</div>
 
         <div class="amount-box">
           <div class="amount-label">Amount to pay</div>
@@ -1211,23 +681,16 @@ h2.section-title {
         </div>
 
         <div class="field">
-          <label>Your name</label>
+          <label>Your name <span class="req">*</span></label>
           <input type="text" id="customerName" placeholder="e.g. Rahim Uddin" autocomplete="name">
         </div>
         <div class="field">
-          <label>Phone / Email</label>
-          <input type="text" id="customerContact" placeholder="For receipt delivery" inputmode="tel" autocomplete="tel">
-        </div>
-        <div class="field">
-          <label>Order reference (optional)</label>
-          <input type="text" id="customerRef" placeholder="e.g. ORD-2048" autocomplete="off">
+          <label>Your WhatsApp number <span class="req">*</span></label>
+          <input type="tel" id="customerContact" placeholder="e.g. 01712345678" inputmode="tel" autocomplete="tel">
         </div>
 
         <div class="btn-row">
-          <button class="btn btn-ghost" onclick="goStep(1)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-            Back
-          </button>
+          <button class="btn btn-ghost" onclick="goStep(1)">Back</button>
           <button class="btn btn-gold" onclick="validateAndPay()">Continue</button>
         </div>
       </div>
@@ -1236,13 +699,13 @@ h2.section-title {
         <div class="step-heading">Complete payment</div>
         <div class="step-desc">Send the exact amount using the details below.</div>
 
-        <div class="pay-info" id="payInfoBox">
+        <div class="pay-info">
           <div class="pay-info-label">Send payment to this account</div>
           <div class="pay-method-badge">
             <div class="method-logo" id="payMethodLogo">bK</div>
             <span id="payMethodName">bKash</span>
           </div>
-          <div class="pay-info-number" id="payNumberWrap">
+          <div class="pay-info-number">
             <span id="payAccount">01404579502</span>
             <button class="copy-btn" onclick="copyAccount()" title="Copy">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -1262,27 +725,27 @@ h2.section-title {
           </div>
         </div>
 
-        <div class="note-box">
-          ⚡ <strong>Important:</strong> Send the exact amount shown above. Keep your transaction screenshot — you'll upload it in the next step.
-        </div>
+        <div class="note-box">⚡ <strong>Important:</strong> Send the exact amount. Save your TRX ID (Transaction ID) from the payment confirmation SMS — you'll need it in the next step.</div>
 
         <div class="btn-row">
-          <button class="btn btn-ghost" onclick="goStep(2)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-            Back
-          </button>
+          <button class="btn btn-ghost" onclick="goStep(2)">Back</button>
           <button class="btn btn-gold" id="paidBtn" onclick="goStep(4)">I have paid</button>
         </div>
       </div>
 
       <div class="checkout-step" data-step="4">
         <div class="step-heading">Verify your payment</div>
-        <div class="step-desc">Upload a screenshot of your transaction to confirm.</div>
+        <div class="step-desc">Enter your TRX ID and upload a screenshot to submit.</div>
+
+        <div class="field">
+          <label>Transaction ID (TRX ID) <span class="req">*</span></label>
+          <input type="text" id="trxInput" placeholder="e.g. 9F2K3L5M7N" autocomplete="off">
+        </div>
 
         <input type="file" id="proofInput" accept="image/*" style="display:none">
         <label class="upload-zone" for="proofInput" id="uploadZone">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          <p>Tap to upload screenshot</p>
+          <p>Upload payment screenshot <span style="color: var(--danger);">*</span></p>
           <small>PNG, JPG — up to 5MB</small>
         </label>
         <div class="upload-preview" id="uploadPreview">
@@ -1290,24 +753,17 @@ h2.section-title {
           <button class="remove-proof" onclick="removeProof(event)">×</button>
         </div>
 
-        <div style="margin-top:16px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; font-size: 13px;">
+        <div style="margin-top:14px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 12px;">
           <div class="fee-row"><span>Amount</span><span id="verifyAmount">৳0.00</span></div>
           <div class="fee-row"><span>Method</span><span id="verifyMethod">—</span></div>
-          <div class="fee-row"><span>Reference</span><span class="mono" id="verifyRef">—</span></div>
+          <div class="fee-row"><span>Your WhatsApp</span><span id="verifyContact">—</span></div>
         </div>
 
-        <div class="note-box" style="margin-top:16px; background: var(--success-soft); border-color: rgba(45,122,79,0.25); color: var(--success);">
-          ✓ After submitting, your payment will be sent to our team via WhatsApp for verification. You'll be notified once approved.
-        </div>
+        <div class="note-box" style="margin-top:12px; background: var(--success-soft); border-color: rgba(45,122,79,0.25); color: var(--success);">✓ After submitting, your details will be sent to our team via WhatsApp for verification.</div>
 
         <div class="btn-row">
-          <button class="btn btn-ghost" onclick="goStep(3)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-            Back
-          </button>
-          <button class="btn btn-gold" onclick="confirmPayment()">
-            Submit for approval
-          </button>
+          <button class="btn btn-ghost" onclick="goStep(3)">Back</button>
+          <button class="btn btn-gold" onclick="confirmPayment()">Submit for approval</button>
         </div>
       </div>
 
@@ -1316,18 +772,13 @@ h2.section-title {
           <div class="pending-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           </div>
-          <div class="pending-badge">
-            <span style="width:6px;height:6px;border-radius:50%;background:currentColor;"></span>
-            Pending Approval
-          </div>
-          <div class="pending-title">Payment submitted for review</div>
-          <div class="pending-sub">
-            Your payment details have been sent to our team via WhatsApp.<br>
-            We'll confirm within a few minutes.
-          </div>
+          <div class="pending-badge"><span style="width:5px;height:5px;border-radius:50%;background:currentColor;"></span> Pending Approval</div>
+          <div class="pending-title">Payment submitted</div>
+          <div class="pending-sub">Your payment details and TRX ID have been sent to our team via WhatsApp.<br>We'll confirm within a few minutes.</div>
 
           <div class="receipt">
             <div class="receipt-row"><span>Transaction ID</span><span class="mono" id="receiptId">—</span></div>
+            <div class="receipt-row"><span>TRX ID</span><span class="mono" id="receiptTrx">—</span></div>
             <div class="receipt-row"><span>Amount</span><span id="receiptAmount">৳0.00</span></div>
             <div class="receipt-row"><span>Method</span><span id="receiptMethod">—</span></div>
             <div class="receipt-row"><span>Status</span><span style="color: var(--warning);">⏳ Pending</span></div>
@@ -1335,142 +786,376 @@ h2.section-title {
 
           <div class="btn-row" style="flex-direction: column;">
             <button class="btn btn-wa btn-lg" onclick="openWhatsAppAgain()">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              Open WhatsApp
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+              Resend to WhatsApp
             </button>
             <button class="btn btn-ghost" onclick="go('dashboard')">View my dashboard</button>
-            <button class="btn btn-ghost" onclick="resetCheckout(); go('home')">Start new payment</button>
+            <button class="btn btn-ghost" onclick="resetCheckout(); go('home')">New payment</button>
           </div>
         </div>
       </div>
 
     </div>
   </div>
-</section>
+</section><body>
 
-<!-- DASHBOARD -->
-<section id="view-dashboard" class="view">
-  <div class="dash-hero">
-    <div class="dash-hero-label">Total volume received</div>
-    <div class="dash-hero-value" id="dashTotal">৳0.00</div>
-    <div class="dash-hero-sub">Across all transactions on this device</div>
-    <div class="dash-mini-stats">
-      <div class="dash-mini-stat"><div class="l">Transactions</div><div class="v" id="dashCount">0</div></div>
-      <div class="dash-mini-stat"><div class="l">Pending</div><div class="v" id="dashPending" style="color: var(--warning);">0</div></div>
-      <div class="dash-mini-stat"><div class="l">Approved</div><div class="v" id="dashApproved" style="color: var(--success);">0</div></div>
-    </div>
-  </div>
-
-  <div class="tx-section-head">
-    <div class="tx-section-title">Your transactions</div>
-  </div>
-  <div class="tx-list" id="txList"></div>
-</section>
-
-<!-- ADMIN -->
-<section id="view-admin" class="view">
-  <div class="admin-wrap">
-    <div id="adminLock" class="admin-lock">
-      <div <footer class="footer">
-  <div class="footer-inner">
-    <a class="brand" onclick="go('home')">
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="brand" onclick="go('home')">
       <div class="brand-mark">O</div>
       <div class="brand-text">
         <span class="brand-name">Optima Yield</span>
         <span class="brand-tag">Premium Payments</span>
       </div>
-    </a>
-    <div class="footer-links">
-      <button onclick="openContact()">Contact</button>
-      <button onclick="openWhatsAppChat()">WhatsApp Support</button>
-      <button onclick="go('dashboard')">Dashboard</button>
-      <button onclick="go('admin')">Admin</button>
+    </button>
+    <div class="nav-links">
+      <button class="nav-link active" data-view="home" onclick="go('home')">Home</button>
+      <button class="nav-link" data-view="checkout" onclick="go('checkout')">Checkout</button>
+      <button class="nav-link" data-view="dashboard" onclick="go('dashboard')">Dashboard</button>
     </div>
-    <div class="footer-copy">© 2025 Optima Yield. All rights reserved.</div>
+    <div class="status-pill"><span class="pulse"></span> All systems operational</div>
   </div>
-</footer>
-
-<nav class="mobile-nav">
-  <button class="mobile-nav-item active" data-view="home" onclick="go('home')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-    <span>Home</span>
-  </button>
-  <button class="mobile-nav-item" data-view="checkout" onclick="go('checkout')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-    <span>Pay</span>
-  </button>
-  <button class="mobile-nav-item" data-view="dashboard" onclick="go('dashboard')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-    <span>Stats</span>
-  </button>
 </nav>
 
-<div class="contact-float">
-  <button class="contact-float-btn contact-float-wa" onclick="openWhatsAppChat()" title="WhatsApp">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-  </button>
-</div>
+<main class="container">
 
-<div class="modal-overlay" id="contactModal">
-  <div class="modal">
-    <h3>Contact Us</h3>
-    <p>Reach out to us directly on WhatsApp for the fastest response.</p>
-    <div class="modal-actions">
-      <button class="btn btn-wa btn-lg" onclick="openWhatsAppChat()">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
-        Message on WhatsApp
-      </button>
-      <button class="btn btn-ghost" onclick="copyText('01404579502'); closeContact();">Copy Phone Number</button>
-      <button class="btn btn-ghost" onclick="closeContact()">Cancel</button>
+<!-- HOME -->
+<section id="view-home" class="view active">
+  <div class="home-hero">
+    <div>
+      <span class="eyebrow">Trusted by 12,000+ merchants</span>
+      <h1 class="hero">The future of <em>money movement</em> is here.</h1>
+      <p class="hero-sub">Accept payments from bKash, Nagad, Rocket, Upay, PayPal, Wise, USDT and more — through a single elegant platform.</p>
+      <div class="home-actions">
+        <button class="btn btn-gold btn-lg" onclick="go('checkout')">
+          Start a payment
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+        <button class="btn btn-ghost btn-lg" onclick="go('dashboard')">View dashboard</button>
+      </div>
+      <div class="trust-bar">
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          PCI-DSS L1
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          99.99% uptime
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Instant settlement
+        </div>
+      </div>
+    </div>
+    <div class="live-panel">
+      <div class="live-head">
+        <div class="live-title"><span class="pulse"></span> Live Activity</div>
+        <div class="live-badge">● LIVE</div>
+      </div>
+      <div class="live-feed" id="liveFeed"></div>
     </div>
   </div>
-</div>
 
-<div id="toastContainer"></div>
+  <div class="stats-grid">
+    <div class="stat">
+      <div class="stat-label">Volume Processed</div>
+      <div class="stat-value">৳2.4Cr+</div>
+      <div class="stat-delta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+        +18.2% this month
+      </div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Active Merchants</div>
+      <div class="stat-value">12,847</div>
+      <div class="stat-delta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+        +342 this week
+      </div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Success Rate</div>
+      <div class="stat-value">99.7%</div>
+      <div class="stat-delta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+        Industry leading
+      </div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Avg. Settlement</div>
+      <div class="stat-value">1.2s</div>
+      <div class="stat-delta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+        Real-time rails
+      </div>
+    </div>
+  </div>
 
-<script>
-// ================= CONFIG =================
+  <div style="margin-bottom: 22px;">
+    <span class="eyebrow">Capabilities</span>
+    <h2 class="section-title">Everything you need. Nothing you don't.</h2>
+    <p class="section-sub">Engineered for merchants who refuse to compromise on quality.</p>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+      <h3>Instant Settlement</h3>
+      <p>Funds land in your account in under 2 seconds — real-time rails, no batching delays.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3>Bank-Grade Security</h3>
+      <p>PCI-DSS Level 1, end-to-end encryption, and fraud detection on every transaction.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+      <h3>Manual Verification</h3>
+      <p>Every payment is verified manually via WhatsApp with TRX ID for maximum security.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+      <h3>Global & Local</h3>
+      <p>Accept bKash, Nagad, Upay, Rocket, bank, PayPal, Wise, USDT and cards in one place.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+      <h3>24/7 WhatsApp Support</h3>
+      <p>Direct WhatsApp support with median first response under 4 minutes, every day.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+      <h3>Smart Analytics</h3>
+      <p>Real-time dashboards with today's stats, approval tracking and volume insights.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKOUT -->
+<section id="view-checkout" class="view">
+  <div class="checkout-wrap">
+    <button class="back-link" onclick="go('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      Back to home
+    </button>
+    <div class="checkout-head">
+      <span class="eyebrow">Secure Checkout</span>
+      <h2 class="section-title">Complete your payment</h2>
+    </div>
+
+    <div class="stepper" id="stepper">
+      <div class="step-pill active" data-step="1"><span class="step-num">1</span><span class="step-label">Method</span></div>
+      <div class="step-sep"></div>
+      <div class="step-pill" data-step="2"><span class="step-num">2</span><span class="step-label">Details</span></div>
+      <div class="step-sep"></div>
+      <div class="step-pill" data-step="3"><span class="step-num">3</span><span class="step-label">Pay</span></div>
+      <div class="step-sep"></div>
+      <div class="step-pill" data-step="4"><span class="step-num">4</span><span class="step-label">Verify</span></div>
+      <div class="step-sep"></div>
+      <div class="step-pill" data-step="5"><span class="step-num">5</span><span class="step-label">Done</span></div>
+    </div>
+
+    <div class="checkout-panel">
+
+      <div class="checkout-step active" data-step="1">
+        <div class="step-heading">Choose payment method</div>
+        <div class="step-desc">Select how you'd like to complete this transaction.</div>
+        <div class="method-grid" id="methodGrid">
+          <div class="method" data-method="bkash"><div class="method-logo m-bkash">bK</div><div class="method-name">bKash</div><div class="method-sub">Instant</div></div>
+          <div class="method" data-method="nagad"><div class="method-logo m-nagad">N</div><div class="method-name">Nagad</div><div class="method-sub">Instant</div></div>
+          <div class="method" data-method="rocket"><div class="method-logo m-rocket">R</div><div class="method-name">Rocket</div><div class="method-sub">Instant</div></div>
+          <div class="method" data-method="upay"><div class="method-logo m-upay">U</div><div class="method-name">Upay</div><div class="method-sub">Instant</div></div>
+          <div class="method" data-method="bank"><div class="method-logo m-bank">BK</div><div class="method-name">Bank</div><div class="method-sub">Contact</div></div>
+          <div class="method" data-method="paypal"><div class="method-logo m-paypal">PP</div><div class="method-name">PayPal</div><div class="method-sub">Contact</div></div>
+          <div class="method" data-method="wise"><div class="method-logo m-wise">W</div><div class="method-name">Wise</div><div class="method-sub">Contact</div></div>
+          <div class="method" data-method="usdt"><div class="method-logo m-usdt">U</div><div class="method-name">USDT</div><div class="method-sub">TRC20</div></div>
+          <div class="method" data-method="card"><div class="method-logo m-card">CC</div><div class="method-name">Card</div><div class="method-sub">Contact</div></div>
+        </div>
+        <button class="btn btn-gold btn-block btn-lg" id="methodContinue" onclick="goStep(2)" disabled>
+          Continue
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+
+      <div class="checkout-step" data-step="2">
+        <div class="step-heading">Payment details</div>
+        <div class="step-desc">Enter the amount and your contact info.</div>
+
+        <div class="amount-box">
+          <div class="amount-label">Amount to pay</div>
+          <div class="amount-input-wrap">
+            <span class="amount-currency">৳</span>
+            <input type="text" class="amount-input" id="amountInput" inputmode="decimal" placeholder="0.00" autocomplete="off">
+          </div>
+          <div class="quick-amounts">
+            <button class="quick-amt" onclick="setAmount(500)">৳500</button>
+            <button class="quick-amt" onclick="setAmount(1000)">৳1,000</button>
+            <button class="quick-amt" onclick="setAmount(2500)">৳2,500</button>
+            <button class="quick-amt" onclick="setAmount(5000)">৳5,000</button>
+          </div>
+        </div>
+
+        <div class="fee-summary">
+          <div class="fee-row"><span>Amount</span><span id="feeAmount">৳0.00</span></div>
+          <div class="fee-row"><span>Processing fee (1.5%)</span><span id="feeFee">৳0.00</span></div>
+          <div class="fee-row total"><span>Total payable</span><span id="feeTotal">৳0.00</span></div>
+        </div>
+
+        <div class="field">
+          <label>Your name <span class="req">*</span></label>
+          <input type="text" id="customerName" placeholder="e.g. Rahim Uddin" autocomplete="name">
+        </div>
+        <div class="field">
+          <label>Your WhatsApp number <span class="req">*</span></label>
+          <input type="tel" id="customerContact" placeholder="e.g. 01712345678" inputmode="tel" autocomplete="tel">
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-ghost" onclick="goStep(1)">Back</button>
+          <button class="btn btn-gold" onclick="validateAndPay()">Continue</button>
+        </div>
+      </div>
+
+      <div class="checkout-step" data-step="3">
+        <div class="step-heading">Complete payment</div>
+        <div class="step-desc">Send the exact amount using the details below.</div>
+
+        <div class="pay-info">
+          <div class="pay-info-label">Send payment to this account</div>
+          <div class="pay-method-badge">
+            <div class="method-logo" id="payMethodLogo">bK</div>
+            <span id="payMethodName">bKash</span>
+          </div>
+          <div class="pay-info-number">
+            <span id="payAccount">01404579502</span>
+            <button class="copy-btn" onclick="copyAccount()" title="Copy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+          <div class="pay-amount-display" id="payAmountDisplay">৳0.00</div>
+        </div>
+
+        <div class="pay-extras">
+          <div class="timer-box">
+            <div class="timer-label">Time remaining</div>
+            <div class="timer-value" id="timerValue">10:00</div>
+          </div>
+          <div class="qr-box">
+            <div class="qr-label">Scan to pay</div>
+            <img src="" alt="QR" class="qr-img" id="qrImg">
+          </div>
+        </div>
+
+        <div class="note-box">⚡ <strong>Important:</strong> Send the exact amount. Save your TRX ID (Transaction ID) from the payment confirmation SMS — you'll need it in the next step.</div>
+
+        <div class="btn-row">
+          <button class="btn btn-ghost" onclick="goStep(2)">Back</button>
+          <button class="btn btn-gold" id="paidBtn" onclick="goStep(4)">I have paid</button>
+        </div>
+      </div>
+
+      <div class="checkout-step" data-step="4">
+        <div class="step-heading">Verify your payment</div>
+        <div class="step-desc">Enter your TRX ID and upload a screenshot to submit.</div>
+
+        <div class="field">
+          <label>Transaction ID (TRX ID) <span class="req">*</span></label>
+          <input type="text" id="trxInput" placeholder="e.g. 9F2K3L5M7N" autocomplete="off">
+        </div>
+
+        <input type="file" id="proofInput" accept="image/*" style="display:none">
+        <label class="upload-zone" for="proofInput" id="uploadZone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <p>Upload payment screenshot <span style="color: var(--danger);">*</span></p>
+          <small>PNG, JPG — up to 5MB</small>
+        </label>
+        <div class="upload-preview" id="uploadPreview">
+          <img id="previewImg" alt="Preview">
+          <button class="remove-proof" onclick="removeProof(event)">×</button>
+        </div>
+
+        <div style="margin-top:14px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 12px;">
+          <div class="fee-row"><span>Amount</span><span id="verifyAmount">৳0.00</span></div>
+          <div class="fee-row"><span>Method</span><span id="verifyMethod">—</span></div>
+          <div class="fee-row"><span>Your WhatsApp</span><span id="verifyContact">—</span></div>
+        </div>
+
+        <div class="note-box" style="margin-top:12px; background: var(--success-soft); border-color: rgba(45,122,79,0.25); color: var(--success);">✓ After submitting, your details will be sent to our team via WhatsApp for verification.</div>
+
+        <div class="btn-row">
+          <button class="btn btn-ghost" onclick="goStep(3)">Back</button>
+          <button class="btn btn-gold" onclick="confirmPayment()">Submit for approval</button>
+        </div>
+      </div>
+
+      <div class="checkout-step" data-step="5">
+        <div class="pending-wrap">
+          <div class="pending-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="pending-badge"><span style="width:5px;height:5px;border-radius:50%;background:currentColor;"></span> Pending Approval</div>
+          <div class="pending-title">Payment submitted</div>
+          <div class="pending-sub">Your payment details and TRX ID have been sent to our team via WhatsApp.<br>We'll confirm within a few minutes.</div>
+
+          <div class="receipt">
+            <div class="receipt-row"><span>Transaction ID</span><span class="mono" id="receiptId">—</span></div>
+            <div class="receipt-row"><span>TRX ID</span><span class="mono" id="receiptTrx">—</span></div>
+            <div class="receipt-row"><span>Amount</span><span id="receiptAmount">৳0.00</span></div>
+            <div class="receipt-row"><span>Method</span><span id="receiptMethod">—</span></div>
+            <div class="receipt-row"><span>Status</span><span style="color: var(--warning);">⏳ Pending</span></div>
+          </div>
+
+          <div class="btn-row" style="flex-direction: column;">
+            <button class="btn btn-wa btn-lg" onclick="openWhatsAppAgain()">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+              Resend to WhatsApp
+            </button>
+            <button class="btn btn-ghost" onclick="go('dashboard')">View my dashboard</button>
+            <button class="btn btn-ghost" onclick="resetCheckout(); go('home')">New payment</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section><script>
+// ========== CONFIG ==========
 const CONFIG = {
   brandName: 'Optima Yield',
-  whatsappNumber: '8801404579502',
+  ownerWhatsApp: '8801404579502',
   paymentNumber: '01404579502',
   adminPassword: 'optima2025',
 };
 
 const methods = {
-  bkash:  { name: 'bKash',  cls: 'm-bkash',  account: CONFIG.paymentNumber, type: 'number', logo: 'bK' },
-  nagad:  { name: 'Nagad',  cls: 'm-nagad',  account: CONFIG.paymentNumber, type: 'number', logo: 'N' },
-  rocket: { name: 'Rocket', cls: 'm-rocket', account: CONFIG.paymentNumber, type: 'number', logo: 'R' },
-  bank:   { name: 'Bank Transfer', cls: 'm-bank', account: 'Contact admin for bank details', type: 'wa', logo: 'BK' },
-  card:   { name: 'Card',   cls: 'm-card',   account: 'Contact admin for card link', type: 'wa', logo: 'CC' },
-  usdt:   { name: 'USDT (TRC20)', cls: 'm-usdt', account: 'Contact admin for wallet address', type: 'wa', logo: 'U' },
+  bkash:  { name: 'bKash',  cls: 'm-bkash',  logo: 'bK', type: 'send' },
+  nagad:  { name: 'Nagad',  cls: 'm-nagad',  logo: 'N',  type: 'send' },
+  rocket: { name: 'Rocket', cls: 'm-rocket', logo: 'R',  type: 'send' },
+  upay:   { name: 'Upay',   cls: 'm-upay',   logo: 'U',  type: 'send' },
+  bank:   { name: 'Bank Transfer', cls: 'm-bank', logo: 'BK', type: 'wa' },
+  paypal: { name: 'PayPal', cls: 'm-paypal', logo: 'PP', type: 'wa' },
+  wise:   { name: 'Wise',   cls: 'm-wise',   logo: 'W',  type: 'wa' },
+  usdt:   { name: 'USDT (TRC20)', cls: 'm-usdt', logo: 'U', type: 'wa' },
+  card:   { name: 'Card',   cls: 'm-card',   logo: 'CC', type: 'wa' },
 };
 
 const state = {
-  method: null,
-  amount: 0,
-  fee: 0,
-  total: 0,
-  timerInterval: null,
-  timerSeconds: 600,
-  proofFile: null,
-  transactions: [],
-  currentTx: null,
-  adminFilter: 'all',
-  adminUnlocked: false,
+  method: null, amount: 0, fee: 0, total: 0,
+  timerInterval: null, timerSeconds: 600,
+  proofFile: null, trxId: '',
+  transactions: [], currentTx: null,
+  adminFilter: 'today', adminUnlocked: false,
 };
 
-try {
-  state.transactions = JSON.parse(localStorage.getItem('optima_txs') || '[]');
-} catch (e) { state.transactions = []; }
+try { state.transactions = JSON.parse(localStorage.getItem('optima_txs') || '[]'); }
+catch (e) { state.transactions = []; }
 
 function saveTxs() {
-  try {
-    localStorage.setItem('optima_txs', JSON.stringify(state.transactions));
-  } catch (e) {}
+  try { localStorage.setItem('optima_txs', JSON.stringify(state.transactions)); } catch (e) {}
 }
 
-// ================= NAV =================
+// ========== NAV ==========
 function go(view) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   const target = document.getElementById('view-' + view);
@@ -1490,7 +1175,9 @@ function go(view) {
   }
 }
 
-// ================= CHECKOUT STEPS =================
+function openAdminFromDash() { go('admin'); }
+
+// ========== CHECKOUT ==========
 function goStep(step) {
   document.querySelectorAll('.checkout-step').forEach(s => {
     s.classList.toggle('active', Number(s.dataset.step) === step);
@@ -1506,7 +1193,6 @@ function goStep(step) {
   if (step === 4) renderVerify();
 }
 
-// ================= METHOD =================
 document.getElementById('methodGrid').addEventListener('click', (e) => {
   const card = e.target.closest('.method');
   if (!card) return;
@@ -1516,7 +1202,6 @@ document.getElementById('methodGrid').addEventListener('click', (e) => {
   document.getElementById('methodContinue').disabled = false;
 });
 
-// ================= AMOUNT =================
 const amountInput = document.getElementById('amountInput');
 amountInput.addEventListener('input', (e) => {
   let v = e.target.value.replace(/[^0-9.]/g, '');
@@ -1547,51 +1232,40 @@ function updateFeeSummary() {
 function validateAndPay() {
   if (state.amount < 10) return toast('Minimum amount is ৳10', 'error');
   const name = document.getElementById('customerName').value.trim();
-  const contact = document.getElementById('customerContact').value.trim();
+  const contact = document.getElementById('customerContact').value.trim().replace(/[^0-9]/g, '');
   if (!name) return toast('Please enter your name', 'error');
-  if (!contact) return toast('Please enter phone or email', 'error');
+  if (contact.length < 10) return toast('Please enter a valid WhatsApp number', 'error');
   goStep(3);
 }
 
-// ================= PAYMENT INFO =================
 function renderPaymentInfo() {
   const m = methods[state.method];
   const logo = document.getElementById('payMethodLogo');
   logo.textContent = m.logo;
   logo.className = 'method-logo ' + m.cls;
   document.getElementById('payMethodName').textContent = m.name;
-  document.getElementById('payAccount').textContent = m.account;
+
+  const accSpan = document.getElementById('payAccount');
+  const isSend = m.type === 'send';
+  accSpan.textContent = isSend ? CONFIG.paymentNumber : 'Contact admin on WhatsApp';
+  accSpan.style.fontFamily = isSend ? 'var(--font-mono)' : 'var(--font-body)';
+  accSpan.style.fontSize = isSend ? '20px' : '12px';
+
   document.getElementById('payAmountDisplay').textContent = '৳' + state.total.toFixed(2);
 
-  const numberWrap = document.getElementById('payNumberWrap');
-  const numberSpan = document.getElementById('payAccount');
-  if (m.type === 'wa') {
-    numberSpan.style.fontFamily = 'var(--font-body)';
-    numberSpan.style.fontSize = '13px';
-  } else {
-    numberSpan.style.fontFamily = 'var(--font-mono)';
-    numberSpan.style.fontSize = '22px';
-  }
-
-  const ref = document.getElementById('customerRef').value.trim();
-  const qrData = `${CONFIG.brandName} | ${m.name} | ${m.account} | ৳${state.total.toFixed(2)} | Ref:${ref || 'N/A'}`;
-  document.getElementById('qrImg').src =
-    'https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=4&data=' + encodeURIComponent(qrData);
+  const qrData = `${CONFIG.brandName} | ${m.name} | ৳${state.total.toFixed(2)} | ${isSend ? CONFIG.paymentNumber : 'Contact Admin'}`;
+  document.getElementById('qrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=4&data=' + encodeURIComponent(qrData);
 }
 
 function copyAccount() {
   const m = methods[state.method];
-  if (m.type === 'wa') {
-    openWhatsAppChat();
-    return;
-  }
-  copyText(m.account);
+  if (m.type === 'wa') { openWhatsAppChat(); return; }
+  copyText(CONFIG.paymentNumber);
 }
 
 function copyText(text) {
   if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(text).then(() => toast('Copied ✓', 'success'))
-      .catch(() => fallbackCopy(text));
+    navigator.clipboard.writeText(text).then(() => toast('Copied ✓', 'success')).catch(() => fallbackCopy(text));
   } else fallbackCopy(text);
 }
 function fallbackCopy(text) {
@@ -1603,7 +1277,6 @@ function fallbackCopy(text) {
   document.body.removeChild(ta);
 }
 
-// ================= TIMER =================
 function startTimer() {
   stopTimer();
   state.timerSeconds = 600;
@@ -1629,7 +1302,7 @@ function updateTimerDisplay() {
     else { payBtn.disabled = false; payBtn.textContent = 'I have paid'; }
   }
 }
-// ================= UPLOAD =================
+// ========== UPLOAD ==========
 document.getElementById('proofInput').addEventListener('change', (e) => {
   const file = e.target.files[0];
   if (!file) return;
@@ -1656,23 +1329,23 @@ function removeProof(e) {
 function renderVerify() {
   document.getElementById('verifyAmount').textContent = '৳' + state.total.toFixed(2);
   document.getElementById('verifyMethod').textContent = methods[state.method].name;
-  document.getElementById('verifyRef').textContent = document.getElementById('customerRef').value.trim() || '—';
+  document.getElementById('verifyContact').textContent = document.getElementById('customerContact').value.trim() || '—';
 }
 
-// ================= SUBMIT (PENDING) =================
+// ========== SUBMIT ==========
 function confirmPayment() {
-  if (!state.proofFile) return toast('Please upload payment screenshot', 'error');
+  const trx = document.getElementById('trxInput').value.trim();
+  if (!trx) return toast('Please enter TRX ID', 'error');
+  if (!state.proofFile) return toast('Please upload screenshot', 'error');
 
   const m = methods[state.method];
   const tx = {
     id: 'OY-' + Date.now().toString(36).toUpperCase().slice(-8),
-    method: state.method,
-    methodName: m.name,
-    amount: state.total,
-    fee: state.fee,
+    method: state.method, methodName: m.name,
+    amount: state.total, fee: state.fee,
     name: document.getElementById('customerName').value.trim(),
     contact: document.getElementById('customerContact').value.trim(),
-    ref: document.getElementById('customerRef').value.trim() || '—',
+    trxId: trx,
     status: 'pending',
     createdAt: new Date().toISOString(),
   };
@@ -1681,111 +1354,100 @@ function confirmPayment() {
   state.transactions.push(tx);
   saveTxs();
 
-  sendToWhatsApp(tx);
+  // Send to owner's WhatsApp
+  sendToOwnerWhatsApp(tx);
 
   document.getElementById('receiptId').textContent = tx.id;
+  document.getElementById('receiptTrx').textContent = tx.trxId;
   document.getElementById('receiptAmount').textContent = '৳' + tx.amount.toFixed(2);
   document.getElementById('receiptMethod').textContent = tx.methodName;
 
   goStep(5);
-  toast('Submitted for approval ✓', 'success');
+  toast('Submitted ✓', 'success');
 }
 
-function buildWhatsAppMessage(tx) {
+function buildOwnerMessage(tx) {
+  const time = new Date(tx.createdAt).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
   return `🔔 *NEW PAYMENT REQUEST*\n\n` +
-    `📋 *ID:* ${tx.id}\n` +
-    `💰 *Amount:* ৳${tx.amount.toFixed(2)}\n` +
-    `💳 *Method:* ${tx.methodName}\n` +
-    `👤 *Customer:* ${tx.name}\n` +
-    `📱 *Contact:* ${tx.contact}\n` +
-    `📝 *Reference:* ${tx.ref}\n\n` +
-    `⏳ *Status:* PENDING APPROVAL\n\n` +
-    `📸 I'm sending the payment screenshot next.\n\n` +
-    `Please verify and reply with confirmation.`;
+    `📋 ID: ${tx.id}\n` +
+    `💰 Amount: ৳${tx.amount.toFixed(2)}\n` +
+    `💳 Method: ${tx.methodName}\n` +
+    `👤 Name: ${tx.name}\n` +
+    `📱 Customer WhatsApp: ${tx.contact}\n` +
+    `🔢 TRX ID: ${tx.trxId}\n` +
+    `⏰ Time: ${time}\n` +
+    `⏳ Status: PENDING\n\n` +
+    `📸 Please check the screenshot in the next message.\n\n` +
+    `✅ Reply APPROVE or REJECT to confirm.`;
 }
 
-function sendToWhatsApp(tx) {
-  const msg = encodeURIComponent(buildWhatsAppMessage(tx));
-  const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${msg}`;
+function sendToOwnerWhatsApp(tx) {
+  const url = `https://wa.me/${CONFIG.ownerWhatsApp}?text=${encodeURIComponent(buildOwnerMessage(tx))}`;
   window.open(url, '_blank');
 }
 
 function openWhatsAppAgain() {
-  if (state.currentTx) {
-    sendToWhatsApp(state.currentTx);
-  } else {
-    openWhatsAppChat();
-  }
+  if (state.currentTx) sendToOwnerWhatsApp(state.currentTx);
+  else openWhatsAppChat();
 }
 
 function openWhatsAppChat() {
   const msg = encodeURIComponent(`Hi ${CONFIG.brandName}, I need help with my payment.`);
-  window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${msg}`, '_blank');
+  window.open(`https://wa.me/${CONFIG.ownerWhatsApp}?text=${msg}`, '_blank');
 }
 
-// ================= RESET =================
+// ========== RESET ==========
 function resetCheckout() {
-  state.method = null;
-  state.amount = 0;
-  state.fee = 0;
-  state.total = 0;
-  state.proofFile = null;
-  state.currentTx = null;
+  state.method = null; state.amount = 0; state.fee = 0; state.total = 0;
+  state.proofFile = null; state.currentTx = null;
   stopTimer();
   document.querySelectorAll('.method').forEach(m => m.classList.remove('active'));
   document.getElementById('methodContinue').disabled = true;
   document.getElementById('amountInput').value = '';
   document.getElementById('customerName').value = '';
   document.getElementById('customerContact').value = '';
-  document.getElementById('customerRef').value = '';
+  document.getElementById('trxInput').value = '';
   updateFeeSummary();
   removeProof(null);
   goStep(1);
 }
 
-// ================= DASHBOARD =================
+// ========== DASHBOARD ==========
 function renderDashboard() {
   const txs = state.transactions.slice().reverse();
-  const total = txs.reduce((sum, t) => sum + (t.amount || 0), 0);
-  const count = txs.length;
+  const total = txs.reduce((s, t) => s + (t.amount || 0), 0);
   const pending = txs.filter(t => t.status === 'pending').length;
   const approved = txs.filter(t => t.status === 'approved' || t.status === 'completed').length;
-
   document.getElementById('dashTotal').textContent = '৳' + total.toFixed(2);
-  document.getElementById('dashCount').textContent = count;
+  document.getElementById('dashCount').textContent = txs.length;
   document.getElementById('dashPending').textContent = pending;
   document.getElementById('dashApproved').textContent = approved;
 
   const list = document.getElementById('txList');
   if (!txs.length) {
     list.innerHTML = `<div class="empty-state">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-      <h3>No transactions yet</h3>
-      <p>Complete your first payment to see it here.</p>
-      <button class="btn btn-gold" onclick="go('checkout')">Start a payment</button>
-    </div>`;
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      <h3>No transactions yet</h3><p>Complete your first payment to see it here.</p>
+      <button class="btn btn-gold" onclick="go('checkout')">Start a payment</button></div>`;
     return;
   }
-
   list.innerHTML = txs.map(t => {
     const m = methods[t.method] || { cls: 'm-card', logo: 'N' };
-    const date = new Date(t.createdAt);
-    const dateStr = date.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    const dt = new Date(t.createdAt).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
     return `<div class="tx-item">
       <div class="tx-avatar ${m.cls}">${m.logo}</div>
       <div class="tx-body">
-        <div class="tx-name">${t.name || 'Customer'}</div>
-        <div class="tx-meta">${t.methodName} · ${dateStr}</div>
+        <div class="tx-name">${t.name}</div>
+        <div class="tx-meta">${t.methodName} · TRX: ${t.trxId} · ${dt}</div>
       </div>
       <div class="tx-right">
-        <div class="tx-amount">৳${(t.amount || 0).toFixed(2)}</div>
+        <div class="tx-amount">৳${t.amount.toFixed(2)}</div>
         <span class="tx-status ${t.status}">${t.status}</span>
-      </div>
-    </div>`;
+      </div></div>`;
   }).join('');
 }
 
-// ================= ADMIN =================
+// ========== ADMIN ==========
 function unlockAdmin() {
   const pass = document.getElementById('adminPass').value;
   if (pass === CONFIG.adminPassword) {
@@ -1795,9 +1457,7 @@ function unlockAdmin() {
     document.getElementById('adminPass').value = '';
     renderAdmin();
     toast('Admin unlocked ✓', 'success');
-  } else {
-    toast('Invalid password', 'error');
-  }
+  } else toast('Invalid password', 'error');
 }
 
 function lockAdmin() {
@@ -1809,37 +1469,51 @@ function lockAdmin() {
 
 function setAdminFilter(f) {
   state.adminFilter = f;
-  document.querySelectorAll('.admin-tab').forEach(t => {
-    t.classList.toggle('active', t.dataset.filter === f);
-  });
+  document.querySelectorAll('.admin-tab').forEach(t => t.classList.toggle('active', t.dataset.filter === f));
   renderAdmin();
 }
 
-function renderAdmin() {
-  const list = document.getElementById('adminList');
-  let txs = state.transactions.slice().reverse();
-  if (state.adminFilter !== 'all') {
-    txs = txs.filter(t => t.status === state.adminFilter);
-  }
+function isToday(dateStr) {
+  const d = new Date(dateStr), n = new Date();
+  return d.getDate() === n.getDate() && d.getMonth() === n.getMonth() && d.getFullYear() === n.getFullYear();
+}
 
-  if (!txs.length) {
-    list.innerHTML = `<div class="empty-state">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+function renderAdmin() {
+  // Today's stats
+  const todayTxs = state.transactions.filter(t => isToday(t.createdAt));
+  const tc = todayTxs.filter(t => t.status === 'approved' || t.status === 'completed').length;
+  const tp = todayTxs.filter(t => t.status === 'pending').length;
+  const tr = todayTxs.filter(t => t.status === 'rejected').length;
+  const tv = todayTxs.filter(t => t.status === 'approved' || t.status === 'completed').reduce((s, t) => s + t.amount, 0);
+
+  document.getElementById('todayDate').textContent = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  document.getElementById('todayCompleted').textContent = tc;
+  document.getElementById('todayPending').textContent = tp;
+  document.getElementById('todayRejected').textContent = tr;
+  document.getElementById('todayVolume').textContent = '৳' + tv.toFixed(0);
+
+  // Filter list
+  let list = state.transactions.slice().reverse();
+  if (state.adminFilter === 'today') list = list.filter(t => isToday(t.createdAt));
+  else if (state.adminFilter !== 'all') list = list.filter(t => t.status === state.adminFilter);
+
+  const container = document.getElementById('adminList');
+  if (!list.length) {
+    container.innerHTML = `<div class="empty-state">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
       <h3>No ${state.adminFilter === 'all' ? '' : state.adminFilter} transactions</h3>
-      <p>Transactions matching this filter will appear here.</p>
-    </div>`;
+      <p>Transactions will appear here.</p></div>`;
     return;
   }
 
-  list.innerHTML = txs.map(t => {
-    const m = methods[t.method] || { cls: 'm-card', logo: 'N' };
-    const date = new Date(t.createdAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  container.innerHTML = list.map(t => {
+    const dt = new Date(t.createdAt).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
     const isPending = t.status === 'pending';
     return `<div class="admin-tx">
       <div class="admin-tx-head">
         <div>
           <div class="admin-tx-id">${t.id}</div>
-          <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">${date}</div>
+          <div style="font-size:10px;color:var(--text-muted);margin-top:3px;">${dt}</div>
         </div>
         <div style="text-align:right;">
           <div class="admin-tx-amount">৳${t.amount.toFixed(2)}</div>
@@ -1847,24 +1521,17 @@ function renderAdmin() {
         </div>
       </div>
       <div class="admin-tx-details">
-        <div class="admin-tx-detail"><strong>Customer</strong>${t.name || '—'}</div>
-        <div class="admin-tx-detail"><strong>Contact</strong>${t.contact || '—'}</div>
+        <div class="admin-tx-detail"><strong>Customer</strong>${t.name}</div>
+        <div class="admin-tx-detail"><strong>WhatsApp</strong>${t.contact}</div>
         <div class="admin-tx-detail"><strong>Method</strong>${t.methodName}</div>
-        <div class="admin-tx-detail"><strong>Reference</strong>${t.ref || '—'}</div>
+        <div class="admin-tx-detail"><strong>TRX ID</strong>${t.trxId}</div>
       </div>
-      ${isPending ? `<div class="admin-tx-actions">
-        <button class="btn btn-success btn-sm" onclick="approveTx('${t.id}')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          Approve
-        </button>
-        <button class="btn btn-danger btn-sm" onclick="rejectTx('${t.id}')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          Reject
-        </button>
-        <button class="btn btn-wa btn-sm" onclick="notifyCustomer('${t.id}', 'approved')">Notify</button>
-      </div>` : `<div class="admin-tx-actions">
-        <button class="btn btn-ghost btn-sm" onclick="notifyCustomer('${t.id}', '${t.status}')">Message Customer</button>
-      </div>`}
+      <div class="admin-tx-actions">
+        ${isPending ? `
+          <button class="btn btn-success btn-sm" onclick="approveTx('${t.id}')">✓ Approve</button>
+          <button class="btn btn-danger btn-sm" onclick="rejectTx('${t.id}')">✕ Reject</button>
+        ` : `<button class="btn btn-wa btn-sm" onclick="notifyCustomer('${t.id}', '${t.status}')">Message</button>`}
+      </div>
     </div>`;
   }).join('');
 }
@@ -1875,7 +1542,7 @@ function approveTx(id) {
   tx.status = 'approved';
   saveTxs();
   renderAdmin();
-  toast('Transaction approved ✓', 'success');
+  toast('Approved ✓', 'success');
   notifyCustomer(id, 'approved');
 }
 
@@ -1885,73 +1552,60 @@ function rejectTx(id) {
   tx.status = 'rejected';
   saveTxs();
   renderAdmin();
-  toast('Transaction rejected', 'error');
+  toast('Rejected', 'error');
+  notifyCustomer(id, 'rejected');
 }
 
 function notifyCustomer(id, status) {
   const tx = state.transactions.find(t => t.id === id);
-  if (!tx || !tx.contact) return toast('No contact info', 'error');
+  if (!tx || !tx.contact) return toast('No WhatsApp number', 'error');
   const phone = tx.contact.replace(/[^0-9]/g, '');
-  if (phone.length < 10) return toast('Contact is not a phone number', 'error');
   const fullPhone = phone.startsWith('880') ? phone : '880' + phone.replace(/^0+/, '');
   const msg = status === 'approved'
-    ? `✅ *Payment Approved*\n\nHi ${tx.name},\n\nYour payment of ৳${tx.amount.toFixed(2)} (ID: ${tx.id}) has been approved.\n\nThank you for choosing ${CONFIG.brandName}.`
-    : `❌ *Payment Rejected*\n\nHi ${tx.name},\n\nYour payment (ID: ${tx.id}) could not be verified. Please contact support for assistance.`;
+    ? `✅ *Payment Approved*\n\nHi ${tx.name},\n\nYour payment of ৳${tx.amount.toFixed(2)} has been approved!\n\n📋 ID: ${tx.id}\n🔢 TRX: ${tx.trxId}\n\nThank you for choosing ${CONFIG.brandName}.`
+    : `❌ *Payment Rejected*\n\nHi ${tx.name},\n\nWe could not verify your payment (ID: ${tx.id}).\n\nPlease contact support for help.`;
   window.open(`https://wa.me/${fullPhone}?text=${encodeURIComponent(msg)}`, '_blank');
 }
 
-// ================= LIVE FEED =================
-const feedNames = ['Rahim U.', 'Sadia K.', 'Tanvir A.', 'Nusrat J.', 'Farhan M.', 'Ayesha R.', 'Imran H.', 'Priya S.', 'Karim B.', 'Mehedi H.'];
-const feedMethods = ['bkash', 'nagad', 'rocket', 'card', 'usdt'];
-const feedColors = ['#E2136E', '#EC1C24', '#8B2D9E', '#4F46E5', '#26A17B'];
-let feedInitialized = false;
-
-function randomFeedItem() {
-  const name = feedNames[Math.floor(Math.random() * feedNames.length)];
-  const methodKey = feedMethods[Math.floor(Math.random() * feedMethods.length)];
-  const methodName = methods[methodKey].name;
-  const amount = (Math.random() * 4900 + 100).toFixed(0);
-  const color = feedColors[feedMethods.indexOf(methodKey)] || '#B8935A';
-  return { name, methodName, amount, color };
-}
+// ========== LIVE FEED ==========
+const feedNames = ['Rahim U.', 'Sadia K.', 'Tanvir A.', 'Nusrat J.', 'Farhan M.', 'Ayesha R.', 'Imran H.', 'Priya S.', 'Karim B.'];
+const feedKeys = ['bkash', 'nagad', 'rocket', 'upay', 'card', 'usdt'];
+const feedColors = ['#E2136E', '#EC1C24', '#8B2D9E', '#F58220', '#4F46E5', '#26A17B'];
+let feedInit = false;
 
 function addFeedItem() {
   const feed = document.getElementById('liveFeed');
   if (!feed) return;
-  const item = randomFeedItem();
+  const idx = Math.floor(Math.random() * feedKeys.length);
+  const name = feedNames[Math.floor(Math.random() * feedNames.length)];
+  const methodName = methods[feedKeys[idx]].name;
+  const amt = (Math.random() * 4900 + 100).toFixed(0);
   const el = document.createElement('div');
   el.className = 'feed-item';
-  el.innerHTML = `<div class="feed-avatar" style="background:${item.color}">${item.name.charAt(0)}</div>
-    <div class="feed-body">
-      <div class="feed-name">${item.name}</div>
-      <div class="feed-meta">paid via ${item.methodName}</div>
-    </div>
-    <div class="feed-amount">+৳${item.amount}</div>`;
+  el.innerHTML = `<div class="feed-avatar" style="background:${feedColors[idx]}">${name.charAt(0)}</div>
+    <div class="feed-body"><div class="feed-name">${name}</div><div class="feed-meta">paid via ${methodName}</div></div>
+    <div class="feed-amount">+৳${amt}</div>`;
   feed.insertBefore(el, feed.firstChild);
   while (feed.children.length > 4) feed.removeChild(feed.lastChild);
 }
 
 function ensureFeed() {
-  if (feedInitialized) return;
-  feedInitialized = true;
+  if (feedInit) return;
+  feedInit = true;
   const feed = document.getElementById('liveFeed');
   if (!feed) return;
   for (let i = 0; i < 3; i++) addFeedItem();
   setInterval(addFeedItem, 4500);
 }
 
-// ================= CONTACT MODAL =================
-function openContact() {
-  document.getElementById('contactModal').classList.add('active');
-}
-function closeContact() {
-  document.getElementById('contactModal').classList.remove('active');
-}
+// ========== CONTACT ==========
+function openContact() { document.getElementById('contactModal').classList.add('active'); }
+function closeContact() { document.getElementById('contactModal').classList.remove('active'); }
 document.getElementById('contactModal').addEventListener('click', (e) => {
   if (e.target.id === 'contactModal') closeContact();
 });
 
-// ================= TOAST =================
+// ========== TOAST ==========
 function toast(msg, type = 'info') {
   const container = document.getElementById('toastContainer');
   const el = document.createElement('div');
@@ -1959,13 +1613,10 @@ function toast(msg, type = 'info') {
   el.textContent = msg;
   container.appendChild(el);
   requestAnimationFrame(() => el.classList.add('show'));
-  setTimeout(() => {
-    el.classList.remove('show');
-    setTimeout(() => el.remove(), 300);
-  }, 2800);
+  setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 300); }, 2800);
 }
 
-// ================= INIT =================
+// ========== INIT ==========
 ensureFeed();
 updateFeeSummary();
 renderDashboard();
