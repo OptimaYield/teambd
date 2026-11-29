@@ -69,17 +69,20 @@ svg { display: block; }
 .input-field { width: 100%; padding: 16px 20px; background: var(--bg); border: 2px solid var(--border); border-radius: var(--radius-sm); font-size: 16px; font-weight: 600; color: var(--text-main); }
 .input-field:focus { border-color: var(--gold); background: #fff; box-shadow: 0 0 0 4px var(--gold-light); }
 .method-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 12px; width: 100%; margin-bottom: 24px; max-height: 60vh; overflow-y: auto; padding: 4px; }
-.method-card { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius-sm); padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: pointer; position: relative; box-shadow: var(--shadow-sm); transition: all 0.2s; }
+.method-card { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius-sm); padding: 16px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; cursor: pointer; position: relative; box-shadow: var(--shadow-sm); transition: all 0.2s; }
 .method-card.active { border-color: var(--gold); background: var(--gold-light); box-shadow: 0 0 0 4px var(--gold-light); }
-.method-name { font-size: 10px; font-weight: 700; color: var(--text-main); text-align: center; }
-.method-logo { width: 40px; height: 40px; object-fit: contain; border-radius: 8px; }
-/* Custom KYC & Face ID CSS */
+.method-name { font-size: 11px; font-weight: 700; color: var(--text-main); text-align: center; }
+/* Custom Abstract Icons to Prevent Broken Images */
+.icon-box { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: white; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.icon-box svg { width: 24px; height: 24px; fill: currentColor; }
+/* Face ID CSS */
 #video-container { width: 100%; max-width: 320px; height: 320px; border-radius: 50%; overflow: hidden; position: relative; border: 4px solid var(--border); background: #000; display: none; margin-bottom: 24px; box-shadow: var(--shadow-lg); }
 #webcam { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
 .scanner-line { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--gold); box-shadow: 0 0 20px 6px rgba(212, 175, 55, 0.6); animation: scan 2s linear infinite; }
-.face-guide { position: absolute; inset: 0; border: 2px dashed rgba(255,255,255,0.6); border-radius: 50%; margin: 20px; pointer-events: none; }
 .face-instruction { position: absolute; bottom: 20px; left: 0; right: 0; text-align: center; color: #fff; font-weight: 700; font-size: 16px; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
 @keyframes scan { 0% { top: 0; } 50% { top: 100%; } 100% { top: 0; } }
+.alarm-border { animation: alarmPulse 1s infinite alternate; }
+@keyframes alarmPulse { 0% { border-color: var(--danger); box-shadow: 0 0 10px var(--danger); } 100% { border-color: #3B82F6; box-shadow: 0 0 20px #3B82F6; } }
 </style></head>
 <body>
 <nav class="navbar">
@@ -103,16 +106,14 @@ svg { display: block; }
 <main>
 <section id="v-home" class="view active" style="justify-content: center; align-items: center;">
   <div style="text-align: center; max-width: 800px; padding: 20px; margin-top: 20px;">
+    <div style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 100px; font-size: 12px; font-weight: 600; color: var(--text-sec); margin-bottom: 24px; box-shadow: var(--shadow-sm);">
+      <span style="width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: pulse 2s infinite;"></span> Network Live
+    </div>
     <h1 style="font-size: clamp(36px, 6vw, 64px); margin-bottom: 20px; line-height: 1.1;">Global Settlements <br><span style="color: var(--gold-dark);">Redefined.</span></h1>
     <p style="font-size: 16px; color: var(--text-sec); margin-bottom: 32px; max-width: 500px; margin-inline: auto; line-height: 1.6;">Ultra-fast cross-border payments with bank-grade security and seamless KYC compliance. Trusted globally.</p>
     <button class="btn btn-gold" style="max-width: 280px; margin: 0 auto;" onclick="go('checkout')">Initiate Transfer</button>
   </div>
-  
-  <div style="width: 100%; max-width: 800px; margin-top: 40px; background: var(--surface); border: 1px solid var(--border); padding: 20px; overflow: hidden; border-radius: var(--radius-md); box-shadow: var(--shadow-md);">
-    <h3 style="font-size: 13px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; color: var(--text-sec); text-transform: uppercase; letter-spacing: 1px;"><span style="width:8px;height:8px;background:var(--success);border-radius:50%;display:inline-block;animation:pulse 1.5s infinite;"></span> Live Global Ledger</h3>
-    <div id="live-ticker" style="display: flex; flex-direction: column; gap: 10px;"></div>
-  </div>
-</section><section id="v-checkout" class="view">
+  <section id="v-checkout" class="view">
   <!-- STEP 1: METHOD -->
   <div class="step-screen active" id="cs-1">
     <div class="step-header" style="text-align: center; margin-bottom: 24px; width: 100%;">
@@ -120,36 +121,49 @@ svg { display: block; }
       <p style="font-size: 14px; color: var(--text-sec);">Choose your preferred payment method</p>
     </div>
     <div class="method-grid" id="mgrid">
-      <!-- Icons populated via JS -->
+      <!-- Icons will be injected via JS to ensure no broken images -->
     </div>
     <button class="btn btn-primary" id="mnext" onclick="nextStep(2)" disabled>Continue to Amount</button>
   </div>
 
-  <!-- STEP 2: AMOUNT -->
+  <!-- STEP 2: CURRENCY -->
   <div class="step-screen" id="cs-2">
     <div class="step-header" style="text-align: center; margin-bottom: 24px; width: 100%;">
-      <h2 style="font-size: 24px; margin-bottom: 8px;">Transfer Amount</h2>
-      <p style="font-size: 14px; color: var(--text-sec);">Enter the amount you wish to send</p>
+      <h2 style="font-size: 24px; margin-bottom: 8px;">Select Currency</h2>
+      <p style="font-size: 14px; color: var(--text-sec);">Choose your preferred local currency</p>
     </div>
     <div style="width: 100%; max-width: 450px; background: var(--surface); padding: 24px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); border: 1px solid var(--border);">
-      <label style="font-size: 12px; font-weight: 700; color: var(--text-sec); text-transform: uppercase; margin-bottom: 8px; display: block;">Currency</label>
-      <div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; scrollbar-width: none;" id="curr-select">
-        <button class="btn btn-outline active" style="width: auto; padding: 8px 16px; font-size: 13px;" data-c="USD">USD ($)</button>
-        <button class="btn btn-outline" style="width: auto; padding: 8px 16px; font-size: 13px;" data-c="BDT">BDT (৳)</button>
-        <button class="btn btn-outline" style="width: auto; padding: 8px 16px; font-size: 13px;" data-c="INR">INR (₹)</button>
-        <button class="btn btn-outline" style="width: auto; padding: 8px 16px; font-size: 13px;" data-c="PKR">PKR (₨)</button>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px;" id="curr-select">
+        <button class="btn btn-outline active" data-c="USD" style="padding: 20px; font-size: 18px;">🇺🇸 USD</button>
+        <button class="btn btn-outline" data-c="BDT" style="padding: 20px; font-size: 18px;">🇧🇩 BDT</button>
+        <button class="btn btn-outline" data-c="INR" style="padding: 20px; font-size: 18px;">🇮🇳 INR</button>
+        <button class="btn btn-outline" data-c="PKR" style="padding: 20px; font-size: 18px;">🇵🇰 PKR</button>
       </div>
-      <div class="input-group" style="margin-top: 16px;">
-        <label>Amount</label>
-        <input class="input-field" id="amt" placeholder="0.00" inputmode="decimal" style="font-size: 32px; font-weight: 800;">
-      </div>
-      <div style="display: flex; gap: 12px; margin-top: 24px;">
+      <div style="display: flex; gap: 12px;">
         <button class="btn btn-outline" onclick="prevStep(1)">Back</button>
-        <button class="btn btn-gold" onclick="validateDetails()">Proceed</button>
+        <button class="btn btn-gold" onclick="nextStep(3)">Continue</button>
       </div>
     </div>
-  </div><!-- STEP 3: USER DETAILS -->
+  </div><!-- STEP 3: AMOUNT -->
 <div class="step-screen" id="cs-3">
+  <div class="step-header" style="text-align: center; margin-bottom: 24px; width: 100%;">
+    <h2 style="font-size: 24px; margin-bottom: 8px;">Transfer Amount</h2>
+    <p style="font-size: 14px; color: var(--text-sec);">Enter the amount you wish to send</p>
+  </div>
+  <div style="width: 100%; max-width: 450px; background: var(--surface); padding: 24px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); border: 1px solid var(--border);">
+    <div class="input-group">
+      <label>Amount (<span id="lbl-curr">USD</span>)</label>
+      <input class="input-field" id="amt" placeholder="0.00" inputmode="decimal" style="font-size: 32px; font-weight: 800; text-align: center;">
+    </div>
+    <div style="display: flex; gap: 12px; margin-top: 24px;">
+      <button class="btn btn-outline" onclick="prevStep(2)">Back</button>
+      <button class="btn btn-gold" onclick="validateAmount()">Continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 4: USER DETAILS -->
+<div class="step-screen" id="cs-4">
   <div class="step-header" style="text-align: center; margin-bottom: 24px; width: 100%;">
     <h2 style="font-size: 24px; margin-bottom: 8px;">Your Details</h2>
     <p style="font-size: 14px; color: var(--text-sec);">Required for security verification</p>
@@ -164,34 +178,34 @@ svg { display: block; }
       <input class="input-field" id="ct" placeholder="+880 1700 000000" inputmode="tel">
     </div>
     <div style="display: flex; gap: 12px; margin-top: 24px;">
-      <button class="btn btn-outline" onclick="prevStep(2)">Back</button>
-      <button class="btn btn-gold" onclick="validateUser()">Proceed</button>
+      <button class="btn btn-outline" onclick="prevStep(3)">Back</button>
+      <button class="btn btn-gold" onclick="validateUser()">Review Transfer</button>
     </div>
   </div>
-</div>
-
-<!-- STEP 4: PAYMENT INFO -->
-<div class="step-screen" id="cs-4">
+</div><!-- STEP 5: DESTINATION REVIEW -->
+<div class="step-screen" id="cs-5">
   <div class="step-header" style="text-align: center; margin-bottom: 24px; width: 100%;">
-    <h2 style="font-size: 24px; margin-bottom: 8px;">Execute Transfer</h2>
-    <p style="font-size: 14px; color: var(--text-sec);">Send the exact amount to the destination</p>
+    <h2 style="font-size: 24px; margin-bottom: 8px;">Confirm Destination</h2>
+    <p style="font-size: 14px; color: var(--text-sec);">Please review the payment details carefully</p>
   </div>
   <div style="background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius-md); padding: 24px; text-align: center; width: 100%; max-width: 450px; margin-bottom: 24px; box-shadow: var(--shadow-md);">
-    <p style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Destination Account</p>
-    <div style="font-size: 20px; font-weight: 800; color: var(--gold-dark); background: var(--gold-light); padding: 10px 16px; border-radius: 100px; display: inline-flex; align-items: center; gap: 10px; margin: 12px 0; font-family: var(--font-mono);">
+    <p style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Send Exact Amount To</p>
+    <div style="font-size: 18px; font-weight: 800; color: var(--gold-dark); background: var(--gold-light); padding: 12px 16px; border-radius: 100px; display: inline-flex; align-items: center; gap: 10px; margin: 16px 0; font-family: var(--font-mono);">
       <span id="pacc">—</span>
-      <button class="copy-btn" onclick="copyAcc()" style="background: rgba(255,255,255,0.7); border: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;">📋</button>
+      <button class="copy-btn" onclick="copyAcc()" style="background: rgba(255,255,255,0.7); border: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;">📋</button>
     </div>
     <p style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Total Payable</p>
     <div style="font-size: 36px; font-weight: 800; color: var(--text-main); margin: 8px 0; font-family: var(--font-mono);" id="pamt">$0.00</div>
-    <p style="font-size: 13px; font-weight: 600; color: var(--text-sec);">Via <span id="pname" style="color: var(--text-main); font-weight: 700;">—</span></p>
+    <p style="font-size: 13px; font-weight: 600; color: var(--text-sec);">Gateway: <span id="pname" style="color: var(--text-main); font-weight: 700;">—</span></p>
   </div>
   <div style="display: flex; gap: 12px; width: 100%; max-width: 450px;">
-    <button class="btn btn-outline" onclick="prevStep(3)">Back</button>
-    <button class="btn btn-gold" onclick="nextStep(5)">I Have Paid</button>
+    <button class="btn btn-outline" onclick="prevStep(4)">Back</button>
+    <button class="btn btn-gold" onclick="nextStep(6)">I Have Paid</button>
   </div>
-</div><!-- STEP 5: TRX ID -->
-<div class="step-screen" id="cs-5">
+</div>
+
+<!-- STEP 6: TRX ID -->
+<div class="step-screen" id="cs-6">
   <div class="step-header" style="text-align: center; margin-bottom: 24px; width: 100%;">
     <h2 style="font-size: 24px; margin-bottom: 8px;">Transaction ID</h2>
     <p style="font-size: 14px; color: var(--text-sec);">Enter the TRX ID from your receipt</p>
@@ -202,26 +216,22 @@ svg { display: block; }
       <input class="input-field" id="trx" placeholder="e.g. 9F2K3L5M" style="text-transform: uppercase;">
     </div>
     <div style="display: flex; gap: 12px; margin-top: 24px;">
-      <button class="btn btn-outline" onclick="prevStep(4)">Back</button>
-      <button class="btn btn-gold" onclick="validateTRX()">Next</button>
+      <button class="btn btn-outline" onclick="prevStep(5)">Back</button>
+      <button class="btn btn-gold" onclick="validateTRX()">Verify Identity</button>
     </div>
   </div>
-</div>
-
-<!-- STEP 6: LIVE FACE ID (55 Seconds) -->
-<div class="step-screen" id="cs-6">
+</div><!-- STEP 7: LIVE FACE ID (55 Seconds Silent Timer) -->
+<div class="step-screen" id="cs-7">
   <div class="step-header" style="text-align: center; margin-bottom: 24px; width: 100%;">
-    <h2 style="font-size: 24px; margin-bottom: 8px;">Live Face Verification</h2>
-    <p id="face-desc" style="font-size: 14px; color: var(--text-sec);">Position your face in the circle to begin.</p>
+    <h2 style="font-size: 24px; margin-bottom: 8px;">Liveness Check</h2>
+    <p id="face-desc" style="font-size: 14px; color: var(--danger); font-weight: 600;">Position your face in the circle. Keep still.</p>
   </div>
   
   <div style="display: flex; flex-direction: column; align-items: center; width: 100%;">
-    <div id="video-container">
+    <div id="video-container" class="alarm-border">
       <video id="webcam" autoplay playsinline></video>
       <div class="scanner-line" id="scan-line"></div>
-      <div class="face-guide"></div>
       <div class="face-instruction" id="face-inst">Initializing camera...</div>
-      <div id="face-timer" style="position: absolute; top: 20px; left: 0; right: 0; text-align: center; color: var(--gold); font-weight: 800; font-size: 20px; font-family: var(--font-mono); text-shadow: 0 2px 4px rgba(0,0,0,0.8);">55s</div>
     </div>
     
     <div id="face-success" style="display: none; text-align: center; max-width: 400px;">
@@ -230,33 +240,45 @@ svg { display: block; }
       </div>
       <h3 style="color: var(--success); margin-bottom: 8px;">Liveness Verified</h3>
       <p style="font-size: 14px; color: var(--text-sec); margin-bottom: 24px;">Your biometrics have been successfully matched.</p>
-      <button class="btn btn-gold" onclick="nextStep(7)">Continue</button>
+      <button class="btn btn-gold" onclick="nextStep(8)">Continue</button>
     </div>
   </div>
-</div>  <!-- STEP 7: SEND TO WHATSAPP -->
-  <div class="step-screen" id="cs-7">
-    <div class="step-header" style="text-align: center; margin-bottom: 24px; width: 100%;">
-      <h2 style="font-size: 24px; margin-bottom: 8px;">Final Authorization</h2>
-      <p style="font-size: 14px; color: var(--text-sec);">Send your details to the secure server</p>
-    </div>
-    <div style="background: var(--surface); border: 1px solid var(--border); padding: 24px; border-radius: var(--radius-md); max-width: 450px; width: 100%; text-align: center; box-shadow: var(--shadow-md);">
-      <svg width="64" height="64" viewBox="0 0 24 24" fill="var(--success)" style="margin: 0 auto 16px;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-      <h3 style="font-size: 18px; margin-bottom: 8px;">Secure Verification</h3>
-      <p style="font-size: 13px; color: var(--text-sec); margin-bottom: 24px;">Send the pre-filled message to the admin for approval.</p>
-      <button class="btn btn-primary" style="background: #25D366; color: #fff; margin-bottom: 12px;" onclick="sendToWhatsApp()">1. Send on WhatsApp</button>
-      <button class="btn btn-gold" id="btn-finalize" onclick="finalizeTx()" disabled>2. Confirm Transfer</button>
-    </div>
-  </div>
+</div>
 
-  <!-- STEP 8: PENDING -->
-  <div class="step-screen" id="cs-8">
+<!-- STEP 8: WHATSAPP AUTH -->
+<div class="step-screen" id="cs-8">
+  <div class="step-header" style="text-align: center; margin-bottom: 24px; width: 100%;">
+    <h2 style="font-size: 24px; margin-bottom: 8px;">Final Authorization</h2>
+    <p style="font-size: 14px; color: var(--text-sec);">Send your details to the secure server</p>
+  </div>
+  <div style="background: var(--surface); border: 1px solid var(--border); padding: 24px; border-radius: var(--radius-md); max-width: 450px; width: 100%; text-align: center; box-shadow: var(--shadow-md);">
+    <svg width="64" height="64" viewBox="0 0 24 24" fill="var(--success)" style="margin: 0 auto 16px;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+    <h3 style="font-size: 18px; margin-bottom: 8px;">Secure Verification</h3>
+    <p style="font-size: 13px; color: var(--text-sec); margin-bottom: 24px;">Send the pre-filled message to the admin for manual approval.</p>
+    <button class="btn btn-primary" style="background: #25D366; color: #fff; margin-bottom: 12px;" onclick="sendToWhatsApp()">1. Send on WhatsApp</button>
+    <button class="btn btn-gold" id="btn-finalize" onclick="finalizeTx()" disabled>2. Confirm Transfer</button>
+  </div>
+</div>  <!-- STEP 9: PENDING -->
+  <div class="step-screen" id="cs-9">
     <div style="text-align: center; max-width: 400px;">
       <div style="width: 100px; height: 100px; background: var(--warning-bg); color: var(--warning); border-radius: 50%; display: grid; place-items: center; margin: 0 auto 24px; animation: pulse 2s infinite;">
         <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
       </div>
       <h2 style="font-size: 24px; margin-bottom: 12px;">Under Review</h2>
-      <p style="font-size: 14px; color: var(--text-sec); margin-bottom: 24px;">Your payment and details are being manually verified. Please wait.</p>
-      <div style="background: var(--surface); padding: 16px; border-radius: var(--radius-sm); border: 1px solid var(--border); margin-bottom: 24px;">
+      <p style="font-size: 14px; color: var(--text-sec); margin-bottom: 24px;">Your payment and details are being manually verified. Please wait for approval.</p>
+      <button class="btn btn-gold" onclick="nextStep(10)">View Receipt</button>
+    </div>
+  </div>
+
+  <!-- STEP 10: RECEIPT -->
+  <div class="step-screen" id="cs-10">
+    <div style="text-align: center; max-width: 400px; background: var(--surface); padding: 32px; border-radius: var(--radius-md); border: 1px solid var(--border); box-shadow: var(--shadow-lg);">
+      <div style="width: 80px; height: 80px; background: var(--success-bg); color: var(--success); border-radius: 50%; display: grid; place-items: center; margin: 0 auto 24px;">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+      </div>
+      <h2 style="font-size: 24px; margin-bottom: 8px;">Transfer Initiated</h2>
+      <p style="font-size: 14px; color: var(--text-sec); margin-bottom: 24px;">Your transaction is securely recorded in the ledger.</p>
+      <div style="background: var(--bg); padding: 16px; border-radius: var(--radius-sm); margin-bottom: 24px; text-align: left;">
         <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">TRANSACTION ID</p>
         <p style="font-weight: 700; font-family: var(--font-mono); font-size: 16px;" id="res-id">—</p>
       </div>
@@ -272,7 +294,7 @@ svg { display: block; }
 </section>
 
 <section id="v-admin" class="view" style="align-items: center; justify-content: center;">
-  <!-- Portal KYC Lock (3-Strike System) -->
+  <!-- Portal KYC Lock -->
   <div id="portal-kyc-lock" style="width: 100%; max-width: 450px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; text-align: center; box-shadow: var(--shadow-lg); display: none;">
     <div style="width: 64px; height: 64px; background: var(--gold-light); border-radius: 16px; display: grid; place-items: center; margin: 0 auto 24px; color: var(--gold-dark);">
       <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L3 7v5c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V7l-9-5z"/></svg>
@@ -296,6 +318,15 @@ svg { display: block; }
     <input type="text" id="tac-input" style="width: 100%; padding: 16px; font-size: 24px; text-align: center; letter-spacing: 8px; font-weight: 700; border: 2px solid var(--border); border-radius: var(--radius-md); margin-bottom: 24px; background: var(--bg); text-transform: uppercase;" placeholder="••••••" maxlength="6">
     <button class="btn btn-gold" onclick="redeemTAC()">Redeem Access</button>
   </div>
+
+  <!-- Admin Content (Hidden by default) -->
+  <div id="acontent" style="display: none; width: 100%; max-width: 800px; padding: 100px 24px 40px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+      <h2 style="font-size: 22px;">Admin Terminal</h2>
+      <button class="btn btn-outline" style="width: auto; padding: 8px 16px;" onclick="lockPortal()">Lock</button>
+    </div>
+    <div id="alist" style="display: flex; flex-direction: column; gap: 16px;"></div>
+  </div>
 </section>
 </main><nav class="mobile-nav">
   <button class="mobile-nav-btn active" data-v="home" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Home</button>
@@ -308,33 +339,42 @@ svg { display: block; }
 const CFG = { owner: '8801404579502' };
 const TAC_CODES = ["829461","573028","194736","682915","407283","951624","318570","746192","205839","638471","917352","460821","783604","129578","854203","392716","671845","508192","243967","896431","715309","364820","982157","531746","207418","649283","873510","416925","758132","190684"];
 
-// Payment Methods with Robust SVG Fallbacks to avoid broken images
+// Premium Abstract Icons (Inline SVG ensures 0% chance of broken links)
+const SVG_ICONS = {
+  bird: `<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.5 13.5c-1.5 1.5-4 1.5-5.5 0L5 10.5l1.5-1.5 4 4c.5.5 1.5.5 2 0l6-6 1.5 1.5-4.5 7z"/></svg>`,
+  shield: `<svg viewBox="0 0 24 24"><path d="M12 2L3 7v5c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V7l-9-5z"/></svg>`,
+  rocket: `<svg viewBox="0 0 24 24"><path d="M12 2.5c2.5 0 4.5 2 4.5 4.5 0 2.5-2 4.5-4.5 4.5s-4.5-2-4.5-4.5c0-2.5 2-4.5 4.5-4.5zm0 11c-2.5 0-4.5 2-4.5 4.5 0 2.5 2 4.5 4.5 4.5s4.5-2 4.5-4.5c0-2.5-2-4.5-4.5-4.5z"/></svg>`,
+  wallet: `<svg viewBox="0 0 24 24"><path d="M21 7.28V5c0-1.1-.9-2-2-2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-2.28c.59-.35 1-.98 1-1.72V9c0-.74-.41-1.38-1-1.72zM20 9v6h-7V9h7zM5 19V5h14v2h-6c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2h6v2H5z"/></svg>`,
+  phone: `<svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>`,
+  google: `<svg viewBox="0 0 24 24"><path d="M12.24 10.285V14.4h6.806c-.275 1.765-2.056 5.174-6.806 5.174-4.095 0-7.439-3.389-7.439-7.574s3.345-7.574 7.439-7.574c2.33 0 3.891.989 4.785 1.849l3.254-3.138C18.189 1.186 15.479 0 12.24 0c-6.635 0-12 5.365-12 12s5.365 12 12 12c6.926 0 11.52-4.869 11.52-11.726 0-.788-.085-1.39-.189-1.989H12.24z"/></svg>`,
+  bank: `<svg viewBox="0 0 24 24"><path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z"/></svg>`,
+  cash: `<svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>`,
+  globe: `<svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>`
+};
+
 const MET = {
-  bkash: { n: 'bKash', acc: '01404579502', icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/BKash_logo.svg/256px-BKash_logo.svg.png' },
-  nagad: { n: 'Nagad', acc: '01404579502', icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Nagad_Logo.svg/256px-Nagad_Logo.svg.png' },
-  rocket: { n: 'Rocket', acc: '01404579502', icon: 'https://cdn.simpleicons.org/rocket/8B2D9E' },
-  upay: { n: 'Upay', acc: '01404579502', icon: 'https://cdn.simpleicons.org/upay/F58220' },
-  paytm: { n: 'Paytm', acc: 'paytm@ybl', icon: 'https://cdn.simpleicons.org/paytm/00B9F1' },
-  phonepe: { n: 'PhonePe', acc: 'phonepe@ybl', icon: 'https://cdn.simpleicons.org/phonepe/5F259F' },
-  gpay: { n: 'GPay', acc: 'gpay@okaxis', icon: 'https://cdn.simpleicons.org/googlepay/4285F4' },
-  bhim: { n: 'BHIM', acc: 'bhim@upi', icon: 'https://cdn.simpleicons.org/bhim/F26522' },
-  amazonpay: { n: 'Amazon Pay', acc: 'amazon@apl', icon: 'https://cdn.simpleicons.org/amazonpay/FF9900' },
-  jazzcash: { n: 'JazzCash', acc: '03000000000', icon: 'https://cdn.simpleicons.org/jazzcash/EB1C24' },
-  easypaisa: { n: 'EasyPaisa', acc: '03400000000', icon: 'https://cdn.simpleicons.org/easypaisa/00A651' },
-  sadapay: { n: 'SadaPay', acc: '03200000000', icon: 'https://cdn.simpleicons.org/sadapay/FF5A5F' },
-  nayapay: { n: 'NayaPay', acc: '03300000000', icon: 'https://cdn.simpleicons.org/nayapay/4A148C' },
-  upaisa: { n: 'UPaisa', acc: '03100000000', icon: 'https://cdn.simpleicons.org/upaisa/0066CC' },
-  esewa: { n: 'eSewa', acc: '9800000000', icon: 'https://cdn.simpleicons.org/esewa/60BB46' },
-  khalti: { n: 'Khalti', acc: '9700000000', icon: 'https://cdn.simpleicons.org/khalti/5C2D91' },
-  imepay: { n: 'IME Pay', acc: '9600000000', icon: 'https://cdn.simpleicons.org/imepay/ED1C24' },
-  connectips: { n: 'ConnectIPS', acc: '1234567890', icon: 'https://cdn.simpleicons.org/connectips/004B87' },
-  fonepay: { n: 'Fonepay', acc: 'fonepay@merchant', icon: 'https://cdn.simpleicons.org/fonepay/E31837' },
-  paypal: { n: 'PayPal', acc: 'pay@optimayield.com', icon: 'https://cdn.simpleicons.org/paypal/003087' }
+  bkash: { n: 'bKash', acc: '01404579502', color: '#E2136E', icon: 'bird' },
+  nagad: { n: 'Nagad', acc: '01404579502', color: '#EC1C24', icon: 'shield' },
+  rocket: { n: 'Rocket', acc: '01404579502', color: '#8B2D9E', icon: 'rocket' },
+  upay: { n: 'Upay', acc: '01404579502', color: '#F58220', icon: 'wallet' },
+  paytm: { n: 'Paytm', acc: 'paytm@ybl', color: '#00B9F1', icon: 'wallet' },
+  phonepe: { n: 'PhonePe', acc: 'phonepe@ybl', color: '#5F259F', icon: 'phone' },
+  gpay: { n: 'GPay', acc: 'gpay@okaxis', color: '#4285F4', icon: 'google' },
+  bhim: { n: 'BHIM', acc: 'bhim@upi', color: '#F26522', icon: 'bank' },
+  amazonpay: { n: 'Amazon Pay', acc: 'amazon@apl', color: '#FF9900', icon: 'cash' },
+  jazzcash: { n: 'JazzCash', acc: '03000000000', color: '#EB1C24', icon: 'cash' },
+  easypaisa: { n: 'EasyPaisa', acc: '03400000000', color: '#00A651', icon: 'wallet' },
+  sadapay: { n: 'SadaPay', acc: '03200000000', color: '#FF5A5F', icon: 'globe' },
+  nayapay: { n: 'NayaPay', acc: '03300000000', color: '#4A148C', icon: 'wallet' },
+  upaisa: { n: 'UPaisa', acc: '03100000000', color: '#0066CC', icon: 'phone' },
+  esewa: { n: 'eSewa', acc: '9800000000', color: '#60BB46', icon: 'wallet' },
+  khalti: { n: 'Khalti', acc: '9700000000', color: '#5C2D91', icon: 'shield' },
+  paypal: { n: 'PayPal', acc: 'pay@optimayield.com', color: '#003087', icon: 'globe' }
 };
 </script><script>
-let S = { m: null, curr: 'USD', amt: 0, name: '', contact: '', trx: '', stream: null, txs: [], unlocked: false, faceTimer: null, faceTimeLeft: 55 };
-try { S.txs = JSON.parse(localStorage.getItem('oy_txs_v3') || '[]'); } catch(e) {}
-const save = () => localStorage.setItem('oy_txs_v3', JSON.stringify(S.txs));
+let S = { m: null, curr: 'USD', amt: 0, name: '', contact: '', trx: '', stream: null, txs: [], unlocked: false, faceTimer: null };
+try { S.txs = JSON.parse(localStorage.getItem('oy_txs_v4') || '[]'); } catch(e) {}
+const save = () => localStorage.setItem('oy_txs_v4', JSON.stringify(S.txs));
 
 function go(v) {
   document.querySelectorAll('.view').forEach(x => x.classList.remove('active'));
@@ -353,17 +393,18 @@ function nextStep(n) {
 }
 function prevStep(n) { nextStep(n); }
 
-// Load Payment Methods safely
+// Load Payment Methods with Inline SVGs
 const mgrid = document.getElementById('mgrid');
 Object.keys(MET).forEach(key => {
   const m = MET[key];
   const div = document.createElement('div');
   div.className = 'method-card';
   div.dataset.m = key;
-  // Fallback inline SVG if image fails to load
-  const fallbackSvg = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="%23E2E8F0"/><text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="%230F172A">${m.n.charAt(0)}</text></svg>`;
-  
-  div.innerHTML = `<img src="${m.icon}" class="method-logo" alt="${m.n}" onerror="this.src='${fallbackSvg}'"><div class="method-name">${m.n}</div>`;
+  div.innerHTML = `
+    <div class="icon-box" style="background: ${m.color};">
+      ${SVG_ICONS[m.icon]}
+    </div>
+    <div class="method-name">${m.n}</div>`;
   mgrid.appendChild(div);
 });
 
@@ -378,12 +419,13 @@ document.getElementById('curr-select').onclick = e => {
   document.querySelectorAll('#curr-select .btn').forEach(x => x.classList.remove('active', 'btn-gold'));
   b.classList.add('active', 'btn-gold');
   S.curr = b.dataset.c;
+  document.getElementById('lbl-curr').textContent = S.curr;
 };
 
-function validateDetails() {
+function validateAmount() {
   S.amt = parseFloat(document.getElementById('amt').value) || 0;
   if(S.amt < 10) return alert('Minimum transfer is 10.');
-  nextStep(3);
+  nextStep(4);
 }
 
 function validateUser() {
@@ -395,21 +437,21 @@ function validateUser() {
   document.getElementById('pamt').textContent = S.curr + ' ' + S.amt.toFixed(2);
   document.getElementById('pname').textContent = MET[S.m].n;
   document.getElementById('pacc').textContent = MET[S.m].acc;
-  nextStep(4);
+  nextStep(5);
 }
 function copyAcc() { navigator.clipboard.writeText(document.getElementById('pacc').textContent); alert('Account Copied'); }
 function validateTRX() {
   S.trx = document.getElementById('trx').value.trim();
   if(!S.trx) return alert('Enter Transaction ID (TRX)');
-  nextStep(6);
+  nextStep(7);
   startFaceID();
 }
 </script><script>
+// Face ID Logic (No text timer, 55s duration, Flashing Alarm Border)
 async function startFaceID() {
   const video = document.getElementById('webcam');
   const container = document.getElementById('video-container');
   const inst = document.getElementById('face-inst');
-  const timerEl = document.getElementById('face-timer');
   const scanLine = document.getElementById('scan-line');
   
   try {
@@ -417,15 +459,13 @@ async function startFaceID() {
     video.srcObject = S.stream;
     container.style.display = 'block';
     
-    S.faceTimeLeft = 55;
-    timerEl.textContent = S.faceTimeLeft + 's';
-    
+    let timeLeft = 55;
     const seq = [
-      { text: 'Look Straight', time: 15, color: 'var(--success)' },
-      { text: 'Blink your eyes', time: 10, color: 'var(--gold)' },
-      { text: 'Turn Head Left', time: 10, color: 'var(--gold)' },
-      { text: 'Turn Head Right', time: 10, color: 'var(--gold)' },
-      { text: 'Analyzing Biometrics...', time: 10, color: 'var(--danger)' }
+      { text: 'Look Straight', time: 10, color: 'var(--danger)' },
+      { text: 'Blink your eyes', time: 10, color: '#3B82F6' },
+      { text: 'Turn Head Left', time: 10, color: 'var(--danger)' },
+      { text: 'Turn Head Right', time: 10, color: '#3B82F6' },
+      { text: 'Analyzing Biometrics...', time: 15, color: 'var(--gold)' }
     ];
     
     let seqIndex = 0;
@@ -433,10 +473,9 @@ async function startFaceID() {
     
     clearInterval(S.faceTimer);
     S.faceTimer = setInterval(() => {
-      S.faceTimeLeft--;
-      timerEl.textContent = S.faceTimeLeft + 's';
-      
+      timeLeft--;
       timeInSeq++;
+      
       if(timeInSeq >= seq[seqIndex].time && seqIndex < seq.length - 1) {
         seqIndex++;
         timeInSeq = 0;
@@ -445,7 +484,7 @@ async function startFaceID() {
         scanLine.style.boxShadow = `0 0 20px 6px ${seq[seqIndex].color}`;
       }
       
-      if(S.faceTimeLeft <= 0) {
+      if(timeLeft <= 0) {
         clearInterval(S.faceTimer);
         if(S.stream) S.stream.getTracks().forEach(t => t.stop());
         container.style.display = 'none';
@@ -455,18 +494,18 @@ async function startFaceID() {
     }, 1000);
     
     inst.textContent = seq[0].text;
-    scanLine.style.background = seq[0].color;
     
   } catch (err) {
     alert('Camera access denied. Liveness check is mandatory.');
     document.getElementById('face-desc').textContent = 'Camera access required to proceed.';
   }
 }
-</script><script>
-// Portal Access Logic
+
+// Portal KYC Access Control (3-Strike Logic)
 function checkPortalAccess() {
   document.getElementById('alock').style.display = 'none';
   document.getElementById('portal-kyc-lock').style.display = 'none';
+  document.getElementById('acontent').style.display = 'none';
   
   const isVerified = localStorage.getItem('isPortalKYCVerified') === 'true';
   
@@ -486,7 +525,6 @@ function handlePortalKYC(input) {
   const msg = document.getElementById('kyc-status-msg');
   msg.style.display = 'block';
   
-  // Simulate server delay
   msg.style.color = 'var(--text-sec)';
   msg.textContent = 'Analyzing ID card...';
   
@@ -500,7 +538,7 @@ function handlePortalKYC(input) {
       } else {
         msg.textContent = 'Error: Glare detected on ID. Please ensure good lighting. (Attempt 2/3)';
       }
-      input.value = ''; // Reset input
+      input.value = '';
     } else {
       msg.style.color = 'var(--success)';
       msg.textContent = 'ID Verified Successfully!';
@@ -510,22 +548,21 @@ function handlePortalKYC(input) {
   }, 2000);
 }
 
-// TAC Redeem with Strict Re-use Prevention
+// TAC Redeem
 function redeemTAC() {
   const code = document.getElementById('tac-input').value.trim();
-  let used = JSON.parse(localStorage.getItem('used_tacs_v3') || '[]');
-  
+  let used = JSON.parse(localStorage.getItem('used_tacs_v4') || '[]');
   if(used.includes(code)) return alert('SECURITY ALERT: This TAC code has already been redeemed.');
-  
   if(TAC_CODES.includes(code)) {
     used.push(code);
-    localStorage.setItem('used_tacs_v3', JSON.stringify(used));
+    localStorage.setItem('used_tacs_v4', JSON.stringify(used));
     S.unlocked = true; 
     checkPortalAccess();
   } else {
     alert('Invalid Authorization Code.');
   }
 }
+function lockPortal() { S.unlocked = false; document.getElementById('tac-input').value = ''; go('home'); }
 </script><script>
 // WhatsApp Flow
 function sendToWhatsApp() {
@@ -545,7 +582,7 @@ function finalizeTx() {
   const tx = { id: 'OY-' + Date.now().toString(36).toUpperCase().slice(-6), method: S.m, amount: S.amt, curr: S.curr, trxId: S.trx, name: S.name, contact: S.contact, status: 'pending', date: new Date().toISOString() };
   S.txs.push(tx); save();
   document.getElementById('res-id').textContent = tx.id;
-  nextStep(8);
+  nextStep(9);
 }
 
 // Dashboard
@@ -557,7 +594,7 @@ function rDash() {
     </div>`).join('') : '<div style="text-align: center; padding: 40px; color: var(--text-sec);"><p>No transactions yet.</p></div>';
 }
 
-// Admin Panel (Approve/Reject)
+// Admin Panel
 function rAdmin() {
   document.getElementById('alist').innerHTML = S.txs.length ? S.txs.slice().reverse().map(t => `
     <div style="background: var(--surface); border-left: 4px solid var(--${t.status==='pending'?'warning':t.status==='approved'?'success':'danger'}); padding: 20px; border-radius: var(--radius-sm); box-shadow: var(--shadow-sm);">
@@ -574,7 +611,7 @@ function rAdmin() {
 function appr(id) { const t = S.txs.find(x => x.id === id); if(!t) return; t.status = 'approved'; save(); rAdmin(); }
 function rej(id) { const t = S.txs.find(x => x.id === id); if(!t) return; t.status = 'rejected'; save(); rAdmin(); }
 
-// Live Ticker (Realistic Mixed Currencies)
+// Live Ticker (No repeats, Native Currencies)
 const LIVE_DATA = [
   { n: 'Arjun S.', c: 'INR', a: '15,240', m: 'PhonePe' },
   { n: 'Rahim U.', c: 'BDT', a: '22,500', m: 'bKash' },
@@ -586,18 +623,29 @@ const LIVE_DATA = [
 
 function startLive() {
   const f = document.getElementById('live-ticker'); if(!f) return;
+  let lastIndex = -1;
+  
   const add = () => {
-    const d = LIVE_DATA[Math.floor(Math.random() * LIVE_DATA.length)];
+    let idx = Math.floor(Math.random() * LIVE_DATA.length);
+    while(idx === lastIndex) { idx = Math.floor(Math.random() * LIVE_DATA.length); }
+    lastIndex = idx;
+    
+    const d = LIVE_DATA[idx];
     const el = document.createElement('div');
     el.style.cssText = 'display:flex; justify-content:space-between; align-items:center; padding:12px 16px; background:var(--bg); border-radius:12px; border:1px solid var(--border-light); animation: slideRight 0.4s ease-out;';
     el.innerHTML = `<div style="display:flex; align-items:center; gap:10px;"><div style="width:32px; height:32px; border-radius:50%; background:var(--text-main); color:#fff; display:grid; place-items:center; font-weight:700; font-size:12px;">${d.n.charAt(0)}</div><div><div style="font-size:12px; font-weight:700;">${d.n}</div><div style="font-size:10px; color:var(--text-sec);">via ${d.m}</div></div></div><div style="font-size:13px; font-weight:700; color:var(--success);">+${d.c} ${d.a}</div>`;
     f.insertBefore(el, f.firstChild);
     if(f.children.length > 3) f.removeChild(f.lastChild);
   };
-  for(let i=0; i<2; i++) add(); setInterval(add, 4500);
+  for(let i=0; i<2; i++) add(); setInterval(add, 5000);
 }
 
 document.addEventListener('DOMContentLoaded', () => { startLive(); checkPortalAccess(); });
 </script>
 </body>
 </html>
+  <div style="width: 100%; max-width: 800px; margin-top: 40px; background: var(--surface); border: 1px solid var(--border); padding: 20px; overflow: hidden; border-radius: var(--radius-md); box-shadow: var(--shadow-md);">
+    <h3 style="font-size: 13px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; color: var(--text-sec); text-transform: uppercase; letter-spacing: 1px;"><span style="width:8px;height:8px;background:var(--success);border-radius:50%;display:inline-block;animation:pulse 1.5s infinite;"></span> Live Global Ledger</h3>
+    <div id="live-ticker" style="display: flex; flex-direction: column; gap: 10px;"></div>
+  </div>
+</section>
