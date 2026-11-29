@@ -1,393 +1,792 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NexusPay | Premium Payment Infrastructure</title>
-  <style>
-    /* --- PREMIUM LIGHT THEME --- */
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@600&display=swap');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexusPay — Premium Payment Infrastructure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ DESIGN TOKENS ============ */
+:root {
+  --bg: #07080C;
+  --bg-2: #0A0C12;
+  --surface: #0E1119;
+  --surface-2: #141824;
+  --surface-3: #1A1F2E;
+  --border: #1F2534;
+  --border-2: #2A3247;
+  --text: #EEF1F7;
+  --text-mid: #A8B0C2;
+  --text-muted: #6B7488;
+  --gold: #C9A961;
+  --gold-2: #E5C97D;
+  --gold-3: #F0DFAE;
+  --gold-glow: rgba(201, 169, 97, 0.15);
+  --success: #10B981;
+  --success-2: #34D399;
+  --danger: #EF4444;
+  --info: #60A5FA;
+  --purple: #A78BFA;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --shadow-lg: 0 30px 80px -20px rgba(0,0,0,0.6);
+  --shadow-gold: 0 20px 60px -20px rgba(201,169,97,0.3);
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
 
-    :root {
-      --bg-color: #F8F9FA;
-      --surface-color: #FFFFFF;
-      --text-main: #0F172A;
-      --text-muted: #64748B;
-      --accent-gold: #C5A880;
-      --accent-hover: #B3936B;
-      --border-color: #E2E8F0;
-      --shadow-soft: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
-    }
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
 
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-    
-    body { 
-      background-color: var(--bg-color); 
-      color: var(--text-main); 
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+/* Ambient background glows */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 800px 500px at 20% -10%, rgba(201,169,97,0.08), transparent 60%),
+    radial-gradient(ellipse 600px 400px at 90% 20%, rgba(96,165,250,0.06), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 50% 110%, rgba(167,139,250,0.05), transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
 
-    /* --- NAVIGATION --- */
-    nav {
-      background: var(--surface-color);
-      padding: 20px;
-      display: flex;
-      justify-content: center;
-      gap: 25px;
-      border-bottom: 1px solid var(--border-color);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    nav a {
-      text-decoration: none;
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      cursor: pointer;
-      transition: color 0.3s;
-    }
-    nav a:hover, nav a.active { color: var(--text-main); border-bottom: 2px solid var(--accent-gold); padding-bottom: 5px; }
+/* ============ NAVIGATION ============ */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(7, 8, 12, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.brand-mark {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-2) 100%);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: #0A0C12;
+  font-size: 19px;
+  box-shadow: 0 8px 24px -8px var(--gold-glow), inset 0 1px 0 rgba(255,255,255,0.4);
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.brand-tag {
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-top: 2px;
+}
 
-    /* --- MAIN CONTAINER --- */
-    .container {
-      flex: 1;
-      display: flex;
-      justify-content: center;
-      padding: 40px 20px;
-    }
-    .view-section {
-      width: 100%;
-      max-width: 500px;
-      display: none;
-      animation: fadeIn 0.4s ease-in-out;
-    }
-    .view-section.active { display: block; }
-    
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 5px;
+  border-radius: 999px;
+}
+.nav-link {
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-mid);
+  text-decoration: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.25s;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-link:hover { color: var(--text); }
+.nav-link.active {
+  background: var(--surface-3);
+  color: var(--text);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+}
+.nav-link.active svg { color: var(--gold); }
 
-    /* --- TYPOGRAPHY & HEADERS --- */
-    .hero-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 32px;
-      line-height: 1.2;
-      margin-bottom: 10px;
-      text-align: center;
-    }
-    .hero-subtitle {
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 15px;
-      margin-bottom: 30px;
-    }
+.nav-cta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--text-mid);
+  font-weight: 500;
+}
+.pulse {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 0 0 rgba(16,185,129,0.6);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.6); }
+  70% { box-shadow: 0 0 0 8px rgba(16,185,129,0); }
+  100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+}
 
-    /* --- CARDS & FORMS --- */
-    .premium-card {
-      background: var(--surface-color);
-      padding: 30px;
-      border-radius: 16px;
-      box-shadow: var(--shadow-soft);
-      border: 1px solid var(--border-color);
-      margin-bottom: 20px;
-    }
+/* ============ MAIN LAYOUT ============ */
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+  position: relative;
+  z-index: 1;
+}
+.view { display: none; animation: viewIn 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.view.active { display: block; }
+@keyframes viewIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
-    /* --- PAYMENT TABS --- */
-    .tabs {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 25px;
-      border-bottom: 1px solid var(--border-color);
-      padding-bottom: 15px;
-    }
-    .tab {
-      flex: 1;
-      padding: 12px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
-      border-radius: 8px;
-      transition: 0.3s;
-      border: 1px solid transparent;
-    }
-    .tab.active {
-      background: var(--bg-color);
-      color: var(--text-main);
-      border-color: var(--border-color);
-    }
-    
-    .payment-details {
-      text-align: center;
-      margin-bottom: 25px;
-      padding: 15px;
-      background: var(--bg-color);
-      border-radius: 8px;
-    }
-    .payment-details p { font-size: 13px; color: var(--text-muted); margin-bottom: 5px; }
-    .account-number { font-size: 22px; font-weight: 600; color: var(--text-main); letter-spacing: 1px; }
+/* ============ TYPOGRAPHY ============ */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+  padding: 6px 12px;
+  background: rgba(201,169,97,0.08);
+  border: 1px solid rgba(201,169,97,0.2);
+  border-radius: 999px;
+}
+.eyebrow::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
 
-    /* --- INPUT FIELDS --- */
-    .input-group { margin-bottom: 20px; }
-    .input-group label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .input-group input, .input-group select {
-      width: 100%;
-      padding: 14px;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      font-size: 15px;
-      color: var(--text-main);
-      background: var(--surface-color);
-      outline: none;
-      transition: 0.3s;
-    }
-    .input-group input:focus { border-color: var(--accent-gold); }
+h1.hero {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #A8B0C2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+h1.hero em {
+  font-style: italic;
+  font-weight: 400;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-sub {
+  font-size: 16px;
+  color: var(--text-mid);
+  max-width: 560px;
+  line-height: 1.6;
+}
 
-    /* --- BUTTONS --- */
-    .btn-primary {
-      width: 100%;
-      background: var(--text-main);
-      color: #fff;
-      padding: 16px;
-      border: none;
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.3s;
-      letter-spacing: 1px;
-    }
-    .btn-primary:hover { background: #1E293B; }
+h2.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+.section-sub {
+  color: var(--text-mid);
+  font-size: 14px;
+  margin-bottom: 32px;
+}
 
-    .btn-gold {
-      width: 100%;
-      background: var(--accent-gold);
-      color: #fff;
-      padding: 16px;
-      border: none;
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-    .btn-gold:hover { background: var(--accent-hover); }
+/* ============ BUTTONS ============ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  border: none;
+  font-family: inherit;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.btn:active { transform: scale(0.98); }
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-2) 100%);
+  color: #0A0C12;
+  box-shadow: 0 10px 30px -10px rgba(201,169,97,0.5), inset 0 1px 0 rgba(255,255,255,0.4);
+}
+.btn-gold:hover {
+  box-shadow: 0 14px 40px -10px rgba(201,169,97,0.7), inset 0 1px 0 rgba(255,255,255,0.5);
+  transform: translateY(-1px);
+}
+.btn-primary {
+  background: var(--text);
+  color: var(--bg);
+  box-shadow: 0 10px 30px -10px rgba(255,255,255,0.15);
+}
+.btn-primary:hover { background: #FFFFFF; transform: translateY(-1px); }
+.btn-ghost {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { background: var(--surface-3); border-color: var(--border-2); }
+.btn-block { width: 100%; }
+.btn-lg { padding: 16px 26px; font-size: 15px; }
+.btn-sm { padding: 9px 14px; font-size: 13px; }
+.btn svg { width: 16px; height: 16px; }
 
-    /* --- CODE SNIPPET BOX --- */
-    .code-box {
-      background: #0F172A;
-      color: #38BDF8;
-      padding: 15px;
-      border-radius: 8px;
-      font-family: monospace;
-      font-size: 13px;
-      overflow-x: auto;
-      margin-top: 15px;
-    }
+/* ============ CARDS ============ */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.card-glow::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 20%; right: 20%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.6;
+}
 
-    /* --- ICONS --- */
-    .icon { width: 20px; height: 20px; fill: currentColor; vertical-align: middle; margin-right: 5px; }
-  </style>
-</head>
-<body>
+/* ============ HOME VIEW ============ */
+.home-hero {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 60px;
+  align-items: center;
+  margin-bottom: 80px;
+}
+.home-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+.trust-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.trust-item svg { width: 15px; height: 15px; color: var(--gold); }
 
-  <!-- NAVIGATION MENU -->
-  <nav>
-    <a onclick="showView('home', this)" class="active">Home</a>
-    <a onclick="showView('checkout', this)">Checkout</a>
-    <a onclick="showView('merchant', this)">Merchant</a>
-    <a onclick="showView('integration', this)">Integration</a>
-  </nav>
+/* Live transaction panel */
+.live-panel {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+}
+.live-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.live-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.live-badge {
+  font-size: 11px;
+  color: var(--success);
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+.live-feed { display: flex; flex-direction: column; gap: 10px; }
+.feed-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: all 0.3s;
+  animation: feedIn 0.4s ease-out;
+}
+@keyframes feedIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
+.feed-avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0A0C12;
+  flex-shrink: 0;
+}
+.feed-body { flex: 1; min-width: 0; }
+.feed-name { font-size: 12px; color: var(--text); font-weight: 500; }
+.feed-meta { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+.feed-amount { font-family: var(--font-mono); font-size: 13px; color: var(--success); font-weight: 600; }
 
-  <div class="container">
+/* Stats row */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 64px;
+}
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+.stat:hover { border-color: var(--border-2); transform: translateY(-2px); }
+.stat-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1;
+}
+.stat-delta {
+  font-size: 12px;
+  color: var(--success);
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+}
+.stat-delta svg { width: 12px; height: 12px; }
 
-    <!-- VIEW 1: HOME -->
-    <div id="view-home" class="view-section active">
-      <h1 class="hero-title">Secure Payment Infrastructure for Modern Businesses.</h1>
-      <p class="hero-subtitle">A centralized, high-end gateway to receive payments across all your digital assets securely.</p>
-      
-      <div class="premium-card">
-        <div style="display: flex; justify-content: space-between; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">
-          <span style="font-weight: 600; font-size: 14px;">System Status</span>
-          <span style="color: #10B981; font-size: 14px; font-weight: 600;">Operational</span>
-        </div>
-        <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
-          <span style="color: var(--text-muted); font-size: 14px;">Encryption</span>
-          <span style="font-weight: 600; font-size: 14px;">AES-256 (Demo)</span>
-        </div>
-        <div style="display: flex; justify-content: space-between;">
-          <span style="color: var(--text-muted); font-size: 14px;">Accepted Methods</span>
-          <span style="font-weight: 600; font-size: 14px;">Mobile & Finance</span>
-        </div>
-      </div>
-      <button class="btn-gold" onclick="showView('checkout', document.querySelector('nav a:nth-child(2)'))">Proceed to Payment</button>
-    </div>
+/* Feature cards */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.feature {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.feature:hover { border-color: var(--border-2); transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.feature-icon {
+  width: 44px; height: 44px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, rgba(201,169,97,0.15), rgba(201,169,97,0.05));
+  border: 1px solid rgba(201,169,97,0.3);
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+.feature-icon svg { width: 20px; height: 20px; }
+.feature h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.01em; }
+.feature p { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
 
-    <!-- VIEW 2: CHECKOUT -->
-    <div id="view-checkout" class="view-section">
-      <h2 class="hero-title" style="font-size: 26px;">Secure Checkout</h2>
-      <p class="hero-subtitle">Complete your transaction safely.</p>
-      
-      <div class="premium-card">
-        <!-- Payment Tabs -->
-        <div class="tabs">
-          <div class="tab active" onclick="switchPayment('bkash', this)">Mobile</div>
-          <div class="tab" onclick="switchPayment('bank', this)">Bank Transfer</div>
-          <div class="tab" onclick="switchPayment('card', this)">Card</div>
-        </div>
+/* ============ CHECKOUT ============ */
+.checkout-wrap { max-width: 780px; margin: 0 auto; }
+.checkout-head { text-align: center; margin-bottom: 40px; }
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+.step-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: all 0.3s;
+}
+.step-pill.active {
+  background: linear-gradient(135deg, rgba(201,169,97,0.15), rgba(201,169,97,0.05));
+  border-color: rgba(201,169,97,0.4);
+  color: var(--gold-3);
+}
+.step-pill.done {
+  background: rgba(16,185,129,0.08);
+  border-color: rgba(16,185,129,0.3);
+  color: var(--success);
+}
+.step-num {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 600;
+}
+.step-pill.active .step-num { background: var(--gold); color: #0A0C12; }
+.step-pill.done .step-num { background: var(--success); color: #0A0C12; }
+.step-sep { width: 24px; height: 1px; background: var(--border); }
 
-        <!-- Payment Info Display -->
-        <div class="payment-details" id="payment-info">
-          <p>Send Money to Personal Account</p>
-          <div class="account-number" id="pay-number">01404579502</div>
-        </div>
+.checkout-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+}
+.checkout-step { display: none; animation: viewIn 0.4s ease-out; }
+.checkout-step.active { display: block; }
 
-        <!-- Form -->
-        <form id="paymentForm">
-          <div class="input-group">
-            <label>Full Name</label>
-            <input type="text" id="custName" placeholder="John Doe" required>
-          </div>
-          <div class="input-group">
-            <label>Amount (BDT)</label>
-            <input type="number" id="amount" placeholder="1000" required>
-          </div>
-          <div class="input-group">
-            <label>Transaction ID / Reference</label>
-            <input type="text" id="trxId" placeholder="e.g. 8N7A2B3C4D" required>
-          </div>
-          <button type="button" class="btn-primary" onclick="submitPayment()">Confirm Payment</button>
-        </form>
-      </div>
-    </div>
+/* Method grid */
+.method-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.method {
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 16px;
+  cursor: pointer;
+  transition: all 0.25s;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.method:hover { border-color: var(--border-2); transform: translateY(-2px); }
+.method.active {
+  border-color: var(--gold);
+  background: linear-gradient(180deg, rgba(201,169,97,0.08), rgba(201,169,97,0.02));
+  box-shadow: 0 0 0 3px rgba(201,169,97,0.12);
+}
+.method-logo {
+  width: 44px; height: 44px;
+  margin: 0 auto 12px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 15px;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+.m-bkash { background: linear-gradient(135deg, #E2136E, #B0004F); }
+.m-nagad { background: linear-gradient(135deg, #EC1C24, #A50F14); }
+.m-rocket { background: linear-gradient(135deg, #8B2D9E, #5B1A6B); }
+.m-bank { background: linear-gradient(135deg, #3B82F6, #1E40AF); }
+.m-card { background: linear-gradient(135deg, #4F46E5, #312E81); }
+.m-usdt { background: linear-gradient(135deg, #26A17B, #1A7A5C); }
+.method-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.method-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
-    <!-- VIEW 3: MERCHANT -->
-    <div id="view-merchant" class="view-section">
-      <h2 class="hero-title" style="font-size: 26px;">Merchant Portal</h2>
-      <p class="hero-subtitle">Accept payments globally with zero technical overhead.</p>
-      
-      <div class="premium-card">
-        <h3 style="font-size: 16px; margin-bottom: 10px;">Why use NexusPay?</h3>
-        <ul style="color: var(--text-muted); font-size: 14px; line-height: 1.8; margin-left: 15px; margin-bottom: 20px;">
-          <li>Centralized payment hub for all your websites.</li>
-          <li>Instant verification via secure channels.</li>
-          <li>No monthly fees or hidden charges.</li>
-          <li>Supports Mobile Finance and Bank Transfers.</li>
-        </ul>
-        <button class="btn-primary" onclick="showView('integration', document.querySelector('nav a:nth-child(4)'))">Get Integration Code</button>
-      </div>
-    </div>
+/* Amount section */
+.amount-box {
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+.amount-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.amount-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.amount-currency {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.amount-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 500;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  width: 100%;
+}
+.amount-input::placeholder { color: var(--surface-3); }
+.quick-amounts {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.quick-amt {
+  padding: 8px 14px;
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-mid);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.quick-amt:hover { border-color: var(--gold); color: var(--gold); }
 
-    <!-- VIEW 4: INTEGRATION -->
-    <div id="view-integration" class="view-section">
-      <h2 class="hero-title" style="font-size: 26px;">Developer Integration</h2>
-      <p class="hero-subtitle">Copy and paste this link to redirect your customers to this payment portal.</p>
-      
-      <div class="premium-card">
-        <div class="input-group">
-          <label>Payment Gateway URL</label>
-          <input type="text" id="gatewayLink" value="https://your-username.github.io/nexuspay/" readonly style="background: var(--bg-color); color: var(--text-muted);">
-        </div>
-        <button class="btn-gold" onclick="copyLink()">Copy Link</button>
+/* Payment info display */
+.pay-info {
+  background: linear-gradient(135deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.pay-info::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.pay-info-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.pay-info-number {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.copy-btn {
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--text-mid);
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.copy-btn:hover { background: var(--gold); color: #0A0C12; border-color: var(--gold); }
+.copy-btn svg { width: 13px; height: 13px; }
+.pay-info-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 10px;
+  line-height: 1.5;
+}
 
-        <div style="margin-top: 25px;">
-          <label style="font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">HTML Button Code</label>
-          <div class="code-box">
-            &lt;a href="https://your-username.github.io/nexuspay/" target="_blank" style="padding:10px 20px; background:#0F172A; color:#fff; text-decoration:none; border-radius:5px;"&gt;Pay Now&lt;/a&gt;
-          </div>
-        </div>
-      </div>
-    </div>
+/* Timer + QR row */
+.pay-extras {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.timer-box, .qr-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  text-align: center;
+}
+.timer-label, .qr-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.timer-value {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+.timer-value.danger { color: var(--danger); }
+.qr-img {
+  width: 110px; height: 110px;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto;
+  background: #fff;
+  padding: 4px;
+}
 
-  </div>
+/* Inputs */
+.field { margin-bottom: 18px; }
+.field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 8px;
+}
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: 13px 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text);
+  outline: none;
+  transition: all 0.2s;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--gold);
+  background: var(--surface-3);
+  box-shadow: 0 0 0 3px rgba(201,169,97,0.1);
+}
+.field input::placeholder { color: var(--text-muted); }
+.field-hint { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
 
-  <!-- JAVASCRIPT LOGIC -->
-  <script>
-    let currentMethod = "Mobile Finance";
-
-    // Navigation Logic
-    function showView(viewId, navElement) {
-      // Hide all sections
-      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
-      // Show target section
-      document.getElementById('view-' + viewId).classList.add('active');
-      
-      // Update Nav UI
-      document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
-      if(navElement) navElement.classList.add('active');
-      
-      window.scrollTo(0, 0);
-    }
-
-    // Tab Switching Logic
-    function switchPayment(method, element) {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      element.classList.add('active');
-      
-      let infoDiv = document.getElementById('payment-info');
-      let numDisplay = document.getElementById('pay-number');
-
-      if (method === 'bkash') {
-        currentMethod = "Mobile Finance";
-        infoDiv.innerHTML = `<p>Send Money to Personal Account</p><div class="account-number" id="pay-number">01404579502</div>`;
-      } else if (method === 'bank') {
-        currentMethod = "Bank Transfer";
-        infoDiv.innerHTML = `<p>Bank: City Bank<br>Acc: 1234567890</p><div class="account-number" style="font-size:16px;">Routing: 2252612</div>`;
-      } else if (method === 'card') {
-        currentMethod = "Card Payment (Demo)";
-        infoDiv.innerHTML = `<p>Secure Card Gateway</p><div class="account-number" style="font-size:16px;">Click Confirm to simulate</div>`;
-      }
-    }
-
-    // Payment Submit Logic
-    function submitPayment() {
-      let name = document.getElementById('custName').value.trim();
-      let amount = document.getElementById('amount').value.trim();
-      let trxId = document.getElementById('trxId').value.trim();
-
-      if(!name || !amount || !trxId) {
-        alert("Please fill in all required fields accurately.");
-        return;
-      }
-
-      // WhatsApp Integration (No Emojis, Premium Formatting)
-      let myNumber = "8801404579502";
-      let message = `--- SECURE PAYMENT RECEIPT ---%0A%0A` +
-                    `Customer Name: ${name}%0A` +
-                    `Amount: BDT ${amount}%0A` +
-                    `Payment Method: ${currentMethod}%0A` +
-                    `Transaction ID: ${trxId}%0A%0A` +
-                    `Status: Pending Verification`;
-                    
-      let url = `https://wa.me/${myNumber}?text=${message}`;
-      window.open(url, '_blank');
-    }
-
-    // Copy Link Logic
-    function copyLink() {
-      let copyText = document.getElementById("gatewayLink");
-      copyText.select();
-      copyText.setSelectionRange(0, 99999); 
-      navigator.clipboard.writeText(copyText.value).then(() => {
-        alert("Gateway link copied to clipboard.");
-      });
-    }
-  </script>
-
-</body>
-</html>
+/* File upload */
+.upload-zone {
+  border: 1.5px dashed var(--border-2);
+  border-radius: 12px;
+  padding: 28px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s;
+  background: var(--surface-2);
+}
+.upload-zone:hover { border-color: var(--gold); background: rgba(201,169,97,0.03); }
+.upload-zone svg { width: 26px; height: 26px; color: var(--gold); margin-bottom: 10px; }
+.upload-zone p { font-size: 13px; color: var(--text); font-weight: 500; }
+.upload-zone small { font-size: 11px; color: var(--text-muted); display: block; margin-top: 4px; }
+.upload-preview { margin-top: 14px; position: relative; display: none; }
+.upload-preview img { width: 100%; border-ra
