@@ -1,348 +1,173 @@
-
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="bn">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#241018">
-  <meta name="description" content="Barabari Central Temple — a place of devotion, culture and community in Lalmonirhat, Bangladesh.">
-  <meta property="og:title" content="Barabari Central Temple">
-  <meta property="og:description" content="Discover the temple, worship information, festivals and community updates.">
-  <title>Barabari Central Temple | Lalmonirhat</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/main.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>শ্রী রাজেশ্বর মন্দির</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#4a0e17;--deep:#1d0508;--gold:#e8b84a;--gold2:#fff1c1;--cream:#fff8ec}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Hind Siliguri',sans-serif;background:var(--deep);color:var(--cream);line-height:1.7}
+h1,h2,h3{font-family:'Noto Serif Bengali','Cinzel',serif}
+.en{font-family:'Cinzel',serif;letter-spacing:.2em;color:var(--gold);font-size:.8rem}
+section{padding:70px 20px;max-width:1100px;margin:auto}
+.title{text-align:center;margin-bottom:36px}
+.title h2{font-size:2rem;background:linear-gradient(90deg,#b8862b,var(--gold2),#b8862b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.title::after{content:"❖";display:block;color:var(--gold);margin-top:8px}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(29,5,8,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(232,184,74,.3)}
+.logo{font-family:'Noto Serif Bengali';color:var(--gold);font-weight:700}
+nav ul{display:flex;gap:18px;list-style:none}
+nav a{color:var(--cream);text-decoration:none;font-size:.95rem}
+#menu{display:none;background:none;border:0;color:var(--gold);font-size:1.7rem}
+@media(max-width:800px){#menu{display:block}nav ul{position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--deep);padding:0 20px;max-height:0;overflow:hidden;transition:.4s}nav ul.open{max-height:460px;padding:16px 20px}}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:100px 20px 50px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 35%,#8a2a1a 0%,#4a0e17 45%,#1d0508 80%)}
+.hero svg{width:min(340px,80vw);filter:drop-shadow(0 0 30px rgba(232,184,74,.5));animation:glow 4s infinite alternate}
+@keyframes glow{to{filter:drop-shadow(0 0 55px rgba(255,200,80,.9))}}
+.hero h1{font-size:clamp(2rem,7vw,3.8rem);color:var(--gold2);margin-top:10px}
+.hero p{max-width:520px;margin:10px auto 22px;opacity:.9}
+.btn{display:inline-block;padding:12px 28px;border-radius:40px;background:linear-gradient(135deg,#f3cf72,#b8862b);color:#2a0a0a;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-family:inherit;font-size:1rem;margin:4px}
+.btn.o{background:none;border:1px solid var(--gold);color:var(--gold)}
+.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold2);animation:tw 3s infinite alternate}
+@keyframes tw{to{opacity:.1}}
+.reveal{opacity:0;transform:translateY(30px);transition:.8s}
+.reveal.show{opacity:1;transform:none}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
-  <div class="announcement-bar">
-    <div class="container announcement-inner">
-      <span class="announcement-left"><span class="status-dot"></span><span data-i18n="announcement">A sacred space for devotion, culture and community</span></span>
-      <span class="announcement-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.3"/></svg> Lalmonirhat, Bangladesh</span>
-    </div>
-  </div>
+<nav>
+ <div class="logo">🕉 শ্রী রাজেশ্বর মন্দির</div>
+ <button id="menu">☰</button>
+ <ul id="links">
+  <li><a href="#history">ইতিহাস</a></li>
+  <li><a href="#timing">আরতি</a></li>
+  <li><a href="#festival">উৎসব</a></li>
+  <li><a href="#gallery">গ্যালারি</a></li>
+  <li><a href="#live">লাইভ</a></li>
+  <li><a href="#donate">দান</a></li>
+  <li><a href="#contact">যোগাযোগ</a></li>
+ </ul>
+</nav>
 
-  <header class="site-header" id="top">
-    <div class="container nav-shell">
-      <a class="brand" href="#home" aria-label="Barabari Central Temple home">
-        <span class="brand-emblem" aria-hidden="true">
-          <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29"/><path d="M32 11c-3 8-3 13 0 18 3-5 3-10 0-18ZM17 24c8 1 12 4 15 9-6 1-11-2-15-9Zm30 0c-8 1-12 4-15 9 6 1 11-2 15-9ZM20 42c5-6 9-8 12-8s7 2 12 8c-8 2-16 2-24 0Zm12-8v17"/></svg>
-        </span>
-        <span class="brand-text"><strong>BARABARI CENTRAL TEMPLE</strong><small data-i18n="brandSub">Lalmonirhat · Bangladesh</small></span>
-      </a>
+<header class="hero">
+ <div class="stars" id="stars"></div>
+ <svg viewBox="0 0 300 300"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#b8862b"/></linearGradient></defs>
+ <g fill="url(#g)"><rect x="20" y="270" width="260" height="14"/><rect x="40" y="256" width="220" height="14"/><rect x="70" y="170" width="160" height="86"/><path d="M60 170L240 170L225 150L75 150Z"/><path d="M85 150Q150 40 215 150Z"/><path d="M115 100Q150 20 185 100Z" opacity=".9"/><rect x="147" y="30" width="6" height="22"/><circle cx="150" cy="26" r="6"/></g>
+ <path d="M120 256V205Q150 175 180 205V256Z" fill="#2a0a0a"/><circle cx="150" cy="232" r="7" fill="#ff9d2e"/></svg>
+ <div class="en">SHRI RAJESHWAR MANDIR</div>
+ <h1>শ্রী রাজেশ্বর মন্দির</h1>
+ <p>শান্তি, ভক্তি ও আধ্যাত্মিকতার পবিত্র ধাম। আপনাকে স্বাগতম।</p>
+ <div><a class="btn" href="#live">🔴 লাইভ দর্শন</a><a class="btn o" href="#donate">🙏 দান করুন</a></div>
+</header><style>
+.card{background:linear-gradient(160deg,rgba(74,14,23,.9),rgba(40,8,12,.9));border:1px solid rgba(232,184,74,.35);border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card h3{color:var(--gold);margin-bottom:6px}
+.time{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed rgba(232,184,74,.3)}
+.time b{color:var(--gold2)}
+.time.next{background:rgba(232,184,74,.15);border-radius:8px;padding:12px 10px}
+.fest{text-align:center}.fest .ic{font-size:2.4rem}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.tile{aspect-ratio:1;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;border:1px solid rgba(232,184,74,.4);transition:.4s;cursor:pointer}
+.tile:hover{transform:scale(1.06) rotate(-1deg);box-shadow:0 0 30px rgba(232,184,74,.5)}
+</style>
 
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav"><span></span><span></span></button>
+<section id="history" class="reveal">
+ <div class="title"><span class="en">OUR HISTORY</span><h2>মন্দিরের ইতিহাস</h2></div>
+ <div class="card">
+  <p>প্রায় ৩০০ বছর আগে এক সাধকের স্বপ্নাদেশে এই পবিত্র মন্দিরের ভিত্তি স্থাপিত হয়। প্রাচীন স্থাপত্যশৈলী ও আধুনিক সুবিধার মেলবন্ধনে আজ এটি হাজারো ভক্তের আশ্রয়স্থল। প্রতিদিন এখানে ভজন, আরতি ও প্রসাদ বিতরণ হয়।</p>
+  <p style="margin-top:10px;opacity:.7">(নমুনা লেখা — পরে নিজের মন্দিরের সত্য ইতিহাস বসাও)</p>
+ </div>
+</section>
 
-      <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
-        <a href="#home" data-i18n="navHome">Home</a>
-        <a href="#about" data-i18n="navAbout">Our Temple</a>
-        <a href="#deities" data-i18n="navDeities">Deities</a>
-        <a href="#worship" data-i18n="navWorship">Worship</a>
-        <a href="#festivals" data-i18n="navFestivals">Festivals</a>
-        <a href="#gallery" data-i18n="navGallery">Gallery</a>
-        <a href="#visit" data-i18n="navVisit">Visit Us</a>
-      </nav>
+<section id="timing" class="reveal">
+ <div class="title"><span class="en">PUJA &amp; AARTI</span><h2>পূজা ও আরতির সময়</h2></div>
+ <div class="card" id="times">
+  <div class="time" data-t="05:00"><span>🌅 মঙ্গল আরতি</span><b>ভোর ৫:০০</b></div>
+  <div class="time" data-t="08:00"><span>🌺 প্রাতঃ পূজা</span><b>সকাল ৮:০০</b></div>
+  <div class="time" data-t="12:00"><span>🍛 ভোগ আরতি</span><b>দুপুর ১২:০০</b></div>
+  <div class="time" data-t="17:30"><span>🪔 সন্ধ্যা আরতি</span><b>সন্ধ্যা ৫:৩০</b></div>
+  <div class="time" data-t="20:00"><span>🌙 শয়ন আরতি</span><b>রাত ৮:০০</b></div>
+ </div>
+</section>
 
-      <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch language">বাংলা</button>
-    </div>
-  </header>
+<section id="festival" class="reveal">
+ <div class="title"><span class="en">FESTIVALS</span><h2>উৎসব ও অনুষ্ঠান</h2></div>
+ <div class="grid">
+  <div class="card fest"><div class="ic">🎆</div><h3>দুর্গাপূজা</h3><p>আশ্বিন মাস — মহাসমারোহে পাঁচ দিন</p></div>
+  <div class="card fest"><div class="ic">🪔</div><h3>দীপাবলি</h3><p>হাজার প্রদীপে আলোকিত মন্দির</p></div>
+  <div class="card fest"><div class="ic">🎨</div><h3>দোলযাত্রা</h3><p>রঙ ও ভক্তির মিলন</p></div>
+  <div class="card fest"><div class="ic">🔱</div><h3>মহাশিবরাত্রি</h3><p>সারারাত জাগরণ ও ভজন</p></div>
+ </div>
+</section>
 
-  <main id="main">
-    <!-- HERO -->
-    <section class="hero" id="home">
-      <div class="hero-grain" aria-hidden="true"></div>
-      <div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
-      <div class="hero-orbit hero-orbit-two" aria-hidden="true"></div>
-      <div class="container hero-layout">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="heroEyebrow">A PLACE OF FAITH & HARMONY</span></div>
-          <h1><span data-i18n="heroLineOne">Where devotion</span><br><em data-i18n="heroLineTwo">finds its light.</em></h1>
-          <p class="hero-description" data-i18n="heroDescription">Welcome to Barabari Central Temple. Explore a place shaped by prayer, shared traditions and the spirit of community in Lalmonirhat.</p>
-          <div class="hero-actions">
-            <a class="button button-gold" href="#about"><span data-i18n="discoverButton">Discover the Temple</span><span aria-hidden="true">↗</span></a>
-            <a class="text-button" href="#worship"><span data-i18n="worshipButton">Worship information</span><span aria-hidden="true">→</span></a>
-          </div>
-          <div class="hero-footnote"><span class="footnote-icon">✦</span><span data-i18n="heroFootnote">A welcoming place for prayer, reflection and togetherness.</span></div>
-        </div>
+<section id="gallery" class="reveal">
+ <div class="title"><span class="en">GALLERY</span><h2>ছবির গ্যালারি</h2></div>
+ <div class="gal">
+  <div class="tile" style="background:linear-gradient(135deg,#8a2a1a,#e8b84a)">🛕</div>
+  <div class="tile" style="background:linear-gradient(135deg,#4a0e17,#c0392b)">🪔</div>
+  <div class="tile" style="background:linear-gradient(135deg,#2c1654,#e8b84a)">🕉</div>
+  <div class="tile" style="background:linear-gradient(135deg,#7a1f3d,#f39c12)">🌺</div>
+  <div class="tile" style="background:linear-gradient(135deg,#1d0508,#b8862b)">🔔</div>
+  <div class="tile" style="background:linear-gradient(135deg,#d35400,#4a0e17)">🌅</div>
+ </div>
+</section><style>
+.live{aspect-ratio:16/9;border-radius:18px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,#8a2a1a,#1d0508);border:1px solid var(--gold);position:relative}
+.badge{position:absolute;top:14px;left:14px;background:#d00;padding:3px 12px;border-radius:20px;font-size:.85rem;animation:p 1.2s infinite}
+@keyframes p{50%{opacity:.4}}
+.play{width:76px;height:76px;border-radius:50%;background:var(--gold);color:#2a0a0a;font-size:2rem;border:0}
+.amts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.amts button{padding:10px 20px;border-radius:30px;border:1px solid var(--gold);background:none;color:var(--gold);font-size:1rem}
+.amts button.on{background:var(--gold);color:#2a0a0a}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--gold);background:#2a0a10;color:var(--cream);font-size:1rem;margin-bottom:12px}
+iframe{width:100%;height:300px;border:0;border-radius:18px;filter:sepia(.3)}
+footer{text-align:center;padding:30px;border-top:1px solid rgba(232,184,74,.3);opacity:.8}
+</style>
 
-        <div class="hero-art" aria-label="Original decorative illustration of a traditional temple">
-          <div class="art-halo"></div>
-          <div class="art-frame">
-            <svg class="temple-illustration" viewBox="0 0 620 650" role="img" aria-labelledby="templeArtTitle templeArtDesc">
-              <title id="templeArtTitle">Illustrated temple in warm gold</title>
-              <desc id="templeArtDesc">An original decorative vector illustration of a traditional temple with a rising spire, pillars and a glowing doorway.</desc>
-              <defs>
-                <linearGradient id="artSky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5e2637"/><stop offset="1" stop-color="#27131e"/></linearGradient>
-                <linearGradient id="artGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".48" stop-color="#d7ad61"/><stop offset="1" stop-color="#8d6035"/></linearGradient>
-                <linearGradient id="artStone" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b77a55"/><stop offset="1" stop-color="#633345"/></linearGradient>
-                <radialGradient id="artGlow"><stop stop-color="#f5d68c" stop-opacity=".48"/><stop offset="1" stop-color="#f5d68c" stop-opacity="0"/></radialGradient>
-                <pattern id="artDots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1" fill="#f6dca1" opacity=".35"/></pattern>
-              </defs>
-              <rect x="22" y="18" width="576" height="610" rx="280" fill="url(#artSky)"/>
-              <rect x="22" y="18" width="576" height="610" rx="280" fill="url(#artDots)"/>
-              <circle cx="310" cy="290" r="240" fill="none" stroke="#e6c37e" stroke-opacity=".15" stroke-width="1.5"/>
-              <circle cx="310" cy="290" r="205" fill="none" stroke="#e6c37e" stroke-opacity=".2" stroke-dasharray="2 10"/>
-              <circle cx="310" cy="315" r="178" fill="url(#artGlow)"/>
-              <g fill="none" stroke="#f0d59a" stroke-opacity=".65" stroke-width="2">
-                <path d="M310 70v-22m-9 11h18M95 260q28-32 56 0M469 260q28-32 56 0"/>
-                <path d="M120 350q-20-18-1-38 19 20 1 38Zm380 0q20-18 1-38-19 20-1 38Z"/>
-              </g>
-              <path d="M105 520h410l-28-35H133Z" fill="#34202b" stroke="url(#artGold)" stroke-width="3"/>
-              <path d="M130 485h360l-22-34H152Z" fill="url(#artStone)" stroke="url(#artGold)" stroke-width="3"/>
-              <path d="M156 451V322h308v129Z" fill="url(#artStone)" stroke="url(#artGold)" stroke-width="3"/>
-              <path d="M135 326h350l-27-30H162Z" fill="#c18a59" stroke="url(#artGold)" stroke-width="3"/>
-              <path d="M181 296V231h258v65Z" fill="#71394a" stroke="url(#artGold)" stroke-width="3"/>
-              <path d="M162 235h296l-22-25H184Z" fill="#b77e50" stroke="url(#artGold)" stroke-width="3"/>
-              <path d="M220 210q13-45 45-75 28-27 45-73 17 46 45 73 32 30 45 75Z" fill="url(#artStone)" stroke="url(#artGold)" stroke-width="4"/>
-              <path d="M253 142q57 24 114 0M230 174q80 29 160 0" fill="none" stroke="#f4d99b" stroke-width="3" stroke-opacity=".8"/>
-              <path d="M310 62V32m0 0-14 15h28Z" fill="url(#artGold)" stroke="#f7e4b3" stroke-width="2"/>
-              <g fill="#e6bd73" stroke="#fff0c4" stroke-width="2">
-                <path d="M176 329h23v122h-23zM232 329h23v122h-23zM365 329h23v122h-23zM421 329h23v122h-23z"/>
-              </g>
-              <path d="M279 451v-69q31-49 62 0v69Z" fill="#27131e" stroke="url(#artGold)" stroke-width="4"/>
-              <path d="M290 451v-62q20-32 40 0v62" fill="none" stroke="#d7ae69" stroke-width="2"/>
-              <circle cx="310" cy="405" r="8" fill="#f3d68d"/>
+<section id="live" class="reveal">
+ <div class="title"><span class="en">LIVE DARSHAN</span><h2>ভিডিও ও লাইভ দর্শন</h2></div>
+ <div class="live"><span class="badge">● LIVE</span><button class="play" onclick="alert('এখানে পরে YouTube লাইভ লিংক বসবে')">▶</button><p style="margin-top:12px">সন্ধ্যা আরতি সরাসরি</p></div>
+</section>
 
-            </svg>
-            <div class="art-caption"><span class="caption-symbol">✧</span><span data-i18n="artCaption">AN ARTISTIC VISION OF A SACRED PLACE</span><span class="caption-symbol">✧</span></div>
-          </div>
-          <div class="floating-seal seal-top">ॐ</div>
-          <div class="floating-seal seal-bottom">✺</div>
-        </div>
-      </div>
-      <div class="hero-bottom container"><span>01</span><span class="hero-bottom-rule"></span><span data-i18n="heroBottom">BARABARI · LALMONIRHAT</span></div>
-    </section>
+<section id="donate" class="reveal">
+ <div class="title"><span class="en">DONATION</span><h2>অনলাইন দান</h2></div>
+ <div class="card">
+  <p>মন্দিরের সেবায় আপনার দান পবিত্র।</p>
+  <div class="amts" id="amts"><button>₹101</button><button class="on">₹501</button><button>₹1001</button><button>₹5001</button></div>
+  <input id="dn" placeholder="আপনার নাম">
+  <a class="btn" id="pay" href="#">🙏 UPI-তে দান করুন</a>
+ </div>
+</section>
 
-    <!-- INTRO STRIP -->
-    <section class="intro-strip" aria-label="Temple values">
-      <div class="container intro-grid">
-        <div class="intro-item"><span class="intro-icon">✧</span><span><strong data-i18n="valueOneTitle">Devotion</strong><small data-i18n="valueOneText">A moment for the soul</small></span></div>
-        <div class="intro-item"><span class="intro-icon">❋</span><span><strong data-i18n="valueTwoTitle">Tradition</strong><small data-i18n="valueTwoText">Culture carried forward</small></span></div>
-        <div class="intro-item"><span class="intro-icon">♧</span><span><strong data-i18n="valueThreeTitle">Community</strong><small data-i18n="valueThreeText">Together in harmony</small></span></div>
-        <div class="intro-item"><span class="intro-icon">☼</span><span><strong data-i18n="valueFourTitle">Peace</strong><small data-i18n="valueFourText">A space to find stillness</small></span></div>
-      </div>
-    </section>
+<section id="contact" class="reveal">
+ <div class="title"><span class="en">FIND US</span><h2>ম্যাপ ও যোগাযোগ</h2></div>
+ <iframe loading="lazy" src="https://www.google.com/maps?q=Kolkata&output=embed"></iframe>
+ <div class="card" style="margin-top:16px">
+  <p>📍 ঠিকানা: মন্দির রোড, আপনার শহর</p>
+  <p>📞 +91 00000 00000</p>
+  <p>✉️ info@rajeshwarmandir.org</p>
+ </div>
+</section>
 
-    <!-- ABOUT -->
-    <section class="section about-section" id="about">
-      <div class="container about-grid">
-        <div class="about-visual">
-          <div class="about-visual-main">
-            <div class="mandala mandala-large" aria-hidden="true"></div>
-            <div class="about-monogram">ॐ</div>
-            <span class="about-visual-label">A PLACE TO PAUSE</span>
-          </div>
-          <div class="about-side-note"><span class="side-note-line"></span><span data-i18n="aboutSideNote">Faith brings us together.</span></div>
-        </div>
-        <div class="about-copy">
-          <div class="section-kicker"><span>01 /</span><span data-i18n="aboutKicker">OUR TEMPLE</span></div>
-          <h2 data-i18n="aboutTitle">Rooted in faith.<br><em>Open to all hearts.</em></h2>
-          <p class="lead" data-i18n="aboutLead">Barabari Central Temple is presented here as a welcoming spiritual and cultural destination in Lalmonirhat.</p>
-          <p data-i18n="aboutBody">This website is a digital home for temple information, worship updates and community celebrations. It is designed to help visitors find essential details and stay connected with the temple.</p>
-          <div class="editorial-note"><span class="note-mark">✦</span><span data-i18n="aboutNote">The temple's verified history, founding details and traditions can be added here when confirmed by the temple committee.</span></div>
-          <a class="underlined-link" href="#visit"><span data-i18n="aboutLink">Plan your visit</span><span>↗</span></a>
-        </div>
-      </div>
-    </section>
+<footer>© 2026 শ্রী রাজেশ্বর মন্দির • জয় শ্রী রাম 🙏</footer>
 
-    <!-- DEITIES / SACRED SYMBOLS -->
-    <section class="section spaces-section" id="deities">
-      <div class="container">
-        <div class="section-heading centered-heading">
-          <div class="section-kicker"><span>02 /</span><span data-i18n="deitiesKicker">SACRED PRESENCE</span></div>
-          <h2 data-i18n="deitiesTitle">The divine <em>at the heart.</em></h2>
-          <p data-i18n="deitiesDescription">Original symbolic artwork is used here until the temple's actual deities and traditions are confirmed.</p>
-        </div>
-        <div class="spaces-grid">
-          <article class="space-card">
-            <div class="space-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8v48M18 22q14-18 28 0M13 34q19-19 38 0M20 47q12-12 24 0"/></svg></div>
-            <span class="card-index">01</span><h3 data-i18n="deityOneTitle">Presiding Deity</h3><p data-i18n="deityOneText">The official deity name and description will be added after confirmation.</p>
-          </article>
-          <article class="space-card space-card-featured">
-            <div class="space-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 7c-9 14-9 22 0 29 9-7 9-15 0-29ZM12 28q13 1 20 15 7-14 20-15-3 21-20 27Q15 49 12 28Z"/></svg></div>
-            <span class="card-index">02</span><h3 data-i18n="deityTwoTitle">Associated Deities</h3><p data-i18n="deityTwoText">Names and details of other worshipped deities can be added here.</p>
-          </article>
-          <article class="space-card">
-            <div class="space-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><path d="M32 10v44M10 32h44M17 17l30 30M47 17 17 47"/></svg></div>
-            <span class="card-index">03</span><h3 data-i18n="deityThreeTitle">Sacred Symbols</h3><p data-i18n="deityThreeText">A space for the symbols and traditions meaningful to the temple.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- SACRED SPACES -->
-    <section class="section spaces-section">
-      <div class="container">
-        <div class="section-heading centered-heading">
-          <div class="section-kicker"><span>02 /</span><span data-i18n="spacesKicker">EXPLORE</span></div>
-          <h2 data-i18n="spacesTitle">A little more about <em>the temple.</em></h2>
-          <p data-i18n="spacesDescription">Discover the information and experiences visitors may find useful.</p>
-        </div>
-        <div class="spaces-grid">
-          <article class="space-card">
-            <div class="space-icon icon-lotus"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 50C15 45 10 31 18 17c8 6 13 15 14 25 1-16 7-27 18-32 4 18-3 34-18 40ZM9 42c9-3 17 0 23 8 6-8 14-11 23-8-5 11-13 16-23 16S14 53 9 42Z"/></svg></div>
-            <span class="card-index">01</span><h3 data-i18n="spaceOneTitle">A Place for Prayer</h3><p data-i18n="spaceOneText">A calm setting for reflection, devotion and quiet moments.</p>
-          </article>
-          <article class="space-card space-card-featured">
-            <div class="space-icon icon-bell"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8a5 5 0 0 0-5 5v3c-8 2-13 9-13 19v9l-5 7h46l-5-7v-9c0-10-5-17-13-19v-3a5 5 0 0 0-5-5ZM25 55a7 7 0 0 0 14 0"/></svg></div>
-            <span class="card-index">02</span><h3 data-i18n="spaceTwoTitle">Worship & Aarti</h3><p data-i18n="spaceTwoText">Find confirmed worship timings and special prayer notices.</p>
-          </article>
-          <article class="space-card">
-            <div class="space-icon icon-community"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="21" r="8"/><circle cx="43" cy="24" r="6"/><path d="M8 52c1-11 7-17 16-17s15 6 16 17M38 39c9-2 16 3 18 13"/></svg></div>
-            <span class="card-index">03</span><h3 data-i18n="spaceThreeTitle">Community & Culture</h3><p data-i18n="spaceThreeText">A place to share meaningful occasions and local traditions.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- WORSHIP -->
-    <section class="section worship-section" id="worship">
-      <div class="worship-pattern" aria-hidden="true"></div>
-      <div class="container worship-content">
-        <div class="worship-heading">
-          <div class="section-kicker section-kicker-light"><span>03 /</span><span data-i18n="worshipKicker">DAILY WORSHIP</span></div>
-          <h2 data-i18n="worshipTitle">Moments of <em>devotion.</em></h2>
-          <p data-i18n="worshipDescription">Please check with the temple committee for the latest daily schedule and special worship announcements.</p>
-          <div class="schedule-disclaimer"><span>ⓘ</span><span data-i18n="scheduleDisclaimer">The schedule below is a design preview only. Confirm actual timings before publishing.</span></div>
-        </div>
-        <div class="schedule-list">
-          <article class="schedule-row"><span class="schedule-time">01</span><div class="schedule-symbol">☼</div><div class="schedule-detail"><h3 data-i18n="morningTitle">Morning Prayer</h3><p data-i18n="morningText">Daily worship information</p></div><span class="schedule-status" data-i18n="timeToConfirm">Time to be confirmed</span></article>
-          <article class="schedule-row"><span class="schedule-time">02</span><div class="schedule-symbol">✿</div><div class="schedule-detail"><h3 data-i18n="middayTitle">Midday Worship</h3><p data-i18n="middayText">Daily worship information</p></div><span class="schedule-status" data-i18n="timeToConfirm">Time to be confirmed</span></article>
-          <article class="schedule-row"><span class="schedule-time">03</span><div class="schedule-symbol">☾</div><div class="schedule-detail"><h3 data-i18n="eveningTitle">Evening Aarti</h3><p data-i18n="eveningText">Daily worship information</p></div><span class="schedule-status" data-i18n="timeToConfirm">Time to be confirmed</span></article>
-        </div>
-      </div>
-    </section>
-
-    <!-- FESTIVALS -->
-    <section class="section festivals-section" id="festivals">
-      <div class="container">
-        <div class="section-heading split-heading">
-          <div><div class="section-kicker"><span>04 /</span><span data-i18n="festivalKicker">CELEBRATIONS</span></div><h2 data-i18n="festivalTitle">Traditions that <em>bring us together.</em></h2></div>
-          <p data-i18n="festivalDescription">Festival dates and event details will be published after confirmation by the temple committee.</p>
-        </div>
-        <div class="festival-grid">
-          <article class="festival-card festival-durga"><div class="festival-art"><div class="festival-sun"></div><div class="festival-lotus">✺</div><span class="festival-art-label">SHARADIYA</span></div><div class="festival-card-body"><div class="festival-meta"><span data-i18n="festivalType">FESTIVAL</span><span data-i18n="dateToAnnounce">DATE TO BE ANNOUNCED</span></div><h3 data-i18n="durgaTitle">Durga Puja</h3><p data-i18n="durgaText">A time of devotion, celebration and togetherness.</p><a href="#visit" class="card-link"><span data-i18n="eventUpdates">Event updates</span> ↗</a></div></article>
-          <article class="festival-card festival-kali"><div class="festival-art"><div class="festival-moon"></div><div class="festival-diya">♨</div><span class="festival-art-label">DEEPOTSAVA</span></div><div class="festival-card-body"><div class="festival-meta"><span data-i18n="festivalType">FESTIVAL</span><span data-i18n="dateToAnnounce">DATE TO BE ANNOUNCED</span></div><h3 data-i18n="kaliTitle">Kali Puja</h3><p data-i18n="kaliText">A sacred occasion marked by prayer and light.</p><a href="#visit" class="card-link"><span data-i18n="eventUpdates">Event updates</span> ↗</a></div></article>
-          <article class="festival-card festival-janmashtami"><div class="festival-art"><div class="festival-flute">♬</div><div class="festival-star">✦</div><span class="festival-art-label">JANMASHTAMI</span></div><div class="festival-card-body"><div class="festival-meta"><span data-i18n="festivalType">FESTIVAL</span><span data-i18n="dateToAnnounce">DATE TO BE ANNOUNCED</span></div><h3 data-i18n="janmashtamiTitle">Janmashtami</h3><p data-i18n="janmashtamiText">A celebration of faith, joy and devotion.</p><a href="#visit" class="card-link"><span data-i18n="eventUpdates">Event updates</span> ↗</a></div></article>
-        </div>
-      </div>
-    </section>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- GALLERY -->
-    <section class="section gallery-section" id="gallery">
-      <div class="container">
-        <div class="section-heading centered-heading">
-          <div class="section-kicker"><span>05 /</span><span data-i18n="galleryKicker">VISUAL JOURNAL</span></div>
-          <h2 data-i18n="galleryTitle">A glimpse of <em>the sacred.</em></h2>
-          <p data-i18n="galleryDescription">Original decorative artwork created for this website. Replace these illustrations with authentic temple photographs whenever they become available.</p>
-        </div>
-        <div class="gallery-grid">
-          <button class="gallery-item gallery-item-large" type="button" data-art-title="Temple silhouette" data-art-copy="An original vector illustration created for the Barabari Central Temple website."><span class="gallery-art art-temple"><svg viewBox="0 0 420 300" aria-hidden="true"><path d="M30 255h360M80 255l18-24h224l18 24"/><path d="M105 231V145h210v86M88 149h244l-18-18H106Z"/><path d="M145 131V95h130v36M130 98h160l-13-14H143Z"/><path d="M165 84q7-24 25-42 15-15 20-35 8 20 23 35 18 18 22 42Z"/><path d="M210 7v-8m-7 4h14M168 153v78m42-78v78m42-78v78"/><path d="M192 231v-46q18-30 36 0v46Z"/></svg></span><span class="gallery-caption"><small>01 / ARCHITECTURE</small><strong data-i18n="galleryTemple">Temple silhouette</strong></span></button>
-          <button class="gallery-item" type="button" data-art-title="The sacred lamp" data-art-copy="A symbolic illustration representing light, prayer and reflection."><span class="gallery-art art-lamp"><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="92"/><circle cx="120" cy="120" r="73"/><path d="M120 45c-19 27-14 48 0 58 14-10 19-31 0-58Z"/><path d="M82 132q38-23 76 0l-12 32H94Z"/><path d="M75 167q45 19 90 0M93 178q27 12 54 0"/><path d="M120 105v15"/></svg></span><span class="gallery-caption"><small>02 / DEVOTION</small><strong data-i18n="galleryLamp">The sacred lamp</strong></span></button>
-          <button class="gallery-item" type="button" data-art-title="Festival of light" data-art-copy="An original abstract artwork inspired by festive lights."><span class="gallery-art art-lights"><svg viewBox="0 0 240 240" aria-hidden="true"><path d="M35 185h170M52 185l12-25h112l12 25"/><path d="M78 160v-32h84v32M65 131h110l-10-12H75Z"/><circle cx="120" cy="65" r="28"/><path d="M120 18v-9m0 112v-9M73 65h-9m121 0h-9M87 32l-7-7m87 87-7-7m0-73 7-7m-87 87 7-7"/></svg></span><span class="gallery-caption"><small>03 / CELEBRATION</small><strong data-i18n="galleryLights">Festival of light</strong></span></button>
-          <button class="gallery-item" type="button" data-art-title="Sacred geometry" data-art-copy="A decorative mandala drawn with original vector shapes."><span class="gallery-art art-mandala"><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="88"/><circle cx="120" cy="120" r="67"/><circle cx="120" cy="120" r="42"/><path d="M120 23 139 91 207 120 139 139 120 207 101 139 33 120 101 101Z"/><path d="M120 45q30 35 0 75-30-40 0-75Zm75 75q-35 30-75 0 40-30 75 0Zm-75 75q-30-35 0-75 30 40 0 75Zm-75-75q35-30 75 0-40 30-75 0Z"/></svg></span><span class="gallery-caption"><small>04 / ARTISTRY</small><strong data-i18n="galleryMandala">Sacred geometry</strong></span></button>
-        </div>
-        <p class="gallery-footnote"><span>✦</span><span data-i18n="galleryNote">These are original illustrations, not documentary photographs of the temple.</span></p>
-      </div>
-    </section>
-
-    <!-- VIDEO + LIVE -->
-    <section class="section media-section" id="media">
-      <div class="container media-grid">
-        <div class="media-copy">
-          <div class="section-kicker"><span>06 /</span><span data-i18n="mediaKicker">WATCH & CONNECT</span></div>
-          <h2 data-i18n="mediaTitle">Moments worth <em>sharing.</em></h2>
-          <p data-i18n="mediaDescription">This section is ready for official temple videos and recorded celebrations. No external video has been invented or embedded.</p>
-          <a class="underlined-link" href="#visit"><span data-i18n="videoContact">Ask about temple videos</span><span>↗</span></a>
-        </div>
-        <div class="media-art-card">
-          <div class="media-art-orbit orbit-a"></div><div class="media-art-orbit orbit-b"></div>
-          <div class="media-play" aria-hidden="true">▶</div>
-          <div class="media-art-title"><small>BARABARI CENTRAL TEMPLE</small><strong data-i18n="videoComing">Video collection<br>coming soon</strong></div>
-          <span class="media-art-caption" data-i18n="videoPreview">ARTISTIC VIDEO PREVIEW · NOT A RECORDING</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="live-section" id="live">
-      <div class="container live-layout">
-        <div class="live-copy">
-          <div class="live-label"><span class="live-indicator"></span><span data-i18n="liveLabel">LIVE DARSHAN</span></div>
-          <h2 data-i18n="liveTitle">Be connected,<br><em>wherever you are.</em></h2>
-          <p data-i18n="liveDescription">Live Darshan will become available when the temple has an official stream. This page does not simulate a real broadcast.</p>
-          <a class="button button-outline-light" href="#visit"><span data-i18n="liveContact">Contact the temple</span><span>↗</span></a>
-        </div>
-        <div class="live-preview">
-          <div class="live-mandala mandala" aria-hidden="true"></div>
-          <div class="live-preview-content"><span class="live-om">ॐ</span><strong data-i18n="streamOffline">Stream not connected</strong><small data-i18n="streamMessage">The official live link will appear here.</small></div>
-          <span class="live-preview-corner">BCT / 06</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- DONATION -->
-    <section class="donation-section" id="donate">
-      <div class="donation-decoration" aria-hidden="true">✧</div>
-      <div class="container donation-inner">
-        <div class="donation-icon">🙏</div>
-        <div class="section-kicker section-kicker-light"><span>07 /</span><span data-i18n="donationKicker">SUPPORT THE TEMPLE</span></div>
-        <h2 data-i18n="donationTitle">A spirit of giving.<br><em>A stronger community.</em></h2>
-        <p data-i18n="donationDescription">Official donation information will be published only after it is verified by the temple committee. Please do not send money to unverified personal accounts.</p>
-        <a class="button button-gold" href="#visit"><span data-i18n="donationButton">Donation enquiries</span><span>↗</span></a>
-        <small data-i18n="donationSafety">Secure online payment is not enabled on this demo website.</small>
-      </div>
-    </section>
-
-    <!-- VISIT / CONTACT -->
-    <section class="section visit-section" id="visit">
-      <div class="container visit-grid">
-        <div class="visit-copy">
-          <div class="section-kicker"><span>08 /</span><span data-i18n="visitKicker">PLAN YOUR VISIT</span></div>
-          <h2 data-i18n="visitTitle">We look forward<br>to <em>welcoming you.</em></h2>
-          <p data-i18n="visitDescription">For the latest visitor information, worship schedule and event updates, please contact the temple committee.</p>
-          <div class="visit-details">
-            <div class="detail-row"><span class="detail-icon">⌖</span><span><small data-i18n="addressLabel">LOCATION</small><strong>Barabari, Lalmonirhat, Bangladesh</strong></span></div>
-            <div class="detail-row"><span class="detail-icon">◷</span><span><small data-i18n="hoursLabel">VISITING HOURS</small><strong data-i18n="hoursToConfirm">Please confirm with the temple</strong></span></div>
-            <div class="detail-row"><span class="detail-icon">✉</span><span><small data-i18n="contactLabel">CONTACT</small><strong data-i18n="contactToAdd">Official contact details to be added</strong></span></div>
-          </div>
-          <a class="button button-dark" href="https://www.google.com/maps/search/?api=1&query=Barabari%2C+Lalmonirhat%2C+Bangladesh" target="_blank" rel="noopener noreferrer"><span data-i18n="mapButton">Find the area on Google Maps</span><span>↗</span></a>
-          <p class="map-note" data-i18n="mapNote">This opens a search for Barabari, Lalmonirhat. The exact temple pin should be confirmed before publishing.</p>
-        </div>
-        <div class="visit-art" aria-label="Decorative map-inspired artwork">
-          <div class="map-art-grid"></div><div class="map-route route-one"></div><div class="map-route route-two"></div>
-          <div class="map-pin-large"><span>✧</span></div>
-          <div class="map-label"><small>DESTINATION</small><strong>BARABARI</strong><span>LALMONIRHAT · BANGLADESH</span></div>
-          <div class="map-coordinate">A PLACE TO FIND<br>YOUR STILLNESS</div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container footer-main">
-      <a class="brand footer-brand" href="#home">
-        <span class="brand-emblem" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29"/><path d="M32 11c-3 8-3 13 0 18 3-5 3-10 0-18ZM17 24c8 1 12 4 15 9-6 1-11-2-15-9Zm30 0c-8 1-12 4-15 9 6 1 11-2 15-9ZM20 42c5-6 9-8 12-8s7 2 12 8c-8 2-16 2-24 0Zm12-8v17"/></svg></span>
-        <span class="brand-text"><strong>BARABARI CENTRAL TEMPLE</strong><small>Lalmonirhat · Bangladesh</small></span>
-      </a>
-      <div class="footer-quote"><span>“</span><p data-i18n="footerQuote">May every heart find peace, and every path be lit with kindness.</p></div>
-      <a class="back-top" href="#top"><span data-i18n="backTop">Back to top</span> ↑</a>
-    </div>
-    <div class="container footer-bottom"><span>© <span id="currentYear"></span> Barabari Central Temple</span><span data-i18n="footerDisclaimer">Website concept · Illustrative content pending temple verification</span></div>
-  </footer>
-
-  <!-- GALLERY LIGHTBOX -->
-  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Gallery artwork details">
-    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">×</button>
-    <div class="lightbox-panel"><span class="lightbox-mark">✧</span><h2 id="lightboxTitle">Artwork</h2><p id="lightboxCopy">Illustration details.</p></div>
-  </div>
+<script>
+const $=s=>document.querySelector(s);
+$('#menu').onclick=()=>$('#links').classList.toggle('open');
+document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('open'));
+for(let i=0;i<40;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*70+'%';s.style.animationDelay=Math.random()*3+'s';$('#stars').appendChild(s)}
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('show')),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// পরবর্তী আরতি হাইলাইট
+const n=new Date(),m=n.getHours()*60+n.getMinutes();
+let found=false;
+document.querySelectorAll('.time').forEach(t=>{const[h,mi]=t.dataset.t.split(':');if(!found&&+h*60+ +mi>=m){t.classList.add('next');found=true}});
+if(!found)document.querySelector('.time').classList.add('next');
+// দান
+let amt=501;
+document.querySelectorAll('#amts button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#amts button').forEach(x=>x.classList.remove('on'));b.classList.add('on');amt=b.textContent.replace(/\D/g,'')});
+$('#pay').onclick=e=>{e.preventDefault();const name=encodeURIComponent($('#dn').value||'Devotee');location.href=`upi://pay?pa=YOURUPI@bank&pn=Rajeshwar%20Mandir&am=${amt}&cu=INR&tn=Donation-${name}`};
+</script>
 </body>
 </html>
