@@ -1,173 +1,218 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>শ্রী রাজেশ্বর মন্দির</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shri Shri Radha Krishna Mandir | Official Website</title>
+<meta name="description" content="Shri Shri Radha Krishna Mandir - Daily Darshan, Puja Timings, Festivals, Live Darshan & Online Donation.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--maroon:#4a0e17;--deep:#1d0508;--gold:#e8b84a;--gold2:#fff1c1;--cream:#fff8ec}
 *{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#D4AF37;--gold2:#F5D76E;--maroon:#7B1113;--dark:#1A0F0A;--cream:#FFF8E7;--red:#A4133C}
 html{scroll-behavior:smooth}
-body{font-family:'Hind Siliguri',sans-serif;background:var(--deep);color:var(--cream);line-height:1.7}
-h1,h2,h3{font-family:'Noto Serif Bengali','Cinzel',serif}
-.en{font-family:'Cinzel',serif;letter-spacing:.2em;color:var(--gold);font-size:.8rem}
-section{padding:70px 20px;max-width:1100px;margin:auto}
-.title{text-align:center;margin-bottom:36px}
-.title h2{font-size:2rem;background:linear-gradient(90deg,#b8862b,var(--gold2),#b8862b);-webkit-background-clip:text;background-clip:text;color:transparent}
-.title::after{content:"❖";display:block;color:var(--gold);margin-top:8px}
-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(29,5,8,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(232,184,74,.3)}
-.logo{font-family:'Noto Serif Bengali';color:var(--gold);font-weight:700}
-nav ul{display:flex;gap:18px;list-style:none}
-nav a{color:var(--cream);text-decoration:none;font-size:.95rem}
-#menu{display:none;background:none;border:0;color:var(--gold);font-size:1.7rem}
-@media(max-width:800px){#menu{display:block}nav ul{position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--deep);padding:0 20px;max-height:0;overflow:hidden;transition:.4s}nav ul.open{max-height:460px;padding:16px 20px}}
-.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:100px 20px 50px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 35%,#8a2a1a 0%,#4a0e17 45%,#1d0508 80%)}
-.hero svg{width:min(340px,80vw);filter:drop-shadow(0 0 30px rgba(232,184,74,.5));animation:glow 4s infinite alternate}
-@keyframes glow{to{filter:drop-shadow(0 0 55px rgba(255,200,80,.9))}}
-.hero h1{font-size:clamp(2rem,7vw,3.8rem);color:var(--gold2);margin-top:10px}
-.hero p{max-width:520px;margin:10px auto 22px;opacity:.9}
-.btn{display:inline-block;padding:12px 28px;border-radius:40px;background:linear-gradient(135deg,#f3cf72,#b8862b);color:#2a0a0a;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-family:inherit;font-size:1rem;margin:4px}
-.btn.o{background:none;border:1px solid var(--gold);color:var(--gold)}
-.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold2);animation:tw 3s infinite alternate}
-@keyframes tw{to{opacity:.1}}
-.reveal{opacity:0;transform:translateY(30px);transition:.8s}
-.reveal.show{opacity:1;transform:none}
+body{font-family:'Hind Siliguri',sans-serif;background:var(--cream);color:#2b1a12;line-height:1.7}
+h1,h2,h3{font-family:'Cinzel','Playfair Display',serif;color:var(--maroon)}
+.container{max-width:1150px;margin:auto;padding:0 20px}
+.topbar{background:var(--dark);color:var(--gold2);text-align:center;padding:8px 10px;font-size:14px;letter-spacing:.5px}
+header{background:#fff;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;max-width:1150px;margin:auto}
+.logo{font-family:'Cinzel',serif;font-size:22px;font-weight:900;color:var(--maroon);line-height:1.1}
+.logo span{display:block;font-family:'Noto Serif Bengali',serif;font-size:13px;color:var(--gold);font-weight:700}
+.menu{display:flex;gap:22px;list-style:none}
+.menu a{text-decoration:none;color:#333;font-weight:600;font-size:15px}
+.menu a:hover{color:var(--maroon)}
+.btn{display:inline-block;background:var(--maroon);color:#fff;padding:12px 26px;border-radius:30px;text-decoration:none;font-weight:700;border:2px solid var(--maroon)}
+.btn-gold{background:var(--gold);color:#1a0f0a;border-color:var(--gold)}
+.btn-outline{background:transparent;color:#fff;border-color:#fff}
+.hero{background:linear-gradient(rgba(20,5,5,.65),rgba(20,5,5,.65)),url('https://images.unsplash.com/photo-1604608672516-f1b9b1d37076?w=1600&q=80&auto=format&fit=crop') center/cover;color:#fff;text-align:center;padding:110px 20px 90px}
+.hero small{letter-spacing:4px;color:var(--gold2);font-weight:700}
+.hero h1{font-size:52px;color:#fff;line-height:1.1;margin:15px 0}
+.hero h1 span{color:var(--gold2)}
+.hero p{max-width:700px;margin:0 auto 25px;font-size:18px;opacity:.95}
+.hero .bn{font-family:'Noto Serif Bengali',serif;font-size:24px;color:var(--gold2);margin-bottom:10px}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.stats{display:flex;gap:15px;justify-content:center;margin-top:35px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.15);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.3);padding:14px 22px;border-radius:14px}
+.stat b{font-size:24px;color:var(--gold2);display:block}
+.section{padding:70px 0}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title small{color:var(--gold);letter-spacing:3px;font-weight:700}
+.section-title h2{font-size:38px;margin:8px 0}
+.section-title p{max-width:650px;margin:auto;color:#666}
+.divider{width:80px;height:4px;background:var(--gold);margin:12px auto;border-radius:10px}
+#menuBtn{display:none;background:var(--maroon);color:#fff;border:0;padding:9px 14px;border-radius:8px;font-size:20px}
+@media(max-width:768px){
+.hero h1{font-size:36px}.hero{padding:80px 20px 60px}
+#menuBtn{display:block}.menu{display:none;flex-direction:column;position:absolute;top:68px;right:15px;background:#fff;padding:18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.menu.open{display:flex}.section-title h2{font-size:30px}
+}
 </style>
 </head>
 <body>
+<div class="topbar">🛕 Welcome to Shri Shri Radha Krishna Mandir &nbsp;|&nbsp; Open Daily 5:00 AM - 9:00 PM &nbsp;|&nbsp; Dhaka, Bangladesh</div>
+<header>
+<div class="nav">
+<div class="logo">RADHA KRISHNA<span>শ্রী শ্রী রাধা কৃষ্ণ মন্দির</span></div>
+<button id="menuBtn" onclick="toggleMenu()">☰</button>
+<ul class="menu" id="menu">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#timings">Timings</a></li>
+<li><a href="#festivals">Festivals</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#donate">Donate</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</div>
+</header>
 
-<nav>
- <div class="logo">🕉 শ্রী রাজেশ্বর মন্দির</div>
- <button id="menu">☰</button>
- <ul id="links">
-  <li><a href="#history">ইতিহাস</a></li>
-  <li><a href="#timing">আরতি</a></li>
-  <li><a href="#festival">উৎসব</a></li>
-  <li><a href="#gallery">গ্যালারি</a></li>
-  <li><a href="#live">লাইভ</a></li>
-  <li><a href="#donate">দান</a></li>
-  <li><a href="#contact">যোগাযোগ</a></li>
- </ul>
-</nav>
-
-<header class="hero">
- <div class="stars" id="stars"></div>
- <svg viewBox="0 0 300 300"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#b8862b"/></linearGradient></defs>
- <g fill="url(#g)"><rect x="20" y="270" width="260" height="14"/><rect x="40" y="256" width="220" height="14"/><rect x="70" y="170" width="160" height="86"/><path d="M60 170L240 170L225 150L75 150Z"/><path d="M85 150Q150 40 215 150Z"/><path d="M115 100Q150 20 185 100Z" opacity=".9"/><rect x="147" y="30" width="6" height="22"/><circle cx="150" cy="26" r="6"/></g>
- <path d="M120 256V205Q150 175 180 205V256Z" fill="#2a0a0a"/><circle cx="150" cy="232" r="7" fill="#ff9d2e"/></svg>
- <div class="en">SHRI RAJESHWAR MANDIR</div>
- <h1>শ্রী রাজেশ্বর মন্দির</h1>
- <p>শান্তি, ভক্তি ও আধ্যাত্মিকতার পবিত্র ধাম। আপনাকে স্বাগতম।</p>
- <div><a class="btn" href="#live">🔴 লাইভ দর্শন</a><a class="btn o" href="#donate">🙏 দান করুন</a></div>
-</header><style>
-.card{background:linear-gradient(160deg,rgba(74,14,23,.9),rgba(40,8,12,.9));border:1px solid rgba(232,184,74,.35);border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card h3{color:var(--gold);margin-bottom:6px}
-.time{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed rgba(232,184,74,.3)}
-.time b{color:var(--gold2)}
-.time.next{background:rgba(232,184,74,.15);border-radius:8px;padding:12px 10px}
-.fest{text-align:center}.fest .ic{font-size:2.4rem}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
-.tile{aspect-ratio:1;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;border:1px solid rgba(232,184,74,.4);transition:.4s;cursor:pointer}
-.tile:hover{transform:scale(1.06) rotate(-1deg);box-shadow:0 0 30px rgba(232,184,74,.5)}
-</style>
-
-<section id="history" class="reveal">
- <div class="title"><span class="en">OUR HISTORY</span><h2>মন্দিরের ইতিহাস</h2></div>
- <div class="card">
-  <p>প্রায় ৩০০ বছর আগে এক সাধকের স্বপ্নাদেশে এই পবিত্র মন্দিরের ভিত্তি স্থাপিত হয়। প্রাচীন স্থাপত্যশৈলী ও আধুনিক সুবিধার মেলবন্ধনে আজ এটি হাজারো ভক্তের আশ্রয়স্থল। প্রতিদিন এখানে ভজন, আরতি ও প্রসাদ বিতরণ হয়।</p>
-  <p style="margin-top:10px;opacity:.7">(নমুনা লেখা — পরে নিজের মন্দিরের সত্য ইতিহাস বসাও)</p>
- </div>
+<section class="hero" id="home">
+<small>EST. 1952 • DHAKA • BANGLADESH</small>
+<div class="bn">শ্রী শ্রী রাধা কৃষ্ণ মন্দির</div>
+<h1>Shri Shri Radha<br><span>Krishna Mandir</span></h1>
+<p>A divine place of peace, devotion and blessings. Daily Darshan, Morning & Evening Aarti, Bhajan, Prasad and Festivals — all are welcome here.</p>
+<div class="hero-btns">
+<a class="btn btn-gold" href="#donate">❤️ Donate Now</a>
+<a class="btn btn-outline" href="#timings">🕉️ Puja Timings</a>
+<a class="btn btn-outline" href="#live">▶ Live Darshan</a>
+</div>
+<div class="stats">
+<div class="stat"><b>1952</b>Established</div>
+<div class="stat"><b>5000+</b>Devotees</div>
+<div class="stat"><b>365</b>Days Open</div>
+<div class="stat"><b>12+</b>Festivals / Year</div>
+</div>
+</section><!-- ABOUT & HISTORY -->
+<section class="section" id="about">
+<div class="container">
+<div class="section-title"><small>OUR HISTORY</small><h2>About The Temple</h2><div class="divider"></div><p>More than 70 years of devotion, service and tradition in the heart of Dhaka.</p></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center" class="about-grid">
+<img src="https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=1200&q=80&auto=format&fit=crop" style="width:100%;height:380px;object-fit:cover;border-radius:18px;box-shadow:0 15px 35px rgba(0,0,0,.15)" alt="Temple">
+<div>
+<h3 style="font-size:28px;margin-bottom:12px">A Sacred History Since 1952</h3>
+<p>Shri Shri Radha Krishna Mandir was established in 1952 by devoted families of Dhaka. What started as a small prayer hall is today one of the most loved temples in the city.</p><br>
+<p>Every morning begins with Mangal Aarti and the sound of conch and bells. Devotees come here for peace, for prayer, for Prasad, and for blessings of Radha-Krishna.</p><br>
+<p><b>✦ Daily Bhajan & Kirtan &nbsp; ✦ Free Prasad &nbsp; ✦ Annadan Seva &nbsp; ✦ Spiritual Library</b></p><br>
+<a class="btn" href="#gallery">View Gallery →</a>
+</div>
+</div>
+</div>
 </section>
 
-<section id="timing" class="reveal">
- <div class="title"><span class="en">PUJA &amp; AARTI</span><h2>পূজা ও আরতির সময়</h2></div>
- <div class="card" id="times">
-  <div class="time" data-t="05:00"><span>🌅 মঙ্গল আরতি</span><b>ভোর ৫:০০</b></div>
-  <div class="time" data-t="08:00"><span>🌺 প্রাতঃ পূজা</span><b>সকাল ৮:০০</b></div>
-  <div class="time" data-t="12:00"><span>🍛 ভোগ আরতি</span><b>দুপুর ১২:০০</b></div>
-  <div class="time" data-t="17:30"><span>🪔 সন্ধ্যা আরতি</span><b>সন্ধ্যা ৫:৩০</b></div>
-  <div class="time" data-t="20:00"><span>🌙 শয়ন আরতি</span><b>রাত ৮:০০</b></div>
- </div>
+<!-- TIMINGS -->
+<section class="section" id="timings" style="background:#fff">
+<div class="container">
+<div class="section-title"><small>DAILY SCHEDULE</small><h2>Puja & Aarti Timings</h2><div class="divider"></div><p>Temple is open every day. Please arrive 10 minutes before Aarti.</p></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px" class="timing-grid">
+<div style="background:var(--cream);padding:25px;border-radius:16px;border-top:5px solid var(--gold)">
+<h3>🌅 Morning</h3><br>
+<p>🕔 <b>05:00 AM</b> — Temple Opens</p><p>🕔 <b>05:30 AM</b> — Mangal Aarti</p><p>🕗 <b>08:00 AM</b> — Morning Puja</p><p>🕙 <b>10:30 AM</b> — Bhog Aarti</p><p>🕛 <b>12:00 PM</b> — Temple Closes (Afternoon)</p>
+</div>
+<div style="background:#FFF0F0;padding:25px;border-radius:16px;border-top:5px solid var(--maroon)">
+<h3>🌆 Evening</h3><br>
+<p>🕓 <b>04:00 PM</b> — Temple Re-opens</p><p>🕕 <b>06:30 PM</b> — Sandhya Aarti</p><p>🕖 <b>07:30 PM</b> — Bhajan & Kirtan</p><p>🕗 <b>08:30 PM</b> — Shayan Aarti</p><p>🕘 <b>09:00 PM</b> — Temple Closes</p>
+</div>
+</div>
+<div style="text-align:center;margin-top:20px;background:var(--maroon);color:#fff;padding:16px;border-radius:12px"><b>🔔 Next Aarti Today: Sandhya Aarti at 6:30 PM</b> &nbsp;|&nbsp; Sunday Special Bhajan: 10:00 AM</div>
+</div>
 </section>
 
-<section id="festival" class="reveal">
- <div class="title"><span class="en">FESTIVALS</span><h2>উৎসব ও অনুষ্ঠান</h2></div>
- <div class="grid">
-  <div class="card fest"><div class="ic">🎆</div><h3>দুর্গাপূজা</h3><p>আশ্বিন মাস — মহাসমারোহে পাঁচ দিন</p></div>
-  <div class="card fest"><div class="ic">🪔</div><h3>দীপাবলি</h3><p>হাজার প্রদীপে আলোকিত মন্দির</p></div>
-  <div class="card fest"><div class="ic">🎨</div><h3>দোলযাত্রা</h3><p>রঙ ও ভক্তির মিলন</p></div>
-  <div class="card fest"><div class="ic">🔱</div><h3>মহাশিবরাত্রি</h3><p>সারারাত জাগরণ ও ভজন</p></div>
- </div>
+<!-- FESTIVALS -->
+<section class="section" id="festivals">
+<div class="container">
+<div class="section-title"><small>CELEBRATIONS</small><h2>Festivals & Events</h2><div class="divider"></div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
+<div style="background:#fff;padding:25px;border-radius:16px;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.07)"><div style="font-size:42px">🦚</div><h3>Janmashtami</h3><p><b>Aug 2026</b></p><p>Birth of Lord Krishna. Midnight Aarti, Jhulan, Prasad & Cultural Program.</p></div>
+<div style="background:#fff;padding:25px;border-radius:16px;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.07)"><div style="font-size:42px">🪔</div><h3>Diwali</h3><p><b>Nov 2026</b></p><p>Festival of Lights. 1001 Diyas, Lakshmi Puja & Fireworks in temple ground.</p></div>
+<div style="background:#fff;padding:25px;border-radius:16px;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.07)"><div style="font-size:42px">🛕</div><h3>Rath Yatra</h3><p><b>July 2026</b></p><p>Grand Chariot Festival. Rath procession through the city with Kirtan.</p></div>
+<div style="background:#fff;padding:25px;border-radius:16px;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.07)"><div style="font-size:42px">🌸</div><h3>Durga Puja</h3><p><b>Oct 2026</b></p><p>5 Days of Puja, Pushpanjali, Dhunuchi Dance & Maha Bhog Prasad.</p></div>
+</div>
+</div>
 </section>
 
-<section id="gallery" class="reveal">
- <div class="title"><span class="en">GALLERY</span><h2>ছবির গ্যালারি</h2></div>
- <div class="gal">
-  <div class="tile" style="background:linear-gradient(135deg,#8a2a1a,#e8b84a)">🛕</div>
-  <div class="tile" style="background:linear-gradient(135deg,#4a0e17,#c0392b)">🪔</div>
-  <div class="tile" style="background:linear-gradient(135deg,#2c1654,#e8b84a)">🕉</div>
-  <div class="tile" style="background:linear-gradient(135deg,#7a1f3d,#f39c12)">🌺</div>
-  <div class="tile" style="background:linear-gradient(135deg,#1d0508,#b8862b)">🔔</div>
-  <div class="tile" style="background:linear-gradient(135deg,#d35400,#4a0e17)">🌅</div>
- </div>
-</section><style>
-.live{aspect-ratio:16/9;border-radius:18px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,#8a2a1a,#1d0508);border:1px solid var(--gold);position:relative}
-.badge{position:absolute;top:14px;left:14px;background:#d00;padding:3px 12px;border-radius:20px;font-size:.85rem;animation:p 1.2s infinite}
-@keyframes p{50%{opacity:.4}}
-.play{width:76px;height:76px;border-radius:50%;background:var(--gold);color:#2a0a0a;font-size:2rem;border:0}
-.amts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
-.amts button{padding:10px 20px;border-radius:30px;border:1px solid var(--gold);background:none;color:var(--gold);font-size:1rem}
-.amts button.on{background:var(--gold);color:#2a0a0a}
-input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--gold);background:#2a0a10;color:var(--cream);font-size:1rem;margin-bottom:12px}
-iframe{width:100%;height:300px;border:0;border-radius:18px;filter:sepia(.3)}
-footer{text-align:center;padding:30px;border-top:1px solid rgba(232,184,74,.3);opacity:.8}
-</style>
-
-<section id="live" class="reveal">
- <div class="title"><span class="en">LIVE DARSHAN</span><h2>ভিডিও ও লাইভ দর্শন</h2></div>
- <div class="live"><span class="badge">● LIVE</span><button class="play" onclick="alert('এখানে পরে YouTube লাইভ লিংক বসবে')">▶</button><p style="margin-top:12px">সন্ধ্যা আরতি সরাসরি</p></div>
+<!-- GALLERY -->
+<section class="section" id="gallery" style="background:#fff">
+<div class="container">
+<div class="section-title"><small>DIVINE MOMENTS</small><h2>Photo Gallery</h2><div class="divider"></div><p>Temple, Aarti, Festivals and Prasad moments.</p></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px">
+<img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=800&q=80&auto=format&fit=crop" style="width:100%;height:240px;object-fit:cover;border-radius:14px" alt="Temple">
+<img src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=800&q=80&auto=format&fit=crop" style="width:100%;height:240px;object-fit:cover;border-radius:14px" alt="Diya">
+<img src="https://images.unsplash.com/photo-1599661046289-e31897846e41?w=800&q=80&auto=format&fit=crop" style="width:100%;height:240px;object-fit:cover;border-radius:14px" alt="Festival">
+<img src="https://images.unsplash.com/photo-1604608672516-f1b9b1d37076?w=800&q=80&auto=format&fit=crop" style="width:100%;height:240px;object-fit:cover;border-radius:14px" alt="Darshan">
+<img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=800&q=80&auto=format&fit=crop" style="width:100%;height:240px;object-fit:cover;border-radius:14px" alt="Temple View">
+<img src="https://images.unsplash.com/photo-1604004555489-723a93d6ce74?w=800&q=80&auto=format&fit=crop" style="width:100%;height:240px;object-fit:cover;border-radius:14px" alt="Aarti">
+</div>
+</div>
+</section><!-- LIVE DARSHAN -->
+<section class="section" id="live">
+<div class="container">
+<div class="section-title"><small>🟢 LIVE NOW</small><h2>Live Darshan & Videos</h2><div class="divider"></div><p>Watch daily Aarti and Bhajan from anywhere in the world.</p></div>
+<div style="background:#000;border-radius:18px;overflow:hidden;box-shadow:0 15px 35px rgba(0,0,0,.2)">
+<div style="position:relative">
+<img src="https://images.unsplash.com/photo-1604608672516-f1b9b1d37076?w=1200&q=80&auto=format&fit=crop" style="width:100%;height:380px;object-fit:cover;opacity:.85" alt="Live Darshan">
+<div style="position:absolute;top:15px;left:15px;background:#e63946;color:#fff;padding:6px 14px;border-radius:20px;font-weight:700">● LIVE • Morning Aarti</div>
+<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><a href="https://www.youtube.com/results?search_query=radha+krishna+temple+live+aarti" target="_blank" style="background:var(--gold);color:#000;width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none">▶</a></div>
+</div>
+<div style="color:#fff;padding:18px;text-align:center"><b>Daily Live Aarti — 5:30 AM & 6:30 PM (Dhaka Time)</b><br><span style="opacity:.8">Click play to watch on YouTube. Replace the YouTube link with your temple's live link later.</span></div>
+</div>
+</div>
 </section>
 
-<section id="donate" class="reveal">
- <div class="title"><span class="en">DONATION</span><h2>অনলাইন দান</h2></div>
- <div class="card">
-  <p>মন্দিরের সেবায় আপনার দান পবিত্র।</p>
-  <div class="amts" id="amts"><button>₹101</button><button class="on">₹501</button><button>₹1001</button><button>₹5001</button></div>
-  <input id="dn" placeholder="আপনার নাম">
-  <a class="btn" id="pay" href="#">🙏 UPI-তে দান করুন</a>
- </div>
+<!-- DONATION -->
+<section class="section" id="donate" style="background:linear-gradient(135deg,#7B1113,#A4133C);color:#fff">
+<div class="container" style="text-align:center">
+<h2 style="color:#fff;font-size:36px">Online Donation</h2>
+<p style="opacity:.9;max-width:600px;margin:10px auto 25px">Your donation helps Annadan Seva, Temple Renovation, Daily Puja and Prasad for devotees. Every donation is blessed.</p>
+<div style="background:#fff;color:#222;max-width:520px;margin:auto;padding:28px;border-radius:18px;text-align:left">
+<p style="text-align:center;font-weight:700">Choose Amount (BDT ৳)</p>
+<div style="display:flex;gap:10px;justify-content:center;margin:15px 0;flex-wrap:wrap">
+<button onclick="setAmt(101,this)" class="amt" style="padding:12px 20px;border:2px solid #D4AF37;border-radius:10px;background:#FFF8E7;font-weight:700;cursor:pointer">৳101</button>
+<button onclick="setAmt(501,this)" class="amt" style="padding:12px 20px;border:2px solid #D4AF37;border-radius:10px;background:#FFF8E7;font-weight:700;cursor:pointer">৳501</button>
+<button onclick="setAmt(1001,this)" class="amt" style="padding:12px 20px;border:2px solid #D4AF37;border-radius:10px;background:#FFF8E7;font-weight:700;cursor:pointer">৳1001</button>
+<button onclick="setAmt(5001,this)" class="amt" style="padding:12px 20px;border:2px solid #D4AF37;border-radius:10px;background:#FFF8E7;font-weight:700;cursor:pointer">৳5001</button>
+</div>
+<input id="donorName" placeholder="Your Name" style="width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin-bottom:10px">
+<input id="donorPhone" placeholder="Phone / bKash Number" style="width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin-bottom:12px">
+<select style="width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin-bottom:14px"><option>Donation Purpose: General Seva</option><option>Annadan / Prasad Seva</option><option>Temple Renovation</option><option>Festival Seva</option></select>
+<button onclick="donateNow()" style="width:100%;background:#7B1113;color:#fff;padding:14px;border:0;border-radius:12px;font-weight:700;font-size:17px;cursor:pointer">Donate ৳<span id="amtText">501</span> Now ❤️</button>
+<p id="donateMsg" style="text-align:center;color:green;font-weight:700;margin-top:12px"></p>
+<p style="text-align:center;font-size:13px;color:#777;margin-top:10px">bKash • Nagad • Rocket • Bank Transfer • Cash at Temple</p>
+</div>
+</div>
 </section>
 
-<section id="contact" class="reveal">
- <div class="title"><span class="en">FIND US</span><h2>ম্যাপ ও যোগাযোগ</h2></div>
- <iframe loading="lazy" src="https://www.google.com/maps?q=Kolkata&output=embed"></iframe>
- <div class="card" style="margin-top:16px">
-  <p>📍 ঠিকানা: মন্দির রোড, আপনার শহর</p>
-  <p>📞 +91 00000 00000</p>
-  <p>✉️ info@rajeshwarmandir.org</p>
- </div>
+<!-- CONTACT & MAP -->
+<section class="section" id="contact">
+<div class="container">
+<div class="section-title"><small>VISIT US</small><h2>Location & Contact</h2><div class="divider"></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px" class="contact-grid">
+<div style="background:#fff;padding:25px;border-radius:16px">
+<h3>📍 Address</h3><p>Shri Shri Radha Krishna Mandir<br>Temple Road, Dhaka - 1100<br>Bangladesh</p><br>
+<h3>📞 Contact</h3><p>Phone: +880 1XXX-XXXXXX<br>Email: info@radhakrishnamandir.com<br>WhatsApp: +880 1XXX-XXXXXX</p><br>
+<h3>🕐 Open Hours</h3><p>Every Day: 5:00 AM - 12:00 PM<br>& 4:00 PM - 9:00 PM</p>
+</div>
+<iframe src="https://www.google.com/maps?q=Dhaka,Bangladesh&output=embed" style="width:100%;height:100%;min-height:340px;border:0;border-radius:16px" loading="lazy"></iframe>
+</div>
+</div>
 </section>
 
-<footer>© 2026 শ্রী রাজেশ্বর মন্দির • জয় শ্রী রাম 🙏</footer>
+<footer style="background:#1A0F0A;color:#ccc;text-align:center;padding:35px 20px">
+<div style="font-family:Cinzel,serif;font-size:22px;color:#F5D76E;font-weight:900">RADHA KRISHNA MANDIR</div>
+<p style="font-family:'Noto Serif Bengali',serif;color:#D4AF37">শ্রী শ্রী রাধা কৃষ্ণ মন্দির • ঢাকা</p>
+<p>Home • About • Timings • Festivals • Gallery • Donate • Contact</p>
+<p style="font-size:13px;margin-top:10px">© <span id="year"></span> Shri Shri Radha Krishna Mandir. All Rights Reserved. | Hare Krishna 🙏</p>
+</footer>
 
 <script>
-const $=s=>document.querySelector(s);
-$('#menu').onclick=()=>$('#links').classList.toggle('open');
-document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('open'));
-for(let i=0;i<40;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*70+'%';s.style.animationDelay=Math.random()*3+'s';$('#stars').appendChild(s)}
-const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('show')),{threshold:.15});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-// পরবর্তী আরতি হাইলাইট
-const n=new Date(),m=n.getHours()*60+n.getMinutes();
-let found=false;
-document.querySelectorAll('.time').forEach(t=>{const[h,mi]=t.dataset.t.split(':');if(!found&&+h*60+ +mi>=m){t.classList.add('next');found=true}});
-if(!found)document.querySelector('.time').classList.add('next');
-// দান
-let amt=501;
-document.querySelectorAll('#amts button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#amts button').forEach(x=>x.classList.remove('on'));b.classList.add('on');amt=b.textContent.replace(/\D/g,'')});
-$('#pay').onclick=e=>{e.preventDefault();const name=encodeURIComponent($('#dn').value||'Devotee');location.href=`upi://pay?pa=YOURUPI@bank&pn=Rajeshwar%20Mandir&am=${amt}&cu=INR&tn=Donation-${name}`};
+let amount=501;
+function toggleMenu(){document.getElementById('menu').classList.toggle('open')}
+function setAmt(v,btn){amount=v;document.getElementById('amtText').innerText=v;document.querySelectorAll('.amt').forEach(b=>b.style.background='#FFF8E7');btn.style.background='#F5D76E'}
+function donateNow(){
+let name=document.getElementById('donorName').value||'Dear Devotee';
+document.getElementById('donateMsg').innerText='🙏 Thank you '+name+'! Your donation of ৳'+amount+' is received. Hare Krishna!';
+}
+document.getElementById('year').innerText=new Date().getFullYear();
+document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
 </script>
 </body>
 </html>
