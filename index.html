@@ -2,217 +2,638 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shri Shri Radha Krishna Mandir | Official Website</title>
-<meta name="description" content="Shri Shri Radha Krishna Mandir - Daily Darshan, Puja Timings, Festivals, Live Darshan & Online Donation.">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Optima Yield — Secure Checkout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--gold:#D4AF37;--gold2:#F5D76E;--maroon:#7B1113;--dark:#1A0F0A;--cream:#FFF8E7;--red:#A4133C}
-html{scroll-behavior:smooth}
-body{font-family:'Hind Siliguri',sans-serif;background:var(--cream);color:#2b1a12;line-height:1.7}
-h1,h2,h3{font-family:'Cinzel','Playfair Display',serif;color:var(--maroon)}
-.container{max-width:1150px;margin:auto;padding:0 20px}
-.topbar{background:var(--dark);color:var(--gold2);text-align:center;padding:8px 10px;font-size:14px;letter-spacing:.5px}
-header{background:#fff;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,.08)}
-.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;max-width:1150px;margin:auto}
-.logo{font-family:'Cinzel',serif;font-size:22px;font-weight:900;color:var(--maroon);line-height:1.1}
-.logo span{display:block;font-family:'Noto Serif Bengali',serif;font-size:13px;color:var(--gold);font-weight:700}
-.menu{display:flex;gap:22px;list-style:none}
-.menu a{text-decoration:none;color:#333;font-weight:600;font-size:15px}
-.menu a:hover{color:var(--maroon)}
-.btn{display:inline-block;background:var(--maroon);color:#fff;padding:12px 26px;border-radius:30px;text-decoration:none;font-weight:700;border:2px solid var(--maroon)}
-.btn-gold{background:var(--gold);color:#1a0f0a;border-color:var(--gold)}
-.btn-outline{background:transparent;color:#fff;border-color:#fff}
-.hero{background:linear-gradient(rgba(20,5,5,.65),rgba(20,5,5,.65)),url('https://images.unsplash.com/photo-1604608672516-f1b9b1d37076?w=1600&q=80&auto=format&fit=crop') center/cover;color:#fff;text-align:center;padding:110px 20px 90px}
-.hero small{letter-spacing:4px;color:var(--gold2);font-weight:700}
-.hero h1{font-size:52px;color:#fff;line-height:1.1;margin:15px 0}
-.hero h1 span{color:var(--gold2)}
-.hero p{max-width:700px;margin:0 auto 25px;font-size:18px;opacity:.95}
-.hero .bn{font-family:'Noto Serif Bengali',serif;font-size:24px;color:var(--gold2);margin-bottom:10px}
-.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.stats{display:flex;gap:15px;justify-content:center;margin-top:35px;flex-wrap:wrap}
-.stat{background:rgba(255,255,255,.15);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.3);padding:14px 22px;border-radius:14px}
-.stat b{font-size:24px;color:var(--gold2);display:block}
-.section{padding:70px 0}
-.section-title{text-align:center;margin-bottom:40px}
-.section-title small{color:var(--gold);letter-spacing:3px;font-weight:700}
-.section-title h2{font-size:38px;margin:8px 0}
-.section-title p{max-width:650px;margin:auto;color:#666}
-.divider{width:80px;height:4px;background:var(--gold);margin:12px auto;border-radius:10px}
-#menuBtn{display:none;background:var(--maroon);color:#fff;border:0;padding:9px 14px;border-radius:8px;font-size:20px}
-@media(max-width:768px){
-.hero h1{font-size:36px}.hero{padding:80px 20px 60px}
-#menuBtn{display:block}.menu{display:none;flex-direction:column;position:absolute;top:68px;right:15px;background:#fff;padding:18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
-.menu.open{display:flex}.section-title h2{font-size:30px}
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-soft: #F1F5F9;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --ink: #0F172A;
+  --ink-sec: #475569;
+  --ink-muted: #64748B;
+  --accent: #1D4ED8;
+  --accent-dark: #1E40AF;
+  --accent-soft: #EFF6FF;
+  --success: #059669;
+  --success-soft: #ECFDF5;
+  --amber: #B45309;
+  --amber-soft: #FEF3C7;
+  --danger: #DC2626;
+  --danger-soft: #FEF2F2;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 14px 34px rgba(15, 23, 42, 0.08);
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 }
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: var(--font-sans);
+  background: radial-gradient(circle at top right, #DBEAFE 0%, var(--bg) 42%, #F8FAFC 100%);
+  color: var(--ink);
+  min-height: 100vh;
+  padding: 20px 14px 40px;
+  -webkit-font-smoothing: antialiased;
+}
+button { font-family: inherit; cursor: pointer; border: none; outline: none; transition: all 0.2s ease; }
+input { font-family: inherit; outline: none; transition: all 0.2s ease; }
+svg { display: block; flex-shrink: 0; }
+.shell { width: 100%; max-width: 680px; margin: 0 auto; }
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px; padding: 4px 2px;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-mark {
+  width: 40px; height: 40px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), #3B82F6);
+  color: #FFFFFF; display: grid; place-items: center;
+  box-shadow: 0 8px 18px rgba(29, 78, 216, 0.25);
+}
+.brand-name { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+.brand-sub { font-size: 11px; font-weight: 700; color: var(--ink-muted); }
+.ssl-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; color: var(--ink-sec);
+  box-shadow: var(--shadow-sm);
+}
+.stepper-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 14px 18px; margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.stepper-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--ink-sec); margin-bottom: 8px; }
+.track { width: 100%; height: 7px; background: var(--surface-soft); border-radius: 999px; overflow: hidden; }
+.fill { height: 100%; width: 16.6%; background: linear-gradient(90deg, var(--accent), #3B82F6); border-radius: 999px; transition: width 0.3s ease; }
+.main-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 24px 20px; box-shadow: var(--shadow-md);
+}
+.step { display: none; }
+.step.active { display: block; animation: fadeSlide 0.25s ease-out; }
+@keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.step-head { margin-bottom: 18px; }
+.step-head h1, .step-head h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 4px; }
+.step-head p { font-size: 13.5px; color: var(--ink-sec); }
+.filter-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; scrollbar-width: none; }
+.filter-row::-webkit-scrollbar { display: none; }
+.pill {
+  padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: var(--surface-soft); color: var(--ink-sec); white-space: nowrap; border: 1px solid transparent;
+}
+.pill.active { background: var(--accent); color: #FFFFFF; }
+.method-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 10px; margin-bottom: 20px; max-height: 52vh; overflow-y: auto; padding: 2px;
+}
+.m-card {
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: var(--radius-md); padding: 14px 8px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  cursor: pointer; text-align: center;
+}
+.m-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+.m-card.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12); }
+.m-badge {
+  width: 48px; height: 48px; border-radius: 14px;
+  display: grid; place-items: center; color: #FFFFFF;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.35), 0 8px 16px rgba(15, 23, 42, 0.14);
+}
+.m-name { font-size: 12px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+.m-reg { font-size: 10px; font-weight: 700; color: var(--ink-muted); }
+.curr-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.curr-btn {
+  padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 700;
+  background: var(--surface-soft); color: var(--ink-sec); border: 1.5px solid var(--border);
+}
+.curr-btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.field-group { margin-bottom: 16px; }
+.field-group label { display: block; font-size: 12px; font-weight: 700; color: var(--ink-sec); margin-bottom: 6px; }
+.input {
+  width: 100%; padding: 13px 15px; background: var(--bg);
+  border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+  font-size: 15px; font-weight: 600; color: var(--ink);
+}
+.input:focus { border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1); }
+.amt-input { font-family: var(--font-mono); font-size: 28px; font-weight: 700; padding: 16px; }
+.btn {
+  display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+  width: 100%; padding: 14px 20px; border-radius: var(--radius-sm);
+  font-size: 14px; font-weight: 700;
+}
+.btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #FFFFFF; box-shadow: 0 8px 20px -6px rgba(29, 78, 216, 0.45); }
+.btn-wa { background: #16A34A; color: #FFFFFF; box-shadow: 0 8px 20px -6px rgba(22, 163, 74, 0.4); }
+.btn-outline { background: var(--surface); color: var(--ink); border: 1.5px solid var(--border-strong); }
+.btn:disabled { opacity: 0.45; pointer-events: none; }
+.btn-row { display: flex; gap: 10px; margin-top: 18px; }
+.pay-box {
+  background: var(--bg); border: 1.5px solid var(--border);
+  border-radius: var(--radius-md); padding: 20px 16px; text-align: center; margin-bottom: 14px;
+}
+.pay-amt { font-family: var(--font-mono); font-size: 30px; font-weight: 700; color: var(--ink); margin: 6px 0 14px; }
+.acc-pill {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--surface); border: 1.5px solid var(--border-strong);
+  padding: 9px 15px; border-radius: 999px; font-family: var(--font-mono);
+  font-size: 15px; font-weight: 700; color: var(--accent-dark); max-width: 100%; word-break: break-all;
+}
+.copy-ico { width: 32px; height: 32px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
+.qr-wrap {
+  margin: 16px auto 6px; padding: 12px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 16px; display: inline-block;
+  box-shadow: var(--shadow-sm);
+}
+#qr-box img, #qr-box canvas { display: block; margin: 0 auto; border-radius: 6px; }
+.timer-card {
+  background: var(--danger-soft); border: 1px solid #FECACA;
+  border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 14px;
+}
+.timer-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; color: var(--danger); margin-bottom: 6px; }
+.timer-val { font-family: var(--font-mono); font-size: 18px; }
+.timer-bar { width: 100%; height: 5px; background: #FEE2E2; border-radius: 999px; overflow: hidden; }
+.timer-fill { height: 100%; width: 100%; background: var(--danger); transition: width 0.5s linear; }
+.captcha-card { background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--radius-md); padding: 14px; }
+.captcha-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+.captcha-q { font-family: var(--font-mono); font-size: 17px; font-weight: 700; background: var(--surface); border: 1px solid var(--border-strong); padding: 10px 14px; border-radius: 10px; white-space: nowrap; }
+.summary-list { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; margin-bottom: 16px; font-size: 13.5px; display: grid; gap: 6px; }
+.toast {
+  position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-14px);
+  background: var(--ink); color: #FFFFFF; padding: 10px 18px; border-radius: 999px;
+  font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 999;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
-<div class="topbar">🛕 Welcome to Shri Shri Radha Krishna Mandir &nbsp;|&nbsp; Open Daily 5:00 AM - 9:00 PM &nbsp;|&nbsp; Dhaka, Bangladesh</div>
-<header>
-<div class="nav">
-<div class="logo">RADHA KRISHNA<span>শ্রী শ্রী রাধা কৃষ্ণ মন্দির</span></div>
-<button id="menuBtn" onclick="toggleMenu()">☰</button>
-<ul class="menu" id="menu">
-<li><a href="#home">Home</a></li>
-<li><a href="#about">About</a></li>
-<li><a href="#timings">Timings</a></li>
-<li><a href="#festivals">Festivals</a></li>
-<li><a href="#gallery">Gallery</a></li>
-<li><a href="#donate">Donate</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
-</div>
-</header>
+<div class="shell">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8l4 4-4 4"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">Optima Yield</div>
+        <div class="brand-sub">Direct Payment Checkout</div>
+      </div>
+    </div>
+    <div class="ssl-pill">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      256-Bit Encrypted
+    </div>
+  </div>
+  <div class="stepper-card">
+    <div class="stepper-meta">
+      <span id="step-label">Step 1 of 6 — Select Method</span>
+      <span id="step-pct">17%</span>
+    </div>
+    <div class="track"><div class="fill" id="step-fill"></div></div>
+  </div>
 
-<section class="hero" id="home">
-<small>EST. 1952 • DHAKA • BANGLADESH</small>
-<div class="bn">শ্রী শ্রী রাধা কৃষ্ণ মন্দির</div>
-<h1>Shri Shri Radha<br><span>Krishna Mandir</span></h1>
-<p>A divine place of peace, devotion and blessings. Daily Darshan, Morning & Evening Aarti, Bhajan, Prasad and Festivals — all are welcome here.</p>
-<div class="hero-btns">
-<a class="btn btn-gold" href="#donate">❤️ Donate Now</a>
-<a class="btn btn-outline" href="#timings">🕉️ Puja Timings</a>
-<a class="btn btn-outline" href="#live">▶ Live Darshan</a>
-</div>
-<div class="stats">
-<div class="stat"><b>1952</b>Established</div>
-<div class="stat"><b>5000+</b>Devotees</div>
-<div class="stat"><b>365</b>Days Open</div>
-<div class="stat"><b>12+</b>Festivals / Year</div>
-</div>
-</section><!-- ABOUT & HISTORY -->
-<section class="section" id="about">
-<div class="container">
-<div class="section-title"><small>OUR HISTORY</small><h2>About The Temple</h2><div class="divider"></div><p>More than 70 years of devotion, service and tradition in the heart of Dhaka.</p></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center" class="about-grid">
-<img src="https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=1200&q=80&auto=format&fit=crop" style="width:100%;height:380px;object-fit:cover;border-radius:18px;box-shadow:0 15px 35px rgba(0,0,0,.15)" alt="Temple">
-<div>
-<h3 style="font-size:28px;margin-bottom:12px">A Sacred History Since 1952</h3>
-<p>Shri Shri Radha Krishna Mandir was established in 1952 by devoted families of Dhaka. What started as a small prayer hall is today one of the most loved temples in the city.</p><br>
-<p>Every morning begins with Mangal Aarti and the sound of conch and bells. Devotees come here for peace, for prayer, for Prasad, and for blessings of Radha-Krishna.</p><br>
-<p><b>✦ Daily Bhajan & Kirtan &nbsp; ✦ Free Prasad &nbsp; ✦ Annadan Seva &nbsp; ✦ Spiritual Library</b></p><br>
-<a class="btn" href="#gallery">View Gallery →</a>
-</div>
-</div>
-</div>
-</section>
+  <div class="main-card">
+    <!-- STEP 1: PAYMENT METHOD -->
+    <div class="step active" id="cs-1">
+      <div class="step-head">
+        <h1>Select Payment Method</h1>
+        <p>Choose your region and wallet or bank gateway to begin.</p>
+      </div>
+      <div class="filter-row" id="region-tabs">
+        <button class="pill active" data-r="ALL">All</button>
+        <button class="pill" data-r="BD">Bangladesh</button>
+        <button class="pill" data-r="IN">India</button>
+        <button class="pill" data-r="LK">Sri Lanka</button>
+        <button class="pill" data-r="NP">Nepal</button>
+        <button class="pill" data-r="GLOBAL">Global</button>
+      </div>
+      <div class="method-grid" id="method-grid"></div>
+      <button class="btn btn-primary" id="btn-step1" onclick="setStep(2)" disabled>Continue to Amount</button>
+    </div>
 
-<!-- TIMINGS -->
-<section class="section" id="timings" style="background:#fff">
-<div class="container">
-<div class="section-title"><small>DAILY SCHEDULE</small><h2>Puja & Aarti Timings</h2><div class="divider"></div><p>Temple is open every day. Please arrive 10 minutes before Aarti.</p></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px" class="timing-grid">
-<div style="background:var(--cream);padding:25px;border-radius:16px;border-top:5px solid var(--gold)">
-<h3>🌅 Morning</h3><br>
-<p>🕔 <b>05:00 AM</b> — Temple Opens</p><p>🕔 <b>05:30 AM</b> — Mangal Aarti</p><p>🕗 <b>08:00 AM</b> — Morning Puja</p><p>🕙 <b>10:30 AM</b> — Bhog Aarti</p><p>🕛 <b>12:00 PM</b> — Temple Closes (Afternoon)</p>
-</div>
-<div style="background:#FFF0F0;padding:25px;border-radius:16px;border-top:5px solid var(--maroon)">
-<h3>🌆 Evening</h3><br>
-<p>🕓 <b>04:00 PM</b> — Temple Re-opens</p><p>🕕 <b>06:30 PM</b> — Sandhya Aarti</p><p>🕖 <b>07:30 PM</b> — Bhajan & Kirtan</p><p>🕗 <b>08:30 PM</b> — Shayan Aarti</p><p>🕘 <b>09:00 PM</b> — Temple Closes</p>
-</div>
-</div>
-<div style="text-align:center;margin-top:20px;background:var(--maroon);color:#fff;padding:16px;border-radius:12px"><b>🔔 Next Aarti Today: Sandhya Aarti at 6:30 PM</b> &nbsp;|&nbsp; Sunday Special Bhajan: 10:00 AM</div>
-</div>
-</section>
+    <!-- STEP 2: AMOUNT & CURRENCY -->
+    <div class="step" id="cs-2">
+      <div class="step-head">
+        <h2>Enter Amount</h2>
+        <p>Select your currency and type the exact amount to send.</p>
+      </div>
+      <div class="field-group">
+        <label>Currency</label>
+        <div class="curr-row" id="curr-grid">
+          <button class="curr-btn active" data-c="BDT">BDT (৳)</button>
+          <button class="curr-btn" data-c="USD">USD ($)</button>
+          <button class="curr-btn" data-c="INR">INR (₹)</button>
+          <button class="curr-btn" data-c="LKR">LKR (Rs)</button>
+          <button class="curr-btn" data-c="NPR">NPR (₨)</button>
+          <button class="curr-btn" data-c="EUR">EUR (€)</button>
+          <button class="curr-btn" data-c="GBP">GBP (£)</button>
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="amt-input">Transfer Amount</label>
+        <input type="number" id="amt-input" class="input amt-input" placeholder="0.00" inputmode="decimal" min="1">
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="setStep(1)">Back</button>
+        <button class="btn btn-primary" onclick="validateAmount()">Continue</button>
+      </div>
+    </div>
 
-<!-- FESTIVALS -->
-<section class="section" id="festivals">
-<div class="container">
-<div class="section-title"><small>CELEBRATIONS</small><h2>Festivals & Events</h2><div class="divider"></div></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
-<div style="background:#fff;padding:25px;border-radius:16px;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.07)"><div style="font-size:42px">🦚</div><h3>Janmashtami</h3><p><b>Aug 2026</b></p><p>Birth of Lord Krishna. Midnight Aarti, Jhulan, Prasad & Cultural Program.</p></div>
-<div style="background:#fff;padding:25px;border-radius:16px;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.07)"><div style="font-size:42px">🪔</div><h3>Diwali</h3><p><b>Nov 2026</b></p><p>Festival of Lights. 1001 Diyas, Lakshmi Puja & Fireworks in temple ground.</p></div>
-<div style="background:#fff;padding:25px;border-radius:16px;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.07)"><div style="font-size:42px">🛕</div><h3>Rath Yatra</h3><p><b>July 2026</b></p><p>Grand Chariot Festival. Rath procession through the city with Kirtan.</p></div>
-<div style="background:#fff;padding:25px;border-radius:16px;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.07)"><div style="font-size:42px">🌸</div><h3>Durga Puja</h3><p><b>Oct 2026</b></p><p>5 Days of Puja, Pushpanjali, Dhunuchi Dance & Maha Bhog Prasad.</p></div>
-</div>
-</div>
-</section>
+    <!-- STEP 3: CONTACT DETAILS -->
+    <div class="step" id="cs-3">
+      <div class="step-head">
+        <h2>Sender Details</h2>
+        <p>Required so we can match your transfer and reply on WhatsApp.</p>
+      </div>
+      <div class="field-group">
+        <label for="sender-name">Full Name</label>
+        <input type="text" id="sender-name" class="input" placeholder="e.g. Tanvir Ahmed">
+      </div>
+      <div class="field-group">
+        <label for="sender-wa">WhatsApp Number (with country code)</label>
+        <input type="tel" id="sender-wa" class="input" placeholder="e.g. +8801700000000" inputmode="tel">
+      </div>
+      <div class="field-group">
+        <label for="sender-note">Reference / Order Note (Optional)</label>
+        <input type="text" id="sender-note" class="input" placeholder="e.g. Invoice #204">
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="setStep(2)">Back</button>
+        <button class="btn btn-primary" onclick="validateSender()">Proceed to Payment</button>
+      </div>
+    </div>
 
-<!-- GALLERY -->
-<section class="section" id="gallery" style="background:#fff">
-<div class="container">
-<div class="section-title"><small>DIVINE MOMENTS</small><h2>Photo Gallery</h2><div class="divider"></div><p>Temple, Aarti, Festivals and Prasad moments.</p></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px">
-<img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=800&q=80&auto=format&fit=crop" style="width:100%;height:240px;object-fit:cover;border-radius:14px" alt="Temple">
-<img src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=800&q=80&auto=format&fit=crop" style="width:100%;height:240px;object-fit:cover;border-radius:14px" alt="Diya">
-<img src="https://images.unsplash.com/photo-1599661046289-e31897846e41?w=800&q=80&auto=format&fit=crop" style="width:100%;height:240px;object-fit:cover;border-radius:14px" alt="Festival">
-<img src="https://images.unsplash.com/photo-1604608672516-f1b9b1d37076?w=800&q=80&auto=format&fit=crop" style="width:100%;height:240px;object-fit:cover;border-radius:14px" alt="Darshan">
-<img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=800&q=80&auto=format&fit=crop" style="width:100%;height:240px;object-fit:cover;border-radius:14px" alt="Temple View">
-<img src="https://images.unsplash.com/photo-1604004555489-723a93d6ce74?w=800&q=80&auto=format&fit=crop" style="width:100%;height:240px;object-fit:cover;border-radius:14px" alt="Aarti">
-</div>
-</div>
-</section><!-- LIVE DARSHAN -->
-<section class="section" id="live">
-<div class="container">
-<div class="section-title"><small>🟢 LIVE NOW</small><h2>Live Darshan & Videos</h2><div class="divider"></div><p>Watch daily Aarti and Bhajan from anywhere in the world.</p></div>
-<div style="background:#000;border-radius:18px;overflow:hidden;box-shadow:0 15px 35px rgba(0,0,0,.2)">
-<div style="position:relative">
-<img src="https://images.unsplash.com/photo-1604608672516-f1b9b1d37076?w=1200&q=80&auto=format&fit=crop" style="width:100%;height:380px;object-fit:cover;opacity:.85" alt="Live Darshan">
-<div style="position:absolute;top:15px;left:15px;background:#e63946;color:#fff;padding:6px 14px;border-radius:20px;font-weight:700">● LIVE • Morning Aarti</div>
-<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><a href="https://www.youtube.com/results?search_query=radha+krishna+temple+live+aarti" target="_blank" style="background:var(--gold);color:#000;width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none">▶</a></div>
-</div>
-<div style="color:#fff;padding:18px;text-align:center"><b>Daily Live Aarti — 5:30 AM & 6:30 PM (Dhaka Time)</b><br><span style="opacity:.8">Click play to watch on YouTube. Replace the YouTube link with your temple's live link later.</span></div>
-</div>
-</div>
-</section>
+    <!-- STEP 4: QR SCANNER, ACCOUNT & TIMER -->
+    <div class="step" id="cs-4">
+      <div class="step-head">
+        <h2>Complete Transfer</h2>
+        <p>Scan the QR code or copy the assigned account number below.</p>
+      </div>
+      <div class="timer-card">
+        <div class="timer-top">
+          <span>SESSION TIME REMAINING</span>
+          <span class="timer-val" id="timer-display">10:00</span>
+        </div>
+        <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
+      </div>
+      <div class="pay-box">
+        <div style="font-size:11px;font-weight:800;color:var(--ink-muted);text-transform:uppercase;">Payable via <span id="pay-method-name">—</span></div>
+        <div class="pay-amt" id="pay-amount-display">0.00</div>
+        <div style="font-size:11px;font-weight:800;color:var(--ink-muted);text-transform:uppercase;margin-bottom:8px;">Assigned Destination Account</div>
+        <div class="acc-pill">
+          <span id="pay-account-num">—</span>
+          <button class="copy-ico" onclick="copyAccount()" aria-label="Copy">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </div>
+        <div class="qr-wrap">
+          <div id="qr-box"></div>
+          <div style="font-size:11px;font-weight:700;color:var(--ink-muted);margin-top:8px;">Scan with any QR / Payment App</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="setStep(3)">Back</button>
+        <button class="btn btn-primary" onclick="setStep(5)">I Have Sent Payment</button>
+      </div>
+    </div>
 
-<!-- DONATION -->
-<section class="section" id="donate" style="background:linear-gradient(135deg,#7B1113,#A4133C);color:#fff">
-<div class="container" style="text-align:center">
-<h2 style="color:#fff;font-size:36px">Online Donation</h2>
-<p style="opacity:.9;max-width:600px;margin:10px auto 25px">Your donation helps Annadan Seva, Temple Renovation, Daily Puja and Prasad for devotees. Every donation is blessed.</p>
-<div style="background:#fff;color:#222;max-width:520px;margin:auto;padding:28px;border-radius:18px;text-align:left">
-<p style="text-align:center;font-weight:700">Choose Amount (BDT ৳)</p>
-<div style="display:flex;gap:10px;justify-content:center;margin:15px 0;flex-wrap:wrap">
-<button onclick="setAmt(101,this)" class="amt" style="padding:12px 20px;border:2px solid #D4AF37;border-radius:10px;background:#FFF8E7;font-weight:700;cursor:pointer">৳101</button>
-<button onclick="setAmt(501,this)" class="amt" style="padding:12px 20px;border:2px solid #D4AF37;border-radius:10px;background:#FFF8E7;font-weight:700;cursor:pointer">৳501</button>
-<button onclick="setAmt(1001,this)" class="amt" style="padding:12px 20px;border:2px solid #D4AF37;border-radius:10px;background:#FFF8E7;font-weight:700;cursor:pointer">৳1001</button>
-<button onclick="setAmt(5001,this)" class="amt" style="padding:12px 20px;border:2px solid #D4AF37;border-radius:10px;background:#FFF8E7;font-weight:700;cursor:pointer">৳5001</button>
-</div>
-<input id="donorName" placeholder="Your Name" style="width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin-bottom:10px">
-<input id="donorPhone" placeholder="Phone / bKash Number" style="width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin-bottom:12px">
-<select style="width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin-bottom:14px"><option>Donation Purpose: General Seva</option><option>Annadan / Prasad Seva</option><option>Temple Renovation</option><option>Festival Seva</option></select>
-<button onclick="donateNow()" style="width:100%;background:#7B1113;color:#fff;padding:14px;border:0;border-radius:12px;font-weight:700;font-size:17px;cursor:pointer">Donate ৳<span id="amtText">501</span> Now ❤️</button>
-<p id="donateMsg" style="text-align:center;color:green;font-weight:700;margin-top:12px"></p>
-<p style="text-align:center;font-size:13px;color:#777;margin-top:10px">bKash • Nagad • Rocket • Bank Transfer • Cash at Temple</p>
-</div>
-</div>
-</section>
+    <!-- STEP 5: TRX & ANTI-SPAM -->
+    <div class="step" id="cs-5">
+      <div class="step-head">
+        <h2>Verify Transaction ID</h2>
+        <p>Enter your receipt TRX ID and complete the security check.</p>
+      </div>
+      <div class="field-group">
+        <label for="trx-input">Transaction ID (TRX / Reference)</label>
+        <input type="text" id="trx-input" class="input" placeholder="e.g. 9F2K3L5M" style="text-transform:uppercase;font-family:var(--font-mono);">
+      </div>
+      <div class="captcha-card">
+        <label style="font-size:12px;font-weight:700;color:var(--ink-sec);">Anti-Spam Verification</label>
+        <div class="captcha-row">
+          <div class="captcha-q" id="captcha-q">5 + 4 = ?</div>
+          <input type="number" id="captcha-ans" class="input" placeholder="Answer" inputmode="numeric" style="max-width:130px;">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="setStep(4)">Back</button>
+        <button class="btn btn-primary" onclick="validateTrx()">Continue to WhatsApp</button>
+      </div>
+    </div>
 
-<!-- CONTACT & MAP -->
-<section class="section" id="contact">
-<div class="container">
-<div class="section-title"><small>VISIT US</small><h2>Location & Contact</h2><div class="divider"></div></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px" class="contact-grid">
-<div style="background:#fff;padding:25px;border-radius:16px">
-<h3>📍 Address</h3><p>Shri Shri Radha Krishna Mandir<br>Temple Road, Dhaka - 1100<br>Bangladesh</p><br>
-<h3>📞 Contact</h3><p>Phone: +880 1XXX-XXXXXX<br>Email: info@radhakrishnamandir.com<br>WhatsApp: +880 1XXX-XXXXXX</p><br>
-<h3>🕐 Open Hours</h3><p>Every Day: 5:00 AM - 12:00 PM<br>& 4:00 PM - 9:00 PM</p>
+    <!-- STEP 6: MANDATORY WHATSAPP -->
+    <div class="step" id="cs-6">
+      <div id="wa-stage">
+        <div class="step-head">
+          <h2>Mandatory WhatsApp Verification</h2>
+          <p>You must send your payment receipt on WhatsApp to complete this submission.</p>
+        </div>
+        <div class="summary-list" id="rcpt-summary"></div>
+        <button class="btn btn-wa" style="margin-bottom:10px;" onclick="sendWhatsAppMandatory()">
+          1. Send Receipt on WhatsApp (Required)
+        </button>
+        <button class="btn btn-primary" id="btn-complete" onclick="completeSubmission()" disabled>
+          2. Complete Payment Submission
+        </button>
+      </div>
+      <div id="done-stage" style="display:none;text-align:center;padding:12px 0;">
+        <div style="width:68px;height:68px;border-radius:50%;background:var(--success-soft);color:var(--success);display:grid;place-items:center;margin:0 auto 14px;">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2 style="margin-bottom:6px;">Receipt Submitted</h2>
+        <p style="font-size:13.5px;color:var(--ink-sec);margin-bottom:16px;">Your transfer details were sent via WhatsApp for manual confirmation.</p>
+        <div class="summary-list" style="text-align:left;" id="final-box"></div>
+        <button class="btn btn-outline" onclick="startNewPayment()">Make Another Payment</button>
+      </div>
+    </div>
+  </div>
 </div>
-<iframe src="https://www.google.com/maps?q=Dhaka,Bangladesh&output=embed" style="width:100%;height:100%;min-height:340px;border:0;border-radius:16px" loading="lazy"></iframe>
-</div>
-</div>
-</section>
-
-<footer style="background:#1A0F0A;color:#ccc;text-align:center;padding:35px 20px">
-<div style="font-family:Cinzel,serif;font-size:22px;color:#F5D76E;font-weight:900">RADHA KRISHNA MANDIR</div>
-<p style="font-family:'Noto Serif Bengali',serif;color:#D4AF37">শ্রী শ্রী রাধা কৃষ্ণ মন্দির • ঢাকা</p>
-<p>Home • About • Timings • Festivals • Gallery • Donate • Contact</p>
-<p style="font-size:13px;margin-top:10px">© <span id="year"></span> Shri Shri Radha Krishna Mandir. All Rights Reserved. | Hare Krishna 🙏</p>
-</footer>
-
+<div class="toast" id="toast"></div>
 <script>
-let amount=501;
-function toggleMenu(){document.getElementById('menu').classList.toggle('open')}
-function setAmt(v,btn){amount=v;document.getElementById('amtText').innerText=v;document.querySelectorAll('.amt').forEach(b=>b.style.background='#FFF8E7');btn.style.background='#F5D76E'}
-function donateNow(){
-let name=document.getElementById('donorName').value||'Dear Devotee';
-document.getElementById('donateMsg').innerText='🙏 Thank you '+name+'! Your donation of ৳'+amount+' is received. Hare Krishna!';
+const CFG = {
+  ownerWhatsApp: '8801404579502',
+  bdNumbers: ['+8801404579502', '+8801737172442', '+8801324144274'],
+  cooldownMs: 45000,
+  sessionKey: 'oy_checkout_session_v3'
+};
+
+const METHODS = [
+  { id: 'bkash', name: 'bKash', region: 'BD', curr: 'BDT', rotateBD: true, bg: 'linear-gradient(135deg,#E2136E,#9D0B4B)', icon: 'bird' },
+  { id: 'nagad', name: 'Nagad', region: 'BD', curr: 'BDT', rotateBD: true, bg: 'linear-gradient(135deg,#F97316,#DC2626)', icon: 'flame' },
+  { id: 'rocket', name: 'Rocket', region: 'BD', curr: 'BDT', rotateBD: true, bg: 'linear-gradient(135deg,#8B2D9E,#5B21B6)', icon: 'rocket' },
+  { id: 'upay', name: 'Upay', region: 'BD', curr: 'BDT', rotateBD: true, bg: 'linear-gradient(135deg,#F59E0B,#D97706)', icon: 'wallet' },
+  { id: 'cellfin', name: 'CellFin', region: 'BD', curr: 'BDT', rotateBD: true, bg: 'linear-gradient(135deg,#059669,#065F46)', icon: 'bank' },
+
+  { id: 'paytm', name: 'Paytm', region: 'IN', curr: 'INR', acc: 'paytm@ybl', bg: 'linear-gradient(135deg,#0284C7,#0369A1)', icon: 'bolt' },
+  { id: 'phonepe', name: 'PhonePe', region: 'IN', curr: 'INR', acc: 'phonepe@ybl', bg: 'linear-gradient(135deg,#6D28D9,#4C1D95)', icon: 'send' },
+  { id: 'gpay', name: 'GPay', region: 'IN', curr: 'INR', acc: 'gpay@okaxis', bg: 'linear-gradient(135deg,#2563EB,#1E40AF)', icon: 'card' },
+  { id: 'bhim', name: 'BHIM UPI', region: 'IN', curr: 'INR', acc: 'bhim@upi', bg: 'linear-gradient(135deg,#EA580C,#C2410C)', icon: 'arrows' },
+
+  { id: 'frimi', name: 'FriMi', region: 'LK', curr: 'LKR', acc: '0770000000', bg: 'linear-gradient(135deg,#0EA5E9,#0369A1)', icon: 'spark' },
+  { id: 'ezcash', name: 'eZ Cash', region: 'LK', curr: 'LKR', acc: '0771000000', bg: 'linear-gradient(135deg,#DC2626,#991B1B)', icon: 'bolt' },
+  { id: 'mcash', name: 'mCash', region: 'LK', curr: 'LKR', acc: '0710000000', bg: 'linear-gradient(135deg,#16A34A,#15803D)', icon: 'wallet' },
+  { id: 'genie', name: 'Genie', region: 'LK', curr: 'LKR', acc: '0760000000', bg: 'linear-gradient(135deg,#7C3AED,#5B21B6)', icon: 'shield' },
+
+  { id: 'esewa', name: 'eSewa', region: 'NP', curr: 'NPR', acc: '9800000000', bg: 'linear-gradient(135deg,#65A30D,#4D7C0F)', icon: 'wallet' },
+  { id: 'khalti', name: 'Khalti', region: 'NP', curr: 'NPR', acc: '9700000000', bg: 'linear-gradient(135deg,#7E22CE,#581C87)', icon: 'send' },
+  { id: 'imepay', name: 'IME Pay', region: 'NP', curr: 'NPR', acc: '9600000000', bg: 'linear-gradient(135deg,#E11D48,#9F1239)', icon: 'arrows' },
+
+  { id: 'paypal', name: 'PayPal', region: 'GLOBAL', curr: 'USD', acc: 'pay@optimayield.com', bg: 'linear-gradient(135deg,#1E3A8A,#1D4ED8)', icon: 'globe' },
+  { id: 'wise', name: 'Wise', region: 'GLOBAL', curr: 'USD', acc: 'wise@optimayield.com', bg: 'linear-gradient(135deg,#15803D,#166534)', icon: 'arrows' },
+  { id: 'payoneer', name: 'Payoneer', region: 'GLOBAL', curr: 'USD', acc: 'pay@optimayield.com', bg: 'linear-gradient(135deg,#EA580C,#B45309)', icon: 'globe' },
+  { id: 'usdt', name: 'USDT', region: 'GLOBAL', curr: 'USD', acc: 'TXyz9F2K3L5M7N', bg: 'linear-gradient(135deg,#0D9488,#0F766E)', icon: 'coin' }
+];
+
+const ICONS = {
+  bird: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 4L12 14.01l-3-3L2 18"/><path d="M16 4h6v6"/></svg>',
+  flame: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3 0-5 0-7z"/></svg>',
+  rocket: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>',
+  wallet: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4h-4z"/></svg>',
+  bank: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 2 7 22 7 12 2"/><line x1="6" y1="11" x2="6" y2="17"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="18" y1="11" x2="18" y2="17"/><line x1="2" y1="21" x2="22" y2="21"/></svg>',
+  bolt: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  send: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
+  card: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>',
+  arrows: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>',
+  shield: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  spark: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>',
+  globe: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+  coin: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M9 9h6M12 9v7"/></svg>'
+};
+
+const STEP_NAMES = [
+  'Step 1 of 6 — Select Method',
+  'Step 2 of 6 — Amount & Currency',
+  'Step 3 of 6 — Sender Details',
+  'Step 4 of 6 — Payment & QR',
+  'Step 5 of 6 — Verify TRX',
+  'Step 6 of 6 — WhatsApp Confirmation'
+];
+
+let state = {
+  step: 1, region: 'ALL', methodId: null, curr: 'BDT', amt: 0,
+  name: '', wa: '', note: '', trx: '', assignedAcc: '',
+  deadline: 0, captchaSum: 0, receiptId: '', waSent: false
+};
+let timerInt = null, toastInt = null;
+function saveSession() {
+  sessionStorage.setItem(CFG.sessionKey, JSON.stringify(state));
 }
-document.getElementById('year').innerText=new Date().getFullYear();
-document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
+function loadSession() {
+  try {
+    const raw = sessionStorage.getItem(CFG.sessionKey);
+    if (raw) state = Object.assign(state, JSON.parse(raw));
+  } catch (e) {}
+}
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastInt);
+  toastInt = setTimeout(() => el.classList.remove('show'), 2500);
+}
+function getMethod() { return METHODS.find(m => m.id === state.methodId) || null; }
+
+function renderMethods() {
+  const grid = document.getElementById('method-grid');
+  const list = state.region === 'ALL' ? METHODS : METHODS.filter(m => m.region === state.region);
+  grid.innerHTML = list.map(m => `
+    <div class="m-card ${state.methodId === m.id ? 'active' : ''}" onclick="selectMethod('${m.id}')">
+      <div class="m-badge" style="background:${m.bg};">${ICONS[m.icon]}</div>
+      <div class="m-name">${m.name}</div>
+      <div class="m-reg">${m.region}</div>
+    </div>
+  `).join('');
+}
+
+function selectMethod(id) {
+  state.methodId = id;
+  const m = getMethod();
+  if (!m) return;
+  state.curr = m.curr;
+  if (m.rotateBD) {
+    const idx = Math.floor(Math.random() * CFG.bdNumbers.length);
+    state.assignedAcc = CFG.bdNumbers[idx];
+  } else {
+    state.assignedAcc = m.acc;
+  }
+  state.deadline = Date.now() + 600000;
+  saveSession();
+  selectCurrency(state.curr);
+  document.getElementById('btn-step1').disabled = false;
+  renderMethods();
+}
+
+function selectCurrency(code) {
+  state.curr = code;
+  document.querySelectorAll('#curr-grid .curr-btn').forEach(b => b.classList.toggle('active', b.dataset.c === code));
+  saveSession();
+}
+
+function setStep(n) {
+  state.step = n;
+  saveSession();
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById('cs-' + n).classList.add('active');
+  const pct = Math.round((n / 6) * 100);
+  document.getElementById('step-label').textContent = STEP_NAMES[n - 1];
+  document.getElementById('step-pct').textContent = pct + '%';
+  document.getElementById('step-fill').style.width = pct + '%';
+  if (n === 4) renderPaymentBox();
+  if (n === 5) generateCaptcha();
+  if (n === 6) renderSummary();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function validateAmount() {
+  const v = parseFloat(document.getElementById('amt-input').value);
+  if (!v || v <= 0) return showToast('Enter a valid amount.');
+  state.amt = v;
+  setStep(3);
+}
+
+function validateSender() {
+  const nm = document.getElementById('sender-name').value.trim();
+  const wa = document.getElementById('sender-wa').value.trim();
+  if (nm.length < 2) return showToast('Enter your full name.');
+  if (wa.replace(/[^0-9]/g, '').length < 9) return showToast('Enter a valid WhatsApp number.');
+  state.name = nm; state.wa = wa;
+  state.note = document.getElementById('sender-note').value.trim() || 'None';
+  if (!state.deadline || state.deadline < Date.now()) state.deadline = Date.now() + 600000;
+  setStep(4);
+}
+
+function renderPaymentBox() {
+  const m = getMethod();
+  if (!m) return setStep(1);
+  document.getElementById('pay-method-name').textContent = m.name;
+  document.getElementById('pay-amount-display').textContent = state.curr + ' ' + Number(state.amt).toFixed(2);
+  document.getElementById('pay-account-num').textContent = state.assignedAcc;
+  renderQR(m);
+  startTimer();
+}
+
+function renderQR(m) {
+  const box = document.getElementById('qr-box');
+  box.innerHTML = '';
+  const payload = m.region === 'IN'
+    ? `upi://pay?pa=${state.assignedAcc}&pn=OptimaYield&am=${Number(state.amt).toFixed(2)}&cu=INR`
+    : `${m.name}: ${state.assignedAcc} | Amount: ${state.curr} ${Number(state.amt).toFixed(2)}`;
+  if (typeof QRCode !== 'undefined') {
+    new QRCode(box, { text: payload, width: 164, height: 164, colorDark: '#0F172A', colorLight: '#FFFFFF' });
+  } else {
+    const img = document.createElement('img');
+    img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=164x164&data=' + encodeURIComponent(payload);
+    img.width = 164; img.height = 164;
+    box.appendChild(img);
+  }
+}
+
+function startTimer() {
+  clearInterval(timerInt);
+  const tick = () => {
+    const rem = Math.max(0, Math.floor((state.deadline - Date.now()) / 1000));
+    const min = String(Math.floor(rem / 60)).padStart(2, '0');
+    const sec = String(rem % 60).padStart(2, '0');
+    document.getElementById('timer-display').textContent = `${min}:${sec}`;
+    document.getElementById('timer-fill').style.width = ((rem / 600) * 100) + '%';
+    if (rem <= 0) { clearInterval(timerInt); showToast('Session expired. Restarting timer.'); state.deadline = Date.now() + 600000; saveSession(); }
+  };
+  tick();
+  timerInt = setInterval(tick, 1000);
+}
+
+function copyAccount() {
+  const acc = document.getElementById('pay-account-num').textContent;
+  if (navigator.clipboard) navigator.clipboard.writeText(acc).then(() => showToast('Account copied'));
+  else showToast('Account: ' + acc);
+}
+
+function generateCaptcha() {
+  const a = Math.floor(Math.random() * 8) + 2, b = Math.floor(Math.random() * 8) + 1;
+  state.captchaSum = a + b;
+  document.getElementById('captcha-q').textContent = `${a} + ${b} = ?`;
+  document.getElementById('captcha-ans').value = '';
+}
+
+function validateTrx() {
+  const last = parseInt(localStorage.getItem('oy_last_tx') || '0', 10);
+  if (Date.now() - last < CFG.cooldownMs) {
+    return showToast(`Wait ${Math.ceil((CFG.cooldownMs - (Date.now() - last)) / 1000)}s before submitting again.`);
+  }
+  const trx = document.getElementById('trx-input').value.trim().toUpperCase();
+  const ans = parseInt(document.getElementById('captcha-ans').value, 10);
+  if (trx.length < 5) return showToast('Enter valid Transaction ID (min 5 chars).');
+  if (ans !== state.captchaSum) { generateCaptcha(); return showToast('Wrong anti-spam answer.'); }
+  state.trx = trx;
+  state.receiptId = 'OY-' + Date.now().toString(36).toUpperCase().slice(-6);
+  state.waSent = false;
+  setStep(6);
+}
+
+function renderSummary() {
+  const m = getMethod();
+  document.getElementById('wa-stage').style.display = 'block';
+  document.getElementById('done-stage').style.display = 'none';
+  document.getElementById('btn-complete').disabled = !state.waSent;
+  document.getElementById('rcpt-summary').innerHTML = `
+    <div><strong>Receipt ID:</strong> ${state.receiptId}</div>
+    <div><strong>Method:</strong> ${m.name} (${state.assignedAcc})</div>
+    <div><strong>Amount:</strong> ${state.curr} ${Number(state.amt).toFixed(2)}</div>
+    <div><strong>TRX ID:</strong> ${state.trx}</div>
+    <div><strong>Sender:</strong> ${state.name} (${state.wa})</div>
+  `;
+}
+
+function sendWhatsAppMandatory() {
+  const m = getMethod();
+  const msg = `PAYMENT CONFIRMATION — Optima Yield\n\nReceipt: ${state.receiptId}\nName: ${state.name}\nWhatsApp: ${state.wa}\nMethod: ${m.name}\nSent To: ${state.assignedAcc}\nAmount: ${state.curr} ${Number(state.amt).toFixed(2)}\nTRX ID: ${state.trx}\nNote: ${state.note}\n\nPlease verify my payment.`;
+  window.open('https://wa.me/' + CFG.ownerWhatsApp + '?text=' + encodeURIComponent(msg), '_blank');
+  state.waSent = true;
+  saveSession();
+  document.getElementById('btn-complete').disabled = false;
+}
+
+function completeSubmission() {
+  if (!state.waSent) return showToast('Send the WhatsApp message first.');
+  localStorage.setItem('oy_last_tx', String(Date.now()));
+  document.getElementById('wa-stage').style.display = 'none';
+  document.getElementById('done-stage').style.display = 'block';
+  document.getElementById('final-box').innerHTML = document.getElementById('rcpt-summary').innerHTML;
+}
+
+function startNewPayment() {
+  sessionStorage.removeItem(CFG.sessionKey);
+  location.reload();
+}
+
+document.getElementById('region-tabs').addEventListener('click', e => {
+  const p = e.target.closest('.pill'); if (!p) return;
+  document.querySelectorAll('.pill').forEach(x => x.classList.remove('active'));
+  p.classList.add('active');
+  state.region = p.dataset.r;
+  renderMethods();
+});
+document.getElementById('curr-grid').addEventListener('click', e => {
+  const b = e.target.closest('.curr-btn'); if (b) selectCurrency(b.dataset.c);
+});
+document.addEventListener('DOMContentLoaded', () => {
+  loadSession();
+  renderMethods();
+  if (state.methodId) {
+    document.getElementById('btn-step1').disabled = false;
+    selectCurrency(state.curr);
+  }
+  if (state.amt) document.getElementById('amt-input').value = state.amt;
+  if (state.name) document.getElementById('sender-name').value = state.name;
+  if (state.wa) document.getElementById('sender-wa').value = state.wa;
+  if (state.trx) document.getElementById('trx-input').value = state.trx;
+  if (state.step > 1 && state.methodId) setStep(state.step);
+});
 </script>
 </body>
 </html>
