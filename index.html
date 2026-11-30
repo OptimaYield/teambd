@@ -6,38 +6,37 @@
 <title>Banik PLC — Secure Sacred Donation Gateway</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Dancing+Script:wght@700&family=JetBrains+Mono:wght@500;600;700;800&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <style>
 :root {
-  --bg: #F6F8FC;
-  --surface: rgba(255, 255, 255, 0.94);
+  --bg: #F4F6FB;
+  --surface: rgba(255, 255, 255, 0.96);
   --surface-solid: #FFFFFF;
-  --surface-soft: #F1F5F9;
-  --border: rgba(203, 213, 225, 0.72);
+  --surface-soft: #EEF2F8;
+  --border: rgba(203, 213, 225, 0.75);
   --border-strong: #CBD5E1;
-  --ink: #0F172A;
+  --ink: #0B1120;
   --ink-sec: #475569;
   --ink-muted: #64748B;
-  --accent: #3730A3;
+  --accent: #4338CA;
   --accent-2: #2563EB;
+  --accent-3: #06B6D4;
   --accent-soft: #EEF2FF;
-  --accent-glow: rgba(55, 48, 163, 0.24);
-  --gold: #D97706;
-  --gold-soft: #FFFBEB;
+  --accent-glow: rgba(67, 56, 202, 0.28);
   --success: #059669;
   --success-soft: #ECFDF5;
   --danger: #DC2626;
   --danger-soft: #FEF2F2;
-  --radius-sm: 13px;
-  --radius-md: 18px;
-  --radius-lg: 26px;
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
   --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 20px 50px -12px rgba(15, 23, 42, 0.12);
-  --font-sans: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, sans-serif;
-  --font-bn: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
-  --font-bn-serif: 'Noto Serif Bengali', serif;
+  --shadow-md: 0 22px 54px -14px rgba(15, 23, 42, 0.13);
+  --font-sans: 'Plus Jakarta Sans', 'Anek Bangla', system-ui, sans-serif;
+  --font-bn: 'Anek Bangla', 'Plus Jakarta Sans', sans-serif;
+  --font-bn-serif: 'Tiro Bangla', 'Noto Serif Bengali', serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -47,326 +46,292 @@ body {
   background: var(--bg);
   color: var(--ink);
   min-height: 100vh;
-  padding: 16px 12px 48px;
+  padding: 16px 12px 44px;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   position: relative;
-  transition: background 0.5s ease;
 }
 body::before, body::after {
   content: '';
   position: fixed;
   border-radius: 50%;
-  filter: blur(75px);
+  filter: blur(82px);
   z-index: -1;
   pointer-events: none;
-  transition: background 0.65s ease, transform 0.65s ease;
+  transition: background 0.65s ease;
 }
-body::before {
-  width: 340px; height: 340px;
-  top: -110px; right: -80px;
-  background: var(--accent-glow);
-}
-body::after {
-  width: 280px; height: 280px;
-  bottom: -90px; left: -70px;
-  background: rgba(217, 119, 6, 0.12);
-}
+body::before { width: 360px; height: 360px; top: -120px; right: -90px; background: var(--accent-glow); }
+body::after { width: 300px; height: 300px; bottom: -100px; left: -80px; background: rgba(245, 158, 11, 0.14); }
 button, input { font-family: inherit; outline: none; }
-button { cursor: pointer; border: none; transition: transform 0.18s cubic-bezier(.22,1,.36,1), box-shadow 0.22s ease, background 0.25s ease, border-color 0.22s ease; }
-button:active:not(:disabled) { transform: scale(0.975); }
+button { cursor: pointer; border: none; }
 svg { display: block; flex-shrink: 0; }
-.shell { width: 100%; max-width: 620px; margin: 0 auto; position: relative; }
-.topbar {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  margin-bottom: 14px; padding: 4px 2px;
-}
+.shell { width: 100%; max-width: 600px; margin: 0 auto; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; padding: 2px; }
 .brand { display: flex; align-items: center; gap: 11px; }
 .brand-logo {
-  width: 46px; height: 46px; border-radius: 15px;
-  background: linear-gradient(140deg, #1E1B4B 0%, #3730A3 55%, #D97706 135%);
+  width: 48px; height: 48px; border-radius: 16px;
+  background: linear-gradient(140deg, #0F172A 0%, #3730A3 55%, #D97706 140%);
   display: grid; place-items: center;
-  box-shadow: 0 10px 24px -6px rgba(30, 27, 75, 0.45), inset 0 1px 1px rgba(255,255,255,0.35);
+  box-shadow: 0 12px 26px -6px rgba(30, 27, 75, 0.45), inset 0 1px 1.5px rgba(255,255,255,0.4);
   position: relative; overflow: hidden;
 }
-.brand-logo::after {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(120deg, rgba(255,255,255,0.28) 0%, transparent 48%);
-}
+.brand-logo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(125deg, rgba(255,255,255,0.3) 0%, transparent 48%); }
 .brand-name { font-size: 18px; font-weight: 800; letter-spacing: -0.025em; display: flex; align-items: center; gap: 6px; }
 .brand-tag {
-  font-size: 9.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  font-size: 9px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
   background: linear-gradient(135deg, #FEF3C7, #FDE68A); color: #92400E;
-  padding: 2px 7px; border-radius: 999px; border: 1px solid #F59E0B55;
+  padding: 2.5px 8px; border-radius: 999px; border: 1px solid rgba(217,119,6,0.35);
 }
-.brand-sub { font-size: 11px; font-weight: 600; color: var(--ink-muted); font-family: var(--font-bn); }
+.brand-sub { font-size: 11.5px; font-weight: 600; color: var(--ink-muted); font-family: var(--font-bn); }
 .top-actions { display: flex; align-items: center; gap: 7px; }
 .ssl-pill {
   display: inline-flex; align-items: center; gap: 6px;
-  background: var(--surface); backdrop-filter: blur(12px);
-  border: 1px solid var(--border); padding: 6px 11px; border-radius: 999px;
-  font-size: 10.5px; font-weight: 700; color: var(--ink-sec); box-shadow: var(--shadow-sm);
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 6px 12px; border-radius: 999px; font-size: 10.5px; font-weight: 700; color: var(--ink-sec);
+  box-shadow: var(--shadow-sm);
 }
-.live-dot {
-  width: 7px; height: 7px; border-radius: 50%; background: #10B981;
-  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
-  animation: pulseDot 1.8s infinite;
-}
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: #10B981; animation: pulseDot 1.8s infinite; }
 @keyframes pulseDot {
   0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
   70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
   100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
 }
 .sound-btn {
-  width: 32px; height: 32px; border-radius: 50%;
+  width: 34px; height: 34px; border-radius: 50%;
   background: var(--surface); border: 1px solid var(--border);
   display: grid; place-items: center; color: var(--ink-sec); box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
 }
 .sound-btn.on { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
 .stepper-card {
-  background: var(--surface); backdrop-filter: blur(16px);
-  border: 1px solid var(--border); border-radius: var(--radius-md);
-  padding: 13px 16px; margin-bottom: 14px; box-shadow: var(--shadow-sm);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 13px 16px; margin-bottom: 14px; box-shadow: var(--shadow-sm);
 }
-.stepper-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-.stepper-label { font-size: 12px; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+.stepper-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; }
+.stepper-label { font-size: 12px; font-weight: 800; color: var(--ink); }
 .stepper-badge {
-  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
-  color: var(--accent); background: var(--accent-soft);
-  padding: 3px 9px; border-radius: 999px; transition: all 0.35s ease;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 800;
+  color: var(--accent); background: var(--accent-soft); padding: 3px 10px; border-radius: 999px;
 }
 .step-nodes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
-.s-node { height: 6px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; position: relative; }
-.s-node-fill {
-  height: 100%; width: 0%; border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  transition: width 0.45s cubic-bezier(.22,1,.36,1), background 0.45s ease;
-}
+.s-node { height: 6px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; }
+.s-node-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.45s cubic-bezier(.22,1,.36,1); }
 .s-node.done .s-node-fill, .s-node.current .s-node-fill { width: 100%; }
-.s-node.current .s-node-fill {
-  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent));
-  background-size: 200% 100%;
-  animation: shimmerBar 2s linear infinite;
-}
+.s-node.current .s-node-fill { background: linear-gradient(90deg, var(--accent), var(--accent-3), var(--accent-2)); background-size: 200% 100%; animation: shimmerBar 2s linear infinite; }
 @keyframes shimmerBar { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
 .main-card {
-  background: var(--surface); backdrop-filter: blur(20px);
-  border: 1px solid rgba(255,255,255,0.85);
+  background: var(--surface); border: 1px solid rgba(255,255,255,0.9);
   border-radius: var(--radius-lg); padding: 22px 18px;
   box-shadow: var(--shadow-md), 0 0 0 1px var(--border);
   position: relative; overflow: hidden;
 }
 .main-card::before {
   content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  transition: background 0.5s ease;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
 }
-.step { display: none; }
-.step.active { display: block; animation: stepIn 0.38s cubic-bezier(.22,1,.36,1); }
-@keyframes stepIn {
-  from { opacity: 0; transform: translateY(10px) scale(0.99); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
+.step { display: none !important; }
+.step.active { display: block !important; animation: stepIn 0.36s cubic-bezier(.22,1,.36,1); }
+@keyframes stepIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 .step-head { margin-bottom: 16px; }
-.step-head h1, .step-head h2 { font-size: 21px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+.step-head h1, .step-head h2 { font-size: 21px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 4px; }
 .step-head p { font-size: 13px; color: var(--ink-sec); line-height: 1.5; }
 .filter-row { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; scrollbar-width: none; }
 .filter-row::-webkit-scrollbar { display: none; }
 .pill {
-  padding: 8px 13px; border-radius: 999px; font-size: 12px; font-weight: 700;
-  background: var(--surface-soft); color: var(--ink-sec); white-space: nowrap;
-  border: 1px solid var(--border); display: inline-flex; align-items: center; gap: 5px;
+  padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: #FFFFFF; color: var(--ink-sec); white-space: nowrap;
+  border: 1.5px solid var(--border); transition: all 0.22s ease;
 }
-.pill.active {
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #FFFFFF; border-color: transparent;
-  box-shadow: 0 6px 16px -4px var(--accent-glow);
+.pill:hover { border-color: var(--accent); color: var(--accent); }
+.pill.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #FFFFFF; border-color: transparent; box-shadow: 0 8px 18px -6px var(--accent-glow); }
+.method-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 11px; margin-bottom: 18px; max-height: 52vh; overflow-y: auto; padding: 3px;
 }
-.input {
-  width: 100%; padding: 13px 14px; background: var(--bg);
-  border: 1.5px solid var(--border); border-radius: var(--radius-sm);
-  font-size: 15px; font-weight: 600; color: var(--ink); transition: all 0.22s ease;
-}
-.input-wrap .input { border: none; background: transparent; box-shadow: none; }
-.input:focus { border-color: var(--accent); background: var(--surface-solid); box-shadow: 0 0 0 3.5px var(--accent-glow); }
-.input-wrap .input:focus { box-shadow: none; }
-.amt-input { font-family: var(--font-mono); font-size: 28px; font-weight: 700; padding: 14px; }
-.bn-input { font-family: var(--font-bn); font-size: 15.5px; }
-.prefix-pills { display: flex; gap: 6px; }
-.p-mini {
-  font-family: var(--font-bn); font-size: 11.5px; font-weight: 700;
-  padding: 3px 10px; border-radius: 999px;
-  background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent);
-}
-.purpose-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-top: 4px; }
-.purpose-card {
-  background: var(--surface-solid); border: 1.5px solid var(--border);
-  border-radius: var(--radius-md); padding: 15px 12px;
-  text-align: center; cursor: pointer; position: relative;
+@media (max-width: 390px) { .method-grid { grid-template-columns: repeat(2, 1fr); } }
+.m-card {
+  background: #FFFFFF; border: 1.5px solid var(--border);
+  border-radius: var(--radius-md); padding: 14px 8px 12px;
   display: flex; flex-direction: column; align-items: center; gap: 8px;
-  transition: all 0.24s cubic-bezier(.22,1,.36,1);
+  cursor: pointer; text-align: center; position: relative;
+  transition: transform 0.22s cubic-bezier(.22,1,.36,1), border-color 0.22s ease, box-shadow 0.24s ease;
 }
-.purpose-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
-.purpose-card.active-mandir {
-  border-color: #D97706; background: linear-gradient(160deg, #FFFBEB, #FEF3C7);
-  box-shadow: 0 12px 24px -10px rgba(217, 119, 6, 0.35), 0 0 0 2px rgba(217, 119, 6, 0.16);
+.m-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 12px 24px -10px rgba(15,23,42,0.14); }
+.m-card.active {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--accent-soft) 100%);
+  box-shadow: 0 14px 28px -10px var(--accent-glow), 0 0 0 2px rgba(67,56,202,0.15);
+  transform: translateY(-2px);
 }
-.purpose-card.active-shmashan {
-  border-color: #BE123C; background: linear-gradient(160deg, #FFF1F2, #FFE4E6);
-  box-shadow: 0 12px 24px -10px rgba(190, 18, 60, 0.32), 0 0 0 2px rgba(190, 18, 60, 0.15);
+.m-check {
+  position: absolute; top: 7px; right: 7px; width: 19px; height: 19px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #FFF;
+  display: grid; place-items: center; opacity: 0; transform: scale(0.5); transition: all 0.22s ease;
 }
-.purpose-ico { width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.18); }
-.purpose-title { font-family: var(--font-bn); font-size: 16px; font-weight: 700; color: var(--ink); }
-.purpose-sub { font-family: var(--font-bn); font-size: 11px; font-weight: 500; color: var(--ink-sec); line-height: 1.35; }
-.sticker-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 13px; }
-.sticker-chip {
-  display: flex; align-items: center; gap: 8px;
-  background: var(--surface-solid); border: 1.5px solid var(--border);
-  border-radius: 13px; padding: 8px 10px; box-shadow: var(--shadow-sm);
+.m-card.active .m-check { opacity: 1; transform: scale(1); }
+.m-badge {
+  width: 58px; height: 58px; border-radius: 18px;
+  display: grid; place-items: center; position: relative; overflow: hidden;
+  box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.32), inset 0 1.5px 2px rgba(255,255,255,0.5);
 }
-.sticker-ico { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; flex-shrink: 0; }
-.sticker-lbl { font-size: 9.5px; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.04em; }
-.sticker-val { font-size: 12.5px; font-weight: 800; color: var(--ink); font-family: var(--font-bn); line-height: 1.2; }
-.timer-card {
-  background: linear-gradient(135deg, #FEF2F2, #FFF1F2);
-  border: 1.5px solid #FECACA; border-radius: var(--radius-sm);
-  padding: 11px 14px; margin-bottom: 13px;
+.m-badge::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.32) 0%, transparent 50%); pointer-events: none; }
+.m-name { font-size: 13px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+.m-meta { font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.05em; color: var(--ink-muted); background: var(--surface-soft); padding: 2.5px 8px; border-radius: 999px; }
+.quote-card {
+  background: linear-gradient(140deg, #FFFDF5 0%, #FEF3C7 60%, #FDE68A 120%);
+  border: 1.5px solid rgba(217, 119, 6, 0.42); border-radius: var(--radius-md);
+  padding: 18px 17px 16px; margin-bottom: 16px; position: relative; overflow: hidden;
+  box-shadow: 0 12px 28px -12px rgba(180, 83, 9, 0.26);
 }
-.timer-top { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 800; color: var(--danger); margin-bottom: 6px; }
-.timer-val { font-family: var(--font-mono); font-size: 19px; font-weight: 700; }
-.timer-bar { width: 100%; height: 6px; background: #FEE2E2; border-radius: 999px; overflow: hidden; }
-.timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #DC2626, #F97316); transition: width 0.5s linear; border-radius: 999px; }
-.pay-box {
-  background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
-  border: 1.5px solid var(--border); border-radius: var(--radius-md);
-  padding: 18px 14px; text-align: center; margin-bottom: 14px; position: relative;
-}
-.personal-tag {
-  display: inline-flex; align-items: center; gap: 6px;
-  background: var(--accent-soft); color: var(--accent);
-  border: 1px solid var(--accent); padding: 4px 11px; border-radius: 999px;
-  font-family: var(--font-bn); font-size: 11.5px; font-weight: 700; margin-bottom: 10px;
-}
-.pay-amt { font-family: var(--font-mono); font-size: 31px; font-weight: 800; color: var(--ink); margin-bottom: 10px; letter-spacing: -0.02em; }
-.acc-row { display: inline-flex; align-items: center; justify-content: center; gap: 8px; max-width: 100%; flex-wrap: wrap; }
-.acc-pill {
-  display: inline-flex; align-items: center; gap: 9px;
-  background: var(--surface-solid); border: 1.5px solid var(--accent);
-  padding: 8px 13px; border-radius: 999px; font-family: var(--font-mono);
-  font-size: 15px; font-weight: 800; color: var(--ink);
-  box-shadow: 0 6px 18px -8px var(--accent-glow);
-}
-.ico-circle { width: 32px; height: 32px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; border: 1px solid transparent; }
+.quote-om { position: absolute; right: 12px; top: -8px; font-size: 74px; color: rgba(180, 83, 9, 0.08); font-family: var(--font-bn-serif); pointer-events: none; line-height: 1; }
+.quote-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.quote-tag { font-family: var(--font-bn); font-size: 12px; font-weight: 700; color: #92400E; background: rgba(255,255,255,0.85); padding: 4px 11px; border-radius: 999px; border: 1px solid rgba(217, 119, 6, 0.35); }
+.quote-next { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-bn); font-size: 12px; font-weight: 700; color: #92400E; background: rgba(255,255,255,0.72); padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(217, 119, 6, 0.28); }
+.quote-sanskrit { font-family: var(--font-bn-serif); font-size: 15.5px; font-weight: 600; color: #78350F; line-height: 1.7; margin-bottom: 8px; }
+.quote-bn { font-family: var(--font-bn); font-size: 14.5px; font-weight: 500; color: #3B1506; line-height: 1.72; }
+.quote-ref-wrap { display: flex; justify-content: flex-end; margin-top: 11px; }
+.quote-ref { display: inline-block; font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: #78350F; background: #FFFFFF; padding: 5px 13px; border-radius: 999px; border: 1.5px solid rgba(217, 119, 6, 0.45); box-shadow: 0 4px 10px -4px rgba(180,83,9,0.2); }
+.curr-locked { display: flex; align-items: center; justify-content: space-between; background: var(--accent-soft); border: 1.5px solid var(--accent); border-radius: var(--radius-sm); padding: 11px 14px; margin-bottom: 14px; }
+.curr-locked-left { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 800; color: var(--ink); }
+.curr-code-badge { font-family: var(--font-mono); font-size: 11px; font-weight: 800; background: var(--accent); color: #FFF; padding: 4px 9px; border-radius: 8px; }
+.curr-locked-tag { font-size: 10.5px; font-weight: 800; color: var(--accent); background: #FFF; padding: 4px 10px; border-radius: 999px; }
+.curr-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.curr-btn { padding: 9px 15px; border-radius: 12px; font-size: 13px; font-weight: 700; background: #FFF; color: var(--ink-sec); border: 1.5px solid var(--border); }
+.curr-btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.quick-amts { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.q-chip { padding: 8px 13px; border-radius: 12px; font-size: 13px; font-weight: 700; background: #FFFFFF; color: var(--ink-sec); border: 1.5px solid var(--border); font-family: var(--font-mono); transition: all 0.2s ease; }
+.q-chip:hover, .q-chip.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #FFF; border-color: transparent; box-shadow: 0 6px 14px -4px var(--accent-glow); }
+.field-group { margin-bottom: 15px; }
+.field-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
+.field-group label { display: block; font-size: 12.5px; font-weight: 800; color: var(--ink-sec); font-family: var(--font-bn); }
+.field-hint { font-size: 12px; font-weight: 600; color: var(--ink-muted); font-family: var(--font-bn); margin-top: 6px; line-height: 1.5; }
+.input-wrap { display: flex; align-items: center; background: #F8FAFC; border: 1.5px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; transition: all 0.22s ease; }
+.input-wrap:focus-within { border-color: var(--accent); background: #FFFFFF; box-shadow: 0 0 0 4px var(--accent-glow); }
+.input-prefix { padding: 0 14px; display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 14px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-right: 1.5px solid var(--border); white-space: nowrap; align-self: stretch; }
+.input { width: 100%; padding: 13px 15px; background: #F8FAFC; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; color: var(--ink); transition: all 0.22s ease; }
+.input-wrap .input { border: none; background: transparent; box-shadow: none; }
+.input:focus { border-color: var(--accent); background: #FFFFFF; box-shadow: 0 0 0 4px var(--accent-glow); }
+.input-wrap .input:focus { box-shadow: none; }
+.amt-input { font-family: var(--font-mono); font-size: 28px; font-weight: 800; padding: 14px; }
+.bn-input { font-family: var(--font-bn); font-size: 16px; }
+.prefix-pills { display: flex; gap: 6px; }
+.p-mini { font-family: var(--font-bn); font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1.5px solid var(--accent); }
+.purpose-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
+.purpose-card { background: #FFFFFF; border: 1.5px solid var(--border); border-radius: var(--radius-md); padding: 16px 12px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 9px; transition: all 0.25s cubic-bezier(.22,1,.36,1); }
+.purpose-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.purpose-card.active-mandir { border-color: #D97706; background: linear-gradient(155deg, #FFFBEB, #FEF3C7); box-shadow: 0 14px 28px -10px rgba(217, 119, 6, 0.36), 0 0 0 2px rgba(217, 119, 6, 0.2); }
+.purpose-card.active-shmashan { border-color: #BE123C; background: linear-gradient(155deg, #FFF1F2, #FFE4E6); box-shadow: 0 14px 28px -10px rgba(190, 18, 60, 0.34), 0 0 0 2px rgba(190, 18, 60, 0.18); }
+.purpose-ico { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; box-shadow: 0 10px 20px -6px rgba(15, 23, 42, 0.22); }
+.purpose-title { font-family: var(--font-bn); font-size: 17px; font-weight: 700; color: var(--ink); }
+.purpose-sub { font-family: var(--font-bn); font-size: 11.5px; font-weight: 500; color: var(--ink-sec); line-height: 1.4; }
+.immersive-pay-banner { position: relative; border-radius: 24px; overflow: hidden; padding: 16px 14px 18px; margin-bottom: 16px; border: 1.5px solid rgba(255,255,255,0.65); box-shadow: 0 20px 44px -14px rgba(15, 23, 42, 0.28); background: #0F172A; }
+.quad-bg { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; z-index: 0; pointer-events: none; }
+.quad-tile { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 12px; }
+.quad-tl { background: linear-gradient(135deg, var(--m-c1, #E2136E), var(--m-c2, #9D0B4B)); }
+.quad-tr { background: linear-gradient(135deg, #1E3A8A, #0284C7); }
+.quad-bl { background: linear-gradient(135deg, var(--p-c1, #D97706), var(--p-c2, #EA580C)); }
+.quad-br { background: linear-gradient(135deg, #065F46, #059669); }
+.quad-wm { position: absolute; opacity: 0.22; transform: rotate(-12deg) scale(1.15); pointer-events: none; }
+.quad-tl .quad-wm { right: -8px; bottom: -10px; }
+.quad-tr .quad-wm { left: -6px; bottom: -8px; transform: rotate(10deg) scale(1.1); }
+.quad-bl .quad-wm { right: -8px; top: -8px; transform: rotate(12deg) scale(1.15); }
+.quad-br .quad-wm { left: -8px; top: -8px; transform: rotate(-10deg) scale(1.1); }
+.quad-label { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-bn); font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.94); background: rgba(15, 23, 42, 0.34); backdrop-filter: blur(8px); padding: 4px 9px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.24); width: fit-content; }
+.quad-tr .quad-label, .quad-br .quad-label { margin-left: auto; }
+.quad-bl, .quad-br { justify-content: flex-end; }
+.pay-glass-core { position: relative; z-index: 2; margin: 28px 2px 26px; background: rgba(255, 255, 255, 0.93); backdrop-filter: blur(18px); border-radius: 20px; padding: 16px 14px; text-align: center; box-shadow: 0 18px 36px -10px rgba(15, 23, 42, 0.35), inset 0 1px 0 rgba(255,255,255,0.9); border: 1px solid rgba(255,255,255,0.8); }
+.timer-strip { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg, #FEF2F2, #FFF1F2); border: 1.5px solid #FECACA; border-radius: 12px; padding: 8px 12px; margin-bottom: 12px; }
+.timer-left { text-align: left; }
+.timer-lbl { font-size: 10px; font-weight: 800; color: #B91C1C; letter-spacing: 0.05em; text-transform: uppercase; }
+.timer-bar { width: 130px; height: 5px; background: #FEE2E2; border-radius: 999px; overflow: hidden; margin-top: 4px; }
+.timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #DC2626, #F97316); transition: width 0.5s linear; }
+.timer-val { font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: #DC2626; }
+.personal-tag { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); padding: 4px 12px; border-radius: 999px; font-family: var(--font-bn); font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+.pay-amt { font-family: var(--font-mono); font-size: 30px; font-weight: 800; color: var(--ink); margin-bottom: 10px; letter-spacing: -0.02em; }
+.acc-row { display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.acc-pill { display: inline-flex; align-items: center; gap: 9px; background: #FFFFFF; border: 1.5px solid var(--accent); padding: 7px 12px; border-radius: 999px; font-family: var(--font-mono); font-size: 15px; font-weight: 800; color: var(--ink); box-shadow: 0 6px 16px -6px var(--accent-glow); }
+.ico-circle { width: 31px; height: 31px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; transition: all 0.2s ease; }
 .ico-circle:hover { background: var(--accent); color: #FFF; }
-.ico-rotate {
-  width: 34px; height: 34px; border-radius: 50%;
-  background: var(--surface-solid); color: var(--ink-sec);
-  border: 1.5px solid var(--border-strong); display: grid; place-items: center; box-shadow: var(--shadow-sm);
-}
-.ico-rotate:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.ico-rotate { width: 34px; height: 34px; border-radius: 50%; background: #FFFFFF; color: var(--accent); border: 1.5px solid var(--accent); display: grid; place-items: center; box-shadow: var(--shadow-sm); transition: all 0.2s ease; }
+.ico-rotate:hover { background: var(--accent); color: #FFF; }
 .ico-rotate.spin svg { animation: spinOnce 0.45s cubic-bezier(.22,1,.36,1); }
 @keyframes spinOnce { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-.qr-wrap {
-  margin: 15px auto 4px; padding: 13px; background: #FFFFFF;
-  border: 1.5px solid var(--border); border-radius: 18px; display: inline-block;
-  box-shadow: 0 12px 26px -10px rgba(15, 23, 42, 0.14); position: relative;
-}
-.qr-scanline {
-  position: absolute; left: 12px; right: 12px; height: 2px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  box-shadow: 0 0 8px var(--accent); top: 16px; animation: scanAnim 2.4s ease-in-out infinite; pointer-events: none;
-}
-@keyframes scanAnim { 0%,100% { top: 18px; opacity: 0.25; } 50% { top: 168px; opacity: 0.95; } }
+.qr-wrap { margin: 14px auto 2px; padding: 12px; background: #FFFFFF; border: 1.5px solid var(--border); border-radius: 18px; display: inline-block; box-shadow: 0 12px 26px -10px rgba(15, 23, 42, 0.16); position: relative; }
+.qr-scanline { position: absolute; left: 12px; right: 12px; height: 2.5px; background: linear-gradient(90deg, transparent, var(--accent), transparent); box-shadow: 0 0 10px var(--accent); top: 16px; animation: scanAnim 2.4s ease-in-out infinite; pointer-events: none; }
+@keyframes scanAnim { 0%,100% { top: 16px; opacity: 0.25; } 50% { top: 162px; opacity: 0.95; } }
 #qr-box img, #qr-box canvas { display: block; margin: 0 auto; border-radius: 6px; }
-.trx-guide {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  background: var(--accent-soft); border: 1px solid var(--border);
-  border-radius: 11px; padding: 9px 12px; margin-bottom: 10px;
-  font-size: 11.5px; font-weight: 700; color: var(--accent);
+.vault-card {
+  background: linear-gradient(145deg, #0F172A 0%, #1E1B4B 60%, #312E81 100%);
+  border-radius: 20px; padding: 16px; margin-bottom: 14px; color: #FFFFFF;
+  box-shadow: 0 16px 36px -12px rgba(30, 27, 75, 0.45);
+  border: 1px solid rgba(129, 140, 248, 0.35);
 }
-.trx-status { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #FFF; }
-.verify-box { background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--radius-md); padding: 14px; margin-bottom: 13px; }
-.verify-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; }
-.verify-title { font-size: 12px; font-weight: 800; color: var(--ink-sec); display: flex; align-items: center; gap: 6px; font-family: var(--font-bn); }
+.vault-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.vault-tag { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; color: #A5B4FC; text-transform: uppercase; display: flex; align-items: center; gap: 6px; }
+.vault-hint { font-size: 11.5px; font-weight: 600; color: #C7D2FE; margin-bottom: 10px; }
+.vault-input {
+  width: 100%; padding: 14px 15px; border-radius: 13px;
+  background: rgba(255, 255, 255, 0.1); border: 1.5px solid rgba(165, 180, 252, 0.4);
+  color: #FFFFFF; font-family: var(--font-mono); font-size: 16px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; transition: all 0.22s ease;
+}
+.vault-input::placeholder { color: rgba(199, 210, 254, 0.55); }
+.vault-input:focus { background: rgba(255, 255, 255, 0.16); border-color: #38BDF8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25); }
+.sec-grid { display: grid; gap: 12px; margin-bottom: 4px; }
+.verify-box { background: #FFFFFF; border: 1.5px solid var(--border); border-radius: 18px; padding: 15px; box-shadow: var(--shadow-sm); }
+.verify-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.verify-title { font-size: 13px; font-weight: 700; color: var(--ink); font-family: var(--font-bn); display: flex; align-items: center; gap: 7px; }
 .captcha-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.captcha-q {
-  font-family: var(--font-mono); font-size: 18px; font-weight: 800;
-  background: var(--surface-solid); border: 1.5px solid var(--border-strong);
-  padding: 10px 15px; border-radius: 11px; white-space: nowrap; color: var(--accent);
-}
-.dharma-q { font-family: var(--font-bn-serif); font-size: 15.5px; font-weight: 700; color: var(--ink); margin-bottom: 10px; line-height: 1.45; }
-.dharma-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.captcha-q { font-family: var(--font-mono); font-size: 19px; font-weight: 800; background: linear-gradient(135deg, #EEF2FF, #E0E7FF); border: 1.5px solid #C7D2FE; padding: 10px 18px; border-radius: 13px; white-space: nowrap; color: #3730A3; }
+.dharma-box { background: linear-gradient(150deg, #FFFDF5 0%, #FEF3C7 120%); border: 1.5px solid rgba(217, 119, 6, 0.4); }
+.dharma-q { font-family: var(--font-bn-serif); font-size: 16.5px; font-weight: 700; color: #3B1506; margin-bottom: 12px; line-height: 1.5; }
+.dharma-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .d-opt {
-  font-family: var(--font-bn); font-size: 14px; font-weight: 700;
-  padding: 11px 10px; border-radius: 12px;
-  background: var(--surface-solid); color: var(--ink); border: 1.5px solid var(--border-strong);
+  font-family: var(--font-bn); font-size: 15px; font-weight: 700; padding: 12px 10px; border-radius: 14px;
+  background: #FFFFFF; color: var(--ink); border: 1.5px solid rgba(217, 119, 6, 0.35);
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  transition: all 0.22s ease; box-shadow: 0 4px 12px -4px rgba(180,83,9,0.14);
 }
-.d-opt:hover { border-color: var(--accent); background: var(--accent-soft); }
-.d-opt.correct { background: var(--success-soft); border-color: var(--success); color: var(--success); }
-.d-opt.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); animation: shakeX 0.35s ease; }
+.d-opt:hover { border-color: #D97706; transform: translateY(-1px); }
+.d-opt.correct { background: linear-gradient(135deg, #059669, #10B981); border-color: transparent; color: #FFFFFF; box-shadow: 0 10px 22px -6px rgba(5,150,105,0.45); }
+.d-opt.wrong { background: #FEE2E2; border-color: #DC2626; color: #DC2626; animation: shakeX 0.35s ease; }
 @keyframes shakeX { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
-.receipt-stage {
-  background: linear-gradient(160deg, #F8FAFC, #EFF6FF);
-  border: 1.5px solid var(--border); border-radius: var(--radius-md);
-  padding: 12px; margin-bottom: 14px; text-align: center;
-}
-#receipt-canvas {
-  width: 100%; max-width: 350px; height: auto; border-radius: 14px;
-  box-shadow: 0 16px 38px -12px rgba(15, 23, 42, 0.25); display: block; margin: 0 auto;
-}
+.receipt-stage { background: linear-gradient(160deg, #F8FAFC, #EEF2FF); border: 1.5px solid var(--border); border-radius: var(--radius-md); padding: 12px; margin-bottom: 14px; text-align: center; }
+#receipt-canvas { width: 100%; max-width: 350px; height: auto; border-radius: 14px; box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.28); display: block; margin: 0 auto; }
 .countdown-stage { text-align: center; padding: 26px 12px; }
-.ring-wrap { width: 148px; height: 148px; margin: 0 auto 18px; position: relative; display: grid; place-items: center; }
-.ring-svg { transform: rotate(-90deg); width: 148px; height: 148px; }
+.ring-wrap { width: 152px; height: 152px; margin: 0 auto 18px; position: relative; display: grid; place-items: center; }
+.ring-svg { transform: rotate(-90deg); width: 152px; height: 152px; }
 .ring-bg { fill: none; stroke: #E2E8F0; stroke-width: 9; }
-.ring-fg {
-  fill: none; stroke: url(#ringGrad); stroke-width: 9; stroke-linecap: round;
-  stroke-dasharray: 408; stroke-dashoffset: 0; transition: stroke-dashoffset 1s linear;
-}
-.ring-num { position: absolute; font-family: var(--font-mono); font-size: 46px; font-weight: 800; color: var(--accent); }
-.warn-pill {
-  display: inline-flex; align-items: center; gap: 7px;
-  background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B66;
-  padding: 8px 14px; border-radius: 999px; font-family: var(--font-bn);
-  font-size: 12.5px; font-weight: 700; margin-top: 12px;
-}
+.ring-fg { fill: none; stroke: url(#ringGrad); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 408; stroke-dashoffset: 0; transition: stroke-dashoffset 1s linear; }
+.ring-num { position: absolute; font-family: var(--font-mono); font-size: 48px; font-weight: 800; color: var(--accent); }
+.warn-pill { display: inline-flex; align-items: center; gap: 7px; background: #FEF3C7; color: #92400E; border: 1.5px solid rgba(217,119,6,0.4); padding: 9px 16px; border-radius: 999px; font-family: var(--font-bn); font-size: 13px; font-weight: 700; margin-top: 12px; }
 .btn {
-  display: inline-flex; justify-content: center; align-items: center; gap: 8px;
-  width: 100%; padding: 14px 18px; border-radius: var(--radius-sm);
-  font-size: 14px; font-weight: 800; letter-spacing: -0.01em;
+  position: relative; overflow: hidden;
+  display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+  width: 100%; padding: 15px 20px; border-radius: 16px;
+  font-size: 14.5px; font-weight: 800; letter-spacing: 0.01em;
+  transition: transform 0.2s cubic-bezier(.22,1,.36,1), box-shadow 0.25s ease, filter 0.25s ease;
 }
-.btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #FFFFFF; box-shadow: 0 10px 24px -8px var(--accent-glow); }
-.btn-gold { background: linear-gradient(135deg, #D97706, #EA580C); color: #FFFFFF; box-shadow: 0 10px 24px -8px rgba(217, 119, 6, 0.45); }
-.btn-emerald { background: linear-gradient(135deg, #059669, #10B981); color: #FFFFFF; box-shadow: 0 10px 24px -8px rgba(5, 150, 105, 0.45); }
-.btn-wa { background: #F0FDF4; color: #15803D; border: 1.5px solid #86EFAC; }
-.btn-outline { background: var(--surface-solid); color: var(--ink); border: 1.5px solid var(--border-strong); }
-.btn:disabled { opacity: 0.42; pointer-events: none; filter: grayscale(0.25); }
-.btn-row { display: flex; gap: 10px; margin-top: 16px; }
-.btn-stack { display: grid; gap: 10px; }
-.proc-overlay {
-  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.56);
-  backdrop-filter: blur(8px); display: none; place-items: center; z-index: 998; padding: 20px;
-}
-.proc-overlay.show { display: grid; animation: fadeOnly 0.2s ease; }
-@keyframes fadeOnly { from { opacity: 0; } to { opacity: 1; } }
-.proc-card {
-  background: #FFFFFF; border-radius: 22px; padding: 24px 22px; width: 100%; max-width: 340px;
-  text-align: center; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
-}
-.proc-spinner {
-  width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 14px;
-  border: 4px solid var(--accent-soft); border-top-color: var(--accent);
-  animation: spinLoop 0.8s linear infinite;
-}
+.btn::before { content: ''; position: absolute; top: 0; left: -120%; width: 70%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,0.34), transparent); transform: skewX(-20deg); transition: left 0.65s ease; pointer-events: none; }
+.btn:hover:not(:disabled)::before { left: 140%; }
+.btn:hover:not(:disabled) { transform: translateY(-2px); }
+.btn:active:not(:disabled) { transform: scale(0.975); }
+.btn-primary { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 60%, var(--accent-3) 130%); color: #FFFFFF; box-shadow: 0 12px 28px -8px var(--accent-glow), inset 0 1px 1.5px rgba(255,255,255,0.45); }
+.btn-gold { background: linear-gradient(135deg, #D97706 0%, #EA580C 65%, #F59E0B 130%); color: #FFFFFF; box-shadow: 0 12px 28px -8px rgba(217, 119, 6, 0.48), inset 0 1px 1.5px rgba(255,255,255,0.45); }
+.btn-emerald { background: linear-gradient(135deg, #059669 0%, #10B981 65%, #14B8A6 130%); color: #FFFFFF; box-shadow: 0 12px 28px -8px rgba(5, 150, 105, 0.48), inset 0 1px 1.5px rgba(255,255,255,0.45); }
+.btn-wa { background: linear-gradient(135deg, #ECFDF5, #D1FAE5); color: #047857; border: 1.5px solid #34D399; box-shadow: 0 6px 16px -6px rgba(16, 185, 129, 0.25); }
+.btn-outline { background: linear-gradient(135deg, #FFFFFF, #F8FAFC); color: var(--accent); border: 1.5px solid #C7D2FE; box-shadow: 0 6px 16px -8px rgba(67, 56, 202, 0.18); }
+.btn:disabled { background: linear-gradient(135deg, #E0E7FF, #EEF2FF) !important; color: #94A3B8 !important; border: 1.5px solid #C7D2FE !important; box-shadow: none !important; pointer-events: none; }
+.btn-row { display: grid; grid-template-columns: 0.44fr 1fr; gap: 10px; margin-top: 16px; }
+.btn-stack { display: grid; gap: 11px; }
+.proc-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.56); backdrop-filter: blur(10px); display: none; place-items: center; z-index: 998; padding: 20px; }
+.proc-overlay.show { display: grid; }
+.proc-card { background: #FFFFFF; border-radius: 24px; padding: 26px 22px; width: 100%; max-width: 340px; text-align: center; box-shadow: 0 26px 64px rgba(15, 23, 42, 0.3); }
+.proc-spinner { width: 54px; height: 54px; border-radius: 50%; margin: 0 auto 14px; border: 4px solid var(--accent-soft); border-top-color: var(--accent); animation: spinLoop 0.78s linear infinite; }
 @keyframes spinLoop { to { transform: rotate(360deg); } }
 .proc-title { font-size: 16px; font-weight: 800; color: var(--ink); margin-bottom: 5px; }
-.proc-sub { font-size: 12.5px; font-weight: 600; color: var(--ink-sec); font-family: var(--font-bn); }
-.toast {
-  position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-18px);
-  background: #0F172A; color: #FFFFFF; padding: 10px 18px; border-radius: 999px;
-  font-size: 12.5px; font-weight: 700; font-family: var(--font-bn);
-  opacity: 0; pointer-events: none; transition: all 0.28s cubic-bezier(.22,1,.36,1);
-  z-index: 1000; box-shadow: 0 12px 30px rgba(15,23,42,0.28); max-width: 92vw; text-align: center;
-}
+.proc-sub { font-size: 13px; font-weight: 600; color: var(--ink-sec); font-family: var(--font-bn); }
+.toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-18px); background: #1E1B4B; color: #FFFFFF; padding: 11px 20px; border-radius: 999px; font-size: 13px; font-weight: 700; font-family: var(--font-bn); opacity: 0; pointer-events: none; transition: all 0.28s cubic-bezier(.22,1,.36,1); z-index: 1000; box-shadow: 0 14px 32px rgba(15,23,42,0.3); max-width: 92vw; text-align: center; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 .footer-note { text-align: center; margin-top: 16px; font-size: 11px; font-weight: 600; color: var(--ink-muted); }
 </style>
@@ -376,11 +341,11 @@ svg { display: block; flex-shrink: 0; }
   <div class="topbar">
     <div class="brand">
       <div class="brand-logo" aria-label="Banik PLC Logo">
-        <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
+        <svg width="30" height="30" viewBox="0 0 40 40" fill="none">
           <path d="M20 4L33 10.5V21C33 28.8 27.4 34.4 20 37C12.6 34.4 7 28.8 7 21V10.5L20 4Z" stroke="#FDE68A" stroke-width="2" fill="rgba(255,255,255,0.08)"/>
-          <path d="M20 9.5C22.4 13.5 25.5 16.5 25.5 20.5C25.5 23.8 23 26.2 20 26.2C17 26.2 14.5 23.8 14.5 20.5C14.5 16.5 17.6 13.5 20 9.5Z" fill="#FBBF24"/>
-          <path d="M13 24.5C15.5 27.5 24.5 27.5 27 24.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="20" cy="19.5" r="2.2" fill="#1E1B4B"/>
+          <path d="M20 9.5C22.8 13.8 26 16.8 26 20.8C26 24.2 23.3 26.8 20 26.8C16.7 26.8 14 24.2 14 20.8C14 16.8 17.2 13.8 20 9.5Z" fill="#FBBF24"/>
+          <path d="M12.5 25C15.5 28.2 24.5 28.2 27.5 25" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="20" cy="19.8" r="2.4" fill="#0F172A"/>
         </svg>
       </div>
       <div>
@@ -415,38 +380,44 @@ svg { display: block; flex-shrink: 0; }
     <div class="step active" id="cs-1">
       <div class="step-head">
         <h1>Select Payment Method</h1>
-        <p>Choose your country and trusted wallet or banking gateway to begin.</p>
+        <p>Choose your country and payment gateway to start your sacred donation.</p>
       </div>
       <div class="filter-row" id="region-tabs">
         <button class="pill active" data-r="ALL">All Gateways</button>
-        <button class="pill" data-r="BD">🇧🇩 Bangladesh</button>
-        <button class="pill" data-r="IN">🇮🇳 India</button>
-        <button class="pill" data-r="NP">🇳🇵 Nepal</button>
-        <button class="pill" data-r="LK">🇱🇰 Sri Lanka</button>
-        <button class="pill" data-r="GLOBAL">🌐 Global</button>
+        <button class="pill" data-r="BD">Bangladesh</button>
+        <button class="pill" data-r="IN">India</button>
+        <button class="pill" data-r="NP">Nepal</button>
+        <button class="pill" data-r="LK">Sri Lanka</button>
+        <button class="pill" data-r="GLOBAL">Global</button>
       </div>
       <div class="method-grid" id="method-grid"></div>
-      <button class="btn btn-primary" id="btn-step1" disabled>Continue to Amount</button>
+      <button class="btn btn-primary" id="btn-step1" disabled>
+        <span>Continue to Amount</span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+      </button>
     </div>
 
     <div class="step" id="cs-2">
       <div class="step-head">
         <h2>Enter Donation Amount</h2>
-        <p>Your local currency is automatically configured based on your selected gateway.</p>
+        <p>Your local currency is automatically configured based on your gateway.</p>
       </div>
       <div class="quote-card">
         <div class="quote-om">ॐ</div>
         <div class="quote-head">
           <span class="quote-tag">পবিত্র শাস্ত্রবাণী • দানের মহিমা</span>
-          <button class="quote-next" id="btn-next-quote" type="button">অন্য বাণী ↻</button>
+          <button class="quote-next" id="btn-next-quote" type="button">
+            <span>অন্য বাণী</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          </button>
         </div>
         <div class="quote-sanskrit" id="quote-sanskrit"></div>
         <div class="quote-bn" id="quote-bn"></div>
-        <div class="quote-ref" id="quote-ref"></div>
+        <div class="quote-ref-wrap"><span class="quote-ref" id="quote-ref"></span></div>
       </div>
       <div id="curr-locked-box" class="curr-locked">
         <div class="curr-locked-left">
-          <span id="curr-flag">🇧🇩</span>
+          <span class="curr-code-badge" id="curr-code">BD</span>
           <span id="curr-locked-text">BDT (৳) — Bangladeshi Taka</span>
         </div>
         <span class="curr-locked-tag">Auto-Selected</span>
@@ -472,21 +443,20 @@ svg { display: block; flex-shrink: 0; }
       </div>
       <div class="btn-row">
         <button class="btn btn-outline" id="btn-back-1" type="button">Back</button>
-        <button class="btn btn-primary" id="btn-step2" type="button">Continue</button>
+        <button class="btn btn-primary" id="btn-step2" type="button">
+          <span>Continue</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+        </button>
       </div>
     </div>
-
-
-### Part 7 / 10
-```html
     <div class="step" id="cs-3">
       <div class="step-head">
         <h2>Donor Information</h2>
-        <p>Enter your name, phone number, and choose the sacred cause for your contribution.</p>
+        <p>Provide your name, mobile number, and select the sacred fund.</p>
       </div>
       <div class="field-group">
         <div class="field-head">
-          <label for="sender-name">Donor Full Name (দাতার নাম)</label>
+          <label for="sender-name">দাতার পূর্ণ নাম (Donor Full Name)</label>
           <div class="prefix-pills">
             <button type="button" class="p-mini" data-pfx="শ্রী ">+ শ্রী</button>
             <button type="button" class="p-mini" data-pfx="শ্রীমতী ">+ শ্রীমতী</button>
@@ -495,9 +465,9 @@ svg { display: block; flex-shrink: 0; }
         <input type="text" id="sender-name" class="input bn-input" placeholder="শ্রী / শ্রীমতী — আপনার পূর্ণ নাম লিখুন">
       </div>
       <div class="field-group">
-        <label for="sender-phone">Phone Number (মোবাইল নম্বর)</label>
+        <label for="sender-phone">মোবাইল নম্বর (Phone Number)</label>
         <div class="input-wrap">
-          <span class="input-prefix" id="phone-prefix">🇧🇩 +880</span>
+          <span class="input-prefix" id="phone-prefix">+880</span>
           <input type="tel" id="sender-phone" class="input" placeholder="17XXXXXXXX" inputmode="numeric" maxlength="12">
         </div>
         <div class="field-hint" id="phone-hint">+880 অটোমেটিক যুক্ত থাকবে — 1 দিয়ে শুরু করে আপনার ১০ ডিজিটের মোবাইল নম্বর লিখুন।</div>
@@ -507,14 +477,14 @@ svg { display: block; flex-shrink: 0; }
         <div class="purpose-grid">
           <div class="purpose-card" id="purpose-mandir" data-purpose="মন্দিরে দান">
             <div class="purpose-ico" style="background:linear-gradient(135deg,#F59E0B,#EA580C);color:#FFF;">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L14 6H10L12 2Z" fill="#FEF3C7"/><path d="M7 10L12 6L17 10"/><path d="M5 10H19V13H5V10Z"/><path d="M7 13V20M12 13V20M17 13V20"/><path d="M3 20H21"/></svg>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L14.5 6.5H9.5L12 2Z" fill="#FEF3C7"/><path d="M7 10L12 6.5L17 10"/><path d="M5 10H19V13H5V10Z"/><path d="M7.5 13V20M12 13V20M16.5 13V20"/><path d="M3 20H21"/></svg>
             </div>
             <div class="purpose-title">মন্দিরে দান</div>
             <div class="purpose-sub">পবিত্র মন্দির নির্মাণ, পূজা ও নিত্যসেবা তহবিল</div>
           </div>
           <div class="purpose-card" id="purpose-shmashan" data-purpose="শ্মশানে দান">
             <div class="purpose-ico" style="background:linear-gradient(135deg,#E11D48,#9F1239);color:#FFF;">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3C14 6.5 16.5 8.5 16.5 11.5C16.5 14 14.5 16 12 16C9.5 16 7.5 14 7.5 11.5C7.5 8.5 10 6.5 12 3Z" fill="#FFE4E6"/><path d="M4 17C6 20 18 20 20 17H4Z"/><path d="M8 21H16"/></svg>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3C14.2 6.6 16.8 8.6 16.8 11.8A4.8 4.8 0 0 1 7.2 11.8C7.2 8.6 9.8 6.6 12 3Z" fill="#FFE4E6"/><path d="M4 17C6.5 20 17.5 20 20 17H4Z"/><path d="M8 21H16"/></svg>
             </div>
             <div class="purpose-title">শ্মশানে দান</div>
             <div class="purpose-sub">পবিত্র মহাশ্মশান উন্নয়ন ও সৎকার সেবা তহবিল</div>
@@ -523,173 +493,103 @@ svg { display: block; flex-shrink: 0; }
       </div>
       <div class="btn-row">
         <button class="btn btn-outline" id="btn-back-2" type="button">Back</button>
-        <button class="btn btn-primary" id="btn-step3" type="button">Continue to Payment</button>
+        <button class="btn btn-primary" id="btn-step3" type="button">
+          <span>Continue to Payment</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+        </button>
       </div>
     </div>
 
     <div class="step" id="cs-4">
       <div class="step-head">
         <h2>Complete Transfer</h2>
-        <p>Send the exact amount via Send Money or scan the live QR code below.</p>
+        <p>Send the exact amount via Send Money or scan the live encrypted QR code.</p>
       </div>
-      <div class="sticker-strip" id="sticker-strip"></div>
-      <div class="timer-card">
-        <div class="timer-top">
-          <span>AUTO-ROTATING CHANNEL TIMER</span>
-          <span class="timer-val" id="timer-display">02:00</span>
-        </div>
-        <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
-      </div>
-      <div class="pay-box">
-        <div class="personal-tag" id="personal-tag">পার্সোনাল বিকাশ নম্বর • শুধুমাত্র Send Money করুন</div>
-        <div class="pay-amt" id="pay-amount-display">BDT 0.00</div>
-        <div style="font-size:10.5px;font-weight:800;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">Assigned Destination Account</div>
-        <div class="acc-row">
-          <div class="acc-pill">
-            <span id="pay-account-num">—</span>
-            <button class="ico-circle" id="btn-copy-acc" type="button" aria-label="Copy Account" title="Copy Number">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      <div class="immersive-pay-banner" id="immersive-banner">
+        <div class="quad-bg" id="quad-bg"></div>
+        <div class="pay-glass-core">
+          <div class="timer-strip">
+            <div class="timer-left">
+              <div class="timer-lbl">AUTO-ROTATING CHANNEL</div>
+              <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
+            </div>
+            <div class="timer-val" id="timer-display">02:00</div>
+          </div>
+          <div class="personal-tag" id="personal-tag">পার্সোনাল বিকাশ নম্বর • শুধুমাত্র Send Money করুন</div>
+          <div class="pay-amt" id="pay-amount-display">BDT 0.00</div>
+          <div class="acc-row">
+            <div class="acc-pill">
+              <span id="pay-account-num">—</span>
+              <button class="ico-circle" id="btn-copy-acc" type="button" aria-label="Copy Account" title="Copy Number">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+            <button class="ico-rotate" id="btn-rotate-acc" type="button" aria-label="Switch Number" title="Switch Account & QR">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
             </button>
           </div>
-          <button class="ico-rotate" id="btn-rotate-acc" type="button" aria-label="Switch Number" title="Switch Account Number & QR">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
-          </button>
-        </div>
-        <div class="qr-wrap">
-          <div class="qr-scanline"></div>
-          <div id="qr-box"></div>
-          <div style="font-size:10.5px;font-weight:700;color:var(--ink-muted);margin-top:8px;">Scan with Payment App • Live Encrypted QR</div>
+          <div class="qr-wrap">
+            <div class="qr-scanline"></div>
+            <div id="qr-box"></div>
+            <div style="font-size:10.5px;font-weight:700;color:var(--ink-muted);margin-top:8px;">Scan with Payment App • Live QR</div>
+          </div>
         </div>
       </div>
       <div class="btn-row">
         <button class="btn btn-outline" id="btn-back-3" type="button">Back</button>
-        <button class="btn btn-primary" id="btn-step4" type="button">Confirm Payment</button>
-      </div>
-    </div>
-
-    <div class
-    <div class="step" id="cs-3">
-      <div class="step-head">
-        <h2>Donor Information</h2>
-        <p>Enter your name, phone number, and choose the sacred cause for your contribution.</p>
-      </div>
-      <div class="field-group">
-        <div class="field-head">
-          <label for="sender-name">Donor Full Name (দাতার নাম)</label>
-          <div class="prefix-pills">
-            <button type="button" class="p-mini" data-pfx="শ্রী ">+ শ্রী</button>
-            <button type="button" class="p-mini" data-pfx="শ্রীমতী ">+ শ্রীমতী</button>
-          </div>
-        </div>
-        <input type="text" id="sender-name" class="input bn-input" placeholder="শ্রী / শ্রীমতী — আপনার পূর্ণ নাম লিখুন">
-      </div>
-      <div class="field-group">
-        <label for="sender-phone">Phone Number (মোবাইল নম্বর)</label>
-        <div class="input-wrap">
-          <span class="input-prefix" id="phone-prefix">🇧🇩 +880</span>
-          <input type="tel" id="sender-phone" class="input" placeholder="17XXXXXXXX" inputmode="numeric" maxlength="12">
-        </div>
-        <div class="field-hint" id="phone-hint">+880 অটোমেটিক যুক্ত থাকবে — 1 দিয়ে শুরু করে আপনার ১০ ডিজিটের মোবাইল নম্বর লিখুন।</div>
-      </div>
-      <div class="field-group">
-        <label>অনুদানের খাত নির্বাচন করুন (Select Sacred Fund)</label>
-        <div class="purpose-grid">
-          <div class="purpose-card" id="purpose-mandir" data-purpose="মন্দিরে দান">
-            <div class="purpose-ico" style="background:linear-gradient(135deg,#F59E0B,#EA580C);color:#FFF;">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L14 6H10L12 2Z" fill="#FEF3C7"/><path d="M7 10L12 6L17 10"/><path d="M5 10H19V13H5V10Z"/><path d="M7 13V20M12 13V20M17 13V20"/><path d="M3 20H21"/></svg>
-            </div>
-            <div class="purpose-title">মন্দিরে দান</div>
-            <div class="purpose-sub">পবিত্র মন্দির নির্মাণ, পূজা ও নিত্যসেবা তহবিল</div>
-          </div>
-          <div class="purpose-card" id="purpose-shmashan" data-purpose="শ্মশানে দান">
-            <div class="purpose-ico" style="background:linear-gradient(135deg,#E11D48,#9F1239);color:#FFF;">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3C14 6.5 16.5 8.5 16.5 11.5C16.5 14 14.5 16 12 16C9.5 16 7.5 14 7.5 11.5C7.5 8.5 10 6.5 12 3Z" fill="#FFE4E6"/><path d="M4 17C6 20 18 20 20 17H4Z"/><path d="M8 21H16"/></svg>
-            </div>
-            <div class="purpose-title">শ্মশানে দান</div>
-            <div class="purpose-sub">পবিত্র মহাশ্মশান উন্নয়ন ও সৎকার সেবা তহবিল</div>
-          </div>
-        </div>
-      </div>
-      <div class="btn-row">
-        <button class="btn btn-outline" id="btn-back-2" type="button">Back</button>
-        <button class="btn btn-primary" id="btn-step3" type="button">Continue to Payment</button>
-      </div>
-    </div>
-
-    <div class="step" id="cs-4">
-      <div class="step-head">
-        <h2>Complete Transfer</h2>
-        <p>Send the exact amount via Send Money or scan the live QR code below.</p>
-      </div>
-      <div class="sticker-strip" id="sticker-strip"></div>
-      <div class="timer-card">
-        <div class="timer-top">
-          <span>AUTO-ROTATING CHANNEL TIMER</span>
-          <span class="timer-val" id="timer-display">02:00</span>
-        </div>
-        <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
-      </div>
-      <div class="pay-box">
-        <div class="personal-tag" id="personal-tag">পার্সোনাল বিকাশ নম্বর • শুধুমাত্র Send Money করুন</div>
-        <div class="pay-amt" id="pay-amount-display">BDT 0.00</div>
-        <div style="font-size:10.5px;font-weight:800;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">Assigned Destination Account</div>
-        <div class="acc-row">
-          <div class="acc-pill">
-            <span id="pay-account-num">—</span>
-            <button class="ico-circle" id="btn-copy-acc" type="button" aria-label="Copy Account" title="Copy Number">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            </button>
-          </div>
-          <button class="ico-rotate" id="btn-rotate-acc" type="button" aria-label="Switch Number" title="Switch Account Number & QR">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
-          </button>
-        </div>
-        <div class="qr-wrap">
-          <div class="qr-scanline"></div>
-          <div id="qr-box"></div>
-          <div style="font-size:10.5px;font-weight:700;color:var(--ink-muted);margin-top:8px;">Scan with Payment App • Live Encrypted QR</div>
-        </div>
-      </div>
-      <div class="btn-row">
-        <button class="btn btn-outline" id="btn-back-3" type="button">Back</button>
-        <button class="btn btn-primary" id="btn-step4" type="button">Confirm Payment</button>
+        <button class="btn btn-primary" id="btn-step4" type="button">
+          <span>Confirm Payment</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
       </div>
     </div>
 
     <div class="step" id="cs-5">
       <div class="step-head">
         <h2>Verify Transaction</h2>
-        <p>Enter your receipt Transaction ID and pass both quick security verifications.</p>
+        <p>Enter your payment Transaction ID and complete the security checks.</p>
       </div>
-      <div class="trx-guide">
-        <span id="trx-format-hint">bKash Format: 10-char TRX ID (e.g. C7A4K9M2P1)</span>
-        <span class="trx-status" id="trx-live-badge">Waiting</span>
-      </div>
-      <div class="field-group">
-        <label for="trx-input">Transaction ID (TRX / Reference ID)</label>
-        <input type="text" id="trx-input" class="input" placeholder="e.g. C7A4K9M2P1" style="text-transform:uppercase;font-family:var(--font-mono);letter-spacing:0.04em;">
-      </div>
-      <div class="verify-box">
-        <div class="verify-head">
-          <span class="verify-title">১. গাণিতিক নিরাপত্তা যাচাই (Math Check)</span>
-          <button type="button" id="btn-refresh-math" style="background:none;color:var(--accent);font-size:11.5px;font-weight:800;">↻ New</button>
+      <div class="vault-card">
+        <div class="vault-top">
+          <span class="vault-tag">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            ENCRYPTED TRX VERIFICATION
+          </span>
         </div>
-        <div class="captcha-row">
-          <div class="captcha-q" id="captcha-q">5 + 4 = ?</div>
-          <input type="number" id="captcha-ans" class="input" placeholder="Answer" inputmode="numeric" style="max-width:130px;text-align:center;font-family:var(--font-mono);font-weight:800;">
-        </div>
+        <div class="vault-hint" id="trx-format-hint">Enter your receipt TRX / Reference ID</div>
+        <input type="text" id="trx-input" class="vault-input" placeholder="e.g. C7A4K9M2P1">
       </div>
-      <div class="verify-box" style="border-color:#F59E0B55;background:linear-gradient(145deg,#FFFBEB,#FFFFFF);">
-        <div class="verify-head">
-          <span class="verify-title" style="color:#92400E;">২. পবিত্র ধর্মীয় যাচাইকরণ (সঠিক উত্তর বেছে নিন)</span>
-          <span id="dharma-badge" style="font-size:11px;font-weight:800;color:#B45309;font-family:var(--font-bn);">অপেক্ষমাণ</span>
+      <div class="sec-grid">
+        <div class="verify-box">
+          <div class="verify-head">
+            <span class="verify-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4338CA" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              গাণিতিক নিরাপত্তা যাচাই
+            </span>
+            <button type="button" id="btn-refresh-math" style="background:#EEF2FF;color:#4338CA;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;">New</button>
+          </div>
+          <div class="captcha-row">
+            <div class="captcha-q" id="captcha-q">5 + 4 = ?</div>
+            <input type="number" id="captcha-ans" class="input" placeholder="Answer" inputmode="numeric" style="max-width:130px;text-align:center;font-family:var(--font-mono);font-weight:800;">
+          </div>
         </div>
-        <div class="dharma-q" id="dharma-q"></div>
-        <div class="dharma-opts" id="dharma-opts"></div>
+        <div class="verify-box dharma-box">
+          <div class="verify-head">
+            <span class="verify-title" style="color:#92400E;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.3"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+              পবিত্র ধর্মীয় যাচাইকরণ
+            </span>
+          </div>
+          <div class="dharma-q" id="dharma-q"></div>
+          <div class="dharma-opts" id="dharma-opts"></div>
+        </div>
       </div>
       <div class="btn-row">
         <button class="btn btn-outline" id="btn-back-4" type="button">Back</button>
-        <button class="btn btn-primary" id="btn-step5" type="button">Proceed</button>
+        <button class="btn btn-primary" id="btn-step5" type="button">
+          <span>Proceed</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+        </button>
       </div>
     </div>
 
@@ -697,16 +597,19 @@ svg { display: block; flex-shrink: 0; }
       <div id="rcpt-stage">
         <div class="step-head">
           <h2>Official Digital Receipt</h2>
-          <p>Download your official Banik PLC receipt to finalize and complete your donation.</p>
+          <p>Download your official Banik PLC receipt to finalize your sacred donation.</p>
         </div>
         <div class="receipt-stage"><canvas id="receipt-canvas" width="840" height="1320"></canvas></div>
         <div class="btn-stack">
           <button class="btn btn-gold" id="btn-download-rcpt" type="button">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            ১. অফিশিয়াল রসিদ ডাউনলোড করুন (Mandatory)
+            <span>১. অফিশিয়াল রসিদ ডাউনলোড করুন (Mandatory)</span>
           </button>
-          <button class="btn btn-emerald" id="btn-finalize" type="button" disabled>২. পেমেন্ট সম্পন্ন করুন (Complete Donation)</button>
-          <button class="btn btn-wa" id="btn-wa-opt" type="button">হোয়াটসঅ্যাপে রসিদ পাঠান (Optional)</button>
+          <button class="btn btn-emerald" id="btn-finalize" type="button" disabled>
+            <span>২. পেমেন্ট সম্পন্ন করুন (Complete Donation)</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+          <button class="btn btn-wa" id="btn-wa-opt" type="button"><span>হোয়াটসঅ্যাপে রসিদ পাঠান (Optional)</span></button>
         </div>
       </div>
       <div id="countdown-stage" class="countdown-stage" style="display:none;">
@@ -718,15 +621,18 @@ svg { display: block; flex-shrink: 0; }
           <div class="ring-num" id="cd-num">5</div>
         </div>
         <h2 style="font-size:20px;font-weight:800;margin-bottom:6px;font-family:var(--font-bn);" id="cd-status">এনক্রিপ্টেড পেমেন্ট চ্যানেল চূড়ান্ত হচ্ছে...</h2>
-        <p style="font-size:13px;color:var(--ink-sec);font-family:var(--font-bn);">আপনার পবিত্র অনুদান এবং রসিদ স্বয়ংক্রিয়ভাবে যাচাই করা হচ্ছে</p>
-        <div class="warn-pill">⚠ অনুগ্রহ করে ব্যাক করবেন না — ৫ সেকেন্ড অপেক্ষা করুন</div>
+        <p style="font-size:13.5px;color:var(--ink-sec);font-family:var(--font-bn);">আপনার পবিত্র অনুদান এবং রসিদ স্বয়ংক্রিয়ভাবে যাচাই করা হচ্ছে</p>
+        <div class="warn-pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>অনুগ্রহ করে ব্যাক করবেন না — ৫ সেকেন্ড অপেক্ষা করুন</span>
+        </div>
       </div>
-      <div id="done-stage" style="display:none;text-align:center;padding:10px 0;">
-        <div style="width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,#059669,#10B981);color:#FFF;display:grid;place-items:center;margin:0 auto 14px;box-shadow:0 14px 32px -6px rgba(5,150,105,0.5);">
+      <div id="done-stage" style="display:none;text-align:center;padding:12px 0;">
+        <div style="width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#059669,#10B981);color:#FFF;display:grid;place-items:center;margin:0 auto 14px;box-shadow:0 16px 34px -6px rgba(5,150,105,0.5);">
           <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg>
         </div>
-        <h2 style="font-size:22px;font-weight:800;margin-bottom:6px;font-family:var(--font-bn);color:#065F46;">অনুদান সফলভাবে সম্পন্ন হয়েছে!</h2>
-        <p style="font-size:13.5px;color:var(--ink-sec);margin-bottom:16px;font-family:var(--font-bn);line-height:1.6;">ধন্যবাদ <strong id="done-donor-name"></strong>! আপনার পবিত্র <strong id="done-purpose"></strong> Banik PLC-এর মাধ্যমে সফলভাবে নথিভুক্ত হয়েছে। ঈশ্বর আপনার মঙ্গল করুন।</p>
+        <h2 style="font-size:23px;font-weight:800;margin-bottom:8px;font-family:var(--font-bn);color:#065F46;">অনুদান সফলভাবে সম্পন্ন হয়েছে</h2>
+        <p style="font-size:14px;color:var(--ink-sec);margin-bottom:18px;font-family:var(--font-bn);line-height:1.65;">ধন্যবাদ <strong id="done-donor-name"></strong>! আপনার পবিত্র <strong id="done-purpose"></strong> Banik PLC-এর মাধ্যমে সফলভাবে নথিভুক্ত হয়েছে। ঈশ্বর আপনার মঙ্গল করুন।</p>
         <div class="btn-stack">
           <button class="btn btn-gold" id="btn-redownload" type="button">রসিদ পুনরায় ডাউনলোড করুন</button>
           <button class="btn btn-wa" id="btn-wa-done" type="button">হোয়াটসঅ্যাপে রসিদ শেয়ার করুন (Optional)</button>
@@ -750,69 +656,68 @@ const CFG = {
   ownerWhatsApp: '8801404579502',
   bdNumbers: ['+8801404579502', '+8801737172442', '+8801324144274', '+8801404574000'],
   timerSec: 120,
-  cooldownMs: 30000,
-  sessionKey: 'banik_plc_portal_v5'
+  sessionKey: 'banik_plc_portal_v6'
 };
 
 const REGION_META = {
-  BD: { name: 'Bangladesh', flag: '🇧🇩', curr: 'BDT', sym: '৳', currLabel: 'BDT (৳) — Bangladeshi Taka', dial: '+880', hint: '+880 অটোমেটিক যুক্ত থাকবে — 1 দিয়ে শুরু করে আপনার ১০ ডিজিটের মোবাইল নম্বর লিখুন।', ph: '17XXXXXXXX', quick: [101, 501, 1001, 2501, 5001] },
-  IN: { name: 'India', flag: '🇮🇳', curr: 'INR', sym: '₹', currLabel: 'INR (₹) — Indian Rupee', dial: '+91', hint: '+91 is auto-attached — enter your 10-digit Indian mobile number.', ph: '98XXXXXXXX', quick: [101, 251, 501, 1101, 2101] },
-  NP: { name: 'Nepal', flag: '🇳🇵', curr: 'NPR', sym: '₨', currLabel: 'NPR (₨) — Nepalese Rupee', dial: '+977', hint: '+977 is auto-attached — enter your 10-digit Nepal mobile number.', ph: '98XXXXXXXX', quick: [101, 501, 1001, 2101, 5001] },
-  LK: { name: 'Sri Lanka', flag: '🇱🇰', curr: 'LKR', sym: 'Rs', currLabel: 'LKR (Rs) — Sri Lankan Rupee', dial: '+94', hint: '+94 is auto-attached — enter your 9-digit Sri Lanka mobile number.', ph: '77XXXXXXX', quick: [500, 1000, 2500, 5000, 10000] },
-  GLOBAL: { name: 'Global', flag: '🌐', curr: 'USD', sym: '$', currLabel: 'USD ($) — US Dollar', dial: '+', hint: 'Enter your phone number with country code (e.g. 14155552671).', ph: '14155552671', quick: [11, 21, 51, 101, 251] }
+  BD: { name: 'Bangladesh', code: 'BD', curr: 'BDT', sym: '৳', currLabel: 'BDT (৳) — Bangladeshi Taka', dial: '+880', hint: '+880 অটোমেটিক যুক্ত থাকবে — 1 দিয়ে শুরু করে আপনার ১০ ডিজিটের মোবাইল নম্বর লিখুন।', ph: '17XXXXXXXX', quick: [101, 501, 1001, 2501, 5001] },
+  IN: { name: 'India', code: 'IN', curr: 'INR', sym: '₹', currLabel: 'INR (₹) — Indian Rupee', dial: '+91', hint: '+91 is auto-attached — enter your 10-digit Indian mobile number.', ph: '98XXXXXXXX', quick: [101, 251, 501, 1101, 2101] },
+  NP: { name: 'Nepal', code: 'NP', curr: 'NPR', sym: '₨', currLabel: 'NPR (₨) — Nepalese Rupee', dial: '+977', hint: '+977 is auto-attached — enter your 10-digit Nepal mobile number.', ph: '98XXXXXXXX', quick: [101, 501, 1001, 2101, 5001] },
+  LK: { name: 'Sri Lanka', code: 'LK', curr: 'LKR', sym: 'Rs', currLabel: 'LKR (Rs) — Sri Lankan Rupee', dial: '+94', hint: '+94 is auto-attached — enter your 9-digit Sri Lanka mobile number.', ph: '77XXXXXXX', quick: [500, 1000, 2500, 5000, 10000] },
+  GLOBAL: { name: 'Global', code: 'INTL', curr: 'USD', sym: '$', currLabel: 'USD ($) — US Dollar', dial: '+', hint: 'Enter your phone number with country code (e.g. 14155552671).', ph: '14155552671', quick: [11, 21, 51, 101, 251] }
 };
 
 const CURR_SYM = { BDT: '৳', INR: '₹', NPR: '₨', LKR: 'Rs', USD: '$', EUR: '€', GBP: '£' };
 
 const METHODS = [
-  { id: 'bkash', name: 'bKash', bnName: 'বিকাশ', region: 'BD', rotateBD: true, color: '#E2136E', color2: '#9D0B4B', bg: 'linear-gradient(140deg,#E2136E,#AD0952)', trxHint: 'bKash TRX ID: 10-char alphanumeric (e.g. C7A4K9M2P1)', trxPh: 'C7A4K9M2P1' },
-  { id: 'nagad', name: 'Nagad', bnName: 'নগদ', region: 'BD', rotateBD: true, color: '#EA580C', color2: '#B91C1C', bg: 'linear-gradient(140deg,#F97316,#DC2626)', trxHint: 'Nagad TRX ID: 8-char alphanumeric (e.g. 72K9M4P1)', trxPh: '72K9M4P1' },
-  { id: 'rocket', name: 'Rocket', bnName: 'রকেট', region: 'BD', rotateBD: true, color: '#8B2D9E', color2: '#581C87', bg: 'linear-gradient(140deg,#9333EA,#5B21B6)', trxHint: 'Rocket TRX ID: 9-10 digits (e.g. 4829103847)', trxPh: '4829103847' },
-  { id: 'upay', name: 'Upay', bnName: 'উপায়', region: 'BD', rotateBD: true, color: '#D97706', color2: '#B45309', bg: 'linear-gradient(140deg,#FBBF24,#D97706)', trxHint: 'Upay TRX ID: 8-10 alphanumeric (e.g. UP9K4M21)', trxPh: 'UP9K4M21' },
-  { id: 'cellfin', name: 'CellFin', bnName: 'সেলফিন', region: 'BD', rotateBD: true, color: '#059669', color2: '#065F46', bg: 'linear-gradient(140deg,#10B981,#047857)', trxHint: 'CellFin Reference ID: 8-12 chars (e.g. CF8829104)', trxPh: 'CF8829104' },
-  { id: 'paytm', name: 'Paytm', bnName: 'পেটিএম', region: 'IN', acc: 'banikplc.paytm@ybl', color: '#0284C7', color2: '#002970', bg: 'linear-gradient(140deg,#002970,#00BAF2)', trxHint: 'Paytm UPI Ref / UTR: 12 digits (e.g. 429103847192)', trxPh: '429103847192' },
-  { id: 'phonepe', name: 'PhonePe', bnName: 'ফোনপে', region: 'IN', acc: 'banikplc.pp@ybl', color: '#5F259F', color2: '#3B0764', bg: 'linear-gradient(140deg,#6D28D9,#3B0764)', trxHint: 'PhonePe UTR: 12 digits (e.g. 319482716254)', trxPh: '319482716254' },
-  { id: 'gpay', name: 'GPay', bnName: 'জিপে', region: 'IN', acc: 'banikplc@okaxis', color: '#2563EB', color2: '#1E40AF', bg: 'linear-gradient(140deg,#1E293B,#0F172A)', trxHint: 'GPay UPI Transaction ID: 12+ chars', trxPh: 'CICAgK291847' },
-  { id: 'bhim', name: 'BHIM UPI', bnName: 'ভীম ইউপিআই', region: 'IN', acc: 'banikplc@upi', color: '#EA580C', color2: '#15803D', bg: 'linear-gradient(140deg,#F97316,#16A34A)', trxHint: 'BHIM UPI Ref No: 12 digits', trxPh: '418273645190' },
-  { id: 'esewa', name: 'eSewa', bnName: 'ই-সেবা', region: 'NP', acc: '9800000000', color: '#16A34A', color2: '#15803D', bg: 'linear-gradient(140deg,#60BB46,#15803D)', trxHint: 'eSewa Ref Code: 7-10 chars (e.g. 007K9M2)', trxPh: '007K9M2' },
-  { id: 'khalti', name: 'Khalti', bnName: 'খালতি', region: 'NP', acc: '9700000000', color: '#5C2D91', color2: '#3B1863', bg: 'linear-gradient(140deg,#7E22CE,#4C1D95)', trxHint: 'Khalti Transaction ID: 8-12 chars', trxPh: 'KLT928374' },
-  { id: 'imepay', name: 'IME Pay', bnName: 'আইএমই পে', region: 'NP', acc: '9600000000', color: '#E11D48', color2: '#9F1239', bg: 'linear-gradient(140deg,#F43F5E,#9F1239)', trxHint: 'IME Pay Ref ID: 8-12 chars', trxPh: 'IME837462' },
-  { id: 'frimi', name: 'FriMi', bnName: 'ফ্রিমি', region: 'LK', acc: '0770000000', color: '#0284C7', color2: '#0369A1', bg: 'linear-gradient(140deg,#0EA5E9,#0369A1)', trxHint: 'FriMi Reference ID: 8+ chars', trxPh: 'FRM928371' },
-  { id: 'ezcash', name: 'eZ Cash', bnName: 'ইজেড ক্যাশ', region: 'LK', acc: '0771000000', color: '#DC2626', color2: '#991B1B', bg: 'linear-gradient(140deg,#EF4444,#991B1B)', trxHint: 'eZ Cash Ref Number: 8+ chars', trxPh: 'EZC482910' },
-  { id: 'mcash', name: 'mCash', bnName: 'এমক্যাশ', region: 'LK', acc: '0710000000', color: '#16A34A', color2: '#15803D', bg: 'linear-gradient(140deg,#22C55E,#15803D)', trxHint: 'mCash Transaction ID: 8+ chars', trxPh: 'MCH736251' },
-  { id: 'genie', name: 'Genie', bnName: 'জিনি', region: 'LK', acc: '0760000000', color: '#7C3AED', color2: '#4C1D95', bg: 'linear-gradient(140deg,#8B5CF6,#5B21B6)', trxHint: 'Genie Ref Code: 8+ chars', trxPh: 'GEN519283' },
-  { id: 'paypal', name: 'PayPal', bnName: 'পেপাল', region: 'GLOBAL', acc: 'donations@banikplc.org', color: '#003087', color2: '#0079C1', bg: 'linear-gradient(140deg,#003087,#0079C1)', trxHint: 'PayPal Transaction ID: 17 chars', trxPh: '5TY89234KL123456A' },
-  { id: 'wise', name: 'Wise', bnName: 'ওয়াইজ', region: 'GLOBAL', acc: 'wise@banikplc.org', color: '#166534', color2: '#15803D', bg: 'linear-gradient(140deg,#163300,#166534)', trxHint: 'Wise Transfer Number: 8-10 digits', trxPh: '982736451' },
-  { id: 'payoneer', name: 'Payoneer', bnName: 'পেওনিয়ার', region: 'GLOBAL', acc: 'pay@banikplc.org', color: '#EA580C', color2: '#DB2777', bg: 'linear-gradient(140deg,#F97316,#DB2777)', trxHint: 'Payoneer Payment ID: 9 digits', trxPh: '482910384' },
-  { id: 'usdt', name: 'USDT (TRC20)', bnName: 'ইউএসডিটি', region: 'GLOBAL', acc: 'TBanikPLC9F2K3L5M7N8P', color: '#0D9488', color2: '#115E59', bg: 'linear-gradient(140deg,#14B8A6,#0F766E)', trxHint: 'TRC20 TxHash: 12+ hex chars', trxPh: '9A8F7C6E5D4B3A21' }
+  { id: 'bkash', name: 'bKash', bnName: 'বিকাশ', region: 'BD', rotateBD: true, color: '#E2136E', color2: '#9D0B4B', bg: 'linear-gradient(140deg,#F43F5E,#E2136E,#9D0B4B)', trxHint: 'bKash TRX ID (যেমন: C7A4K9M2P1)', trxPh: 'C7A4K9M2P1' },
+  { id: 'nagad', name: 'Nagad', bnName: 'নগদ', region: 'BD', rotateBD: true, color: '#EA580C', color2: '#B91C1C', bg: 'linear-gradient(140deg,#FB923C,#EA580C,#B91C1C)', trxHint: 'Nagad TRX ID (যেমন: 72K9M4P1)', trxPh: '72K9M4P1' },
+  { id: 'rocket', name: 'Rocket', bnName: 'রকেট', region: 'BD', rotateBD: true, color: '#8B2D9E', color2: '#581C87', bg: 'linear-gradient(140deg,#A855F7,#7E22CE,#4C1D95)', trxHint: 'Rocket TRX ID (যেমন: 4829103847)', trxPh: '4829103847' },
+  { id: 'upay', name: 'Upay', bnName: 'উপায়', region: 'BD', rotateBD: true, color: '#D97706', color2: '#B45309', bg: 'linear-gradient(140deg,#FCD34D,#F59E0B,#B45309)', trxHint: 'Upay TRX ID (যেমন: UP9K4M21)', trxPh: 'UP9K4M21' },
+  { id: 'cellfin', name: 'CellFin', bnName: 'সেলফিন', region: 'BD', rotateBD: true, color: '#059669', color2: '#065F46', bg: 'linear-gradient(140deg,#34D399,#059669,#065F46)', trxHint: 'CellFin Ref ID (যেমন: CF8829104)', trxPh: 'CF8829104' },
+  { id: 'paytm', name: 'Paytm', bnName: 'পেটিএম', region: 'IN', acc: 'banikplc.paytm@ybl', color: '#0284C7', color2: '#002970', bg: 'linear-gradient(140deg,#38BDF8,#0284C7,#002970)', trxHint: 'Paytm UPI Ref / UTR', trxPh: '429103847192' },
+  { id: 'phonepe', name: 'PhonePe', bnName: 'ফোনপে', region: 'IN', acc: 'banikplc.pp@ybl', color: '#6D28D9', color2: '#3B0764', bg: 'linear-gradient(140deg,#8B5CF6,#5F259F,#3B0764)', trxHint: 'PhonePe UTR Number', trxPh: '319482716254' },
+  { id: 'gpay', name: 'GPay', bnName: 'জিপে', region: 'IN', acc: 'banikplc@okaxis', color: '#2563EB', color2: '#1E40AF', bg: 'linear-gradient(140deg,#334155,#0F172A)', trxHint: 'GPay UPI Transaction ID', trxPh: 'CICAgK291847' },
+  { id: 'bhim', name: 'BHIM UPI', bnName: 'ভীম ইউপিআই', region: 'IN', acc: 'banikplc@upi', color: '#EA580C', color2: '#15803D', bg: 'linear-gradient(140deg,#F97316,#16A34A)', trxHint: 'BHIM UPI Reference No', trxPh: '418273645190' },
+  { id: 'esewa', name: 'eSewa', bnName: 'ই-সেবা', region: 'NP', acc: '9800000000', color: '#16A34A', color2: '#15803D', bg: 'linear-gradient(140deg,#4ADE80,#16A34A,#14532D)', trxHint: 'eSewa Reference Code', trxPh: '007K9M2' },
+  { id: 'khalti', name: 'Khalti', bnName: 'খালতি', region: 'NP', acc: '9700000000', color: '#5C2D91', color2: '#3B1863', bg: 'linear-gradient(140deg,#9333EA,#5C2D91,#2E1065)', trxHint: 'Khalti Transaction ID', trxPh: 'KLT928374' },
+  { id: 'imepay', name: 'IME Pay', bnName: 'আইএমই পে', region: 'NP', acc: '9600000000', color: '#E11D48', color2: '#9F1239', bg: 'linear-gradient(140deg,#FB7185,#E11D48,#881337)', trxHint: 'IME Pay Ref ID', trxPh: 'IME837462' },
+  { id: 'frimi', name: 'FriMi', bnName: 'ফ্রিমি', region: 'LK', acc: '0770000000', color: '#0284C7', color2: '#0369A1', bg: 'linear-gradient(140deg,#38BDF8,#0284C7,#0C4A6E)', trxHint: 'FriMi Reference ID', trxPh: 'FRM928371' },
+  { id: 'ezcash', name: 'eZ Cash', bnName: 'ইজেড ক্যাশ', region: 'LK', acc: '0771000000', color: '#DC2626', color2: '#991B1B', bg: 'linear-gradient(140deg,#F87171,#DC2626,#7F1D1D)', trxHint: 'eZ Cash Reference No', trxPh: 'EZC482910' },
+  { id: 'mcash', name: 'mCash', bnName: 'এমক্যাশ', region: 'LK', acc: '0710000000', color: '#16A34A', color2: '#15803D', bg: 'linear-gradient(140deg,#4ADE80,#15803D,#064E3B)', trxHint: 'mCash Transaction ID', trxPh: 'MCH736251' },
+  { id: 'genie', name: 'Genie', bnName: 'জিনি', region: 'LK', acc: '0760000000', color: '#7C3AED', color2: '#4C1D95', bg: 'linear-gradient(140deg,#A78BFA,#7C3AED,#3B0764)', trxHint: 'Genie Ref Code', trxPh: 'GEN519283' },
+  { id: 'paypal', name: 'PayPal', bnName: 'পেপাল', region: 'GLOBAL', acc: 'donations@banikplc.org', color: '#003087', color2: '#0079C1', bg: 'linear-gradient(140deg,#38BDF8,#0079C1,#003087)', trxHint: 'PayPal Transaction ID', trxPh: '5TY89234KL12' },
+  { id: 'wise', name: 'Wise', bnName: 'ওয়াইজ', region: 'GLOBAL', acc: 'wise@banikplc.org', color: '#166534', color2: '#15803D', bg: 'linear-gradient(140deg,#166534,#052E16)', trxHint: 'Wise Transfer Number', trxPh: '982736451' },
+  { id: 'payoneer', name: 'Payoneer', bnName: 'পেওনিয়ার', region: 'GLOBAL', acc: 'pay@banikplc.org', color: '#EA580C', color2: '#DB2777', bg: 'linear-gradient(140deg,#FB923C,#EC4899,#7E22CE)', trxHint: 'Payoneer Payment ID', trxPh: '482910384' },
+  { id: 'usdt', name: 'USDT', bnName: 'ইউএসডিটি', region: 'GLOBAL', acc: 'TBanikPLC9F2K3L5M7N8P', color: '#0D9488', color2: '#115E59', bg: 'linear-gradient(140deg,#2DD4BF,#0D9488,#134E4A)', trxHint: 'TRC20 TxHash', trxPh: '9A8F7C6E5D4B' }
 ];
 
 const LOGOS = {
-  bkash: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none"><path d="M18.5 7L29.5 18.5L22.5 22L18.5 7Z" fill="#FFFFFF"/><path d="M18.5 7L14.5 20.5L22.5 22L18.5 7Z" fill="#FFD1E6"/><path d="M14.5 20.5L22.5 22L15.5 32.5L14.5 20.5Z" fill="#FFFFFF"/><path d="M29.5 18.5L34.5 16L24.5 24.5L22.5 22L29.5 18.5Z" fill="#FFE4F1"/><path d="M7.5 17L14.5 20.5L11.5 26L7.5 17Z" fill="#FBCFE8"/></svg>`,
-  nagad: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="13.5" stroke="#FEF08A" stroke-width="2" fill="rgba(255,255,255,0.12)"/><path d="M20 9.5C23.5 14 27 16.8 27 21.8C27 25.8 23.9 29 20 29C16.1 29 13 25.8 13 21.8C13 18.4 15.1 15.8 17 13.5C16.8 16.5 18.2 18 19.6 18.5C18.8 15.5 19.4 12.2 20 9.5Z" fill="#FFFFFF"/><circle cx="20" cy="22.8" r="2.8" fill="#F97316"/></svg>`,
-  rocket: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none"><path d="M28.5 11.5C24.5 11.5 19.5 14 15.5 18L11 19L9 23.5L14.5 24.5L15.5 30L20 28L21 23.5C25 19.5 27.5 14.5 28.5 11.5Z" fill="#FFFFFF"/><circle cx="22.2" cy="17.8" r="2.2" fill="#7E22CE"/><path d="M9.5 30.5C11 27.5 12.5 26.5 14 26" stroke="#FDE68A" stroke-width="2.4" stroke-linecap="round"/><path d="M7 26.5C8.5 24.5 9.8 23.8 11 23.5" stroke="#E9D5FF" stroke-width="2" stroke-linecap="round"/></svg>`,
-  upay: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none"><rect x="7" y="7" width="26" height="26" rx="9" fill="#1E293B" fill-opacity="0.22"/><path d="M13 13V21.5C13 25.4 16.1 28.5 20 28.5C23.9 28.5 27 25.4 27 21.5V13" stroke="#1E1B4B" stroke-width="4.2" stroke-linecap="round"/><circle cx="27" cy="12" r="2.8" fill="#FFFFFF"/></svg>`,
-  cellfin: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none"><path d="M26.5 13.5A9.5 9.5 0 1 0 26.5 26.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M19 16.5H28.5M19 23.5H26" stroke="#A7F3D0" stroke-width="2.6" stroke-linecap="round"/><circle cx="29" cy="20" r="2.5" fill="#FEF08A"/></svg>`,
-  paytm: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none"><rect x="5" y="12" width="30" height="16" rx="6" fill="#FFFFFF"/><text x="20" y="23.5" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="10.5" fill="#002970">Pay<tspan fill="#00BAF2">tm</tspan></text></svg>`,
-  phonepe: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="13.5" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="1.8"/><text x="20" y="25.5" text-anchor="middle" font-family="Hind Siliguri,sans-serif" font-weight="700" font-size="18" fill="#FFFFFF">पे</text></svg>`,
-  gpay: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" fill="#FFFFFF"/><path d="M27.6 20.2C27.6 19.6 27.5 19 27.4 18.5H20V21.7H24.3C24.1 22.7 23.5 23.6 22.6 24.2V26.3H25.2C26.7 24.9 27.6 22.8 27.6 20.2Z" fill="#4285F4"/><path d="M20 28C22.1 28 23.9 27.3 25.2 26.3L22.6 24.2C21.9 24.7 21 25 20 25C18 25 16.3 23.6 15.7 21.8H13V24C14.3 26.5 16.9 28 20 28Z" fill="#34A853"/><path d="M15.7 21.8C15.5 21.2 15.4 20.6 15.4 20C15.4 19.4 15.5 18.8 15.7 18.2V16H13C12.4 17.2 12 18.6 12 20C12 21.4 12.4 22.8 13 24L15.7 21.8Z" fill="#FBBC05"/><path d="M20 15C21.2 15 22.2 15.4 23 16.2L25.3 13.9C23.9 12.6 22.1 12 20 12C16.9 12 14.3 13.5 13 16L15.7 18.2C16.3 16.4 18 15 20 15Z" fill="#EA4335"/></svg>`,
-  bhim: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none"><polygon points="14,9 24,20 14,31 19,20" fill="#FFEDD5"/><polygon points="21,9 31,20 21,31 26,20" fill="#FFFFFF"/></svg>`,
-  esewa: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="13" fill="#FFFFFF" fill-opacity="0.16"/><text x="20" y="26.5" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="21" fill="#FFFFFF">e</text></svg>`,
-  khalti: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none"><path d="M12 10H28V23L20 30L12 23V10Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="2"/><path d="M17 15V24M23 15L18 19.5L23.5 24" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  imepay: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none"><rect x="7" y="12" width="26" height="16" rx="5" fill="#FFFFFF"/><text x="20" y="23.5" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="11" fill="#BE123C">IME</text></svg>`,
-  frimi: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none"><path d="M14 29V11H27M14 19.5H24" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="26" r="3" fill="#BAE6FD"/></svg>`,
-  ezcash: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none"><text x="20" y="25" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="16" fill="#FFFFFF">eZ</text><circle cx="29" cy="12" r="3" fill="#FEF08A"/></svg>`,
-  mcash: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none"><path d="M10 27V13L20 22L30 13V27" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  genie: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none"><path d="M20 8L23 16.5L31.5 19.5L23 22.5L20 31L17 22.5L8.5 19.5L17 16.5L20 8Z" fill="#FFFFFF"/></svg>`,
-  paypal: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none"><path d="M14 28L17 11H24C27.5 11 29.2 13 28.6 16.3C28 19.7 25.5 21.5 22 21.5H18.5L17.3 28H14Z" fill="#FFFFFF"/><path d="M18.5 29.5L20.8 16H26C28.8 16 30.2 17.6 29.7 20.3C29.2 23 27.1 24.4 24.3 24.4H21.6L20.7 29.5H18.5Z" fill="#BAE6FD" fill-opacity="0.85"/></svg>`,
-  wise: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none"><polygon points="12,11 29,11 25,18 30,25 14,25 18,18" fill="#9FE870"/></svg>`,
-  payoneer: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="11" stroke="#FFFFFF" stroke-width="4.2"/><circle cx="20" cy="20" r="4.5" fill="#FEF08A"/></svg>`,
-  usdt: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none"><polygon points="20,6 32,13 32,27 20,34 8,27 8,13" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="2"/><path d="M13 14H27M20 14V28M14 19.5C14 21 16.7 22 20 22C23.3 22 26 21 26 19.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/></svg>`
+  bkash: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><path d="M18 6L30 18.5L22.5 22L18 6Z" fill="#FFF"/><path d="M18 6L13.5 20.5L22.5 22L18 6Z" fill="#FFD1E6"/><path d="M13.5 20.5L22.5 22L15 33.5L13.5 20.5Z" fill="#FFF"/><path d="M30 18.5L35 15.8L24.8 24.8L22.5 22L30 18.5Z" fill="#FFE4F1"/><path d="M6.5 16.5L13.5 20.5L10.5 26.5L6.5 16.5Z" fill="#FBCFE8"/></svg>`,
+  nagad: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" stroke="#FEF08A" stroke-width="1.8" fill="rgba(255,255,255,0.12)"/><path d="M20 8.5C24 13.5 27.5 16.5 27.5 22C27.5 26.2 24.2 29.5 20 29.5C15.8 29.5 12.5 26.2 12.5 22C12.5 18.2 14.8 15.5 17 13C16.8 16.2 18.2 18 19.6 18.6C18.8 15.2 19.4 11.6 20 8.5Z" fill="#FFF"/><circle cx="20" cy="23" r="3" fill="#EA580C"/></svg>`,
+  rocket: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><path d="M29.5 10.5C25 10.5 19.5 13.5 15 18L10.2 19.2L8.2 24L14 25L15 30.8L19.8 28.8L21 24C25.5 19.5 28.5 14 29.5 10.5Z" fill="#FFF"/><circle cx="22.5" cy="17.5" r="2.4" fill="#7E22CE"/><path d="M8.5 31.5C10.5 28.2 12 27 13.8 26.2" stroke="#FDE68A" stroke-width="2.6" stroke-linecap="round"/><path d="M6 27C7.8 24.8 9.2 24 10.8 23.6" stroke="#E9D5FF" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+  upay: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><path d="M10 15C10 11.7 12.7 9 16 9H24C27.3 9 30 11.7 30 15V22C30 27 25.5 31 20 31C14.5 31 10 27 10 22V15Z" fill="#FFF" fill-opacity="0.22" stroke="#FFF" stroke-width="2.2"/><path d="M15 16L20 21L25 16" stroke="#1E1B4B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="25.5" r="2.5" fill="#1E1B4B"/></svg>`,
+  cellfin: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><polygon points="20,6 32,13 32,27 20,34 8,27 8,13" fill="rgba(255,255,255,0.16)" stroke="#FFF" stroke-width="2"/><polygon points="20,11 27,20 20,29 13,20" fill="#FFF"/><circle cx="20" cy="20" r="3" fill="#059669"/></svg>`,
+  paytm: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><path d="M8 22C11 14 17 14 20 20C23 26 29 26 32 18" stroke="#FFF" stroke-width="3.4" stroke-linecap="round"/><circle cx="13" cy="14" r="2.8" fill="#BAE6FD"/><circle cx="27" cy="26" r="2.8" fill="#FEF08A"/></svg>`,
+  phonepe: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="13" stroke="#FFF" stroke-width="2.4" stroke-dasharray="14 6"/><circle cx="20" cy="20" r="7.5" fill="#FFF" fill-opacity="0.25"/><path d="M17 20L20 15L23 20L20 25Z" fill="#FFF"/></svg>`,
+  gpay: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><polygon points="20,7 31,18 20,20" fill="#4285F4"/><polygon points="31,18 20,33 20,20" fill="#34A853"/><polygon points="20,33 9,18 20,20" fill="#FBBC05"/><polygon points="9,18 20,7 20,20" fill="#EA4335"/><circle cx="20" cy="20" r="4" fill="#FFF"/></svg>`,
+  bhim: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><polygon points="12,9 23,20 12,31 17.5,20" fill="#FFEDD5"/><polygon points="20,9 31,20 20,31 25.5,20" fill="#FFF"/></svg>`,
+  esewa: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><path d="M11 26C11 15 19 9 29 9C29 19 23 28 11 26Z" fill="#FFF"/><path d="M12 25C16 21 21 17 26 13" stroke="#15803D" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+  khalti: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><polygon points="20,7 31,16 27,31 13,31 9,16" fill="rgba(255,255,255,0.2)" stroke="#FFF" stroke-width="2"/><polygon points="20,12 26,20 20,27 14,20" fill="#FDE68A"/></svg>`,
+  imepay: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><path d="M20 7L23.5 16.5L33 20L23.5 23.5L20 33L16.5 23.5L7 20L16.5 16.5L20 7Z" fill="#FFF"/><circle cx="20" cy="20" r="3.2" fill="#BE123C"/></svg>`,
+  frimi: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><path d="M9 24C13 15 27 15 31 24" stroke="#FFF" stroke-width="3.2" stroke-linecap="round"/><path d="M14 27C16.5 21 23.5 21 26 27" stroke="#BAE6FD" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="13" r="3" fill="#FFF"/></svg>`,
+  ezcash: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><polygon points="22,7 11,22 20,22 18,33 29,18 20,18" fill="#FFF"/></svg>`,
+  mcash: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><path d="M8 26L14 14L20 22L26 14L32 26H8Z" fill="#FFF"/><circle cx="20" cy="11" r="2.6" fill="#FEF08A"/></svg>`,
+  genie: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="12" stroke="#E9D5FF" stroke-width="2" fill="rgba(255,255,255,0.12)"/><path d="M20 10L22.6 17.4L30 20L22.6 22.6L20 30L17.4 22.6L10 20L17.4 17.4L20 10Z" fill="#FFF"/></svg>`,
+  paypal: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><rect x="9" y="10" width="14" height="18" rx="7" fill="#FFF"/><rect x="17" y="13" width="14" height="18" rx="7" fill="#BAE6FD" fill-opacity="0.82"/></svg>`,
+  wise: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><polygon points="11,10 29,10 24.5,18 30,26 13,26 17.5,18" fill="#9FE870"/></svg>`,
+  payoneer: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="11" stroke="#FFF" stroke-width="4.2"/><circle cx="20" cy="20" r="4.5" fill="#FEF08A"/></svg>`,
+  usdt: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><polygon points="20,6 32,13 32,27 20,34 8,27 8,13" fill="rgba(255,255,255,0.16)" stroke="#FFF" stroke-width="2"/><polygon points="20,12 27,20 20,28 13,20" fill="#FFF"/></svg>`
 };
 const SACRED_QUOTES = [
-  { sk: 'দাতব্যমিতি যদ্দানং দীয়তেঽনুপকারিণে। দেশে কালে চ পাত্রে চ তদ্দানং সাত্ত্বিকং স্মৃতম্॥', bn: 'কোনো প্রতিদানের আশা না করে, উপযুক্ত স্থান, কাল ও পাত্রে কর্তব্যবোধে যে দান করা হয়, তাকেই সর্বশ্রেষ্ঠ সাত্ত্বিক দান বলা হয়।', ref: '— শ্রীমদ্ভগবদ্গীতা, অধ্যায় ১৭, শ্লোক ২০' },
-  { sk: 'যজ্ঞদানতপঃকর্ম ন ত্যাজ্যং কার্যমেব তৎ। যজ্ঞো দানং তপশ্চৈব পাবনানি মনীষিণাম্॥', bn: 'যজ্ঞ, দান ও তপস্যা কখনোই ত্যাগ করা উচিত নয়; এই পবিত্র কর্মসমূহ জ্ঞানী ও ভক্ত হৃদয়কে সম্পূর্ণ পবিত্র করে তোলে।', ref: '— শ্রীমদ্ভগবদ্গীতা, অধ্যায় ১৮, শ্লোক ৫' },
-  { sk: 'অল্পমপি দত্তং ভক্ত্যা মহাফলং ভবতি।', bn: 'ভক্তি ও শুদ্ধ হৃদয়ে প্রদত্ত সামান্য দানও অনন্ত পুণ্য ও মহাফল প্রদান করে। পবিত্র ধর্মীয় কার্যে দান কখনো বৃথা যায় না।', ref: '— সনাতন ধর্মশাস্ত্র' }
+  { sk: 'দাতব্যমিতি যদ্দানং দীয়তেঽনুপকারিণে। দেশে কালে চ পাত্রে চ তদ্দানং সাত্ত্বিকং স্মৃতম্॥', bn: 'কোনো প্রতিদানের আশা না করে, উপযুক্ত স্থান, কাল ও পাত্রে কর্তব্যবোধে যে দান করা হয়, তাকেই সর্বশ্রেষ্ঠ সাত্ত্বিক দান বলা হয়।', ref: 'শ্রীমদ্ভগবদ্গীতা • অধ্যায় ১৭, শ্লোক ২০' },
+  { sk: 'যজ্ঞদানতপঃকর্ম ন ত্যাজ্যং কার্যমেব তৎ। যজ্ঞো দানং তপশ্চৈব পাবনানি মনীষিণাম্॥', bn: 'যজ্ঞ, দান ও তপস্যা কখনোই ত্যাগ করা উচিত নয়; এই পবিত্র কর্মসমূহ ভক্ত হৃদয়কে সম্পূর্ণ পবিত্র করে তোলে।', ref: 'শ্রীমদ্ভগবদ্গীতা • অধ্যায় ১৮, শ্লোক ৫' },
+  { sk: 'অল্পমপি দত্তং ভক্ত্যা মহাফলং ভবতি।', bn: 'ভক্তি ও শুদ্ধ হৃদয়ে প্রদত্ত সামান্য দানও অনন্ত পুণ্য ও মহাফল প্রদান করে। পবিত্র ধর্মীয় কার্যে দান কখনো বৃথা যায় না।', ref: 'সনাতন ধর্মশাস্ত্র • দানের মহিমা' }
 ];
 
 const DHARMA_QUIZ = [
@@ -829,12 +734,12 @@ const DHARMA_QUIZ = [
 ];
 
 const STEP_THEMES = {
-  1: { a1: '#3730A3', a2: '#2563EB', soft: '#EEF2FF', glow: 'rgba(55,48,163,0.22)', label: 'Step 1 of 6 — Select Payment Gateway' },
-  2: { a1: '#D97706', a2: '#EA580C', soft: '#FFFBEB', glow: 'rgba(217,119,6,0.22)', label: 'Step 2 of 6 — Amount & Sacred Verse' },
-  3: { a1: '#BE123C', a2: '#E11D48', soft: '#FFF1F2', glow: 'rgba(190,18,60,0.22)', label: 'Step 3 of 6 — Donor & Sacred Fund' },
-  4: { a1: '#0284C7', a2: '#2563EB', soft: '#F0F9FF', glow: 'rgba(2,132,199,0.22)', label: 'Step 4 of 6 — Live Payment Channel' },
-  5: { a1: '#6D28D9', a2: '#4F46E5', soft: '#F5F3FF', glow: 'rgba(109,40,217,0.24)', label: 'Step 5 of 6 — Transaction & Security' },
-  6: { a1: '#059669', a2: '#10B981', soft: '#ECFDF5', glow: 'rgba(5,150,105,0.24)', label: 'Step 6 of 6 — Official Receipt & Finalize' }
+  1: { a1: '#4338CA', a2: '#2563EB', a3: '#06B6D4', soft: '#EEF2FF', glow: 'rgba(67,56,202,0.26)', label: 'Step 1 of 6 — Select Payment Gateway' },
+  2: { a1: '#D97706', a2: '#EA580C', a3: '#F59E0B', soft: '#FFFBEB', glow: 'rgba(217,119,6,0.26)', label: 'Step 2 of 6 — Amount & Sacred Verse' },
+  3: { a1: '#BE123C', a2: '#E11D48', a3: '#F43F5E', soft: '#FFF1F2', glow: 'rgba(190,18,60,0.26)', label: 'Step 3 of 6 — Donor & Sacred Fund' },
+  4: { a1: '#0284C7', a2: '#2563EB', a3: '#06B6D4', soft: '#F0F9FF', glow: 'rgba(2,132,199,0.26)', label: 'Step 4 of 6 — Live Payment Channel' },
+  5: { a1: '#6D28D9', a2: '#4F46E5', a3: '#06B6D4', soft: '#F5F3FF', glow: 'rgba(109,40,217,0.28)', label: 'Step 5 of 6 — Transaction & Security' },
+  6: { a1: '#059669', a2: '#10B981', a3: '#14B8A6', soft: '#ECFDF5', glow: 'rgba(5,150,105,0.28)', label: 'Step 6 of 6 — Official Receipt & Finalize' }
 };
 
 let state = {
@@ -862,7 +767,6 @@ function saveSession() { try { sessionStorage.setItem(CFG.sessionKey, JSON.strin
 function loadSession() { try { const raw = sessionStorage.getItem(CFG.sessionKey); if (raw) state = Object.assign(state, JSON.parse(raw)); } catch (e) {} }
 function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastInt); toastInt = setTimeout(() => el.classList.remove('show'), 2700); }
 function getMethod() { return METHODS.find(m => m.id === state.methodId) || null; }
-
 function runProcess(title, sub, ms, cb) {
   const ov = document.getElementById('proc-overlay');
   document.getElementById('proc-title').textContent = title;
@@ -870,16 +774,14 @@ function runProcess(title, sub, ms, cb) {
   ov.classList.add('show');
   setTimeout(() => { ov.classList.remove('show'); if (cb) cb(); }, ms);
 }
-
 function applyStepTheme(n) {
-  const m = getMethod();
-  const root = document.documentElement.style;
+  const m = getMethod(), root = document.documentElement.style;
   let t = STEP_THEMES[n] || STEP_THEMES[1];
   if (n === 4 && m) {
-    root.setProperty('--accent', m.color); root.setProperty('--accent-2', m.color2);
-    root.setProperty('--accent-soft', m.color + '15'); root.setProperty('--accent-glow', m.color + '38');
+    root.setProperty('--accent', m.color); root.setProperty('--accent-2', m.color2); root.setProperty('--accent-3', m.color);
+    root.setProperty('--accent-soft', m.color + '16'); root.setProperty('--accent-glow', m.color + '38');
   } else {
-    root.setProperty('--accent', t.a1); root.setProperty('--accent-2', t.a2);
+    root.setProperty('--accent', t.a1); root.setProperty('--accent-2', t.a2); root.setProperty('--accent-3', t.a3);
     root.setProperty('--accent-soft', t.soft); root.setProperty('--accent-glow', t.glow);
   }
   document.getElementById('step-label').textContent = t.label;
@@ -890,7 +792,6 @@ function applyStepTheme(n) {
     else if (idx + 1 === n) node.classList.add('current');
   });
 }
-
 function renderMethods() {
   const grid = document.getElementById('method-grid');
   const list = state.region === 'ALL' ? METHODS : METHODS.filter(m => m.region === state.region);
@@ -900,11 +801,10 @@ function renderMethods() {
       <div class="m-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"/></svg></div>
       <div class="m-badge" style="background:${m.bg};">${LOGOS[m.id]}</div>
       <div class="m-name">${m.name}</div>
-      <div class="m-meta">${rm.flag} ${rm.curr}</div>
+      <div class="m-meta">${rm.code} • ${rm.curr}</div>
     </div>`;
   }).join('');
 }
-
 function selectMethod(id) {
   playTone(620, 0.05); state.methodId = id;
   const m = getMethod(); if (!m) return;
@@ -914,14 +814,12 @@ function selectMethod(id) {
   state.deadline = Date.now() + CFG.timerSec * 1000;
   saveSession(); document.getElementById('btn-step1').disabled = false; renderMethods();
 }
-
 function renderQuote() {
   const q = SACRED_QUOTES[state.quoteIdx % SACRED_QUOTES.length];
   document.getElementById('quote-sanskrit').textContent = q.sk;
   document.getElementById('quote-bn').textContent = q.bn;
   document.getElementById('quote-ref').textContent = q.ref;
 }
-
 function setupStep2() {
   const m = getMethod(); if (!m) return setStep(1);
   const rm = REGION_META[m.region]; renderQuote();
@@ -931,7 +829,7 @@ function setupStep2() {
     document.querySelectorAll('#curr-grid .curr-btn').forEach(b => b.classList.toggle('active', b.dataset.c === state.curr));
   } else {
     state.curr = rm.curr; lockedBox.style.display = 'flex'; globalWrap.style.display = 'none';
-    document.getElementById('curr-flag').textContent = rm.flag;
+    document.getElementById('curr-code').textContent = rm.code;
     document.getElementById('curr-locked-text').textContent = rm.currLabel;
   }
   const sym = CURR_SYM[state.curr] || '$';
@@ -941,11 +839,10 @@ function setupStep2() {
   ).join('');
   saveSession();
 }
-
 function setupStep3() {
   const m = getMethod(); if (!m) return setStep(1);
   const rm = REGION_META[m.region];
-  document.getElementById('phone-prefix').textContent = `${rm.flag} ${rm.dial}`;
+  document.getElementById('phone-prefix').textContent = `${rm.code} ${rm.dial}`;
   document.getElementById('sender-phone').placeholder = rm.ph;
   document.getElementById('phone-hint').textContent = rm.hint;
   updatePurposeUI();
@@ -954,18 +851,23 @@ function updatePurposeUI() {
   document.getElementById('purpose-mandir').classList.toggle('active-mandir', state.purpose === 'মন্দিরে দান');
   document.getElementById('purpose-shmashan').classList.toggle('active-shmashan', state.purpose === 'শ্মশানে দান');
 }
-
 function renderStep4() {
   const m = getMethod(); if (!m) return setStep(1);
   const rm = REGION_META[m.region], sym = CURR_SYM[state.curr] || '', isMandir = state.purpose === 'মন্দিরে দান';
-  const purposeIco = isMandir
-    ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2"><path d="M12 3L17 9H7L12 3Z"/><path d="M6 9H18V19H6V9Z"/><path d="M10 19V14H14V19"/></svg>`
-    : `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2"><path d="M12 3C14.5 7 17 9 17 12.5A5 5 0 0 1 7 12.5C7 9 9.5 7 12 3Z"/><path d="M6 19H18"/></svg>`;
-  document.getElementById('sticker-strip').innerHTML = `
-    <div class="sticker-chip"><div class="sticker-ico" style="background:${m.bg};">${LOGOS[m.id].replace(/width="36" height="36"/g, 'width="22" height="22"')}</div><div><div class="sticker-lbl">Gateway</div><div class="sticker-val">${m.name} (${m.bnName})</div></div></div>
-    <div class="sticker-chip"><div class="sticker-ico" style="background:#EEF2FF;font-size:17px;">${rm.flag}</div><div><div class="sticker-lbl">Country</div><div class="sticker-val">${rm.name}</div></div></div>
-    <div class="sticker-chip"><div class="sticker-ico" style="background:${isMandir ? 'linear-gradient(135deg,#F59E0B,#EA580C)' : 'linear-gradient(135deg,#E11D48,#9F1239)'};">${purposeIco}</div><div><div class="sticker-lbl">Sacred Fund</div><div class="sticker-val">${state.purpose}</div></div></div>
-    <div class="sticker-chip"><div class="sticker-ico" style="background:#ECFDF5;color:#059669;font-weight:800;font-size:13px;">✓</div><div><div class="sticker-lbl">Channel</div><div class="sticker-val">Verified Live</div></div></div>`;
+  const banner = document.getElementById('immersive-banner');
+  banner.style.setProperty('--m-c1', m.color); banner.style.setProperty('--m-c2', m.color2);
+  banner.style.setProperty('--p-c1', isMandir ? '#D97706' : '#BE123C'); banner.style.setProperty('--p-c2', isMandir ? '#EA580C' : '#881337');
+  const bigLogo = LOGOS[m.id].replace(/width="38" height="38"/g, 'width="110" height="110"');
+  const globeSvg = `<svg width="108" height="108" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`;
+  const purposeSvg = isMandir
+    ? `<svg width="112" height="112" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.4"><path d="M12 2L15 7H9L12 2Z"/><path d="M6 10L12 6.5L18 10"/><path d="M4 10H20V13H4V10Z"/><path d="M7 13V20M12 13V20M17 13V20"/><path d="M2 20H22"/></svg>`
+    : `<svg width="112" height="112" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.4"><path d="M12 3C15 7.5 18 10 18 13.5A6 6 0 0 1 6 13.5C6 10 9 7.5 12 3Z"/><path d="M4 19H20"/></svg>`;
+  const shieldSvg = `<svg width="108" height="108" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>`;
+  document.getElementById('quad-bg').innerHTML = `
+    <div class="quad-tile quad-tl"><span class="quad-label">${m.name} (${m.bnName})</span><div class="quad-wm">${bigLogo}</div></div>
+    <div class="quad-tile quad-tr"><span class="quad-label">${rm.name} • ${rm.curr}</span><div class="quad-wm">${globeSvg}</div></div>
+    <div class="quad-tile quad-bl"><div class="quad-wm">${purposeSvg}</div><span class="quad-label">${state.purpose}</span></div>
+    <div class="quad-tile quad-br"><div class="quad-wm">${shieldSvg}</div><span class="quad-label">Verified Personal</span></div>`;
   document.getElementById('personal-tag').textContent = m.rotateBD ? `পার্সোনাল ${m.bnName} নম্বর • শুধুমাত্র Send Money করুন` : `Official ${m.name} Account • Direct Transfer`;
   document.getElementById('pay-amount-display').textContent = `${state.curr} ${sym}${Number(state.amt).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   document.getElementById('pay-account-num').textContent = state.assignedAcc;
@@ -973,7 +875,6 @@ function renderStep4() {
   if (!state.deadline || state.deadline <= Date.now()) state.deadline = Date.now() + CFG.timerSec * 1000;
   renderQR(m); startTimer();
 }
-
 function rotateBDNumber(autoTriggered = false) {
   const m = getMethod(); if (!m || !m.rotateBD) return;
   state.bdIdx = (state.bdIdx + 1) % CFG.bdNumbers.length;
@@ -983,15 +884,13 @@ function rotateBDNumber(autoTriggered = false) {
   rotBtn.classList.remove('spin'); void rotBtn.offsetWidth; rotBtn.classList.add('spin');
   document.getElementById('pay-account-num').textContent = state.assignedAcc;
   renderQR(m); startTimer(); playTone(720, 0.06);
-  showToast(autoTriggered ? '২ মিনিট শেষ — নতুন পার্সোনাল নম্বর ও QR আপডেট হয়েছে!' : 'নতুন পার্সোনাল নম্বর ও QR কোড পরিবর্তন হয়েছে!');
+  showToast(autoTriggered ? '২ মিনিট শেষ — নতুন পার্সোনাল নম্বর ও QR আপডেট হয়েছে।' : 'নতুন পার্সোনাল নম্বর ও QR কোড পরিবর্তন হয়েছে।');
 }
-
 function renderQR(m) {
   const box = document.getElementById('qr-box'); box.innerHTML = '';
   const payload = m.region === 'IN' ? `upi://pay?pa=${state.assignedAcc}&pn=BanikPLC&am=${Number(state.amt).toFixed(2)}&cu=INR` : `Banik PLC | ${m.name} Personal | ${state.assignedAcc} | ${state.curr} ${Number(state.amt).toFixed(2)} | ${state.purpose}`;
-  if (typeof QRCode !== 'undefined') new QRCode(box, { text: payload, width: 162, height: 162, colorDark: '#0F172A', colorLight: '#FFFFFF' });
+  if (typeof QRCode !== 'undefined') new QRCode(box, { text: payload, width: 156, height: 156, colorDark: '#0F172A', colorLight: '#FFFFFF' });
 }
-
 function startTimer() {
   clearInterval(timerInt);
   const tick = () => {
@@ -1024,8 +923,6 @@ function loadDharmaQuestion(nextRandom = false) {
   state.quizPassed = false;
   const item = DHARMA_QUIZ[state.quizIdx];
   document.getElementById('dharma-q').textContent = item.q;
-  const badge = document.getElementById('dharma-badge');
-  badge.textContent = 'অপেক্ষমাণ'; badge.style.color = '#B45309';
   const order = Math.random() > 0.5 ? [0, 1] : [1, 0];
   document.getElementById('dharma-opts').innerHTML = order.map(idx => `<button type="button" class="d-opt" data-idx="${idx}">${item.opts[idx]}</button>`).join('');
 }
@@ -1038,26 +935,27 @@ function drawOfficialReceipt() {
   ctx.strokeStyle = isMandir ? '#D97706' : '#BE123C'; ctx.lineWidth = 6; ctx.strokeRect(18, 18, W - 36, H - 36);
   ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 2; ctx.strokeRect(30, 30, W - 60, H - 60);
   const headGrad = ctx.createLinearGradient(30, 30, W - 30, 230);
-  headGrad.addColorStop(0, '#1E1B4B'); headGrad.addColorStop(0.6, '#3730A3'); headGrad.addColorStop(1, isMandir ? '#D97706' : '#BE123C');
+  headGrad.addColorStop(0, '#0F172A'); headGrad.addColorStop(0.55, '#3730A3'); headGrad.addColorStop(1, isMandir ? '#D97706' : '#BE123C');
   ctx.fillStyle = headGrad; ctx.fillRect(30, 30, W - 60, 205);
   ctx.save(); ctx.fillStyle = isMandir ? 'rgba(217,119,6,0.045)' : 'rgba(190,18,60,0.045)';
-  ctx.font = '700 290px "Noto Serif Bengali", serif'; ctx.textAlign = 'center'; ctx.fillText('ॐ', W / 2, 760); ctx.restore();
+  ctx.font = '700 290px "Tiro Bangla", serif'; ctx.textAlign = 'center'; ctx.fillText('ॐ', W / 2, 760); ctx.restore();
   ctx.save(); ctx.beginPath(); ctx.arc(115, 132, 46, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.14)'; ctx.fill();
-  ctx.strokeStyle = '#FDE68A'; ctx.lineWidth = 3; ctx.stroke(); ctx.fillStyle = '#FBBF24'; ctx.font = '800 38px "Plus Jakarta Sans", sans-serif';
-  ctx.textAlign = 'center'; ctx.fillText('B', 115, 146); ctx.restore();
+  ctx.strokeStyle = '#FDE68A'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = '#FBBF24'; ctx.beginPath(); ctx.moveTo(115, 98); ctx.quadraticCurveTo(136, 126, 115, 158); ctx.quadraticCurveTo(94, 126, 115, 98); ctx.fill();
+  ctx.fillStyle = '#0F172A'; ctx.beginPath(); ctx.arc(115, 130, 6, 0, Math.PI * 2); ctx.fill(); ctx.restore();
   ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'left'; ctx.font = '800 40px "Plus Jakarta Sans", sans-serif'; ctx.fillText('BANIK PLC', 182, 118);
-  ctx.fillStyle = '#FDE68A'; ctx.font = '700 26px "Hind Siliguri", sans-serif'; ctx.fillText('বণিক পিএলসি • অফিশিয়াল অনুদান রসিদ', 182, 158);
-  ctx.fillStyle = 'rgba(255,255,255,0.82)'; ctx.font = '600 20px "JetBrains Mono", monospace'; ctx.fillText('VERIFIED AUTOMATED GATEWAY RECEIPT', 182, 194);
+  ctx.fillStyle = '#FDE68A'; ctx.font = '700 26px "Anek Bangla", sans-serif'; ctx.fillText('বণিক পিএলসি • অফিশিয়াল অনুদান রসিদ', 182, 158);
+  ctx.fillStyle = 'rgba(255,255,255,0.82)'; ctx.font = '600 19px "JetBrains Mono", monospace'; ctx.fillText('VERIFIED AUTOMATED GATEWAY RECEIPT', 182, 194);
   ctx.fillStyle = '#EEF2FF'; ctx.fillRect(58, 260, W - 116, 72); ctx.strokeStyle = '#C7D2FE'; ctx.lineWidth = 2; ctx.strokeRect(58, 260, W - 116, 72);
-  ctx.fillStyle = '#4338CA'; ctx.font = '700 23px "Hind Siliguri", sans-serif'; ctx.textAlign = 'left'; ctx.fillText('রসিদ আইডি (Receipt ID):', 82, 305);
+  ctx.fillStyle = '#4338CA'; ctx.font = '700 23px "Anek Bangla", sans-serif'; ctx.textAlign = 'left'; ctx.fillText('রসিদ আইডি (Receipt ID):', 82, 305);
   ctx.fillStyle = '#0F172A'; ctx.font = '800 27px "JetBrains Mono", monospace'; ctx.textAlign = 'right'; ctx.fillText(state.receiptId, W - 82, 306);
   const drawPill = (x, y, w, h, bg, border, txt, color) => {
     ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(x, y, w, h, 26); ctx.fill();
     ctx.strokeStyle = border; ctx.lineWidth = 2.5; ctx.stroke();
-    ctx.fillStyle = color; ctx.font = '700 22px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center'; ctx.fillText(txt, x + w / 2, y + 34);
+    ctx.fillStyle = color; ctx.font = '700 22px "Anek Bangla", sans-serif'; ctx.textAlign = 'center'; ctx.fillText(txt, x + w / 2, y + 34);
   };
-  drawPill(58, 355, 345, 52, '#ECFDF5', '#059669', '✓ PAID • পরিশোধিত', '#047857');
-  drawPill(437, 355, 345, 52, '#EFF6FF', '#2563EB', '★ APPROVED • অনুমোদিত', '#1D4ED8');
+  drawPill(58, 355, 345, 52, '#ECFDF5', '#059669', 'PAID • পরিশোধিত', '#047857');
+  drawPill(437, 355, 345, 52, '#EFF6FF', '#2563EB', 'APPROVED • অনুমোদিত', '#1D4ED8');
   const rows = [
     ['দাতার নাম', state.name], ['অনুদানের খাত', state.purpose],
     ['পেমেন্ট মেথড', `${m.bnName} (${m.name}) • ${rm.name}`],
@@ -1068,27 +966,27 @@ function drawOfficialReceipt() {
   let y = 456;
   rows.forEach(([k, v], i) => {
     if (i % 2 === 0) { ctx.fillStyle = '#F8FAFC'; ctx.fillRect(58, y - 34, W - 116, 62); }
-    ctx.fillStyle = '#475569'; ctx.font = '600 24px "Hind Siliguri", sans-serif'; ctx.textAlign = 'left'; ctx.fillText(k, 78, y + 5);
+    ctx.fillStyle = '#475569'; ctx.font = '600 24px "Anek Bangla", sans-serif'; ctx.textAlign = 'left'; ctx.fillText(k, 78, y + 5);
     ctx.fillStyle = i === 4 ? '#059669' : '#0F172A';
-    ctx.font = (i === 3 || i === 4 || i === 5) ? '700 24px "JetBrains Mono", "Hind Siliguri", sans-serif' : '700 25px "Hind Siliguri", sans-serif';
+    ctx.font = (i === 3 || i === 4 || i === 5) ? '700 24px "JetBrains Mono", "Anek Bangla", sans-serif' : '700 25px "Anek Bangla", sans-serif';
     ctx.textAlign = 'right'; ctx.fillText(String(v), W - 78, y + 5);
     ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(58, y + 28); ctx.lineTo(W - 58, y + 28); ctx.stroke();
     y += 66;
   });
   ctx.save(); ctx.translate(185, 1085); ctx.rotate(-0.14);
   const sealColor = isMandir ? '#D97706' : '#BE123C';
-  ctx.beginPath(); ctx.arc(0, 0, 88, 0, Math.PI * 2); ctx.fillStyle = isMandir ? 'rgba(254, 243, 199, 0.7)' : 'rgba(255, 228, 230, 0.7)'; ctx.fill();
+  ctx.beginPath(); ctx.arc(0, 0, 88, 0, Math.PI * 2); ctx.fillStyle = isMandir ? 'rgba(254, 243, 199, 0.72)' : 'rgba(255, 228, 230, 0.72)'; ctx.fill();
   ctx.strokeStyle = sealColor; ctx.lineWidth = 4; ctx.stroke();
   ctx.beginPath(); ctx.arc(0, 0, 76, 0, Math.PI * 2); ctx.setLineDash([6, 4]); ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]);
-  ctx.fillStyle = sealColor; ctx.textAlign = 'center'; ctx.font = '700 26px "Hind Siliguri", sans-serif'; ctx.fillText(isMandir ? '🛕 মন্দির তহবিল' : '🔥 মহাশ্মশান তহবিল', 0, -8);
+  ctx.fillStyle = sealColor; ctx.textAlign = 'center'; ctx.font = '700 25px "Anek Bangla", sans-serif'; ctx.fillText(isMandir ? 'মন্দির তহবিল' : 'মহাশ্মশান তহবিল', 0, -8);
   ctx.font = '800 18px "Plus Jakarta Sans", sans-serif'; ctx.fillText('OFFICIAL SEAL', 0, 22);
-  ctx.font = '700 17px "Hind Siliguri", sans-serif'; ctx.fillText('বণিক পিএলসি', 0, 48); ctx.restore();
-  ctx.save(); ctx.textAlign = 'center'; ctx.fillStyle = '#1E1B4B'; ctx.font = '700 58px "Dancing Script", cursive'; ctx.fillText('Sottojit', 630, 1085);
+  ctx.font = '700 17px "Anek Bangla", sans-serif'; ctx.fillText('বণিক পিএলসি', 0, 48); ctx.restore();
+  ctx.save(); ctx.textAlign = 'center'; ctx.fillStyle = '#0F172A'; ctx.font = '700 58px "Dancing Script", cursive'; ctx.fillText('Sottojit', 630, 1085);
   ctx.strokeStyle = '#334155'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(505, 1106); ctx.lineTo(755, 1106); ctx.stroke();
-  ctx.fillStyle = '#0F172A'; ctx.font = '700 22px "Hind Siliguri", sans-serif'; ctx.fillText('Sottojit — অনুমোদিত স্বাক্ষর', 630, 1138);
+  ctx.fillStyle = '#0F172A'; ctx.font = '700 22px "Anek Bangla", sans-serif'; ctx.fillText('Sottojit — অনুমোদিত স্বাক্ষর', 630, 1138);
   ctx.fillStyle = '#059669'; ctx.font = '700 18px "Plus Jakarta Sans", sans-serif'; ctx.fillText('DIGITALLY VERIFIED & APPROVED', 630, 1166); ctx.restore();
   ctx.fillStyle = '#F1F5F9'; ctx.fillRect(30, H - 96, W - 60, 66);
-  ctx.fillStyle = '#475569'; ctx.font = '600 20px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#475569'; ctx.font = '600 20px "Anek Bangla", sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('আপনার পবিত্র অনুদানের জন্য অসংখ্য ধন্যবাদ • Banik PLC Sacred Donation Portal', W / 2, H - 55);
 }
 
@@ -1108,7 +1006,7 @@ function downloadReceiptPNG() {
     link.href = canvas.toDataURL('image/png', 1.0); document.body.appendChild(link); link.click(); document.body.removeChild(link);
   } catch (e) {}
   state.rcptDownloaded = true; saveSession(); document.getElementById('btn-finalize').disabled = false;
-  playTone(780, 0.09); showToast('অফিশিয়াল রসিদ ডাউনলোড সম্পন্ন! এবার পেমেন্ট সম্পন্ন করুন।');
+  playTone(780, 0.09); showToast('অফিশিয়াল রসিদ ডাউনলোড সম্পন্ন হয়েছে।');
 }
 function openWhatsAppOptional() {
   const m = getMethod(), rm = REGION_META[m.region];
@@ -1132,13 +1030,12 @@ function startFiveSecondFinalize() {
       st.textContent = statuses[5 - sec] || statuses[4]; playTone(520 + (5 - sec) * 55, 0.05);
     } else {
       clearInterval(cdInt); fg.style.strokeDashoffset = '408';
-      try { localStorage.setItem('bplc_last_tx', String(Date.now())); } catch (e) {}
       document.getElementById('countdown-stage').style.display = 'none';
       document.getElementById('done-stage').style.display = 'block';
       document.getElementById('done-donor-name').textContent = state.name;
       document.getElementById('done-purpose').textContent = state.purpose;
       playSuccessChord();
-      if (typeof confetti === 'function') confetti({ particleCount: 95, spread: 72, origin: { y: 0.6 }, colors: ['#059669', '#F59E0B', '#3730A3', '#E11D48'] });
+      if (typeof confetti === 'function') confetti({ particleCount: 95, spread: 72, origin: { y: 0.6 }, colors: ['#059669', '#F59E0B', '#4338CA', '#E11D48'] });
     }
   }, 1000);
 }
@@ -1155,7 +1052,7 @@ function setStep(n) {
 document.getElementById('sound-toggle').addEventListener('click', () => { state.soundOn = !state.soundOn; document.getElementById('sound-toggle').classList.toggle('on', state.soundOn); if (state.soundOn) playTone(660, 0.06); saveSession(); });
 document.getElementById('region-tabs').addEventListener('click', e => { const p = e.target.closest('.pill'); if (!p) return; playTone(500, 0.04); document.querySelectorAll('#region-tabs .pill').forEach(x => x.classList.remove('active')); p.classList.add('active'); state.region = p.dataset.r; renderMethods(); });
 document.getElementById('method-grid').addEventListener('click', e => { const c = e.target.closest('.m-card'); if (c) selectMethod(c.dataset.id); });
-document.getElementById('btn-step1').addEventListener('click', () => runProcess('Initializing Gateway...', 'সুরক্ষিত পেমেন্ট গেটওয়ে প্রস্তুত হচ্ছে', 650, () => setStep(2)));
+document.getElementById('btn-step1').addEventListener('click', () => runProcess('Initializing Gateway...', 'সুরক্ষিত পেমেন্ট গেটওয়ে প্রস্তুত হচ্ছে', 600, () => setStep(2)));
 document.getElementById('btn-next-quote').addEventListener('click', () => { state.quoteIdx = (state.quoteIdx + 1) % SACRED_QUOTES.length; playTone(580, 0.05); renderQuote(); });
 document.getElementById('curr-grid').addEventListener('click', e => { const b = e.target.closest('.curr-btn'); if (b) { state.curr = b.dataset.c; setupStep2(); } });
 document.getElementById('quick-amts').addEventListener('click', e => { const q = e.target.closest('.q-chip'); if (!q) return; playTone(620, 0.05); document.getElementById('amt-input').value = q.dataset.amt; document.querySelectorAll('.q-chip').forEach(x => x.classList.remove('active')); q.classList.add('active'); });
@@ -1167,11 +1064,11 @@ document.getElementById('btn-back-2').addEventListener('click', () => setStep(2)
 document.getElementById('btn-step3').addEventListener('click', () => {
   const nm = document.getElementById('sender-name').value.trim(), ph = document.getElementById('sender-phone').value.replace(/[^0-9]/g, ''), m = getMethod();
   if (nm.length < 2) return showToast('অনুগ্রহ করে আপনার পূর্ণ নাম লিখুন।');
-  if (m.region === 'BD') { if (!/^1[3-9][0-9]{8}$/.test(ph)) return showToast('1 দিয়ে শুরু করে সঠিক ১০ ডিজিটের বাংলাদেশি নম্বর লিখুন (যেমন: 17XXXXXXXX)।'); }
-  else if (ph.length < 8) return showToast('অনুগ্রহ করে সঠিক মোবাইল নম্বর লিখুন।');
+  if (m.region === 'BD') { if (!/^1[3-9][0-9]{8}$/.test(ph)) return showToast('1 দিয়ে শুরু করে সঠিক ১০ ডিজিটের বাংলাদেশি নম্বর লিখুন।'); }
+  else if (ph.length < 7) return showToast('অনুগ্রহ করে সঠিক মোবাইল নম্বর লিখুন।');
   if (!state.purpose) return showToast('অনুগ্রহ করে "মন্দিরে দান" অথবা "শ্মশানে দান" নির্বাচন করুন।');
   state.name = nm; state.phone = ph; state.deadline = Date.now() + CFG.timerSec * 1000;
-  runProcess('Allocating Payment Channel...', 'সুরক্ষিত পার্সোনাল চ্যানেল ও লাইভ QR তৈরি হচ্ছে', 950, () => setStep(4));
+  runProcess('Allocating Channel...', 'সুরক্ষিত পার্সোনাল চ্যানেল ও লাইভ QR তৈরি হচ্ছে', 850, () => setStep(4));
 });
 document.getElementById('btn-copy-acc').addEventListener('click', () => {
   const acc = state.assignedAcc;
@@ -1182,33 +1079,33 @@ document.getElementById('btn-copy-acc').addEventListener('click', () => {
 function fallbackCopy(txt) { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); showToast('নম্বর কপি হয়েছে: ' + txt); } catch (e) { showToast(txt); } document.body.removeChild(ta); }
 document.getElementById('btn-rotate-acc').addEventListener('click', () => rotateBDNumber(false));
 document.getElementById('btn-back-3').addEventListener('click', () => { clearInterval(timerInt); setStep(3); });
-document.getElementById('btn-step4').addEventListener('click', () => { clearInterval(timerInt); runProcess('Syncing Transfer Channel...', 'পেমেন্ট চ্যানেল লক ও ট্রানজেকশন ভেরিফিকেশন চালু হচ্ছে', 1150, () => setStep(5)); });
-document.getElementById('trx-input').addEventListener('input', e => {
-  const v = e.target.value.trim().toUpperCase(), badge = document.getElementById('trx-live-badge');
-  if (v.length < 6) { badge.textContent = 'Too Short'; badge.style.color = '#DC2626'; }
-  else if (/^(\+?880|01)[0-9]{8,}$/.test(v)) { badge.textContent = 'Phone # Not TRX!'; badge.style.color = '#DC2626'; }
-  else { badge.textContent = 'Valid Format ✓'; badge.style.color = '#059669'; }
-});
+document.getElementById('btn-step4').addEventListener('click', () => { clearInterval(timerInt); runProcess('Syncing Channel...', 'পেমেন্ট চ্যানেল লক ও ভেরিফিকেশন চালু হচ্ছে', 1000, () => setStep(5)); });
 document.getElementById('btn-refresh-math').addEventListener('click', () => { generateMathCaptcha(); playTone(520, 0.04); });
 document.getElementById('dharma-opts').addEventListener('click', e => {
   const btn = e.target.closest('.d-opt'); if (!btn || state.quizPassed) return;
   const picked = parseInt(btn.dataset.idx, 10), item = DHARMA_QUIZ[state.quizIdx];
-  if (picked === item.ans) { state.quizPassed = true; btn.classList.add('correct'); const badge = document.getElementById('dharma-badge'); badge.textContent = 'সঠিক উত্তর ✓'; badge.style.color = '#059669'; playTone(760, 0.08); }
-  else { btn.classList.add('wrong'); playTone(220, 0.12, 'sawtooth'); showToast('ভুল উত্তর! নতুন প্রশ্ন দেওয়া হলো, সঠিক উত্তর বেছে নিন।'); setTimeout(() => loadDharmaQuestion(true), 520); }
+  if (picked === item.ans) {
+    state.quizPassed = true; btn.classList.add('correct');
+    btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><span>${item.opts[picked]}</span>`;
+    playTone(760, 0.08);
+  } else {
+    btn.classList.add('wrong'); playTone(220, 0.12, 'sawtooth');
+    showToast('ভুল উত্তর! নতুন প্রশ্ন দেওয়া হলো।');
+    setTimeout(() => loadDharmaQuestion(true), 500);
+  }
 });
 document.getElementById('btn-back-4').addEventListener('click', () => setStep(4));
 document.getElementById('btn-step5').addEventListener('click', () => {
-  let last = 0; try { last = parseInt(localStorage.getItem('bplc_last_tx') || '0', 10); } catch (e) {}
-  if (Date.now() - last < CFG.cooldownMs) return showToast(`নিরাপত্তার জন্য ${Math.ceil((CFG.cooldownMs - (Date.now() - last)) / 1000)} সেকেন্ড অপেক্ষা করুন।`);
-  const trx = document.getElementById('trx-input').value.trim().toUpperCase(), ans = parseInt(document.getElementById('captcha-ans').value, 10);
-  if (trx.length < 6) return showToast('সঠিক ট্রানজেকশন আইডি (TRX ID) লিখুন (কমপক্ষে ৬ অক্ষর)।');
-  if (/^(\+?880|01)[0-9]{8,}$/.test(trx)) return showToast('এখানে মোবাইল নম্বর নয়, পেমেন্টের TRX ID দিন!');
-  if (ans !== state.captchaSum) { generateMathCaptcha(); return showToast('গাণিতিক উত্তরটি সঠিক নয়, আবার চেষ্টা করুন।'); }
-  if (!state.quizPassed) return showToast('পরবর্তী ধাপে যেতে পবিত্র ধর্মীয় প্রশ্নের সঠিক উত্তর দিন।');
-  state.trx = trx; state.receiptId = 'BPLC-' + Date.now().toString(36).toUpperCase().slice(-6);
+  const trx = document.getElementById('trx-input').value.trim().toUpperCase();
+  const ans = parseInt(document.getElementById('captcha-ans').value, 10);
+  if (trx.length < 2) return showToast('অনুগ্রহ করে আপনার ট্রানজেকশন আইডি লিখুন।');
+  if (isNaN(ans) || ans !== state.captchaSum) { generateMathCaptcha(); return showToast('গাণিতিক উত্তরটি সঠিক নয়, আবার চেষ্টা করুন।'); }
+  if (!state.quizPassed) return showToast('পরবর্তী ধাপে যেতে ধর্মীয় প্রশ্নের উত্তর দিন।');
+  state.trx = trx;
+  state.receiptId = 'BPLC-' + Date.now().toString(36).toUpperCase().slice(-6);
   state.ts = new Date().toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
   state.rcptDownloaded = false;
-  runProcess('Verifying TRX & Security...', 'অফিশিয়াল বাংলা ডিজিটাল রসিদ তৈরি হচ্ছে', 1450, () => setStep(6));
+  runProcess('Verifying Transaction...', 'অফিশিয়াল বাংলা ডিজিটাল রসিদ তৈরি হচ্ছে', 1200, () => setStep(6));
 });
 document.getElementById('btn-download-rcpt').addEventListener('click', downloadReceiptPNG);
 document.getElementById('btn-finalize').addEventListener('click', startFiveSecondFinalize);
