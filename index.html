@@ -25,24 +25,22 @@
 </head>
 <body class="bg-bgMain text-textMain font-sans h-screen overflow-hidden">
 
-    <!-- ১. প্রথম স্ক্রিন (লগইন পেজ) -->
+    <!-- ১. লগইন স্ক্রিন -->
     <div id="loginView" class="fixed inset-0 bg-bgMain z-[100] flex flex-col items-center justify-center p-4 overflow-y-auto">
         <div class="w-full max-w-[400px] flex flex-col items-center">
-            <!-- লোগো -->
             <div class="flex items-center gap-2 text-2xl font-serif font-semibold mb-6">
                 <span class="text-brand text-3xl">✺</span> BANIK
             </div>
             <h1 class="text-2xl md:text-3xl font-serif font-medium text-center mb-2">The AI for problem solvers</h1>
             <p class="text-textMuted text-center mb-8 text-sm">Log in or create an account to start.</p>
 
-            <!-- লগইন কার্ড -->
             <div class="w-full bg-white border border-borderLight rounded-xl p-6 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
-                <!-- সোশ্যাল লগইন -->
+                <!-- গুগল ও অ্যাপল বাটন -->
                 <div class="flex flex-col gap-3 mb-6">
-                    <button onclick="goToApp()" class="flex items-center justify-center gap-2 w-full border border-borderWarm rounded-lg py-2.5 text-sm font-medium hover:bg-gray-50 transition">
+                    <button id="btnGoogleLogin" class="flex items-center justify-center gap-2 w-full border border-borderWarm rounded-lg py-2.5 text-sm font-medium hover:bg-gray-50 transition">
                         <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="w-4 h-4"> Continue with Google
                     </button>
-                    <button onclick="goToApp()" class="flex items-center justify-center gap-2 w-full border border-borderWarm rounded-lg py-2.5 text-sm font-medium hover:bg-gray-50 transition">
+                    <button onclick="alert('Apple login coming soon! Please use Google or Email.')" class="flex items-center justify-center gap-2 w-full border border-borderWarm rounded-lg py-2.5 text-sm font-medium hover:bg-gray-50 transition">
                         <i data-lucide="apple" class="w-4 h-4"></i> Continue with Apple
                     </button>
                 </div>
@@ -53,19 +51,30 @@
                     <hr class="flex-1 border-borderLight">
                 </div>
 
-                <!-- ইমেইল লগইন (সরাসরি হোমপেজে নিয়ে যাবে) -->
+                <!-- ইমেইল ও পাসওয়ার্ড -->
                 <div class="flex flex-col gap-3">
                     <input type="email" id="loginEmail" placeholder="Enter your email" class="w-full border border-borderWarm rounded-lg px-4 py-2.5 text-sm outline-none focus:border-brand transition">
-                    <button onclick="goToApp()" class="w-full bg-[#1C1C1C] text-white rounded-lg py-2.5 text-sm font-medium hover:bg-gray-800 transition">
+                    <input type="password" id="loginPassword" placeholder="Enter your password" class="w-full border border-borderWarm rounded-lg px-4 py-2.5 text-sm outline-none focus:border-brand transition">
+                    <button id="btnEmailLogin" class="w-full bg-[#1C1C1C] text-white rounded-lg py-2.5 text-sm font-medium hover:bg-gray-800 transition">
                         Continue with email
                     </button>
                 </div>
                 <p class="text-[10px] text-textMuted text-center mt-4 leading-relaxed">
-                    By continuing, you acknowledge BANIK's <a href="#" class="underline">Privacy Policy</a>.
+                    By continuing, you acknowledge BANIK's <a href="#" onclick="alert('Privacy Policy page will be added soon.')" class="underline">Privacy Policy</a>.
                 </p>
             </div>
         </div>
-    </div><!-- মূল অ্যাপ (চ্যাট ইন্টারফেস) -->
+    </div><!-- ২. ভেরিফিকেশন মোডাল -->
+<div id="verificationModal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-[110] hidden items-center justify-center p-4">
+    <div class="bg-white rounded-xl p-6 w-full max-w-sm shadow-xl text-center">
+        <h2 class="text-xl font-serif font-medium mb-2">Check your email</h2>
+        <p class="text-sm text-textMuted mb-6">We sent a verification link to <br><span id="displayEmail" class="font-medium text-textMain"></span>.<br>Please verify to continue.</p>
+        <button id="btnCheckVerify" class="w-full bg-brand text-white rounded-lg py-2.5 text-sm font-medium hover:bg-brandDark transition mb-3">I have verified my email</button>
+        <button onclick="firebaseLogout()" class="w-full text-center text-xs text-textMuted hover:underline">Back to login</button>
+    </div>
+</div>
+
+<!-- ৩. মূল অ্যাপ (চ্যাট ইন্টারফেস) -->
 <div id="appView" class="hidden h-full flex">
     <!-- সাইডবার -->
     <aside id="sidebar" class="w-[260px] bg-[#F0F0EB] border-r border-borderLight h-full flex flex-col transition-all duration-300 fixed md:relative z-40 -translate-x-full md:translate-x-0">
@@ -76,25 +85,22 @@
             <button onclick="toggleSidebar()" class="md:hidden text-textMuted hover:text-textMain"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
         <div class="px-3 pb-2 flex flex-col gap-2">
-            <button onclick="alert('Search feature coming soon!')" class="flex items-center gap-2 w-full p-2 rounded-lg hover:bg-gray-200 text-sm text-textMuted transition text-left"><i data-lucide="search" class="w-4 h-4"></i> Search</button>
+            <button class="flex items-center gap-2 w-full p-2 rounded-lg hover:bg-gray-200 text-sm text-textMuted transition text-left"><i data-lucide="search" class="w-4 h-4"></i> Search</button>
             <button onclick="resetChat()" class="flex items-center gap-2 w-full p-2 rounded-lg bg-white shadow-sm border border-borderLight text-sm font-medium transition text-left"><i data-lucide="plus" class="w-4 h-4"></i> New chat</button>
         </div>
         <div class="flex-1 overflow-y-auto px-3 py-2 flex flex-col gap-1 text-sm">
-            <button onclick="alert('Projects panel opened')" class="flex items-center gap-3 w-full p-2 rounded-lg hover:bg-gray-200 transition text-left"><i data-lucide="folder" class="w-4 h-4"></i> Projects</button>
-            <button onclick="alert('Artifacts panel opened')" class="flex items-center gap-3 w-full p-2 rounded-lg hover:bg-gray-200 transition text-left"><i data-lucide="layers" class="w-4 h-4"></i> Artifacts</button>
+            <button class="flex items-center gap-3 w-full p-2 rounded-lg hover:bg-gray-200 transition text-left"><i data-lucide="folder" class="w-4 h-4"></i> Projects</button>
+            <button class="flex items-center gap-3 w-full p-2 rounded-lg hover:bg-gray-200 transition text-left"><i data-lucide="layers" class="w-4 h-4"></i> Artifacts</button>
             <button onclick="togglePricingModal()" class="flex items-center justify-between w-full p-2 rounded-lg hover:bg-gray-200 transition text-left">
                 <div class="flex items-center gap-3"><i data-lucide="code" class="w-4 h-4"></i> Code</div>
                 <span class="text-[10px] bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-medium">Upgrade</span>
             </button>
-            <button onclick="alert('Plugins panel opened')" class="flex items-center gap-3 w-full p-2 rounded-lg hover:bg-gray-200 transition text-left"><i data-lucide="plug" class="w-4 h-4"></i> Plugins</button>
-            <div class="mt-4 text-xs font-semibold text-textMuted flex items-center justify-between p-2">Chats and tasks <i data-lucide="chevron-down" class="w-3 h-3"></i></div>
-            <button class="flex items-center gap-3 w-full p-2 text-sm text-textMuted hover:bg-gray-200 rounded-lg truncate text-left">Cute sticker pack with 16 expressions</button>
         </div>
         <div class="p-3 border-t border-borderLight">
             <button onclick="openSettings()" class="flex items-center justify-between w-full p-2 rounded-lg hover:bg-gray-200 transition text-left">
                 <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold">S</div>
-                    <span class="text-sm font-medium">Shahroz · Free</span>
+                    <div class="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold" id="userInitial">S</div>
+                    <span class="text-sm font-medium truncate max-w-[100px]" id="userEmailDisplay">User</span>
                 </div>
                 <i data-lucide="settings" class="w-4 h-4 text-textMuted"></i>
             </button>
@@ -103,109 +109,38 @@
 
     <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/20 z-30 hidden md:hidden"></div>
 
-    <!-- মূল চ্যাট এরিয়া -->
+    <!-- চ্যাট এরিয়া -->
     <main class="flex-1 flex flex-col h-full relative w-full bg-[#FCFCFB]">
         <header class="md:hidden p-4 flex items-center justify-between border-b border-borderLight bg-bgMain">
             <button onclick="toggleSidebar()" class="text-textMuted hover:text-textMain"><i data-lucide="menu" class="w-6 h-6"></i></button>
             <div class="flex items-center gap-2 text-xl font-serif font-semibold"><span class="text-brand text-2xl">✺</span> BANIK</div>
             <div class="w-6"></div>
         </header>
-        <div class="w-full flex justify-center mt-4 relative z-10">
-            <div onclick="togglePricingModal()" class="flex items-center gap-2 bg-white border border-borderLight shadow-sm px-3 py-1 rounded-full text-xs text-textMuted cursor-pointer hover:bg-gray-50 transition">Free plan · <span class="text-blue-600 font-medium">Upgrade</span></div>
-        </div>
         <div class="flex-1 flex flex-col items-center justify-center px-4 overflow-y-auto relative" id="chatArea">
             <div id="welcomeScreen" class="text-center mb-10 flex flex-col items-center">
-                <div class="flex items-center gap-3 text-3xl md:text-5xl font-serif font-medium mb-6"><span class="text-brand text-4xl md:text-6xl">✺</span> Good evening, Shahroz</div>
-                <div class="flex flex-wrap justify-center gap-2 max-w-2xl">
-                    <button class="flex items-center gap-2 px-4 py-2 bg-white border border-borderLight rounded-xl hover:bg-gray-50 transition text-sm shadow-sm"><i data-lucide="pen-tool" class="w-4 h-4 text-textMuted"></i> Write</button>
-                    <button class="flex items-center gap-2 px-4 py-2 bg-white border border-borderLight rounded-xl hover:bg-gray-50 transition text-sm shadow-sm"><i data-lucide="graduation-cap" class="w-4 h-4 text-textMuted"></i> Learn</button>
-                    <button class="flex items-center gap-2 px-4 py-2 bg-white border border-borderLight rounded-xl hover:bg-gray-50 transition text-sm shadow-sm"><i data-lucide="code-2" class="w-4 h-4 text-textMuted"></i> Code</button>
-                    <button class="flex items-center gap-2 px-4 py-2 bg-white border border-borderLight rounded-xl hover:bg-gray-50 transition text-sm shadow-sm"><i data-lucide="coffee" class="w-4 h-4 text-textMuted"></i> Life stuff</button>
-                </div>
+                <div class="flex items-center gap-3 text-3xl md:text-5xl font-serif font-medium mb-6"><span class="text-brand text-4xl md:text-6xl">✺</span> <span id="greetingText">Hello</span>, <span id="userName">User</span></div>
             </div>
             <div id="chatMessages" class="w-full max-w-3xl hidden flex-col gap-6 mb-8"></div>
         </div>
         <div class="w-full max-w-3xl mx-auto p-4 mb-2">
-            <div class="bg-white border border-borderWarm rounded-2xl shadow-sm p-2 flex flex-col relative focus-within:border-gray-400 transition">
+            <div class="bg-white border border-borderWarm rounded-2xl shadow-sm p-2 flex flex-col relative">
                 <textarea id="chatInput" placeholder="How can I help you today?" class="w-full bg-transparent resize-none outline-none p-2 text-textMain placeholder:text-textMuted h-12 max-h-48 overflow-y-auto text-sm"></textarea>
                 <div class="flex items-center justify-between mt-2 px-2">
-                    <div class="flex items-center gap-2">
-                        <button class="p-2 hover:bg-gray-100 rounded-lg transition"><i data-lucide="plus" class="w-5 h-5 text-textMuted"></i></button>
-                        <div class="flex bg-gray-100 rounded-lg p-1 text-xs font-medium">
-                            <button class="px-3 py-1 bg-white rounded-md shadow-sm text-textMain">Chat</button>
-                            <button class="px-3 py-1 text-textMuted hover:text-textMain transition">Cowork</button>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button onclick="toggleModelModal()" id="modelSelectorBtn" class="text-xs text-textMuted hover:text-textMain flex items-center gap-1 px-2 py-1 rounded hover:bg-gray-100 transition">Sonnet 5.5 <i data-lucide="chevron-down" class="w-3 h-3"></i></button>
-                        <button class="p-2 text-textMuted hover:text-textMain transition"><i data-lucide="mic" class="w-5 h-5"></i></button>
-                        <button onclick="handleSendMessage()" class="p-2 text-textMuted hover:text-textMain transition bg-gray-100 rounded-lg"><i data-lucide="arrow-up" class="w-5 h-5"></i></button>
-                    </div>
+                    <div class="text-xs text-textMuted">BANIK 1.0</div>
+                    <button onclick="handleSendMessage()" class="p-2 text-textMuted hover:text-textMain transition bg-gray-100 rounded-lg"><i data-lucide="arrow-up" class="w-5 h-5"></i></button>
                 </div>
             </div>
             <p class="text-[10px] text-center text-textMuted mt-2">BANIK can make mistakes. Please verify important information.</p>
         </div>
     </main>
-</div>    <!-- মডেল সিলেক্টর মডাল -->
-    <div id="modelModal" class="fixed inset-0 bg-black/20 z-[60] hidden flex-col justify-end md:justify-center md:items-center">
-        <div class="bg-white w-full md:w-[400px] rounded-t-2xl md:rounded-2xl shadow-xl max-h-[80vh] overflow-y-auto">
-            <div class="flex justify-center p-3 md:hidden"><div class="w-10 h-1 bg-gray-300 rounded-full"></div></div>
-            <div class="p-4 flex flex-col gap-4">
-                <div class="space-y-3">
-                    <div class="flex justify-between items-center opacity-50">
-                        <div><div class="flex items-center gap-2 font-medium text-sm">Fable 5.2 <span class="text-[10px] border border-gray-300 rounded px-1">Pro</span></div><div class="text-xs text-textMuted mt-0.5">Toughest challenges</div></div>
-                        <button onclick="togglePricingModal()" class="text-[10px] bg-blue-50 text-blue-600 px-2 py-1 rounded hover:bg-blue-100">Upgrade</button>
-                    </div>
-                    <div class="flex justify-between items-center opacity-50">
-                        <div><div class="flex items-center gap-2 font-medium text-sm">Opus 5.5 <span class="text-[10px] border border-gray-300 rounded px-1">Pro</span></div><div class="text-xs text-textMuted mt-0.5">Complex work</div></div>
-                        <button onclick="togglePricingModal()" class="text-[10px] bg-blue-50 text-blue-600 px-2 py-1 rounded hover:bg-blue-100">Upgrade</button>
-                    </div>
-                    <div class="flex justify-between items-center cursor-pointer bg-gray-50 p-2 -mx-2 rounded-lg" onclick="selectModel('Sonnet 5.5')">
-                        <div><div class="flex items-center gap-2 font-medium text-sm">Sonnet 5.5</div><div class="text-xs text-textMuted mt-0.5">Most efficient</div></div>
-                        <i data-lucide="check" class="w-4 h-4 text-blue-600"></i>
-                    </div>
-                    <div class="flex justify-between items-center cursor-pointer p-2 -mx-2 hover:bg-gray-50 rounded-lg" onclick="selectModel('Haiku 5.5')">
-                        <div><div class="flex items-center gap-2 font-medium text-sm">Haiku 5.5</div><div class="text-xs text-textMuted mt-0.5">Fastest answers</div></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- প্রাইসিং মডাল -->
-    <div id="pricingModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[60] hidden overflow-y-auto">
+</div>    <!-- প্রাইসিং মডাল -->
+    <div id="pricingModal" class="fixed inset-0 bg-black/50 z-[60] hidden overflow-y-auto">
         <div class="min-h-screen flex items-center justify-center p-4">
-            <div class="bg-bgMain rounded-2xl w-full max-w-4xl p-6 md:p-10 relative shadow-2xl">
+            <div class="bg-bgMain rounded-2xl w-full max-w-md p-6 relative shadow-2xl text-center">
                 <button onclick="togglePricingModal()" class="absolute top-4 right-4 text-gray-500 hover:text-black"><i data-lucide="x" class="w-6 h-6"></i></button>
-                <h1 class="text-3xl md:text-4xl font-serif text-center mb-10">Plans that grow with you</h1>
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div class="bg-white border border-borderLight rounded-xl p-6 md:p-8 shadow-sm">
-                        <div class="text-brand mb-4"><i data-lucide="git-branch" class="w-8 h-8"></i></div>
-                        <h2 class="text-xl font-semibold mb-1">Free</h2>
-                        <p class="text-textMuted text-sm mb-6">Meet BANIK</p>
-                        <div class="text-4xl font-medium mb-6">$0</div>
-                        <button onclick="togglePricingModal()" class="w-full bg-gray-100 text-textMain py-2.5 rounded-lg font-medium mb-8 hover:bg-gray-200 transition">Use for free</button>
-                        <ul class="text-sm space-y-3 text-textMuted">
-                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Chat on web, iOS, Android, and desktop</li>
-                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Generate code and visualize data</li>
-                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Connect Slack and Google Workspace</li>
-                        </ul>
-                    </div>
-                    <div class="bg-white border border-gray-300 rounded-xl p-6 md:p-8 shadow-md relative">
-                        <div class="absolute top-0 right-0 bg-brand text-white text-xs px-3 py-1 rounded-bl-lg rounded-tr-xl font-medium">Recommended</div>
-                        <div class="text-brand mb-4"><i data-lucide="network" class="w-8 h-8"></i></div>
-                        <h2 class="text-xl font-semibold mb-1">Max and Ultra</h2>
-                        <p class="text-textMuted text-sm mb-6">Higher limits, priority access</p>
-                        <div class="text-4xl font-medium mb-1">From $100 <span class="text-sm text-textMuted font-normal">USD/month</span></div>
-                        <p class="text-xs text-textMuted mb-6">billed monthly</p>
-                        <button onclick="alert('Payment gateway not connected yet.')" class="w-full bg-[#1C1C1C] text-white py-2.5 rounded-lg font-medium mb-8 hover:bg-gray-800 transition">Get Max plan</button>
-                        <ul class="text-sm space-y-3 text-textMuted">
-                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Up to 10x Pro usage every week*</li>
-                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Priority access at high traffic times</li>
-                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Early access to advanced features</li>
-                        </ul>
-                    </div>
-                </div>
+                <h2 class="text-2xl font-serif mb-4">Upgrade to BANIK Pro</h2>
+                <p class="text-textMuted text-sm mb-6">Currently we are in Free tier. Paid plans coming soon!</p>
+                <button onclick="togglePricingModal()" class="w-full bg-black text-white py-2.5 rounded-lg font-medium">Close</button>
             </div>
         </div>
     </div>
@@ -215,21 +150,18 @@
         <div class="bg-white rounded-xl w-full max-w-md p-6 relative shadow-xl">
             <button onclick="closeSettings()" class="absolute top-4 right-4 text-gray-500 hover:text-black"><i data-lucide="x" class="w-5 h-5"></i></button>
             <h2 class="text-xl font-serif font-medium mb-6">Settings</h2>
-            <div class="space-y-5 text-sm">
-                <div>
-                    <label class="block font-medium mb-2">Appearance</label>
-                    <select class="w-full border border-borderWarm rounded-lg p-2.5 outline-none bg-white"><option>Light</option><option>Dark</option><option>System</option></select>
+            <div class="space-y-4">
+                <div class="p-3 bg-gray-50 rounded-lg border border-borderLight">
+                    <p class="text-xs text-textMuted mb-1">Logged in as</p>
+                    <p class="text-sm font-medium text-textMain" id="settingsEmail">Loading...</p>
                 </div>
-                <div>
-                    <label class="block font-medium mb-2">Language</label>
-                    <select class="w-full border border-borderWarm rounded-lg p-2.5 outline-none bg-white"><option>English</option><option>বাংলা</option></select>
-                </div>
-                <button onclick="logout()" class="w-full bg-red-50 text-red-600 py-2.5 rounded-lg font-medium mt-6 hover:bg-red-100 transition">Log out</button>
+                <button onclick="firebaseLogout()" class="w-full bg-red-50 text-red-600 py-2.5 rounded-lg font-medium hover:bg-red-100 transition">Log out</button>
             </div>
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <!-- স্ক্রিপ্ট (এটি অবশ্যই type="module" হতে হবে) -->
+    <script type="module" src="script.js"></script>
     <script>lucide.createIcons();</script>
 </body>
 </html>
