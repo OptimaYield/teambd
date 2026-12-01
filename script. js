@@ -1,11 +1,140 @@
-// লগইন থেকে সরাসরি হোমপেজে নিয়ে যাওয়ার ফাংশন
-function goToApp() {
-    document.getElementById('loginView').classList.add('hidden');
-    document.getElementById('appView').classList.remove('hidden');
-    lucide.createIcons(); // আইকনগুলো লোড করা
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { 
+    getAuth, 
+    createUserWithEmailAndPassword, 
+    signInWithEmailAndPassword, 
+    GoogleAuthProvider, 
+    signInWithPopup, 
+    sendEmailVerification, 
+    onAuthStateChanged, 
+    signOut 
+} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+// 🔴 এখানে আপনার Firebase Config বসান
+const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT_ID.appspot.com",
+    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+    appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+// DOM এলিমেন্ট
+const loginView = document.getElementById('loginView');
+const appView = document.getElementById('appView');
+const verificationModal = document.getElementById('verificationModal');
+const emailInput = document.getElementById('loginEmail');
+const passwordInput = document.getElementById('loginPassword');
+const displayEmail = document.getElementById('displayEmail');
+
+// ১. গুগল লগইন
+document.getElementById('btnGoogleLogin').addEventListener('click', async () => {
+    const provider = new GoogleAuthProvider();
+    try {
+        await signInWithPopup(auth, provider);
+    } catch (error) {
+        alert("Google Login failed: " + error.message);
+    }
+});
+
+// ২. ইমেইল লগইন / রেজিস্ট্রেশন
+document.getElementById('btnEmailLogin').addEventListener('click', async () => {
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    if (!email || !password) {
+        alert("Please enter email and password.");
+        return;
+    }
+    if (password.length < 6) {
+        alert("Password must be at least 6 characters long.");
+        return;
+    }
+
+    try {
+        await signInWithEmailAndPassword(auth, email, password);
+    } catch (error) {
+        if (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') {
+            try {
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                await sendEmailVerification(userCredential.user);
+                displayEmail.textContent = email;
+                verificationModal.classList.remove('hidden');
+                verificationModal.classList.add('flex');
+            } catch (signupError) {
+                alert("Signup failed: " + signupError.message);
+            }
+        } else {
+            alert("Login failed: " + error.message);
+        }
+    }
+});
+
+// ৩. ইমেইল ভেরিফাই চেক (ইউজার লিংকে ক্লিক করার পর)
+document.getElementById('btnCheckVerify').addEventListener('click', async () => {
+    if (auth.currentUser) {
+        await auth.currentUser.reload();
+        if (auth.currentUser.emailVerified) {
+            verificationModal.classList.add('hidden');
+            verificationModal.classList.remove('flex');
+        } else {
+            alert("Email not verified yet. Please check your inbox and click the link.");
+        }
+    }
+});// ৪. গ্লোবাল স্টেট (লগইন হলে কী হবে)
+onAuthStateChanged(auth, (user) => {
+    if (user) {
+        // গুগল লগইন অথবা ভেরিফাইড ইমেইল হলে ভেতরে ঢুকবে
+        if (user.emailVerified || user.providerData[0]?.providerId === 'google.com') {
+            loginView.classList.add('hidden');
+            verificationModal.classList.add('hidden');
+            appView.classList.remove('hidden');
+            
+            // ইউজারের নাম এবং ইমেইল দেখানো
+            const email = user.email;
+            const name = email.split('@')[0];
+            document.getElementById('userEmailDisplay').textContent = name;
+            document.getElementById('userName').textContent = name;
+            document.getElementById('settingsEmail').textContent = email;
+            document.getElementById('userInitial').textContent = name.charAt(0).toUpperCase();
+
+            // শুভেচ্ছা বার্তা
+            const hour = new Date().getHours();
+            let greeting = "Good evening";
+            if (hour < 12) greeting = "Good morning";
+            else if (hour < 18) greeting = "Good afternoon";
+            document.getElementById('greetingText').textContent = greeting;
+
+            lucide.createIcons();
+        } else {
+            // ইমেইল দেওয়া হয়েছে কিন্তু ভেরিফাইড নয়
+            displayEmail.textContent = user.email;
+            verificationModal.classList.remove('hidden');
+            verificationModal.classList.add('flex');
+        }
+    } else {
+        // লগআউট অবস্থা
+        appView.classList.add('hidden');
+        loginView.classList.remove('hidden');
+    }
+});
+
+// ৫. লগআউট
+window.firebaseLogout = function() {
+    signOut(auth).then(() => {
+        document.getElementById('settingsModal').classList.add('hidden');
+        document.getElementById('settingsModal').classList.remove('flex');
+        emailInput.value = '';
+        passwordInput.value = '';
+    });
 }
 
-function toggleSidebar() {
+// ৬. UI ফাংশনসমূহ (সাইডবার, মোডাল, চ্যাট)
+window.toggleSidebar = function() {
     const sidebar = document.getElementById('sidebar');
     const overlay = document.getElementById('sidebarOverlay');
     if (sidebar.classList.contains('-translate-x-full')) {
@@ -17,7 +146,30 @@ function toggleSidebar() {
     }
 }
 
-function handleSendMessage() {
+window.resetChat = function() {
+    document.getElementById('chatMessages').innerHTML = '';
+    document.getElementById('chatMessages').classList.add('hidden');
+    document.getElementById('chatMessages').classList.remove('flex');
+    document.getElementById('welcomeScreen').classList.remove('hidden');
+    document.getElementById('chatInput').value = '';
+    if(window.innerWidth < 768) toggleSidebar();
+}
+
+window.openSettings = function() {
+    document.getElementById('settingsModal').classList.remove('hidden');
+    document.getElementById('settingsModal').classList.add('flex');
+}
+
+window.closeSettings = function() {
+    document.getElementById('settingsModal').classList.add('hidden');
+    document.getElementById('settingsModal').classList.remove('flex');
+}
+
+window.togglePricingModal = function() {
+    document.getElementById('pricingModal').classList.toggle('hidden');
+}
+
+window.handleSendMessage = function() {
     const input = document.getElementById('chatInput');
     const message = input.value.trim();
     if (!message) return;
@@ -28,78 +180,16 @@ function handleSendMessage() {
     chatMessages.classList.remove('hidden');
     chatMessages.classList.add('flex');
     
-    // ইউজার মেসেজ
     chatMessages.innerHTML += `<div class="flex justify-end w-full"><div class="bg-[#F0F0EB] rounded-2xl px-4 py-3 max-w-[85%] text-sm text-textMain">${message}</div></div>`;
     input.value = '';
     input.style.height = 'auto';
 
-    // এআই রেসপন্স সিমুলেশন
     setTimeout(() => {
-        chatMessages.innerHTML += `<div class="flex justify-start w-full"><div class="bg-transparent px-2 py-3 max-w-[85%] text-sm text-textMain leading-relaxed"><span class="text-brand font-bold text-lg mr-1">✺</span> This is a demo response from BANIK. I am currently under development, but soon I will be able to answer all your questions!</div></div>`;
+        chatMessages.innerHTML += `<div class="flex justify-start w-full"><div class="bg-transparent px-2 py-3 max-w-[85%] text-sm text-textMain leading-relaxed"><span class="text-brand font-bold text-lg mr-1">✺</span> I am BANIK. The AI backend is currently under development.</div></div>`;
         chatMessages.scrollTop = chatMessages.scrollHeight;
     }, 1000);
 }
 
-function resetChat() {
-    document.getElementById('chatMessages').innerHTML = '';
-    document.getElementById('chatMessages').classList.add('hidden');
-    document.getElementById('chatMessages').classList.remove('flex');
-    document.getElementById('welcomeScreen').classList.remove('hidden');
-    document.getElementById('chatInput').value = '';
-    toggleSidebar(); 
-}document.getElementById('chatInput').addEventListener('keydown', function(e) {
+document.getElementById('chatInput').addEventListener('keydown', function(e) {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSendMessage(); }
 });
-
-function toggleModelModal() {
-    const modal = document.getElementById('modelModal');
-    if (modal.classList.contains('hidden')) { modal.classList.remove('hidden'); modal.classList.add('flex'); } 
-    else { modal.classList.add('hidden'); modal.classList.remove('flex'); }
-}
-
-function selectModel(modelName) {
-    document.getElementById('modelSelectorBtn').innerHTML = `${modelName} <i data-lucide="chevron-down" class="w-3 h-3"></i>`;
-    lucide.createIcons();
-    toggleModelModal();
-}
-
-function togglePricingModal() { 
-    document.getElementById('pricingModal').classList.toggle('hidden'); 
-    document.getElementById('modelModal').classList.add('hidden');
-    document.getElementById('modelModal').classList.remove('flex');
-}
-
-function openSettings() {
-    document.getElementById('settingsModal').classList.remove('hidden');
-    document.getElementById('settingsModal').classList.add('flex');
-}
-
-function closeSettings() {
-    document.getElementById('settingsModal').classList.add('hidden');
-    document.getElementById('settingsModal').classList.remove('flex');
-}
-
-function logout() {
-    closeSettings();
-    document.getElementById('appView').classList.add('hidden');
-    document.getElementById('loginView').classList.remove('hidden');
-    resetChat();
-}
-
-window.onclick = function(event) {
-    const modelModal = document.getElementById('modelModal');
-    const pricingModal = document.getElementById('pricingModal');
-    const settingsModal = document.getElementById('settingsModal');
-    
-    if (event.target === modelModal) {
-        modelModal.classList.add('hidden');
-        modelModal.classList.remove('flex');
-    }
-    if (event.target === pricingModal) {
-        pricingModal.classList.add('hidden');
-    }
-    if (event.target === settingsModal) {
-        settingsModal.classList.add('hidden');
-        settingsModal.classList.remove('flex');
-    }
-}
