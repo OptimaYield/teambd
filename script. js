@@ -1,9 +1,3 @@
-function simulateLogin() {
-    document.getElementById('loginView').classList.add('hidden');
-    document.getElementById('appView').classList.remove('hidden');
-    lucide.createIcons();
-}
-
 function showVerification() {
     const email = document.getElementById('loginEmail').value;
     if (!email) { alert('Please enter an email address.'); return; }
@@ -12,9 +6,11 @@ function showVerification() {
     document.getElementById('verificationModal').classList.add('flex');
 }
 
-function completeLogin() {
+function goToApp() {
+    // লগইন এবং ভেরিফিকেশন মডাল হাইড করা
     document.getElementById('verificationModal').classList.add('hidden');
     document.getElementById('loginView').classList.add('hidden');
+    // মূল অ্যাপ দেখানো
     document.getElementById('appView').classList.remove('hidden');
     lucide.createIcons();
 }
@@ -35,16 +31,23 @@ function handleSendMessage() {
     const input = document.getElementById('chatInput');
     const message = input.value.trim();
     if (!message) return;
+    
     document.getElementById('welcomeScreen').classList.add('hidden');
+    
     const chatMessages = document.getElementById('chatMessages');
     chatMessages.classList.remove('hidden');
     chatMessages.classList.add('flex');
-    chatMessages.innerHTML += `<div class="flex justify-end w-full"><div class="bg-gray-100 rounded-2xl px-4 py-2 max-w-[80%] text-sm">${message}</div></div>`;
+    
+    // ইউজার মেসেজ
+    chatMessages.innerHTML += `<div class="flex justify-end w-full"><div class="bg-[#F0F0EB] rounded-2xl px-4 py-3 max-w-[85%] text-sm text-textMain">${message}</div></div>`;
     input.value = '';
+    input.style.height = 'auto';
+
+    // এআই রেসপন্স সিমুলেশন
     setTimeout(() => {
-        chatMessages.innerHTML += `<div class="flex justify-start w-full"><div class="bg-bgCard border border-borderLight rounded-2xl px-4 py-2 max-w-[80%] text-sm"><span class="text-brand font-bold">✺</span> This is a demo response.</div></div>`;
+        chatMessages.innerHTML += `<div class="flex justify-start w-full"><div class="bg-transparent px-2 py-3 max-w-[85%] text-sm text-textMain leading-relaxed"><span class="text-brand font-bold text-lg mr-1">✺</span> This is a demo response from BANIK. I am currently under development, but soon I will be able to answer all your questions!</div></div>`;
         chatMessages.scrollTop = chatMessages.scrollHeight;
-    }, 800);
+    }, 1000);
 }
 
 function resetChat() {
@@ -53,6 +56,7 @@ function resetChat() {
     document.getElementById('chatMessages').classList.remove('flex');
     document.getElementById('welcomeScreen').classList.remove('hidden');
     document.getElementById('chatInput').value = '';
+    toggleSidebar(); // মোবাইলে সাইডবার বন্ধ করে দিবে
 }document.getElementById('chatInput').addEventListener('keydown', function(e) {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSendMessage(); }
 });
@@ -69,7 +73,12 @@ function selectModel(modelName) {
     toggleModelModal();
 }
 
-function togglePricingModal() { document.getElementById('pricingModal').classList.toggle('hidden'); }
+function togglePricingModal() { 
+    document.getElementById('pricingModal').classList.toggle('hidden'); 
+    // যদি মডেল মডাল ওপেন থাকে, তবে সেটা বন্ধ করে দিবে
+    document.getElementById('modelModal').classList.add('hidden');
+    document.getElementById('modelModal').classList.remove('flex');
+}
 
 function openSettings() {
     document.getElementById('settingsModal').classList.remove('hidden');
@@ -92,7 +101,16 @@ window.onclick = function(event) {
     const modelModal = document.getElementById('modelModal');
     const pricingModal = document.getElementById('pricingModal');
     const settingsModal = document.getElementById('settingsModal');
-    if (event.target === modelModal) toggleModelModal();
-    if (event.target === pricingModal) togglePricingModal();
-    if (event.target === settingsModal) closeSettings();
+    
+    if (event.target === modelModal) {
+        modelModal.classList.add('hidden');
+        modelModal.classList.remove('flex');
+    }
+    if (event.target === pricingModal) {
+        pricingModal.classList.add('hidden');
+    }
+    if (event.target === settingsModal) {
+        settingsModal.classList.add('hidden');
+        settingsModal.classList.remove('flex');
+    }
 }
