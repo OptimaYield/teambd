@@ -4,88 +4,106 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BANIk.ai - The AI for problem solvers</title>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="style.css">
-    
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        brand: '#D97757', // Claude Orange
-                        bgMain: '#F9F9F7', // Cream background
-                        bgSidebar: '#F0F0EB', // Sidebar background
-                        textMain: '#1C1C1C',
-                        textMuted: '#737373',
-                        borderLight: '#E5E5E0'
+                        brand: '#D97757', brandDark: '#C6613F', bgMain: '#F9F9F7',
+                        bgChat: '#FCFCFB', bgCard: '#FFFFFF', bgInput: '#FFFFFF',
+                        textMain: '#1C1C1C', textMuted: '#737373',
+                        borderLight: '#E5E5E0', borderWarm: '#DEDCD1',
                     },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Lora', 'serif'],
-                    }
+                    fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Lora', 'serif'] }
                 }
             }
         }
     </script>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-bgMain text-textMain font-sans h-screen flex overflow-hidden">
+<body class="bg-bgMain text-textMain font-sans h-screen overflow-hidden">
 
-    <!-- Sidebar (ডান দিকের স্ক্রিনশট অনুযায়ী) -->
-    <aside id="sidebar" class="w-[260px] bg-bgSidebar border-r border-borderLight h-full flex flex-col transition-all duration-300 md:translate-x-0 absolute md:relative z-20 -translate-x-full">
-        <!-- Sidebar Header -->
+    <!-- Login View -->
+    <div id="loginView" class="fixed inset-0 bg-bgMain z-[100] flex flex-col items-center justify-center p-4 overflow-y-auto">
+        <div class="w-full max-w-md flex flex-col items-center">
+            <div class="flex items-center gap-2 text-3xl font-serif font-semibold mb-8">
+                <span class="text-brand text-4xl">✺</span> BANIk.ai
+            </div>
+            <h1 class="text-3xl md:text-4xl font-serif font-medium text-center mb-2">The AI for problem solvers</h1>
+            <p class="text-textMuted text-center mb-8 text-sm">Log in or create an account to start.</p>
+            <div class="w-full bg-bgCard border border-borderLight rounded-2xl p-6 shadow-sm">
+                <div class="flex flex-col gap-3 mb-6">
+                    <button onclick="simulateLogin()" class="flex items-center justify-center gap-2 w-full border border-borderWarm rounded-lg py-2.5 text-sm font-medium hover:bg-gray-50 transition">
+                        <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="w-5 h-5"> Continue with Google
+                    </button>
+                    <button onclick="simulateLogin()" class="flex items-center justify-center gap-2 w-full border border-borderWarm rounded-lg py-2.5 text-sm font-medium hover:bg-gray-50 transition">
+                        <i data-lucide="apple" class="w-5 h-5"></i> Continue with Apple
+                    </button>
+                </div>
+                <div class="flex items-center gap-3 mb-6">
+                    <hr class="flex-1 border-borderLight">
+                    <span class="text-xs text-textMuted uppercase">or</span>
+                    <hr class="flex-1 border-borderLight">
+                </div>
+                <div class="flex flex-col gap-3">
+                    <input type="email" id="loginEmail" placeholder="Enter your email" class="w-full border border-borderWarm rounded-lg px-4 py-2.5 text-sm outline-none focus:border-brand transition">
+                    <button onclick="showVerification()" class="w-full bg-textMain text-white rounded-lg py-2.5 text-sm font-medium hover:bg-gray-800 transition">
+                        Continue with email
+                    </button>
+                </div>
+                <p class="text-[10px] text-textMuted text-center mt-4 leading-relaxed">
+                    By continuing, you acknowledge BANIk's <a href="#" class="underline">Privacy Policy</a>.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Verification Modal -->
+    <div id="verificationModal" class="fixed inset-0 bg-black/50 z-[110] hidden items-center justify-center p-4">
+        <div class="bg-bgCard rounded-2xl p-6 w-full max-w-sm shadow-xl">
+            <h2 class="text-xl font-serif font-medium mb-2">Check your email</h2>
+            <p class="text-sm text-textMuted mb-4">We sent a code to <span id="displayEmail" class="font-medium text-textMain"></span>.</p>
+            <div class="flex gap-2 justify-between mb-4">
+                <input type="text" maxlength="1" class="w-10 h-12 text-center border border-borderWarm rounded-lg text-lg outline-none focus:border-brand">
+                <input type="text" maxlength="1" class="w-10 h-12 text-center border border-borderWarm rounded-lg text-lg outline-none focus:border-brand">
+                <input type="text" maxlength="1" class="w-10 h-12 text-center border border-borderWarm rounded-lg text-lg outline-none focus:border-brand">
+                <input type="text" maxlength="1" class="w-10 h-12 text-center border border-borderWarm rounded-lg text-lg outline-none focus:border-brand">
+                <input type="text" maxlength="1" class="w-10 h-12 text-center border border-borderWarm rounded-lg text-lg outline-none focus:border-brand">
+                <input type="text" maxlength="1" class="w-10 h-12 text-center border border-borderWarm rounded-lg text-lg outline-none focus:border-brand">
+            </div>
+            <button onclick="completeLogin()" class="w-full bg-brand text-white rounded-lg py-2.5 text-sm font-medium hover:bg-brandDark transition">Verify & Continue</button>
+            <button onclick="document.getElementById('verificationModal').classList.add('hidden')" class="w-full text-center text-xs text-textMuted mt-3 hover:underline">Back to login</button>
+        </div>
+    </div><!-- Main App View -->
+<div id="appView" class="hidden h-full flex">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="w-[260px] bg-bgMain border-r border-borderLight h-full flex flex-col transition-all duration-300 fixed md:relative z-40 -translate-x-full md:translate-x-0">
         <div class="p-4 flex items-center justify-between">
             <div class="flex items-center gap-2 text-xl font-serif font-semibold">
                 <span class="text-brand text-2xl">✺</span> BANIk.ai
             </div>
-            <button onclick="toggleSidebar()" class="md:hidden text-textMuted hover:text-textMain">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
+            <button onclick="toggleSidebar()" class="md:hidden text-textMuted hover:text-textMain"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
-
-        <!-- Search & New Chat -->
         <div class="px-3 pb-2 flex flex-col gap-2">
-            <button class="flex items-center gap-2 w-full p-2 rounded-lg hover:bg-gray-200 text-sm text-textMuted transition">
-                <i data-lucide="search" class="w-4 h-4"></i> Search
-            </button>
-            <button class="flex items-center gap-2 w-full p-2 rounded-lg bg-gray-200 text-sm font-medium transition">
-                <i data-lucide="plus" class="w-4 h-4"></i> New
-            </button>
+            <button class="flex items-center gap-2 w-full p-2 rounded-lg hover:bg-gray-200 text-sm text-textMuted transition text-left"><i data-lucide="search" class="w-4 h-4"></i> Search</button>
+            <button onclick="resetChat()" class="flex items-center gap-2 w-full p-2 rounded-lg bg-gray-200 text-sm font-medium transition text-left"><i data-lucide="plus" class="w-4 h-4"></i> New chat</button>
         </div>
-
-        <!-- Menu Items -->
         <div class="flex-1 overflow-y-auto px-3 py-2 flex flex-col gap-1 text-sm">
-            <button class="flex items-center gap-3 w-full p-2 rounded-lg hover:bg-gray-200 transition">
-                <i data-lucide="folder" class="w-4 h-4"></i> Projects
-            </button>
-            <button class="flex items-center gap-3 w-full p-2 rounded-lg hover:bg-gray-200 transition">
-                <i data-lucide="layers" class="w-4 h-4"></i> Artifacts
-            </button>
-            <button class="flex items-center justify-between w-full p-2 rounded-lg hover:bg-gray-200 transition">
-                <div class="flex items-center gap-3">
-                    <i data-lucide="code" class="w-4 h-4"></i> Code
-                </div>
+            <button class="flex items-center gap-3 w-full p-2 rounded-lg hover:bg-gray-200 transition text-left"><i data-lucide="folder" class="w-4 h-4"></i> Projects</button>
+            <button class="flex items-center gap-3 w-full p-2 rounded-lg hover:bg-gray-200 transition text-left"><i data-lucide="layers" class="w-4 h-4"></i> Artifacts</button>
+            <button class="flex items-center justify-between w-full p-2 rounded-lg hover:bg-gray-200 transition text-left">
+                <div class="flex items-center gap-3"><i data-lucide="code" class="w-4 h-4"></i> Code</div>
                 <span class="text-[10px] bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-medium">Upgrade</span>
             </button>
-            <button class="flex items-center gap-3 w-full p-2 rounded-lg hover:bg-gray-200 transition">
-                <i data-lucide="plug" class="w-4 h-4"></i> Plugins
-            </button>
-
-            <div class="mt-4 text-xs font-semibold text-textMuted flex items-center justify-between p-2">
-                Chats and tasks <i data-lucide="chevron-down" class="w-3 h-3"></i>
-            </div>
-            <button class="flex items-center gap-3 w-full p-2 text-sm text-textMuted hover:bg-gray-200 rounded-lg truncate">
-                Cute sticker pack with 16 expressions
-            </button>
+            <button class="flex items-center gap-3 w-full p-2 rounded-lg hover:bg-gray-200 transition text-left"><i data-lucide="plug" class="w-4 h-4"></i> Plugins</button>
+            <div class="mt-4 text-xs font-semibold text-textMuted flex items-center justify-between p-2">Chats and tasks <i data-lucide="chevron-down" class="w-3 h-3"></i></div>
+            <button class="flex items-center gap-3 w-full p-2 text-sm text-textMuted hover:bg-gray-200 rounded-lg truncate text-left">Cute sticker pack with 16 expressions</button>
         </div>
-
-        <!-- User Profile -->
         <div class="p-3 border-t border-borderLight">
-            <button class="flex items-center justify-between w-full p-2 rounded-lg hover:bg-gray-200 transition">
+            <button onclick="openSettings()" class="flex items-center justify-between w-full p-2 rounded-lg hover:bg-gray-200 transition text-left">
                 <div class="flex items-center gap-2">
                     <div class="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold">S</div>
                     <span class="text-sm font-medium">Shahroz · Free</span>
@@ -95,203 +113,126 @@
         </div>
     </aside>
 
-    <!-- Main Content Area -->
+    <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/20 z-30 hidden md:hidden"></div>
+
+    <!-- Main Content -->
     <main class="flex-1 flex flex-col h-full relative w-full">
-        <!-- Mobile Header -->
         <header class="md:hidden p-4 flex items-center justify-between border-b border-borderLight">
-            <button onclick="toggleSidebar()" class="text-textMuted hover:text-textMain">
-                <i data-lucide="menu" class="w-6 h-6"></i>
-            </button>
-            <div class="flex items-center gap-2 text-xl font-serif font-semibold">
-                <span class="text-brand text-2xl">✺</span> BANIk.ai
-            </div>
-            <div class="w-6"></div> <!-- Placeholder -->
+            <button onclick="toggleSidebar()" class="text-textMuted hover:text-textMain"><i data-lucide="menu" class="w-6 h-6"></i></button>
+            <div class="flex items-center gap-2 text-xl font-serif font-semibold"><span class="text-brand text-2xl">✺</span> BANIk.ai</div>
+            <div class="w-6"></div>
         </header>
-
-        <!-- Free Plan Banner -->
-        <div class="w-full flex justify-center mt-4">
-            <div class="flex items-center gap-2 bg-gray-100 px-3 py-1 rounded-full text-xs text-textMuted cursor-pointer hover:bg-gray-200" onclick="togglePricingModal()">
-                Free plan · <span class="text-blue-600 font-medium">Upgrade</span>
-            </div>
+        <div class="w-full flex justify-center mt-4 relative z-10">
+            <div onclick="togglePricingModal()" class="flex items-center gap-2 bg-gray-100 px-3 py-1 rounded-full text-xs text-textMuted cursor-pointer hover:bg-gray-200">Free plan · <span class="text-blue-600 font-medium">Upgrade</span></div>
         </div>
-
-        <!-- Chat Container -->
-        <div class="flex-1 flex flex-col items-center justify-center px-4 overflow-y-auto">
-            <!-- Greeting -->
-            <div class="text-center mb-10 flex flex-col items-center">
-                <div class="flex items-center gap-3 text-3xl md:text-5xl font-serif font-medium mb-6">
-                    <span class="text-brand text-4xl md:text-6xl">✺</span> Good evening, Shahroz
-                </div>
-                
-                <!-- Suggestion Pills -->
+        <div class="flex-1 flex flex-col items-center justify-center px-4 overflow-y-auto relative" id="chatArea">
+            <div id="welcomeScreen" class="text-center mb-10 flex flex-col items-center">
+                <div class="flex items-center gap-3 text-3xl md:text-5xl font-serif font-medium mb-6"><span class="text-brand text-4xl md:text-6xl">✺</span> Good evening, Shahroz</div>
                 <div class="flex flex-wrap justify-center gap-2 max-w-2xl">
-                    <button class="flex items-center gap-2 px-4 py-2 bg-white border border-borderLight rounded-xl hover:bg-gray-50 transition text-sm">
-                        <i data-lucide="pen-tool" class="w-4 h-4 text-textMuted"></i> Write
-                    </button>
-                    <button class="flex items-center gap-2 px-4 py-2 bg-white border border-borderLight rounded-xl hover:bg-gray-50 transition text-sm">
-                        <i data-lucide="graduation-cap" class="w-4 h-4 text-textMuted"></i> Learn
-                    </button>
-                    <button class="flex items-center gap-2 px-4 py-2 bg-white border border-borderLight rounded-xl hover:bg-gray-50 transition text-sm">
-                        <i data-lucide="code-2" class="w-4 h-4 text-textMuted"></i> Code
-                    </button>
-                    <button class="flex items-center gap-2 px-4 py-2 bg-white border border-borderLight rounded-xl hover:bg-gray-50 transition text-sm">
-                        <i data-lucide="coffee" class="w-4 h-4 text-textMuted"></i> Life stuff
-                    </button>
-                    <button class="flex items-center gap-2 px-4 py-2 bg-white border border-borderLight rounded-xl hover:bg-gray-50 transition text-sm">
-                        <i data-lucide="lightbulb" class="w-4 h-4 text-textMuted"></i> BANIk's choice
-                    </button>
+                    <button class="flex items-center gap-2 px-4 py-2 bg-bgCard border border-borderLight rounded-xl hover:bg-gray-50 transition text-sm"><i data-lucide="pen-tool" class="w-4 h-4 text-textMuted"></i> Write</button>
+                    <button class="flex items-center gap-2 px-4 py-2 bg-bgCard border border-borderLight rounded-xl hover:bg-gray-50 transition text-sm"><i data-lucide="graduation-cap" class="w-4 h-4 text-textMuted"></i> Learn</button>
+                    <button class="flex items-center gap-2 px-4 py-2 bg-bgCard border border-borderLight rounded-xl hover:bg-gray-50 transition text-sm"><i data-lucide="code-2" class="w-4 h-4 text-textMuted"></i> Code</button>
+                    <button class="flex items-center gap-2 px-4 py-2 bg-bgCard border border-borderLight rounded-xl hover:bg-gray-50 transition text-sm"><i data-lucide="coffee" class="w-4 h-4 text-textMuted"></i> Life stuff</button>
+                    <button class="flex items-center gap-2 px-4 py-2 bg-bgCard border border-borderLight rounded-xl hover:bg-gray-50 transition text-sm"><i data-lucide="lightbulb" class="w-4 h-4 text-textMuted"></i> BANIk's choice</button>
                 </div>
             </div>
+            <div id="chatMessages" class="w-full max-w-3xl hidden flex-col gap-6 mb-8"></div>
         </div>
-
-        <!-- Input Area (Fixed at Bottom) -->
         <div class="w-full max-w-3xl mx-auto p-4 mb-4">
-            <div class="bg-white border border-borderLight rounded-2xl shadow-sm p-2 flex flex-col">
-                <!-- Text Area -->
-                <textarea placeholder="How can I help you today?" class="w-full bg-transparent resize-none outline-none p-2 text-textMain placeholder:text-textMuted h-12 max-h-48 overflow-y-auto"></textarea>
-                
-                <!-- Input Controls -->
+            <div class="bg-bgInput border border-borderWarm rounded-2xl shadow-sm p-2 flex flex-col relative">
+                <textarea id="chatInput" placeholder="How can I help you today?" class="w-full bg-transparent resize-none outline-none p-2 text-textMain placeholder:text-textMuted h-12 max-h-48 overflow-y-auto text-sm"></textarea>
                 <div class="flex items-center justify-between mt-2 px-2">
                     <div class="flex items-center gap-2">
-                        <button class="p-2 hover:bg-gray-100 rounded-lg transition">
-                            <i data-lucide="plus" class="w-5 h-5 text-textMuted"></i>
-                        </button>
+                        <button class="p-2 hover:bg-gray-100 rounded-lg transition"><i data-lucide="plus" class="w-5 h-5 text-textMuted"></i></button>
                         <div class="flex bg-gray-100 rounded-lg p-1 text-xs font-medium">
-                            <button class="px-3 py-1 bg-white rounded-md shadow-sm">Chat</button>
+                            <button class="px-3 py-1 bg-white rounded-md shadow-sm text-textMain">Chat</button>
                             <button class="px-3 py-1 text-textMuted">Cowork</button>
                         </div>
                     </div>
-                    
                     <div class="flex items-center gap-2">
-                        <!-- Model Selector Trigger -->
-                        <button onclick="toggleModelModal()" class="text-xs text-textMuted hover:text-textMain flex items-center gap-1 px-2 py-1 rounded hover:bg-gray-100 transition">
-                            Sonnet 5.5 <i data-lucide="chevron-down" class="w-3 h-3"></i>
-                        </button>
-                        <button class="p-2 text-textMuted hover:text-textMain transition">
-                            <i data-lucide="mic" class="w-5 h-5"></i>
-                        </button>
-                        <button class="p-2 text-textMuted hover:text-textMain transition">
-                            <i data-lucide="audio-lines" class="w-5 h-5"></i>
-                        </button>
+                        <button onclick="toggleModelModal()" id="modelSelectorBtn" class="text-xs text-textMuted hover:text-textMain flex items-center gap-1 px-2 py-1 rounded hover:bg-gray-100 transition">Sonnet 5.5 <i data-lucide="chevron-down" class="w-3 h-3"></i></button>
+                        <button class="p-2 text-textMuted hover:text-textMain transition"><i data-lucide="mic" class="w-5 h-5"></i></button>
+                        <button onclick="handleSendMessage()" class="p-2 text-textMuted hover:text-textMain transition"><i data-lucide="arrow-up" class="w-5 h-5"></i></button>
                     </div>
                 </div>
             </div>
+            <p class="text-[10px] text-center text-textMuted mt-2">BANIk.ai can make mistakes. Please verify important information.</p>
         </div>
     </main>
-
-    <!-- Model Selector Modal (স্ক্রিনশট ৫) -->
-    <div id="modelModal" class="fixed inset-0 bg-black/20 z-50 hidden flex-col justify-end md:justify-center md:items-center">
-        <div class="bg-white w-full md:w-[400px] rounded-t-2xl md:rounded-2xl shadow-xl max-h-[80vh] overflow-y-auto">
-            <!-- Modal Header -->
-            <div class="flex justify-center p-3 md:hidden">
-                <div class="w-10 h-1 bg-gray-300 rounded-full"></div>
-            </div>
-            
+</div>    <!-- Model Selector Modal -->
+    <div id="modelModal" class="fixed inset-0 bg-black/20 z-[60] hidden flex-col justify-end md:justify-center md:items-center">
+        <div class="bg-bgInput w-full md:w-[400px] rounded-t-2xl md:rounded-2xl shadow-xl max-h-[80vh] overflow-y-auto">
+            <div class="flex justify-center p-3 md:hidden"><div class="w-10 h-1 bg-gray-300 rounded-full"></div></div>
             <div class="p-4 flex flex-col gap-4">
-                <!-- Main Models -->
                 <div class="space-y-3">
                     <div class="flex justify-between items-center opacity-50">
-                        <div>
-                            <div class="flex items-center gap-2 font-medium text-sm">Fable 5.2 <span class="text-[10px] border border-gray-300 rounded px-1">Pro, Max, or Ultra</span></div>
-                            <div class="text-xs text-textMuted mt-0.5">For your toughest challenges</div>
-                        </div>
+                        <div><div class="flex items-center gap-2 font-medium text-sm">Fable 5.2 <span class="text-[10px] border border-gray-300 rounded px-1">Pro</span></div><div class="text-xs text-textMuted mt-0.5">Toughest challenges</div></div>
                         <button class="text-[10px] bg-blue-50 text-blue-600 px-2 py-1 rounded">Upgrade</button>
                     </div>
-                    
                     <div class="flex justify-between items-center opacity-50">
-                        <div>
-                            <div class="flex items-center gap-2 font-medium text-sm">Opus 5.5 <span class="text-[10px] border border-gray-300 rounded px-1">Pro</span></div>
-                            <div class="text-xs text-textMuted mt-0.5">For complex work and everyday tasks</div>
-                        </div>
+                        <div><div class="flex items-center gap-2 font-medium text-sm">Opus 5.5 <span class="text-[10px] border border-gray-300 rounded px-1">Pro</span></div><div class="text-xs text-textMuted mt-0.5">Complex work</div></div>
                         <button class="text-[10px] bg-blue-50 text-blue-600 px-2 py-1 rounded">Upgrade</button>
                     </div>
-
-                    <div class="flex justify-between items-center cursor-pointer">
-                        <div>
-                            <div class="flex items-center gap-2 font-medium text-sm">Sonnet 5.5</div>
-                            <div class="text-xs text-textMuted mt-0.5">Most efficient for simpler tasks</div>
-                        </div>
+                    <div class="flex justify-between items-center cursor-pointer" onclick="selectModel('Sonnet 5.5')">
+                        <div><div class="flex items-center gap-2 font-medium text-sm">Sonnet 5.5</div><div class="text-xs text-textMuted mt-0.5">Most efficient</div></div>
                         <i data-lucide="check" class="w-4 h-4 text-blue-600"></i>
                     </div>
-
-                    <div class="flex justify-between items-center cursor-pointer">
-                        <div>
-                            <div class="flex items-center gap-2 font-medium text-sm">Haiku 5.5</div>
-                            <div class="text-xs text-textMuted mt-0.5">Fastest for quick answers</div>
-                        </div>
+                    <div class="flex justify-between items-center cursor-pointer" onclick="selectModel('Haiku 5.5')">
+                        <div><div class="flex items-center gap-2 font-medium text-sm">Haiku 5.5</div><div class="text-xs text-textMuted mt-0.5">Fastest answers</div></div>
                     </div>
                 </div>
-
                 <hr class="border-borderLight">
-
-                <!-- Effort Levels -->
                 <div>
                     <div class="text-xs font-semibold text-textMuted mb-2">Effort</div>
                     <div class="space-y-2 text-sm">
                         <div class="cursor-pointer">Low</div>
-                        <div class="flex items-center gap-2 cursor-pointer">
-                            Medium <span class="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Recommended</span>
-                            <i data-lucide="check" class="w-4 h-4 text-blue-600 ml-auto"></i>
-                        </div>
+                        <div class="flex items-center gap-2 cursor-pointer">Medium <span class="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Recommended</span> <i data-lucide="check" class="w-4 h-4 text-blue-600 ml-auto"></i></div>
                         <div class="cursor-pointer">High</div>
-                        <div class="cursor-pointer">Extra</div>
-                        <div class="cursor-pointer flex items-center gap-2">
-                            Max <span class="text-[10px] bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded-full flex items-center gap-1"><i data-lucide="alert-triangle" class="w-3 h-3"></i> 5x or more usage</span>
-                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Pricing Modal (স্ক্রিনশট ৭ ও ৮) -->
-    <div id="pricingModal" class="fixed inset-0 bg-black/50 z-50 hidden overflow-y-auto">
+    <!-- Pricing Modal -->
+    <div id="pricingModal" class="fixed inset-0 bg-black/50 z-[60] hidden overflow-y-auto">
         <div class="min-h-screen flex items-center justify-center p-4">
-            <div class="bg-white rounded-2xl w-full max-w-4xl p-6 relative">
-                <button onclick="togglePricingModal()" class="absolute top-4 right-4 text-gray-500 hover:text-black">
-                    <i data-lucide="x" class="w-6 h-6"></i>
-                </button>
-                
+            <div class="bg-bgInput rounded-2xl w-full max-w-4xl p-6 relative">
+                <button onclick="togglePricingModal()" class="absolute top-4 right-4 text-gray-500 hover:text-black"><i data-lucide="x" class="w-6 h-6"></i></button>
                 <h1 class="text-3xl font-serif text-center mb-8">Plans that grow with you</h1>
-                
                 <div class="grid md:grid-cols-2 gap-6">
-                    <!-- Free Plan -->
                     <div class="border border-borderLight rounded-xl p-6">
                         <div class="text-brand mb-4"><i data-lucide="git-branch" class="w-8 h-8"></i></div>
                         <h2 class="text-xl font-semibold">Free</h2>
                         <p class="text-textMuted text-sm mb-4">Meet BANIk.ai</p>
                         <div class="text-4xl font-medium mb-6">$0</div>
-                        <button class="w-full bg-gray-100 text-textMain py-2 rounded-lg font-medium mb-6">Use BANIk.ai for free</button>
-                        <ul class="text-sm space-y-3 text-textMuted">
-                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Chat on web, iOS, Android, and desktop</li>
-                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Generate code and visualize data</li>
-                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Connect Slack and Google Workspace</li>
-                        </ul>
+                        <button class="w-full bg-gray-100 text-textMain py-2 rounded-lg font-medium mb-6">Use for free</button>
                     </div>
-
-                    <!-- Max and Ultra Plan -->
                     <div class="border border-gray-300 rounded-xl p-6 shadow-md">
                         <div class="text-brand mb-4"><i data-lucide="network" class="w-8 h-8"></i></div>
                         <h2 class="text-xl font-semibold">Max and Ultra</h2>
-                        <p class="text-textMuted text-sm mb-4">Higher limits, priority access</p>
+                        <p class="text-textMuted text-sm mb-4">Higher limits</p>
                         <div class="text-4xl font-medium mb-1">From $100 <span class="text-sm text-textMuted font-normal">USD/month</span></div>
-                        <p class="text-xs text-textMuted mb-6">billed monthly</p>
-                        <button class="w-full bg-black text-white py-2 rounded-lg font-medium mb-6">Get Max or Ultra plan</button>
-                        <ul class="text-sm space-y-3 text-textMuted">
-                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Up to 10x Pro usage every week*</li>
-                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Recommended for BANIk Code and long-running tasks</li>
-                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Priority access at high traffic times</li>
-                        </ul>
+                        <button class="w-full bg-black text-white py-2 rounded-lg font-medium mb-6">Get Max plan</button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="fixed inset-0 bg-black/50 z-[60] hidden items-center justify-center p-4">
+        <div class="bg-bgInput rounded-2xl w-full max-w-md p-6 relative">
+            <button onclick="closeSettings()" class="absolute top-4 right-4 text-gray-500 hover:text-black"><i data-lucide="x" class="w-6 h-6"></i></button>
+            <h2 class="text-xl font-serif font-medium mb-6">Settings</h2>
+            <div class="space-y-4 text-sm">
+                <div><label class="block font-medium mb-2">Appearance</label><select class="w-full border border-borderWarm rounded-lg p-2 outline-none"><option>Light</option><option>Dark</option></select></div>
+                <button onclick="logout()" class="w-full bg-red-50 text-red-600 py-2 rounded-lg font-medium mt-4">Log out</button>
+            </div>
+        </div>
+    </div>
+
     <script src="script.js"></script>
-    <script>
-        // Initialize Icons
-        lucide.createIcons();
-    </script>
+    <script>lucide.createIcons();</script>
 </body>
 </html>
