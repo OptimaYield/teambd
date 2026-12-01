@@ -1,323 +1,300 @@
-<!DOCTYPE html>
-<html lang="bn">
+<!doctype html>
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Supabase সিমুলেশন ডেমো</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171819">
+<meta name="referrer" content="no-referrer">
+<title>Awesome Claude Opus 5.5 案例合集｜1019 个真实玩法（游戏/3D/网页/Agent/对比）</title>
+<meta name="description" content="Awesome Claude Opus 5.5 案例合集：收录 1019 个 X 上创作者用 Claude Opus 5.5 做出的真实案例，涵盖游戏、3D/WebGPU、网页、应用、Agent 工作流、编程与模型对比，支持搜索与分类筛选。">
+<meta name="keywords" content="Claude Opus 5.5,Opus 5.5,Anthropic,Claude,案例,awesome list,AI demo,Claude Code,3D,游戏">
+<meta name="author" content="xianyu110">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://xianyu110.github.io/awesome-claude-opus-5.5/">
+<meta property="og:site_name" content="Awesome Claude Opus 5.5">
+<meta property="og:title" content="Awesome Claude Opus 5.5 案例合集">
+<meta property="og:description" content="1019 个用 Claude Opus 5.5 做出的真实案例：游戏、3D、网页、Agent、模型对比，可搜索可筛选。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xianyu110.github.io/awesome-claude-opus-5.5/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xianyu110.github.io/awesome-claude-opus-5.5/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Awesome Claude Opus 5.5 · 1019 个案例">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://xianyu110.github.io/awesome-claude-opus-5.5/og-cover.png">
+<meta name="twitter:title" content="Awesome Claude Opus 5.5 案例合集">
+<meta name="twitter:description" content="1019 个用 Claude Opus 5.5 做出的真实案例，可搜索可筛选。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✳️</text></svg>"><script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Awesome Claude Opus 5.5 案例合集","url":"https://xianyu110.github.io/awesome-claude-opus-5.5/","description":"收录 1019 个 Claude Opus 5.5 真实案例","author":{"@type":"Person","name":"xianyu110"}}</script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;padding:14px;min-height:100vh}
-.app{max-width:440px;margin:0 auto}
-.tabs{display:flex;gap:6px;margin-bottom:12px}
-.tab{flex:1;padding:10px;text-align:center;border-radius:10px;background:#1e293b;color:#94a3b8;font-size:13px;font-weight:600;cursor:pointer;border:1px solid #334155}
-.tab.active{background:#22c55e;color:#062e13;border-color:#22c55e}
-.card{background:#1e293b;border-radius:16px;padding:18px;margin-bottom:12px}
-h1{font-size:19px;margin:0 0 14px}
-h2{font-size:15px;margin:0 0 10px;color:#94a3b8;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
-input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#e2e8f0;font-size:15px;margin-bottom:10px;font-family:inherit}
-button{width:100%;padding:12px;border:0;border-radius:10px;background:#22c55e;color:#062e13;font-weight:700;font-size:15px;margin-bottom:8px;cursor:pointer}
-button.secondary{background:#334155;color:#e2e8f0}
-button.danger{background:#ef4444;color:#fff}
-button.small{width:auto;padding:6px 12px;font-size:12px;margin:0}
-.hidden{display:none!important}.msg{font-size:13px;min-height:18px;margin:4px 0 0;word-break:break-word}
-.msg.ok{color:#4ade80}
-.msg.err{color:#f87171}
-.msg.info{color:#60a5fa}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;font-size:13px;color:#94a3b8}
-.topbar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#avatar{width:88px;height:88px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 12px;border:2px solid #334155}
-label{font-size:13px;color:#94a3b8;display:block;margin-bottom:4px;margin-top:4px}
-.badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;background:#334155;color:#94a3b8;margin-left:4px}
-.db-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
-.db-table th,.db-table td{padding:6px 8px;text-align:left;border-bottom:1px solid #334155;word-break:break-all;vertical-align:top}
-.db-table th{color:#94a3b8;font-size:11px;text-transform:uppercase;font-weight:600}
-.db-table td{color:#e2e8f0}
-.empty{text-align:center;color:#64748b;font-size:12px;padding:16px;font-style:italic}
-.log{background:#0f172a;border-radius:8px;padding:10px;font-family:monospace;font-size:11px;color:#4ade80;max-height:150px;overflow-y:auto;line-height:1.6}
-.log div{padding:2px 0;border-bottom:1px dashed #1e293b}
-.note{background:#3b82f6;background:linear-gradient(135deg,#1e40af,#3b82f6);padding:12px;border-radius:10px;font-size:12px;color:#dbeafe;line-height:1.7;margin-bottom:12px}
-.avatar-thumb{width:28px;height:28px;border-radius:50%;object-fit:cover;vertical-align:middle}
+:root{--background:#171819;--surface:#1e1f20;--surface-hover:#252627;--text:#f4f4f3;--muted:#b4b5b6;--subtle:#919395;--accent:#ff805e;--border:#343536;--divider:#2b2d2e;--sidebar-width:210px}
+*{box-sizing:border-box}html{min-width:320px}
+body{margin:0;background:var(--background);color:var(--text);font-family:"DM Sans","Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+a{color:inherit}
+.layout{display:flex;min-height:100vh}
+.sidebar{position:sticky;top:0;align-self:flex-start;height:100vh;width:var(--sidebar-width);flex:0 0 var(--sidebar-width);padding:24px 12px 24px 20px;border-right:1px solid var(--divider);overflow:auto}
+.brand{font-weight:700;font-size:15px;margin-bottom:4px}.brand span{color:var(--accent)}
+.brand-sub{color:var(--subtle);font-size:12px;margin-bottom:20px}
+.nav button{display:flex;justify-content:space-between;width:100%;background:none;border:0;color:var(--muted);font:inherit;font-size:14px;padding:7px 10px;border-radius:8px;cursor:pointer;text-align:left}
+.nav button:hover{background:var(--surface-hover);color:var(--text)}
+.nav button.active{background:var(--surface);color:var(--text);box-shadow:inset 2px 0 0 var(--accent)}
+.nav .n{color:var(--subtle);font-size:12px}
+.side-links{margin-top:22px;border-top:1px solid var(--divider);padding-top:14px;font-size:13px}
+.side-links a{display:block;color:var(--muted);text-decoration:none;padding:4px 10px}.side-links a:hover{color:var(--accent)}
+main{flex:1;min-width:0;padding:32px 36px 60px}
+h1{font-size:32px;line-height:1.2;margin:0 0 10px;letter-spacing:-.01em}h1 em{font-style:normal;color:var(--accent)}
+.intro{color:var(--muted);max-width:820px;margin:0 0 22px}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 16px;min-width:120px}
+.stat b{display:block;font-size:24px}.stat small{color:var(--subtle);font-size:12px}
+h2{font-size:20px;margin:34px 0 14px;display:flex;align-items:center;gap:10px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px;position:sticky;top:0;background:var(--background);padding:10px 0;z-index:5}
+.toolbar input{flex:1;min-width:220px;background:var(--surface);border:1px solid var(--border);border-radius:10px;color:var(--text);font:inherit;padding:10px 14px;outline:none}
+.toolbar input:focus{border-color:var(--accent)}
+.toolbar select,.chk{background:var(--surface);border:1px solid var(--border);border-radius:10px;color:var(--muted);font:inherit;font-size:14px;padding:9px 12px}
+.chk{display:flex;gap:6px;align-items:center;cursor:pointer}
+.count{color:var(--subtle);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;transition:.15s}
+.card:hover{background:var(--surface-hover);border-color:#4a4b4c;transform:translateY(-1px)}.card .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.tag{font-size:11px;color:var(--accent);border:1px solid rgba(255,128,94,.35);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.rank{font-size:12px;color:var(--subtle)}
+.card h3{margin:0;font-size:16px;line-height:1.35}
+.card p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:10px;color:var(--subtle);font-size:12px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts a{font-size:13px;text-decoration:none;border:1px solid var(--border);border-radius:8px;padding:4px 10px;color:var(--text)}
+.acts a:hover{border-color:var(--accent);color:var(--accent)}
+.acts a.play{background:var(--accent);border-color:var(--accent);color:#171819;font-weight:600}
+.more{display:block;margin:20px auto 0;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:10px 22px;font:inherit;cursor:pointer}
+.more:hover{border-color:var(--accent)}
+.cn table{border-collapse:collapse;width:100%;max-width:720px}.cn td,.cn th{border:1px solid var(--border);padding:9px 12px;text-align:left;font-size:14px}.cn th{background:var(--surface)}
+.cn a{color:var(--accent)}
+footer{color:var(--subtle);font-size:13px;margin-top:40px;border-top:1px solid var(--divider);padding-top:16px}
+footer a{color:var(--muted)}
+
+.card{cursor:pointer;padding:0;overflow:hidden}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.thumb{position:relative;aspect-ratio:16/10;background:#121314;overflow:hidden;border-bottom:1px solid var(--border)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .3s,transform .3s}
+.thumb img.ok{opacity:1}.card:hover .thumb img{transform:scale(1.03)}
+.thumb .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;background:radial-gradient(circle at 30% 20%,#2a2b2c,#151617)}
+.thumb .ph small{position:absolute;bottom:10px;font-size:12px;color:var(--subtle)}
+.badge{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;border-radius:6px;padding:2px 7px;backdrop-filter:blur(4px)}
+.playi{position:absolute;inset:0;margin:auto;width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;border:1px solid rgba(255,255,255,.3);pointer-events:none}
+.badge.pl{left:auto;right:8px;background:var(--accent);color:#171819;font-weight:700}
+.modal{position:fixed;inset:0;z-index:100;display:none;background:rgba(8,8,9,.82);backdrop-filter:blur(6px);padding:3vh 3vw}
+.modal.open{display:flex;align-items:center;justify-content:center}
+.mbox{background:var(--surface);border:1px solid var(--border);border-radius:16px;width:min(1180px,100%);max-height:94vh;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);overflow:hidden;position:relative}.mstage{background:#0e0f10;display:flex;flex-direction:column;min-height:0}
+.mtabs{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--divider)}
+.mtabs button{background:none;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+.mtabs button.on{background:var(--accent);border-color:var(--accent);color:#171819;font-weight:600}
+.mview{flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:300px;max-height:calc(94vh - 52px)}
+.mview img,.mview video{max-width:100%;max-height:calc(94vh - 60px);display:block;object-fit:contain}
+.mview iframe{width:100%;height:calc(94vh - 110px);border:0;background:#fff}
+.ifnote{font-size:12px;color:var(--subtle);padding:6px 12px;border-top:1px solid var(--divider)}.ifnote a{color:var(--accent)}
+.car{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.55);color:#fff;border:0;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px}
+.car.l{left:10px}.car.r{right:10px}.dots{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:12px;color:#ddd}
+.vfail{position:relative;width:100%;min-height:300px;display:flex;align-items:center;justify-content:center}
+.vfail img{max-width:100%;max-height:calc(94vh - 60px);opacity:.35;display:block}
+.vfo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+.vfo b{font-size:17px;background:rgba(0,0,0,.6);padding:6px 14px;border-radius:8px}
+.mside{padding:20px 20px 18px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.mside h3{margin:0;font-size:20px;line-height:1.3;padding-right:30px}
+.mside .desc{color:var(--muted);margin:0}
+.ftext{white-space:pre-wrap;word-break:break-word;font-size:14px;color:var(--text);background:#18191a;border:1px solid var(--divider);border-radius:10px;padding:12px;max-height:40vh;overflow:auto;margin:0}
+.mbtns{display:flex;gap:8px;flex-wrap:wrap}.mbtns a{text-decoration:none;border:1px solid var(--border);border-radius:9px;padding:7px 14px;font-size:14px}
+.mbtns a:hover{border-color:var(--accent);color:var(--accent)}.mbtns a.pri{background:var(--accent);border-color:var(--accent);color:#171819;font-weight:600}
+.mclose{position:absolute;top:10px;right:12px;z-index:3;background:rgba(0,0,0,.5);border:1px solid var(--border);color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:16px}
+.mnav{display:flex;justify-content:space-between;margin-top:auto;padding-top:8px}
+.mnav button{background:none;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}.mnav button:hover{color:var(--text);border-color:var(--accent)}
+.hint{font-size:12px;color:var(--subtle)}
+@media (max-width:860px){.modal{padding:0}.mbox{grid-template-columns:1fr;max-height:100vh;height:100vh;border-radius:0;overflow:auto}.mview{max-height:none;min-height:220px}.mview img,.mview video{max-height:60vh}.mview iframe{height:70vh}.mside{overflow:visible}.ftext{max-height:none}.hint{display:none}}
+@media (max-width:860px){.layout{display:block}.sidebar{position:static;height:auto;width:auto;border-right:0;border-bottom:1px solid var(--divider);padding:16px}.nav{display:flex;flex-wrap:wrap;gap:4px}.nav button{width:auto}.side-links{display:none}main{padding:20px 16px 50px}h1{font-size:26px}}
 </style>
-</head>
-<body>
-<div class="app">
+</head><body>
+<div id="skilloop-banner" style="position:sticky;top:0;z-index:9999;background:linear-gradient(90deg,#5b21b6,#7c3aed);color:#fff;padding:10px 16px;font:14px/1.4 system-ui,sans-serif;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center">
+  <span>案例已搬到 <strong>Skilloop</strong> 站内详情页（提示词 / 原帖 / 同款 Skill）</span>
+  <a href="https://skilloop.dev/zh/ai-video/opus-5-5?utm_source=github_pages&utm_medium=banner&utm_campaign=ai_video" style="color:#fff;font-weight:700;text-decoration:underline">打开 Skilloop →</a>
+</div>
 
-  <div class="note">
-    🎬 <b>এটি একটি সিমুলেশন ডেমো</b> — কোনো আসল Supabase অ্যাকাউন্ট নেই। ডেটা শুধু আপনার ফোনের ব্রাউজারে থাকে। ট্যাব বদলে দেখুন, উপরে "ড্যাশবোর্ড" ট্যাবে গিয়ে দেখুন ডেটাবেসে কীভাবে তথ্য জমা হচ্ছে।
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand">Awesome <span>Claude Opus 5.5</span></div>
+  <div class="brand-sub">案例合集 · 2026-09</div>
+  <nav class="nav" id="nav"></nav>
+  <div class="side-links">
+    <a href="https://github.com/xianyu110/awesome-claude-opus-5.5">⭐ GitHub 仓库</a>
+    <a href="cases.json">📦 cases.json</a>
+    <a href="cases.csv">📄 cases.csv</a>
+    <a href="#cn">🇨🇳 Claude 国内使用</a>
+    <a href="https://github.com/xianyu110/awesome-gpt-6-astra">🔗 Awesome GPT-6 Astra</a>
+    <a href="https://github.com/xianyu110/awesome-gpt-image2.5">🔗 Awesome GPT Image 2.5</a>
   </div>
+</aside>
+<main>
+  <h1>Awesome <em>Claude Opus 5.5</em> 案例合集</h1>
+  <p class="intro">收录 Anthropic Claude Opus 5.5（2026-09-22 发布）以来，X 上创作者亲手用 Opus 5.5 做出的真实案例：游戏、3D/WebGPU 场景、网页、应用、Agent 工作流、代码重构、动效视频，以及附带实际产出的模型横评。同一作者同一项目只保留一条，已剔除纯吹捧、跑分表、中转广告与搬运。</p>  <div class="stats" id="stats"></div>
 
-  <div class="tabs">
-    <div class="tab active" data-tab="site">🌐 ওয়েবসাইট</div>
-    <div class="tab" data-tab="dash">🗄️ ড্যাশবোর্ড</div>
-    <div class="tab" data-tab="log">📋 লগ</div>
+  <h2>🏆 Top 20 <span class="count">高互动 / 可试玩优先</span></h2>
+  <div class="grid" id="top"></div>
+
+  <h2 id="all">📂 全部案例</h2>
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="搜索标题、说明、作者…（如 Three.js、塞尔达、Blender、@dhh）">
+    <select id="sort"><option value="likes">按点赞</option><option value="imp">按浏览</option><option value="date">按时间（新→旧）</option></select>
+    <label class="chk"><input type="checkbox" id="demo"> 仅含链接/Demo</label>
+    <label class="chk"><input type="checkbox" id="prompt"> 附提示词</label>
+    <span class="count" id="count"></span>
   </div>
+  <div class="grid" id="list"></div>
+  <button class="more" id="more">加载更多</button>
+  <noscript><p>请开启 JavaScript，或查看 <a href="https://github.com/xianyu110/awesome-claude-opus-5.5#readme">GitHub README</a>。</p></noscript>
 
-  <div id="tab-site">
-
-    <div id="authScreen" class="card">
-      <h1>🔐 অ্যাকাউন্ট</h1>
-      <input id="email" type="email" placeholder="ইমেইল (যেমন: rahim@test.com)" autocomplete="email">
-      <input id="password" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" autocomplete="current-password">
-      <button id="btnLogin">লগইন করুন</button>
-      <button id="btnSignup" class="secondary">নতুন অ্যাকাউন্ট খুলুন</button>
-      <p id="authMsg" class="msg"></p>
-    </div>    <div id="profileScreen" class="card hidden">
-      <div class="topbar">
-        <span id="userEmail"></span>
-        <button id="btnLogout" class="secondary small">লগআউট</button>
-      </div>
-      <img id="avatar" class="hidden" alt="প্রোফাইল ছবি">
-      <label>প্রোফাইল ছবি আপলোড</label>
-      <input id="avatarFile" type="file" accept="image/*">
-      <label>পুরো নাম</label>
-      <input id="fullName" placeholder="আপনার নাম">
-      <label>বায়ো</label>
-      <textarea id="bio" rows="3" placeholder="নিজের সম্পর্কে লিখুন"></textarea>
-      <button id="btnSave">সেভ করুন</button>
-      <p id="profileMsg" class="msg"></p>
-    </div>
-
-  </div>
-
-  <div id="tab-dash" class="hidden">
-    <div class="card">
-      <h2>👥 auth.users <span class="badge" id="userCount">0</span></h2>
-      <p style="font-size:11px;color:#64748b;margin:0 0 8px">Supabase-এ এখানে সব রেজিস্টার্ড ইউজারের ইমেইল থাকে</p>
-      <div id="usersTable"></div>
-    </div>
-    <div class="card">
-      <h2>📄 public.profiles <span class="badge" id="profileCount">0</span></h2>
-      <p style="font-size:11px;color:#64748b;margin:0 0 8px">আপনার তৈরি কাস্টম টেবিল—নাম, বায়ো, ছবি</p>
-      <div id="profilesTable"></div>
-    </div>
-    <div class="card">
-      <h2>🗂️ storage.objects</h2>
-      <p style="font-size:11px;color:#64748b;margin:0 0 8px">আপলোড করা ছবির ফাইল</p>
-      <div id="storageTable"></div>
-    </div>
-    <div class="card">
-      <button id="btnReset" class="danger">🗑️ সব ডেটা মুছে ফেলুন (রিসেট)</button>
-    </div>
-  </div>
-
-  <div id="tab-log" class="hidden">
-    <div class="card">
-      <h2>📋 একটিভিটি লগ</h2>
-      <p style="font-size:11px;color:#64748b;margin:0 0 8px">প্রতিটি কাজ এখানে দেখা যাবে—আসল Supabase লগেও এমন দেখা যায়</p>
-      <div id="logBox" class="log"></div>
-    </div>
-  </div>
-
-</div><script>
-const $ = id => document.getElementById(id);
-const DB = {
-  users: JSON.parse(localStorage.getItem('sb_users') || '[]'),
-  profiles: JSON.parse(localStorage.getItem('sb_profiles') || '{}'),
-  storage: JSON.parse(localStorage.getItem('sb_storage') || '{}'),
-  log: JSON.parse(localStorage.getItem('sb_log') || '[]'),
-  session: JSON.parse(localStorage.getItem('sb_session') || 'null')
-};
-
-function persist() {
-  localStorage.setItem('sb_users', JSON.stringify(DB.users));
-  localStorage.setItem('sb_profiles', JSON.stringify(DB.profiles));
-  localStorage.setItem('sb_storage', JSON.stringify(DB.storage));
-  localStorage.setItem('sb_log', JSON.stringify(DB.log.slice(-30)));
-  localStorage.setItem('sb_session', JSON.stringify(DB.session));
+  <section class="cn" id="cn">
+    <h2>🇨🇳 Claude 国内使用</h2>
+    <table><tr><th>服务</th><th>说明</th><th>链接</th></tr>
+    <tr><td>MomoAI 包月</td><td>Claude 包月订阅</td><td><a href="https://momoai.asia/home" target="_blank" rel="noopener">momoai.asia</a></td></tr>
+    <tr><td>API 聚合</td><td>Claude / GPT / Gemini 等模型 API 聚合</td><td><a href="https://tryallapi.com/" target="_blank" rel="noopener">tryallapi.com</a></td></tr></table>
+  </section>
+  <footer>友链：<a href="https://github.com/xianyu110/awesome-gpt-6-astra">Awesome GPT-6 Astra</a> ｜ <a href="https://github.com/xianyu110/awesome-gpt-image2.5">Awesome GPT Image 2.5</a> · 数据截至 2026-09-28（北京时间）· 由 <a href="https://github.com/xianyu110">@xianyu110</a> 整理 · 欢迎 PR 补充</footer>
+</main>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="案例预览">
+ <div class="mbox"><button class="mclose" id="mclose" aria-label="关闭">✕</button>
+  <div class="mstage"><div class="mtabs" id="mtabs"></div><div class="mview" id="mview"></div><div class="ifnote" id="ifnote" hidden></div></div>
+  <div class="mside" id="mside"></div>
+ </div></div>
+<script>const CATS={"Game":"🎮 游戏","3D&WebGPU":"🧊 3D & WebGPU","Web&UI":"🌐 网页与 UI","App&Tool":"🛠️ 应用与工具","Agent&Workflow":"🤖 Agent 与工作流","Coding":"💻 编程","Writing&Analysis":"📝 写作与分析","Comparison":"⚔️ 模型对比","Other":"🎬 动效/动画/音乐"};
+let DATA=[],cat="all",shown=60;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>n>=10000?(n/10000).toFixed(1)+"万":n.toLocaleString();
+const ICON={"Game":"🎮","3D&WebGPU":"🧊","Web&UI":"🌐","App&Tool":"🛠️","Agent&Workflow":"🤖","Coding":"💻","Writing&Analysis":"📝","Comparison":"⚔️","Other":"🎬"};
+const small=u=>u&&u.includes("pbs.twimg.com")?u+(u.includes("?")?"&":"?")+"name=small":u;
+function thumbHTML(c){
+  const m=c.media||[],f=m[0];
+  const kind=f?(f.type==="video"?"视频":f.type==="animated_gif"?"GIF":m.length>1?m.length+" 图":"图片"):"";
+  const ph=`<div class="ph">${ICON[c.category]||"✳️"}<small>${c.thumb?"":"暂无预览"}</small></div>`;
+  const img=c.thumb?`<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(c.thumb_cdn||small(c.thumb))}" data-full="${esc(c.thumb_cdn?small(c.thumb):c.thumb)}" alt="${esc(c.title_zh)}" onload="this.classList.add('ok');this.previousElementSibling.style.display='none'" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.dataset.full}else{this.remove()}">`:"";
+  return `<div class="thumb">${ph}${img}${kind?`<span class="badge">${kind==="视频"?"▶ 视频":kind}</span>`:""}${c.playable_demo==="yes"?'<span class="badge pl">可试玩</span>':""}${f&&f.type!=="photo"?'<span class="playi">▶</span>':""}</div>`;
+}function card(c,rank){
+  const demo=c.demo_url?`<a class="${c.playable_demo==="yes"?"play":""}" href="${esc(c.demo_url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${c.playable_demo==="yes"?"▶ 试玩":"🔗 链接"}</a>`:"";
+  return `<article class="card" data-id="${c.id}" tabindex="0">${thumbHTML(c)}<div class="body"><div class="top"><span class="tag">${CATS[c.category]||c.category}</span><span class="rank">${rank?"#"+rank:"No."+c.id}</span></div>
+  <h3>${esc(c.title_zh)}${c.prompt_included==="yes"?" 📝":""}</h3><p>${esc(c.desc_zh)}</p>
+  <div class="meta"><span>${esc(c.author)}</span><span>❤️ ${fmt(c.likes)}</span><span>👁 ${fmt(c.impressions)}</span><span>${esc(c.date.slice(0,10))}</span></div>
+  <div class="acts"><a href="${esc(c.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">原帖 ↗</a>${demo}</div></div></article>`;
 }
-
-function logAction(msg) {
-  const t = new Date().toLocaleTimeString('bn-BD');
-  DB.log.push(`[${t}] ${msg}`);
-  persist();
-  renderLog();
+/* ---------- modal ---------- */
+let CUR=null,LIST=[],MI=0,TAB="media";
+const BYID={};
+function openCase(id,list){
+  const c=BYID[id]; if(!c) return;
+  CUR=c; LIST=list&&list.length?list:(filtered().some(x=>x.id===c.id)?filtered():DATA); MI=0; TAB="media";
+  if(location.hash!=="#case-"+id) history.replaceState(null,"","#case-"+id);
+  drawModal(); $("#modal").classList.add("open"); document.body.style.overflow="hidden";
 }
-
-function setMsg(el, text, type) {
-  el.textContent = text || "";
-  el.className = "msg" + (text ? " " + (type || "info") : "");
+function closeModal(){
+  clearTimeout(VT);
+  $("#modal").classList.remove("open"); $("#mview").innerHTML=""; document.body.style.overflow="";
+  if(location.hash.startsWith("#case-")) history.replaceState(null,"",location.pathname+location.search);
+  CUR=null;
 }
-
-function renderDashboard() {
-  $("userCount").textContent = DB.users.length;
-  if (DB.users.length === 0) {
-    $("usersTable").innerHTML = '<div class="empty">এখনো কোনো ইউজার নেই</div>';
-  } else {
-    let html = '<table class="db-table"><tr><th>id (ছোট)</th><th>ইমেইল</th><th>তৈরি</th></tr>';
-    DB.users.forEach(u => {
-      html += `<tr><td>${u.id.slice(0,8)}…</td><td>${u.email}</td><td>${new Date(u.created_at).toLocaleDateString('bn-BD')}</td></tr>`;
-    });
-    html += '</table>';
-    $("usersTable").innerHTML = html;
-  }
-
-  const pIds = Object.keys(DB.profiles);
-  $("profileCount").textContent = pIds.length;
-  if (pIds.length === 0) {
-    $("profilesTable").innerHTML = '<div class="empty">এখনো কোনো প্রোফাইল সেভ হয়নি</div>';
-  } else {
-    let html = '<table class="db-table"><tr><th>ছবি</th><th>নাম</th><th>বায়ো</th></tr>';
-    pIds.forEach(id => {
-      const p = DB.profiles[id];
-      const img = p.avatar_url ? `<img src="${p.avatar_url}" class="avatar-thumb">` : '—';
-      html += `<tr><td>${img}</td><td>${p.full_name || '—'}</td><td>${p.bio || '—'}</td></tr>`;
-    });
-    html += '</table>';
-    $("profilesTable").innerHTML = html;
-  }
-
-  const sKeys = Object.keys(DB.storage);
-  if (sKeys.length === 0) {
-    $("storageTable").innerHTML = '<div class="empty">কোনো ফাইল আপলোড হয়নি</div>';
-  } else {
-    let html = '<table class="db-table"><tr><th>ফাইল</th><th>আকার</th></tr>';
-    sKeys.forEach(k => {
-      const size = Math.round(DB.storage[k].length * 0.75 / 1024);
-      html += `<tr><td>${k}</td><td>${size} KB</td></tr>`;
-    });
-    html += '</table>';
-    $("storageTable").innerHTML = html;
-  }
-}function renderLog() {
-  const box = $("logBox");
-  if (DB.log.length === 0) { box.innerHTML = '<div style="color:#64748b">এখনো কোনো কাজ হয়নি</div>'; return; }
-  box.innerHTML = DB.log.slice().reverse().map(l => `<div>${l}</div>`).join('');
-}
-
-function showAuth() {
-  $("profileScreen").classList.add("hidden");
-  $("authScreen").classList.remove("hidden");
-}
-
-function showProfile() {
-  const u = DB.session;
-  $("authScreen").classList.add("hidden");
-  $("profileScreen").classList.remove("hidden");
-  $("userEmail").textContent = u.email;
-
-  const p = DB.profiles[u.id];
-  if (p) {
-    $("fullName").value = p.full_name || "";
-    $("bio").value = p.bio || "";
-    if (p.avatar_url) {
-      $("avatar").src = p.avatar_url;
-      $("avatar").classList.remove("hidden");
-    } else {
-      $("avatar").classList.add("hidden");
-    }
-  } else {
-    $("fullName").value = "";
-    $("bio").value = "";
-    $("avatar").classList.add("hidden");
-  }
-}
-
-$("btnSignup").onclick = () => {
-  const email = $("email").value.trim().toLowerCase();
-  const password = $("password").value;
-
-  if (!email.includes('@') || password.length < 6) {
-    return setMsg($("authMsg"), "সঠিক ইমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।", "err");
-  }
-  if (DB.users.find(u => u.email === email)) {
-    return setMsg($("authMsg"), "এই ইমেইল দিয়ে ইতিমধ্যে অ্যাকাউন্ট আছে। লগইন করুন।", "err");
-  }
-
-  const user = {
-    id: 'u_' + Math.random().toString(36).slice(2, 10),
-    email: email,
-    password: password,
-    created_at: new Date().toISOString()
+function step(d){ if(!CUR) return; const i=LIST.findIndex(x=>x.id===CUR.id); const n=LIST[(i+d+LIST.length)%LIST.length]; openCase(n.id,LIST); }function carHTML(m){return `<button class="car l" onclick="MI=(MI-1+CUR.media.length)%CUR.media.length;drawView()">‹</button><button class="car r" onclick="MI=(MI+1)%CUR.media.length;drawView()">›</button><div class="dots">${MI+1} / ${m.length}</div>`;}
+let VT=null;
+function playWithFallback(vid,srcs,poster,f){
+  let i=0,done=false;
+  const tryNext=()=>{
+    clearTimeout(VT);
+    if(i>=srcs.length){ if(!done){done=true;mediaFail(f,poster);} return; }
+    const src=srcs[i++]; vid.src=src; vid.load();
+    VT=setTimeout(()=>{ if(!done&&vid.readyState<2) tryNext(); },6000);
   };
-  DB.users.push(user);
-  DB.session = { id: user.id, email: user.email };
-  persist();
-  logAction(`✅ সাইনআপ: ${email} (id: ${user.id})`);
-  renderDashboard();
-
-  $("email").value = ""; $("password").value = "";
-  setMsg($("authMsg"), "");
-  showProfile();
-};
-
-$("btnLogin").onclick = () => {
-  const email = $("email").value.trim().toLowerCase();
-  const password = $("password").value;
-
-  const u = DB.users.find(x => x.email === email && x.password === password);
-  if (!u) return setMsg($("authMsg"), "ইমেইল বা পাসওয়ার্ড ভুল।", "err");
-
-  DB.session = { id: u.id, email: u.email };
-  persist();
-  logAction(`🔑 লগইন: ${email}`);
-  setMsg($("authMsg"), "");
-  $("email").value = ""; $("password").value = "";
-  showProfile();
-};
-
-$("btnLogout").onclick = () => {
-  const email = DB.session.email;
-  DB.session = null;
-  persist();
-  logAction(`🚪 লগআউট: ${email}`);
-  showAuth();
-};$("btnSave").onclick = () => {
-  const u = DB.session;
-  if (!u) return;
-
-  const file = $("avatarFile").files[0];
-  const proceed = (avatarDataUrl) => {
-    DB.profiles[u.id] = {
-      full_name: $("fullName").value.trim(),
-      bio: $("bio").value.trim(),
-      avatar_url: avatarDataUrl || (DB.profiles[u.id]?.avatar_url || null),
-      created_at: DB.profiles[u.id]?.created_at || new Date().toISOString(),
-      updated_at: new Date().toISOString()
-    };
-    persist();
-    logAction(`💾 প্রোফাইল সেভ: ${u.email}`);
-    renderDashboard();
-    showProfile();
-    setMsg($("profileMsg"), "✅ সফলভাবে সেভ হয়েছে! রিফ্রেশ করলেও থাকবে।", "ok");
-    $("avatarFile").value = "";
-  };
-
-  if (file) {
-    if (file.size > 2 * 1024 * 1024) {
-      return setMsg($("profileMsg"), "ছবিটি ২ MB-এর বেশি—ছোট ছবি দিন।", "err");
-    }
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      DB.storage[`${u.id}/avatar.jpg`] = e.target.result;
-      logAction(`📤 ছবি আপলোড: ${file.name} (${Math.round(file.size/1024)} KB)`);
-      proceed(e.target.result);
-    };
-    reader.readAsDataURL(file);
-  } else {
-    proceed(null);
+  vid.addEventListener("loadeddata",()=>{done=true;clearTimeout(VT);vid.dataset.ok=vid.currentSrc;});
+  vid.addEventListener("error",()=>{ if(!done) tryNext(); });
+  tryNext();
+}
+function mediaFail(f,poster){
+  clearTimeout(VT);
+  const c=CUR; if(!c) return;
+  const p=poster||(f&&(f.poster_cdn||f.poster))||c.thumb_cdn||c.thumb||"";
+  const vf=f&&(f.cdn||f.url);
+  $("#mview").innerHTML=`<div class="vfail">${p?`<img referrerpolicy="no-referrer" src="${esc(p)}" onerror="this.remove()">`:`<div style="font-size:64px">${ICON[c.category]||"✳️"}</div>`}
+   <div class="vfo"><b>${f&&f.type!=="photo"?"视频":"媒体"}加载失败（可能需要代理）</b>
+   <div class="mbtns"><a class="pri" href="${esc(c.url)}" target="_blank" rel="noopener">打开原帖观看 ↗</a>${vf?`<a href="${esc(vf)}" target="_blank" rel="noopener">直接打开视频文件 ↗</a>`:""}</div></div></div>`;
+}function drawView(){
+  clearTimeout(VT);
+  const c=CUR,v=$("#mview"),note=$("#ifnote"); note.hidden=true;
+  if(TAB==="demo"){
+    v.innerHTML=`<iframe src="${esc(c.demo_url)}" loading="lazy" allow="fullscreen; autoplay; gamepad; xr-spatial-tracking; accelerometer; gyroscope" allowfullscreen referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms"></iframe>`;
+    note.hidden=false; note.innerHTML=`若页面空白或拒绝嵌入，请 <a href="${esc(c.demo_url)}" target="_blank" rel="noopener">在新窗口打开 Demo ↗</a>`; return;
   }
-};
-
-$("btnReset").onclick = () => {
-  if (!confirm("সব ডেটা মুছে ফেলবেন? এটা ফিরিয়ে আনা যাবে না।")) return;
-  localStorage.clear();
-  location.reload();
-};
-
-document.querySelectorAll('.tab').forEach(t => {
-  t.onclick = () => {
-    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
-    t.classList.add('active');
-    ['site','dash','log'].forEach(k => $("tab-"+k).classList.add('hidden'));
-    $("tab-"+t.dataset.tab).classList.remove('hidden');
-    if (t.dataset.tab === 'dash') renderDashboard();
-    if (t.dataset.tab === 'log') renderLog();
-  };
+  const m=c.media||[];
+  if(!m.length){ v.innerHTML=`<div style="text-align:center;color:var(--subtle);padding:40px"><div style="font-size:64px">${ICON[c.category]||"✳️"}</div><p>该帖暂无可预览的媒体</p><a class="mbtn" style="color:var(--accent)" href="${esc(c.url)}" target="_blank" rel="noopener">去 X 查看原帖 ↗</a></div>`; return; }
+  const f=m[MI];
+  let h="";
+  const mediaBox=()=>v;
+  if(f.type==="photo"){
+    const srcs=[f.cdn,f.url+(f.url.includes("?")?"&":"?")+"name=large"].filter(Boolean);
+    h=`<img referrerpolicy="no-referrer" src="${esc(srcs[0])}" data-alt="${esc(srcs[1]||"")}" alt="${esc(c.title_zh)}" onerror="if(this.dataset.alt&&!this.dataset.r){this.dataset.r=1;this.src=this.dataset.alt}else{mediaFail(null)}">`;
+  } else {
+    const isGif=f.type==="animated_gif";
+    const srcs=[f.cdn,f.url].filter(Boolean);
+    const poster=f.poster_cdn||f.poster||"";
+    if(!srcs.length){ h=`<img referrerpolicy="no-referrer" src="${esc(poster)}">`; }
+    else { h=`<video id="mvid" poster="${esc(poster)}" ${isGif?"autoplay muted loop":""} controls playsinline preload="auto" referrerpolicy="no-referrer"></video>`; }
+    v.innerHTML=h+(m.length>1?carHTML(m):"");
+    const vid=$("#mvid"); if(vid) playWithFallback(vid,srcs,poster,f);
+    return;
+  }
+  h+=m.length>1?carHTML(m):"";
+  v.innerHTML=h;
+}function drawModal(){
+  const c=CUR;
+  const tabs=[["media",(c.media||[]).some(x=>x.type!=="photo")?"▶ 视频/媒体":"🖼 媒体"]];
+  if(c.playable_demo==="yes") tabs.push(["demo","🎮 在线试玩"]);
+  $("#mtabs").innerHTML=tabs.map(([k,l])=>`<button data-t="${k}" class="${k===TAB?"on":""}">${l}</button>`).join("")+`<span class="hint" style="margin-left:auto;align-self:center">Esc 关闭 · ←/→ 切换案例</span>`;
+  $("#mtabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{TAB=b.dataset.t;drawModal();});
+  const i=LIST.findIndex(x=>x.id===c.id);
+  $("#mside").innerHTML=`<span class="tag" style="align-self:flex-start">${CATS[c.category]||c.category}</span>
+   <h3>${esc(c.title_zh)}${c.prompt_included==="yes"?" 📝":""}</h3><p class="desc">${esc(c.desc_zh)}</p>
+   <div class="meta"><span>${esc(c.author)}</span><span>${esc(c.date)}</span><span>❤️ ${fmt(c.likes)}</span><span>👁 ${fmt(c.impressions)}</span></div>
+   <div class="mbtns"><a class="pri" href="${esc(c.url)}" target="_blank" rel="noopener">打开原帖 (X) ↗</a>${c.demo_url?`<a href="${esc(c.demo_url)}" target="_blank" rel="noopener">打开 Demo ↗</a>`:""}</div>
+   ${c.full_text?`<pre class="ftext">${esc(c.full_text)}</pre>`:""}
+   <div class="mnav"><button onclick="step(-1)">← 上一个</button><span class="hint" style="align-self:center">${i+1} / ${LIST.length}</span><button onclick="step(1)">下一个 →</button></div>`;
+  drawView();
+}
+$("#mclose").onclick=closeModal;
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
+document.addEventListener("keydown",e=>{
+  if(!CUR){ if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("card")) openCase(+e.target.dataset.id); return; }
+  if(e.key==="Escape") closeModal(); else if(e.key==="ArrowRight") step(1); else if(e.key==="ArrowLeft") step(-1);
+});function bindCards(root,listFn){ root.addEventListener("click",e=>{const a=e.target.closest(".card"); if(a&&!e.target.closest("a")) openCase(+a.dataset.id,listFn());}); }
+function fromHash(){ const m=location.hash.match(/^#case-(\d+)$/); if(m&&BYID[m[1]]) openCase(+m[1]); else if(CUR&&!m) closeModal(); }
+window.addEventListener("hashchange",fromHash);
+function filtered(){
+  const q=$("#q").value.trim().toLowerCase(),d=$("#demo").checked,p=$("#prompt").checked,s=$("#sort").value;
+  let r=DATA.filter(c=>(cat==="all"||c.category===cat)&&(!d||c.demo_url)&&(!p||c.prompt_included==="yes")&&(!q||(c.title_zh+" "+c.desc_zh+" "+c.author+" "+c.category).toLowerCase().includes(q)));
+  r.sort(s==="imp"?(a,b)=>b.impressions-a.impressions:s==="date"?(a,b)=>b.date.localeCompare(a.date):(a,b)=>b.likes-a.likes);
+  return r;
+}
+function render(){const r=filtered();$("#count").textContent=`共 ${r.length} 个`;$("#list").innerHTML=r.slice(0,shown).map(c=>card(c)).join("");$("#more").style.display=r.length>shown?"block":"none";}
+function nav(){
+  const cnt={};DATA.forEach(c=>cnt[c.category]=(cnt[c.category]||0)+1);
+  const items=[["all","✨ 全部",DATA.length],...Object.keys(CATS).map(k=>[k,CATS[k],cnt[k]||0])];
+  $("#nav").innerHTML=items.map(([k,l,n])=>`<button data-c="${k}" class="${k===cat?"active":""}"><span>${l}</span><span class="n">${n}</span></button>`).join("");
+  $("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{cat=b.dataset.c;shown=60;nav();render();$("#all").scrollIntoView({behavior:"smooth"});});
+}
+fetch("cases.json").then(r=>r.json()).then(d=>{
+  DATA=d; d.forEach(c=>BYID[c.id]=c);
+  const demo=d.filter(c=>c.demo_url).length,play=d.filter(c=>c.playable_demo==="yes").length,pr=d.filter(c=>c.prompt_included==="yes").length,authors=new Set(d.map(c=>c.author)).size;
+  $("#stats").innerHTML=[["案例总数",d.length],["创作者",authors],["含链接/Demo",demo],["可在线试玩",play],["附提示词",pr]].map(([a,b])=>`<div class="stat"><b>${b}</b><small>${a}</small></div>`).join("");
+  const top=[...d].sort((a,b)=>b.likes*(b.playable_demo==="yes"?1.5:1)-a.likes*(a.playable_demo==="yes"?1.5:1)).slice(0,20);
+  $("#top").innerHTML=top.map((c,i)=>card(c,i+1)).join("");
+  nav();render(); window.TOP=top; bindCards($("#top"),()=>window.TOP); bindCards($("#list"),filtered); fromHash();
 });
-
-if (DB.session) showProfile(); else showAuth();
-renderDashboard();
-renderLog();
+["#q","#demo","#prompt","#sort"].forEach(s=>$(s).addEventListener("input",()=>{shown=60;render();}));
+$("#more").onclick=()=>{shown+=60;render();};
 </script>
 </body>
 </html>
