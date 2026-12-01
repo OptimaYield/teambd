@@ -1,0 +1,43 @@
+// Sidebar Toggle for Mobile
+function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    sidebar.classList.toggle('-translate-x-full');
+}
+
+// Model Selector Modal Toggle
+function toggleModelModal() {
+    const modal = document.getElementById('modelModal');
+    if (modal.classList.contains('hidden')) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+}
+
+// Pricing Modal Toggle
+function togglePricingModal() {
+    const modal = document.getElementById('pricingModal');
+    if (modal.classList.contains('hidden')) {
+        modal.classList.remove('hidden');
+    } else {
+        modal.classList.add('hidden');
+    }
+}
+
+// Close modals when clicking outside
+window.onclick = function(event) {
+    const modelModal = document.getElementById('modelModal');
+    const pricingModal = document.getElementById('pricingModal');
+    
+    // Model Modal backdrop click
+    if (event.target === modelModal) {
+        toggleModelModal();
+    }
+    
+    // Pricing Modal backdrop click (optional, but good UX)
+    if (event.target === pricingModal) {
+        togglePricingModal();
+    }
+}
