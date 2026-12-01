@@ -53,10 +53,10 @@
                     <hr class="flex-1 border-borderLight">
                 </div>
 
-                <!-- ইমেইল লগইন -->
+                <!-- ইমেইল লগইন (সরাসরি হোমপেজে নিয়ে যাবে) -->
                 <div class="flex flex-col gap-3">
                     <input type="email" id="loginEmail" placeholder="Enter your email" class="w-full border border-borderWarm rounded-lg px-4 py-2.5 text-sm outline-none focus:border-brand transition">
-                    <button onclick="showVerification()" class="w-full bg-[#1C1C1C] text-white rounded-lg py-2.5 text-sm font-medium hover:bg-gray-800 transition">
+                    <button onclick="goToApp()" class="w-full bg-[#1C1C1C] text-white rounded-lg py-2.5 text-sm font-medium hover:bg-gray-800 transition">
                         Continue with email
                     </button>
                 </div>
@@ -65,25 +65,7 @@
                 </p>
             </div>
         </div>
-    </div><!-- ইমেইল ভেরিফিকেশন মোডাল -->
-<div id="verificationModal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-[110] hidden items-center justify-center p-4">
-    <div class="bg-white rounded-xl p-6 w-full max-w-sm shadow-xl">
-        <h2 class="text-xl font-serif font-medium mb-2 text-center">Check your email</h2>
-        <p class="text-sm text-textMuted mb-6 text-center">We sent a temporary login code to <br><span id="displayEmail" class="font-medium text-textMain"></span>.</p>
-        <div class="flex gap-2 justify-center mb-6">
-            <input type="text" maxlength="1" class="w-10 h-12 text-center border border-borderWarm rounded-lg text-lg outline-none focus:border-brand">
-            <input type="text" maxlength="1" class="w-10 h-12 text-center border border-borderWarm rounded-lg text-lg outline-none focus:border-brand">
-            <input type="text" maxlength="1" class="w-10 h-12 text-center border border-borderWarm rounded-lg text-lg outline-none focus:border-brand">
-            <input type="text" maxlength="1" class="w-10 h-12 text-center border border-borderWarm rounded-lg text-lg outline-none focus:border-brand">
-            <input type="text" maxlength="1" class="w-10 h-12 text-center border border-borderWarm rounded-lg text-lg outline-none focus:border-brand">
-            <input type="text" maxlength="1" class="w-10 h-12 text-center border border-borderWarm rounded-lg text-lg outline-none focus:border-brand">
-        </div>
-        <button onclick="goToApp()" class="w-full bg-brand text-white rounded-lg py-2.5 text-sm font-medium hover:bg-brandDark transition">Verify & Continue</button>
-        <button onclick="document.getElementById('verificationModal').classList.add('hidden')" class="w-full text-center text-xs text-textMuted mt-4 hover:underline">Back to login</button>
-    </div>
-</div>
-
-<!-- মূল অ্যাপ (চ্যাট ইন্টারফেস) -->
+    </div><!-- মূল অ্যাপ (চ্যাট ইন্টারফেস) -->
 <div id="appView" class="hidden h-full flex">
     <!-- সাইডবার -->
     <aside id="sidebar" class="w-[260px] bg-[#F0F0EB] border-r border-borderLight h-full flex flex-col transition-all duration-300 fixed md:relative z-40 -translate-x-full md:translate-x-0">
