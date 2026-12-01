@@ -1,643 +1,297 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BANIK AI - Smart & Unlimited</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-            background-color: #121212;
-            color: #e5e5e5;
-            height: 100vh;
-            overflow: hidden;
+    <title>BANIk.ai - The AI for problem solvers</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#D97757', // Claude Orange
+                        bgMain: '#F9F9F7', // Cream background
+                        bgSidebar: '#F0F0EB', // Sidebar background
+                        textMain: '#1C1C1C',
+                        textMuted: '#737373',
+                        borderLight: '#E5E5E0'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Lora', 'serif'],
+                    }
+                }
+            }
         }
+    </script>
+</head>
+<body class="bg-bgMain text-textMain font-sans h-screen flex overflow-hidden">
 
-        .container { display: flex; height: 100vh; }
-
-        /* Sidebar */
-        .sidebar {
-            width: 280px;
-            background-color: #1e1e1e;
-            border-right: 1px solid #333;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .sidebar-header { padding: 16px; border-bottom: 1px solid #333; }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 20px;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 20px;
-            letter-spacing: 1px;
-        }
-
-        .logo svg { width: 28px; height: 28px; fill: #ff6b35; filter: drop-shadow(0 0 5px rgba(255,107,53,0.5)); }
-
-        .new-chat-btn {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: none;
-            border: 1px solid #ff6b35;
-            border-radius: 8px;
-            color: #ff6b35;
-            font-size: 14px;
-            padding: 10px 15px;
-            width: 100%;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .new-chat-btn:hover { background-color: rgba(255, 107, 53, 0.1); box-shadow: 0 0 10px rgba(255, 107, 53, 0.2); }
-
-        .plus-icon { font-weight: bold; }
-
-        .sidebar-nav { padding: 16px; border-bottom: 1px solid #333; }
-
-        .nav-item {
-            display: flex; align-items: center; gap: 12px; padding: 10px 0;
-            color: #b3b3b3; font-size: 14px; cursor: pointer; transition: color 0.2s;
-        }
-
-        .nav-item:hover { color: #ff6b35; }
-        .nav-icon { width: 16px; height: 16px; opacity: 0.7; }
-
-        .sidebar-content { flex: 1; padding: 16px; overflow-y: auto; }
-        .section-title { font-size: 12px; color: #808080; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
-
-        .recent-item {
-            padding: 10px 8px; color: #b3b3b3; font-size: 13px; cursor: pointer;
-            border-radius: 6px; margin-bottom: 4px;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
-
-        .recent-item:hover { background-color: #2a2a2a; color: #fff; }
-
-        .sidebar-footer { padding: 16px; border-top: 1px solid #333; }
-        .user-info { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-        .user-avatar {
-            width: 32px; height: 32px; background: linear-gradient(135deg, #ff6b35, #ff4500);
-            border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            font-size: 14px; font-weight: bold; color: white;
-        }
-        .user-details { flex: 1; }
-        .user-name { font-size: 14px; color: #fff; font-weight: 600; }
-        .user-plan { font-size: 12px; color: #22c55e; font-weight: bold; }        /* Main Content */
-        .main-content { flex: 1; display: flex; flex-direction: column; background-color: #121212; }
-
-        .content-area {
-            flex: 1; display: flex; flex-direction: column; padding: 20px;
-            max-width: 900px; margin: 0 auto; width: 100%; position: relative;
-        }
-
-        .welcome-screen {
-            display: flex; flex-direction: column; align-items: center;
-            justify-content: center; flex: 1; padding: 40px;
-        }
-
-        .greeting {
-            display: flex; flex-direction: column; align-items: center; gap: 15px;
-            margin-bottom: 40px; font-size: 36px; font-weight: 600; color: #fff; text-align: center;
-        }
-
-        .greeting span { font-size: 16px; color: #b3b3b3; font-weight: 400; }
-
-        .sun-icon { width: 48px; height: 48px; color: #ff6b35; margin-bottom: 10px; filter: drop-shadow(0 0 15px rgba(255,107,53,0.4)); }
-
-        .search-container {
-            width: 100%; max-width: 700px; position: relative; margin-bottom: 25px;
-        }
-
-        .search-input {
-            width: 100%; padding: 18px 130px 18px 20px;
-            background-color: #1e1e1e; border: 1px solid #333; border-radius: 16px;
-            color: #fff; font-size: 16px; outline: none; transition: all 0.3s;
-            resize: none; min-height: 60px; max-height: 200px; font-family: inherit;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-        }
-
-        .search-input:focus { border-color: #ff6b35; box-shadow: 0 0 20px rgba(255, 107, 53, 0.15); }
-
-        .search-actions {
-            position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
-            display: flex; gap: 8px; align-items: center;
-        }
-
-        .search-btn { padding: 8px 12px; background: none; border: none; color: #808080; cursor: pointer; font-size: 13px; }
-        .search-btn:hover { color: #fff; }
-
-        .send-btn {
-            padding: 10px; background-color: #ff6b35; border: none; color: white;
-            cursor: pointer; border-radius: 10px; transition: all 0.3s; display: flex; align-items: center;
-        }
-
-        .send-btn:hover { background-color: #e55a2b; box-shadow: 0 0 15px rgba(255, 107, 53, 0.4); }
-        .send-btn:disabled { background-color: #333; cursor: not-allowed; box-shadow: none; }
-
-        .action-buttons { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; max-width: 700px; }
-
-        .action-btn {
-            display: flex; align-items: center; gap: 8px; padding: 12px 18px;
-            background-color: #1e1e1e; border: 1px solid #333; border-radius: 12px;
-            color: #e5e5e5; font-size: 14px; cursor: pointer; transition: all 0.3s;
-        }
-
-        .action-btn:hover { background-color: #2a2a2a; border-color: #ff6b35; transform: translateY(-2px); }
-
-        /* Chat Container */
-        .chat-container { display: none; flex-direction: column; height: 100vh; max-height: 100vh; overflow: hidden; }
-        .chat-container.active { display: flex; }
-
-        .chat-messages {
-            flex: 1; overflow-y: auto; padding: 20px; margin-bottom: 20px;
-            height: calc(100vh - 150px); scrollbar-width: thin; scrollbar-color: #333 #121212;
-        }
-
-        .message { margin-bottom: 24px; display: flex; gap: 15px; }
-        .message.user { flex-direction: row-reverse; }
-
-        .message-avatar {
-            width: 36px; height: 36px; border-radius: 50%; display: flex;
-            align-items: center; justify-content: center; font-size: 14px; font-weight: 600; flex-shrink: 0;
-        }
-
-        .message.user .message-avatar { background: #333; color: white; }
-        .message.assistant .message-avatar { background: linear-gradient(135deg, #ff6b35, #ff4500); color: white; }
-
-        .message-content {
-            max-width: 80%; background-color: #1e1e1e; border-radius: 12px;
-            padding: 16px; color: #e5e5e5; line-height: 1.6;
-            word-wrap: break-word; white-space: pre-wrap; border: 1px solid #2a2a2a;
-        }
-
-        .message.assistant .message-content { padding: 0; background-color: transparent; border: none; }
-        .message-text-part { padding: 16px; background-color: #1e1e1e; border-radius: 12px; border: 1px solid #2a2a2a; margin-bottom: 8px; }
-        .message.user .message-content { background-color: #ff6b35; color: white; border: none; }
-
-        .typing-indicator {
-            display: none; align-items: center; gap: 8px; color: #808080;
-            font-style: italic; padding: 16px;
-        }
-        .typing-dots { display: flex; gap: 4px; }
-        .typing-dot {
-            width: 6px; height: 6px; background-color: #ff6b35; border-radius: 50%;
-            animation: typing 1.4s infinite ease-in-out;
-        }
-        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
-        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
-        @keyframes typing { 0%, 80%, 100% { transform: scale(1); opacity: 0.5; } 40% { transform: scale(1.2); opacity: 1; } }
-
-        /* Artifact Canvas */
-        .artifact-canvas { background-color: #0d0d0d; border: 1px solid #333; border-radius: 8px; margin: 10px 0; overflow: hidden; }
-        .artifact-header { display: flex; justify-content: space-between; align-items: center; background-color: #1a1a1a; padding: 10px 15px; border-bottom: 1px solid #333; }
-        .artifact-title { font-size: 13px; font-weight: 500; color: #b3b3b3; }
-        .artifact-actions { display: flex; gap: 8px; }
-        .artifact-btn {
-            background: none; border: 1px solid #444; color: #b3b3b3; padding: 4px 10px;
-            border-radius: 4px; cursor: pointer; font-size: 12px; display: flex; align-items: center; gap: 5px;
-        }
-        .artifact-btn:hover { background-color: #333; color: #fff; }
-        .artifact-btn.view-btn { border-color: #ff6b35; color: #ff6b35; }
-        .artifact-btn.view-btn:hover { background-color: #ff6b35; color: #fff; }
-        .artifact-code { padding: 15px; max-height: 400px; overflow: auto; }
-        .artifact-code code { font-family: 'Fira Code', monospace; font-size: 13px; color: #e5e5e5; white-space: pre; }
-
-        @media (max-width: 768px) {
-            .sidebar { display: none; }
-            .greeting { font-size: 28px; }
-            .search-input { padding: 15px 90px 15px 15px; }
-        }
-    </style>
-</head><body>
-    <div class="container">
-        <!-- Sidebar -->
-        <div class="sidebar">
-            <div class="sidebar-header">
-                <div class="logo">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#ff6b35" stroke-width="2" fill="none" stroke-linejoin="round"/>
-                    </svg>
-                    BANIK AI
-                </div>
-                <button class="new-chat-btn" id="newChatBtn">
-                    <span class="plus-icon">+</span> নতুন চ্যাট (New Chat)
-                </button>
+    <!-- Sidebar (ডান দিকের স্ক্রিনশট অনুযায়ী) -->
+    <aside id="sidebar" class="w-[260px] bg-bgSidebar border-r border-borderLight h-full flex flex-col transition-all duration-300 md:translate-x-0 absolute md:relative z-20 -translate-x-full">
+        <!-- Sidebar Header -->
+        <div class="p-4 flex items-center justify-between">
+            <div class="flex items-center gap-2 text-xl font-serif font-semibold">
+                <span class="text-brand text-2xl">✺</span> BANIk.ai
             </div>
-            
-            <div class="sidebar-nav">
-                <div class="nav-item" onclick="alert('Projects are coming soon!')">
-                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
-                    প্রজেক্ট (Projects)
+            <button onclick="toggleSidebar()" class="md:hidden text-textMuted hover:text-textMain">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Search & New Chat -->
+        <div class="px-3 pb-2 flex flex-col gap-2">
+            <button class="flex items-center gap-2 w-full p-2 rounded-lg hover:bg-gray-200 text-sm text-textMuted transition">
+                <i data-lucide="search" class="w-4 h-4"></i> Search
+            </button>
+            <button class="flex items-center gap-2 w-full p-2 rounded-lg bg-gray-200 text-sm font-medium transition">
+                <i data-lucide="plus" class="w-4 h-4"></i> New
+            </button>
+        </div>
+
+        <!-- Menu Items -->
+        <div class="flex-1 overflow-y-auto px-3 py-2 flex flex-col gap-1 text-sm">
+            <button class="flex items-center gap-3 w-full p-2 rounded-lg hover:bg-gray-200 transition">
+                <i data-lucide="folder" class="w-4 h-4"></i> Projects
+            </button>
+            <button class="flex items-center gap-3 w-full p-2 rounded-lg hover:bg-gray-200 transition">
+                <i data-lucide="layers" class="w-4 h-4"></i> Artifacts
+            </button>
+            <button class="flex items-center justify-between w-full p-2 rounded-lg hover:bg-gray-200 transition">
+                <div class="flex items-center gap-3">
+                    <i data-lucide="code" class="w-4 h-4"></i> Code
                 </div>
-                <div class="nav-item" onclick="alert('Artifacts are auto-generated when you ask for code!')">
-                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    আর্টিফ্যাক্ট (Artifacts)
+                <span class="text-[10px] bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-medium">Upgrade</span>
+            </button>
+            <button class="flex items-center gap-3 w-full p-2 rounded-lg hover:bg-gray-200 transition">
+                <i data-lucide="plug" class="w-4 h-4"></i> Plugins
+            </button>
+
+            <div class="mt-4 text-xs font-semibold text-textMuted flex items-center justify-between p-2">
+                Chats and tasks <i data-lucide="chevron-down" class="w-3 h-3"></i>
+            </div>
+            <button class="flex items-center gap-3 w-full p-2 text-sm text-textMuted hover:bg-gray-200 rounded-lg truncate">
+                Cute sticker pack with 16 expressions
+            </button>
+        </div>
+
+        <!-- User Profile -->
+        <div class="p-3 border-t border-borderLight">
+            <button class="flex items-center justify-between w-full p-2 rounded-lg hover:bg-gray-200 transition">
+                <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold">S</div>
+                    <span class="text-sm font-medium">Shahroz · Free</span>
                 </div>
+                <i data-lucide="settings" class="w-4 h-4 text-textMuted"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col h-full relative w-full">
+        <!-- Mobile Header -->
+        <header class="md:hidden p-4 flex items-center justify-between border-b border-borderLight">
+            <button onclick="toggleSidebar()" class="text-textMuted hover:text-textMain">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+            <div class="flex items-center gap-2 text-xl font-serif font-semibold">
+                <span class="text-brand text-2xl">✺</span> BANIk.ai
             </div>
-            
-            <div class="sidebar-content">
-                <div class="section-title">সাম্প্রতিক (Recents)</div>
-                <div class="recent-items" id="recentItems">
-                    <div class="empty-state" id="emptyState">
-                        <span style="color: #666; font-size: 13px; font-style: italic;">কোনো চ্যাট নেই</span>
-                    </div>
+            <div class="w-6"></div> <!-- Placeholder -->
+        </header>
+
+        <!-- Free Plan Banner -->
+        <div class="w-full flex justify-center mt-4">
+            <div class="flex items-center gap-2 bg-gray-100 px-3 py-1 rounded-full text-xs text-textMuted cursor-pointer hover:bg-gray-200" onclick="togglePricingModal()">
+                Free plan · <span class="text-blue-600 font-medium">Upgrade</span>
+            </div>
+        </div>
+
+        <!-- Chat Container -->
+        <div class="flex-1 flex flex-col items-center justify-center px-4 overflow-y-auto">
+            <!-- Greeting -->
+            <div class="text-center mb-10 flex flex-col items-center">
+                <div class="flex items-center gap-3 text-3xl md:text-5xl font-serif font-medium mb-6">
+                    <span class="text-brand text-4xl md:text-6xl">✺</span> Good evening, Shahroz
                 </div>
-            </div>
-            
-            <div class="sidebar-footer">
-                <div class="user-info">
-                    <div class="user-avatar">B</div>
-                    <div class="user-details">
-                        <div class="user-name">Banik User</div>
-                        <div class="user-plan">PRO UNLIMITED</div>
-                    </div>
-                </div>
-            </div>
-        </div><!-- Main Content -->
-<div class="main-content">
-    <div class="content-area">
-        <!-- Welcome Screen -->
-        <div class="welcome-screen" id="welcomeScreen">
-            <div class="greeting">
-                <svg class="sun-icon" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>
-                </svg>
-                <div>স্বাগতম, BANIK AI <span>আজ আপনাকে কীভাবে সাহায্য করতে পারি?</span></div>
-            </div>
-            
-            <div class="search-container">
-                <textarea class="search-input" id="welcomeInput" placeholder="বাংলা বা ইংরেজিতে আপনার প্রশ্ন লিখুন..." rows="1"></textarea>
-                <div class="search-actions">
-                    <button class="send-btn" id="sendBtn">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                
+                <!-- Suggestion Pills -->
+                <div class="flex flex-wrap justify-center gap-2 max-w-2xl">
+                    <button class="flex items-center gap-2 px-4 py-2 bg-white border border-borderLight rounded-xl hover:bg-gray-50 transition text-sm">
+                        <i data-lucide="pen-tool" class="w-4 h-4 text-textMuted"></i> Write
+                    </button>
+                    <button class="flex items-center gap-2 px-4 py-2 bg-white border border-borderLight rounded-xl hover:bg-gray-50 transition text-sm">
+                        <i data-lucide="graduation-cap" class="w-4 h-4 text-textMuted"></i> Learn
+                    </button>
+                    <button class="flex items-center gap-2 px-4 py-2 bg-white border border-borderLight rounded-xl hover:bg-gray-50 transition text-sm">
+                        <i data-lucide="code-2" class="w-4 h-4 text-textMuted"></i> Code
+                    </button>
+                    <button class="flex items-center gap-2 px-4 py-2 bg-white border border-borderLight rounded-xl hover:bg-gray-50 transition text-sm">
+                        <i data-lucide="coffee" class="w-4 h-4 text-textMuted"></i> Life stuff
+                    </button>
+                    <button class="flex items-center gap-2 px-4 py-2 bg-white border border-borderLight rounded-xl hover:bg-gray-50 transition text-sm">
+                        <i data-lucide="lightbulb" class="w-4 h-4 text-textMuted"></i> BANIk's choice
                     </button>
                 </div>
             </div>
-            
-            <div class="action-buttons">
-                <button class="action-btn" data-prompt="Write a creative story in Bengali about a robot.">
-                    <svg class="action-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
-                    লেখা (Write)
-                </button>
-                <button class="action-btn" data-prompt="Explain quantum physics simply in Bengali.">
-                    <svg class="action-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6L23 9l-11-6zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
-                    শেখা (Learn)
-                </button>
-                <button class="action-btn" data-prompt="Write a Python script to scrape a website.">
-                    <svg class="action-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0L19.2 12l-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
-                    কোড (Code)
-                </button>
-                <button class="action-btn" data-prompt="Give me 5 tips to grow my business on social media.">
-                    <svg class="action-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    ব্যবসা (Business)
-                </button>
-            </div>
-        </div>            <!-- Chat Container -->
-            <div class="chat-container" id="chatContainer">
-                <div class="chat-messages" id="chatMessages"></div>
+        </div>
+
+        <!-- Input Area (Fixed at Bottom) -->
+        <div class="w-full max-w-3xl mx-auto p-4 mb-4">
+            <div class="bg-white border border-borderLight rounded-2xl shadow-sm p-2 flex flex-col">
+                <!-- Text Area -->
+                <textarea placeholder="How can I help you today?" class="w-full bg-transparent resize-none outline-none p-2 text-textMain placeholder:text-textMuted h-12 max-h-48 overflow-y-auto"></textarea>
                 
-                <div class="typing-indicator" id="typingIndicator">
-                    <div class="message-avatar">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
+                <!-- Input Controls -->
+                <div class="flex items-center justify-between mt-2 px-2">
+                    <div class="flex items-center gap-2">
+                        <button class="p-2 hover:bg-gray-100 rounded-lg transition">
+                            <i data-lucide="plus" class="w-5 h-5 text-textMuted"></i>
+                        </button>
+                        <div class="flex bg-gray-100 rounded-lg p-1 text-xs font-medium">
+                            <button class="px-3 py-1 bg-white rounded-md shadow-sm">Chat</button>
+                            <button class="px-3 py-1 text-textMuted">Cowork</button>
+                        </div>
                     </div>
-                    <span>BANIK AI লিখছে...</span>
-                    <div class="typing-dots">
-                        <div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>
-                    </div>
-                </div>
-                
-                <div class="search-container">
-                    <textarea class="search-input" id="chatInput" placeholder="মেসেজ দিন..." rows="1"></textarea>
-                    <div class="search-actions">
-                        <button class="send-btn" id="chatSendBtn">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                    
+                    <div class="flex items-center gap-2">
+                        <!-- Model Selector Trigger -->
+                        <button onclick="toggleModelModal()" class="text-xs text-textMuted hover:text-textMain flex items-center gap-1 px-2 py-1 rounded hover:bg-gray-100 transition">
+                            Sonnet 5.5 <i data-lucide="chevron-down" class="w-3 h-3"></i>
+                        </button>
+                        <button class="p-2 text-textMuted hover:text-textMain transition">
+                            <i data-lucide="mic" class="w-5 h-5"></i>
+                        </button>
+                        <button class="p-2 text-textMuted hover:text-textMain transition">
+                            <i data-lucide="audio-lines" class="w-5 h-5"></i>
                         </button>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-</div>
+    </main>
 
-<script>
-    // BANIK AI Core Logic - Fully Keyless & Anonymous API
-    const API_ENDPOINT = 'https://keylessai.thryx.workers.dev/v1/chat/completions'; 
-    let chatHistory = [];
-    let isStreaming = false;
-    let recentConversations = [];
-    let currentConversationId = null;
-
-    const systemPrompt = {
-        role: 'system', 
-        content: 'You are BANIK AI, an extremely intelligent, powerful, and helpful AI assistant. You are fluent in Bengali and English. Always reply in the language the user speaks. Be concise, accurate, and highly capable.'
-    };
-
-    document.addEventListener('DOMContentLoaded', function() {
-        initializeInterface();
-        loadChatsFromLocalStorage();
-    });
-
-    function initializeInterface() {
-        const welcomeInput = document.getElementById('welcomeInput');
-        const chatInput = document.getElementById('chatInput');
-        
-        document.getElementById('sendBtn').addEventListener('click', handleWelcomeMessage);
-        document.getElementById('chatSendBtn').addEventListener('click', handleChatMessage);
-        document.getElementById('newChatBtn').addEventListener('click', startNewChat);
-
-        [welcomeInput, chatInput].forEach(textarea => {
-            textarea.addEventListener('input', () => autoResize(textarea));
-            textarea.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' && !e.shiftKey) {
-                    e.preventDefault();
-                    if (textarea === welcomeInput) handleWelcomeMessage();
-                    else handleChatMessage();
-                }
-            });
-        });
-
-        document.querySelectorAll('.action-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                const prompt = this.getAttribute('data-prompt');
-                if (prompt) {
-                    welcomeInput.value = prompt;
-                    handleWelcomeMessage();
-                }
-            });
-        });
-        welcomeInput.focus();
-    }        function saveChatsToLocalStorage() {
-            localStorage.setItem('banikAI_chats', JSON.stringify(recentConversations));
-        }
-
-        function loadChatsFromLocalStorage() {
-            const saved = localStorage.getItem('banikAI_chats');
-            if (saved) {
-                recentConversations = JSON.parse(saved);
-                updateRecentItems();
-            }
-        }
-
-        async function handleWelcomeMessage() {
-            const welcomeInput = document.getElementById('welcomeInput');
-            const message = welcomeInput.value.trim();
-            if (!message || isStreaming) return;
+    <!-- Model Selector Modal (স্ক্রিনশট ৫) -->
+    <div id="modelModal" class="fixed inset-0 bg-black/20 z-50 hidden flex-col justify-end md:justify-center md:items-center">
+        <div class="bg-white w-full md:w-[400px] rounded-t-2xl md:rounded-2xl shadow-xl max-h-[80vh] overflow-y-auto">
+            <!-- Modal Header -->
+            <div class="flex justify-center p-3 md:hidden">
+                <div class="w-10 h-1 bg-gray-300 rounded-full"></div>
+            </div>
             
-            createNewConversation(message);
-            document.getElementById('welcomeScreen').style.display = 'none';
-            document.getElementById('chatContainer').classList.add('active');
-            await sendMessage(message);
-        }
-
-        async function handleChatMessage() {
-            const chatInput = document.getElementById('chatInput');
-            const message = chatInput.value.trim();
-            if (!message || isStreaming) return;
-            chatInput.value = '';
-            autoResize(chatInput);
-            await sendMessage(message);
-        }
-
-        function createNewConversation(firstMessage) {
-            currentConversationId = 'conv_' + Date.now();
-            const title = firstMessage.length > 30 ? firstMessage.substring(0, 30) + '...' : firstMessage;
-            recentConversations.unshift({ id: currentConversationId, title: title, messages: [], timestamp: new Date() });
-            if(recentConversations.length > 15) recentConversations.pop();
-            updateRecentItems();
-            saveChatsToLocalStorage();
-        }
-
-        function updateRecentItems() {
-            const container = document.getElementById('recentItems');
-            container.innerHTML = recentConversations.length === 0 
-                ? '<div class="empty-state"><span style="color: #666; font-size: 13px; font-style: italic;">কোনো চ্যাট নেই</span></div>' 
-                : '';
-            
-            recentConversations.forEach(conv => {
-                const div = document.createElement('div');
-                div.className = 'recent-item';
-                div.textContent = conv.title;
-                div.onclick = () => loadConversation(conv.id);
-                container.appendChild(div);
-            });
-        }
-
-        function loadConversation(id) {
-            const conv = recentConversations.find(c => c.id === id);
-            if(!conv) return;
-            currentConversationId = id;
-            chatHistory = [...conv.messages];
-            document.getElementById('welcomeScreen').style.display = 'none';
-            document.getElementById('chatContainer').classList.add('active');
-            const chatMessages = document.getElementById('chatMessages');
-            chatMessages.innerHTML = '';
-            conv.messages.forEach(msg => {
-                if(msg.role !== 'system') addMessageUI(msg.content, msg.role);
-            });
-        }
-
-        function startNewChat() {
-            chatHistory = [];
-            currentConversationId = null;
-            document.getElementById('welcomeScreen').style.display = 'flex';
-            document.getElementById('chatContainer').classList.remove('active');
-            document.getElementById('chatMessages').innerHTML = '';
-            document.getElementById('welcomeInput').value = '';
-            document.getElementById('welcomeInput').focus();
-        }
-
-        async function sendMessage(message) {
-            if (isStreaming) return;
-            addMessageUI(message, 'user');
-            showTypingIndicator();
-            setInputState(false);
-
-            if (chatHistory.length === 0) chatHistory.push(systemPrompt);
-            chatHistory.push({ role: 'user', content: message });
-            
-            try {
-                isStreaming = true;
-                
-                const response = await fetch(API_ENDPOINT, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        model: 'claude-3-5-sonnet-latest',
-                        messages: chatHistory,
-                        stream: true
-                    })
-                });
-
-                if (!response.ok) throw new Error(`API Error: ${response.status}`);
-
-                const { messageContent } = addMessageUI('', 'assistant');
-                hideTypingIndicator();
-                let fullResponse = '';
-                
-                const reader = response.body.getReader();
-                const decoder = new TextDecoder();
-                
-                while (true) {
-                    const { done, value } = await reader.read();
-                    if (done) break;
-                    const chunk = decoder.decode(value);
-                    const lines = chunk.split('\n');
+            <div class="p-4 flex flex-col gap-4">
+                <!-- Main Models -->
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center opacity-50">
+                        <div>
+                            <div class="flex items-center gap-2 font-medium text-sm">Fable 5.2 <span class="text-[10px] border border-gray-300 rounded px-1">Pro, Max, or Ultra</span></div>
+                            <div class="text-xs text-textMuted mt-0.5">For your toughest challenges</div>
+                        </div>
+                        <button class="text-[10px] bg-blue-50 text-blue-600 px-2 py-1 rounded">Upgrade</button>
+                    </div>
                     
-                    for (const line of lines) {
-                        if (line.startsWith('data: ') && line !== 'data: [DONE]') {
-                            try {
-                                const data = JSON.parse(line.slice(6));
-                                const text = data.choices[0]?.delta?.content || '';
-                                if (text) {
-                                    fullResponse += text;
-                                    renderFormattedMessage(fullResponse, messageContent);
-                                    scrollToBottom();
-                                }
-                            } catch (e) {}
-                        }
-                    }
-                }
+                    <div class="flex justify-between items-center opacity-50">
+                        <div>
+                            <div class="flex items-center gap-2 font-medium text-sm">Opus 5.5 <span class="text-[10px] border border-gray-300 rounded px-1">Pro</span></div>
+                            <div class="text-xs text-textMuted mt-0.5">For complex work and everyday tasks</div>
+                        </div>
+                        <button class="text-[10px] bg-blue-50 text-blue-600 px-2 py-1 rounded">Upgrade</button>
+                    </div>
+
+                    <div class="flex justify-between items-center cursor-pointer">
+                        <div>
+                            <div class="flex items-center gap-2 font-medium text-sm">Sonnet 5.5</div>
+                            <div class="text-xs text-textMuted mt-0.5">Most efficient for simpler tasks</div>
+                        </div>
+                        <i data-lucide="check" class="w-4 h-4 text-blue-600"></i>
+                    </div>
+
+                    <div class="flex justify-between items-center cursor-pointer">
+                        <div>
+                            <div class="flex items-center gap-2 font-medium text-sm">Haiku 5.5</div>
+                            <div class="text-xs text-textMuted mt-0.5">Fastest for quick answers</div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="border-borderLight">
+
+                <!-- Effort Levels -->
+                <div>
+                    <div class="text-xs font-semibold text-textMuted mb-2">Effort</div>
+                    <div class="space-y-2 text-sm">
+                        <div class="cursor-pointer">Low</div>
+                        <div class="flex items-center gap-2 cursor-pointer">
+                            Medium <span class="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Recommended</span>
+                            <i data-lucide="check" class="w-4 h-4 text-blue-600 ml-auto"></i>
+                        </div>
+                        <div class="cursor-pointer">High</div>
+                        <div class="cursor-pointer">Extra</div>
+                        <div class="cursor-pointer flex items-center gap-2">
+                            Max <span class="text-[10px] bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded-full flex items-center gap-1"><i data-lucide="alert-triangle" class="w-3 h-3"></i> 5x or more usage</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pricing Modal (স্ক্রিনশট ৭ ও ৮) -->
+    <div id="pricingModal" class="fixed inset-0 bg-black/50 z-50 hidden overflow-y-auto">
+        <div class="min-h-screen flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl w-full max-w-4xl p-6 relative">
+                <button onclick="togglePricingModal()" class="absolute top-4 right-4 text-gray-500 hover:text-black">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
                 
-                chatHistory.push({ role: 'assistant', content: fullResponse });
-                updateCurrentConversation();
+                <h1 class="text-3xl font-serif text-center mb-8">Plans that grow with you</h1>
                 
-            } catch (error) {
-                hideTypingIndicator();
-                addMessageUI('দুঃখিত, একটি সমস্যা হয়েছে: ' + (error.message || 'Unknown error.'), 'assistant', true);
-                if (chatHistory[chatHistory.length - 1].role === 'user') chatHistory.pop();
-            } finally {
-                isStreaming = false;
-                setInputState(true);
-            }
-        }
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Free Plan -->
+                    <div class="border border-borderLight rounded-xl p-6">
+                        <div class="text-brand mb-4"><i data-lucide="git-branch" class="w-8 h-8"></i></div>
+                        <h2 class="text-xl font-semibold">Free</h2>
+                        <p class="text-textMuted text-sm mb-4">Meet BANIk.ai</p>
+                        <div class="text-4xl font-medium mb-6">$0</div>
+                        <button class="w-full bg-gray-100 text-textMain py-2 rounded-lg font-medium mb-6">Use BANIk.ai for free</button>
+                        <ul class="text-sm space-y-3 text-textMuted">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Chat on web, iOS, Android, and desktop</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Generate code and visualize data</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Connect Slack and Google Workspace</li>
+                        </ul>
+                    </div>
 
-        function updateCurrentConversation() {
-            if (!currentConversationId) return;
-            const conv = recentConversations.find(c => c.id === currentConversationId);
-            if (conv) {
-                conv.messages = [...chatHistory];
-                saveChatsToLocalStorage();
-            }
-        }
+                    <!-- Max and Ultra Plan -->
+                    <div class="border border-gray-300 rounded-xl p-6 shadow-md">
+                        <div class="text-brand mb-4"><i data-lucide="network" class="w-8 h-8"></i></div>
+                        <h2 class="text-xl font-semibold">Max and Ultra</h2>
+                        <p class="text-textMuted text-sm mb-4">Higher limits, priority access</p>
+                        <div class="text-4xl font-medium mb-1">From $100 <span class="text-sm text-textMuted font-normal">USD/month</span></div>
+                        <p class="text-xs text-textMuted mb-6">billed monthly</p>
+                        <button class="w-full bg-black text-white py-2 rounded-lg font-medium mb-6">Get Max or Ultra plan</button>
+                        <ul class="text-sm space-y-3 text-textMuted">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Up to 10x Pro usage every week*</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Recommended for BANIk Code and long-running tasks</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Priority access at high traffic times</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-        function addMessageUI(content, role, isError = false) {
-            const chatMessages = document.getElementById('chatMessages');
-            const messageDiv = document.createElement('div');
-            messageDiv.className = `message ${role}`;
-            
-            const avatar = document.createElement('div');
-            avatar.className = 'message-avatar';
-            avatar.innerHTML = role === 'user' ? 'U' : 'B';
-            
-            const messageContent = document.createElement('div');
-            messageContent.className = 'message-content';
-            
-            if (role === 'assistant') renderFormattedMessage(content, messageContent);
-            else messageContent.textContent = content;
-            
-            if (isError) messageContent.style.color = '#ff6b6b';
-            
-            messageDiv.appendChild(avatar);
-            messageDiv.appendChild(messageContent);
-            chatMessages.appendChild(messageDiv);
-            scrollToBottom();
-            return { messageContent };
-        }
-
-        function renderFormattedMessage(content, container) {
-            container.innerHTML = '';
-            const codeBlockRegex = /```(\w*)\n([\s\S]*?)```/g;
-            let lastIndex = 0;
-            let match;
-
-            while ((match = codeBlockRegex.exec(content)) !== null) {
-                if (match.index > lastIndex) {
-                    const textPart = document.createElement('div');
-                    textPart.className = 'message-text-part';
-                    textPart.textContent = content.substring(lastIndex, match.index);
-                    container.appendChild(textPart);
-                }
-                const [fullMatch, language, code] = match;
-                container.appendChild(createArtifactCanvas(code.trim(), language || 'text'));
-                lastIndex = match.index + fullMatch.length;
-            }
-
-            if (lastIndex < content.length) {
-                const textPart = document.createElement('div');
-                textPart.className = 'message-text-part';
-                textPart.textContent = content.substring(lastIndex);
-                container.appendChild(textPart);
-            }
-        }
-
-        function createArtifactCanvas(code, language) {
-            const canvas = document.createElement('div');
-            canvas.className = 'artifact-canvas';
-            const header = document.createElement('div');
-            header.className = 'artifact-header';
-            
-            const title = document.createElement('div');
-            title.className = 'artifact-title';
-            title.textContent = `${language.toUpperCase()} CODE`;
-            
-            const actions = document.createElement('div');
-            actions.className = 'artifact-actions';
-
-            const copyBtn = document.createElement('button');
-            copyBtn.className = 'artifact-btn';
-            copyBtn.innerHTML = `Copy`;
-            copyBtn.onclick = () => {
-                navigator.clipboard.writeText(code).then(() => {
-                    copyBtn.textContent = 'Copied!';
-                    setTimeout(() => { copyBtn.innerHTML = 'Copy'; }, 2000);
-                });
-            };
-
-            actions.appendChild(copyBtn);
-            header.appendChild(title);
-            header.appendChild(actions);
-
-            const codeArea = document.createElement('div');
-            codeArea.className = 'artifact-code';
-            const pre = document.createElement('pre');
-            const codeEl = document.createElement('code');
-            codeEl.textContent = code;
-            pre.appendChild(codeEl);
-            codeArea.appendChild(pre);
-
-            canvas.appendChild(header);
-            canvas.appendChild(codeArea);
-            return canvas;
-        }
-
-        function showTypingIndicator() { document.getElementById('typingIndicator').style.display = 'flex'; scrollToBottom(); }
-        function hideTypingIndicator() { document.getElementById('typingIndicator').style.display = 'none'; }
-
-        function setInputState(enabled) {
-            ['welcomeInput', 'chatInput', 'sendBtn', 'chatSendBtn'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) { el.disabled = !enabled; el.style.opacity = enabled ? '1' : '0.6'; }
-            });
-        }
-
-        function scrollToBottom() {
-            const cm = document.getElementById('chatMessages');
-            if (cm) requestAnimationFrame(() => { cm.scrollTop = cm.scrollHeight; });
-        }
-
-        function autoResize(textarea) {
-            if (!textarea) return;
-            textarea.style.height = 'auto';
-            textarea.style.height = Math.min(textarea.scrollHeight, 150) + 'px';
-        }
+    <script src="script.js"></script>
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
     </script>
 </body>
 </html>
