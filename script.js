@@ -609,4 +609,4 @@ function bindEvents() {
       $(`tab-${tabBtn.dataset.settingsTab}`).classList.remove("hidden");
     }
 
-    const del1
+    const del
