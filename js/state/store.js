@@ -1,10 +1,4 @@
-// BANIk AI — Central Reactive Store (Group 1 Local Sync, Group 2 Supabase Ready)
-const STORAGE_KEYS = {
-  settings: 'banik_settings_v1',
-  data: 'banik_workspace_v1',
-  demoAuth: 'banik_demo_session_v1'
-};
-
+// BANIk AI — User-Isolated Store (Zero Cross-Account Leak, Zero Fake NAHID)
 const DEFAULT_SETTINGS = {
   theme: 'system',
   uiFont: 'sans',
@@ -17,61 +11,25 @@ const DEFAULT_SETTINGS = {
   dictationLanguage: 'Auto',
   customInstructions: '',
   generateMemory: false,
-  capabilities: {
-    artifacts: true,
-    charts: true,
-    files: true,
-    internetFiles: false
-  },
-  notifications: {
-    pushFinished: false,
-    emailMentions: true,
-    emailComments: true,
-    emailShared: true
-  },
-  privacy: {
-    locationMetadata: true,
-    helpImprove: true
-  }
+  capabilities: { artifacts: true, charts: true, files: true, internetFiles: false },
+  notifications: { pushFinished: false, emailMentions: true, emailComments: true, emailShared: true },
+  privacy: { locationMetadata: true, helpImprove: true }
 };
 
-const DEFAULT_WORKSPACE = {
-  chats: [
-    {
-      id: 'chat-greeting',
-      title: 'Greeting',
-      updatedAt: Date.now() - 120000,
-      projectId: null,
-      starred: false,
-      messages: [
-        { id: 'm1', role: 'user', text: 'Hi', time: 'just now' },
-        { id: 'm2', role: 'assistant', text: 'Hi there! What can I help you with today?', time: 'just now', model: 'Sonnet 5' }
-      ]
-    },
-    {
-      id: 'chat-bn-1',
-      title: 'পেমেন্ট ওয়েবসাইট আপডেট ও উন্নয়ন',
-      updatedAt: Date.now() - 3600000,
-      projectId: null,
-      starred: false,
-      messages: [
-        { id: 'm3', role: 'user', text: 'আমার ওয়েবসাইটের পেমেন্ট পেজ আরও সুন্দর ও দ্রুত করতে চাই।', time: '1h ago' },
-        { id: 'm4', role: 'assistant', text: 'নিশ্চয়ই! আমরা ক্লিন কার্ড লেআউট, ইনস্ট্যান্ট ভ্যালিডেশন এবং নিরাপদ চেকআউট ফ্লো দিয়ে আপনার পেমেন্ট পেজ আপগ্রেড করতে পারি। কোথা থেকে শুরু করবেন?', time: '1h ago', model: 'Sonnet 5' }
-      ]
-    }
-  ],
-  projects: [],
-  artifacts: [],
-  memories: [
-    { id: 'mem-1', text: 'Builds web apps using GitHub mobile app and Vercel.', createdAt: 'Today' }
-  ],
-  installedPlugins: ['google-workspace', 'import-memory', 'morning', 'skill-creator'],
-  supportMessages: [
-    { id: 'sup-1', from: 'bot', text: 'Welcome to BANIk Support! Ask us anything or leave a message for our team.', time: 'Now' }
-  ]
-};
+function createEmptyWorkspace() {
+  return {
+    chats: [],
+    projects: [],
+    artifacts: [],
+    memories: [],
+    installedPlugins: ['google-workspace', 'import-memory', 'morning', 'skill-creator'],
+    supportMessages: [
+      { id: 'sup-1', from: 'bot', text: 'Welcome to BANIk Support. How can we help you today?', time: 'Now' }
+    ]
+  };
+}
 
-function loadJSON(key, fallback) {
+function readJSON(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
     return raw ? { ...fallback, ...JSON.parse(raw) } : structuredClone(fallback);
@@ -82,20 +40,10 @@ function loadJSON(key, fallback) {
 
 export const store = {
   session: null,
-  demoMode: localStorage.getItem(STORAGE_KEYS.demoAuth) === '1',
-  user: {
-    id: '62337e8f-6741-4089-9f58-b5ed478c3471',
-    fullName: 'NAHID',
-    displayName: 'NAHID',
-    email: 'user@banik.ai',
-    workRole: '',
-    avatarUrl: '',
-    plan: 'Free'
-  },
-  settings: loadJSON(STORAGE_KEYS.settings, DEFAULT_SETTINGS),
-  workspace: loadJSON(STORAGE_KEYS.data, DEFAULT_WORKSPACE),
+  user: { id: '', fullName: '', displayName: '', email: '', workRole: '', avatarUrl: '', plan: 'Free' },
+  settings: readJSON('banik_settings_v1', DEFAULT_SETTINGS),
+  workspace: createEmptyWorkspace(),
 
-  // Live UI State
   route: window.location.pathname || '/',
   activeChatId: null,
   isIncognito: false,
@@ -108,7 +56,7 @@ export const store = {
   pendingFiles: [],
   isGenerating: false,
   showCustomizeBanner: true,
-
+  toastTimer: null,
   listeners: new Set(),
 
   subscribe(fn) {
@@ -119,15 +67,24 @@ export const store = {
   notify() {
     this.listeners.forEach((fn) => fn(this));
   },
+  _wsKey() {
+    return this.user.id ? `banik_ws_${this.user.id}` : null;
+  },
+
+  _setKey() {
+    return this.user.id ? `banik_set_${this.user.id}` : 'banik_settings_v1';
+  },
 
   saveSettings() {
-    localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(this.settings));
+    localStorage.setItem(this._setKey(), JSON.stringify(this.settings));
+    localStorage.setItem('banik_settings_v1', JSON.stringify(this.settings));
     this.applyAppearance();
     this.notify();
   },
 
   saveWorkspace() {
-    localStorage.setItem(STORAGE_KEYS.data, JSON.stringify(this.workspace));
+    const key = this._wsKey();
+    if (key) localStorage.setItem(key, JSON.stringify(this.workspace));
     this.notify();
   },
 
@@ -135,36 +92,44 @@ export const store = {
     this.session = session;
     if (session?.user) {
       const meta = session.user.user_metadata || {};
-      const email = session.user.email || 'user@banik.ai';
-      const fallbackName = email.split('@')[0].toUpperCase();
+      const email = session.user.email || '';
+      const baseName = email ? email.split('@')[0] : 'User';
       this.user = {
-        id: session.user.id || this.user.id,
-        fullName: meta.full_name || meta.name || fallbackName,
-        displayName: meta.display_name || meta.full_name || meta.name || fallbackName,
+        id: session.user.id,
+        fullName: meta.full_name || meta.name || baseName,
+        displayName: meta.display_name || meta.full_name || meta.name || baseName,
         email,
         workRole: meta.work_role || '',
         avatarUrl: meta.avatar_url || '',
         plan: meta.plan || 'Free'
       };
+      this.settings = readJSON(this._setKey(), DEFAULT_SETTINGS);
+      this.workspace = readJSON(this._wsKey(), createEmptyWorkspace());
+      this.activeChatId = null;
+      this.applyAppearance();
     }
     this.notify();
   },
 
+  // Safe placeholder: Demo bypass removed so each user uses their own real account
   enableDemoMode() {
-    this.demoMode = true;
-    localStorage.setItem(STORAGE_KEYS.demoAuth, '1');
-    this.notify();
+    this.toast('Please sign in with Google or Email to continue');
   },
 
   clearAuth() {
     this.session = null;
-    this.demoMode = false;
-    localStorage.removeItem(STORAGE_KEYS.demoAuth);
+    this.user = { id: '', fullName: '', displayName: '', email: '', workRole: '', avatarUrl: '', plan: 'Free' };
+    this.workspace = createEmptyWorkspace();
+    this.activeChatId = null;
+    this.isIncognito = false;
+    this.incognitoMessages = [];
+    this.pendingFiles = [];
+    localStorage.removeItem('banik_demo_session_v1');
     this.notify();
   },
 
   isAuthenticated() {
-    return Boolean(this.session || this.demoMode);
+    return Boolean(this.session && this.user.id);
   },
 
   applyAppearance() {
@@ -192,10 +157,8 @@ export const store = {
   toast(message) {
     const root = document.getElementById('toast-root');
     if (!root) return;
-    const el = document.createElement('div');
-    el.className = 'toast-item';
-    el.textContent = message;
-    root.appendChild(el);
-    setTimeout(() => el.remove(), 2600);
+    clearTimeout(this.toastTimer);
+    root.innerHTML = `<div class="toast-item">${message}</div>`;
+    this.toastTimer = setTimeout(() => { root.innerHTML = ''; }, 2100);
   }
 };
