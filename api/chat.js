@@ -1,4 +1,4 @@
-// BANIk AI — Multi-API Serverless Router (Updated for gemini-3.8-flash)
+// BANIk AI — Self-Healing Multi-API Serverless Router (Auto-Discovers Active Model)
 function buildSystemPrompt(model, effort, customInstructions, userName) {
   const depthMap = {
     Low: 'Be concise and direct.',
@@ -17,16 +17,32 @@ function buildSystemPrompt(model, effort, customInstructions, userName) {
   ].filter(Boolean).join('\n');
 }
 
+async function discoverModels(apiKey) {
+  try {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`);
+    const d = await r.json();
+    return (d.models || [])
+      .filter((m) => (m.supportedGenerationMethods || []).includes('generateContent'))
+      .map((m) => m.name.replace(/^models\//, ''))
+      .filter((n) => n.includes('gemini') && n.includes('flash'))
+      .reverse();
+  } catch {
+    return [];
+  }
+}
+
 async function callGemini(apiKey, systemPrompt, history, maxTokens) {
   const contents = history.map((m) => ({
     role: m.role === 'assistant' ? 'model' : 'user',
     parts: [{ text: String(m.text || '') }]
   }));
 
-  const models = ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-2.5-flash'];
-  let lastErr = 'No response';
+  const preferred = ['gemini-3.5-flash-lite', 'gemini-3.8-flash-lite', 'gemini-2.5-flash-lite'];
+  const discovered = await discoverModels(apiKey);
+  const candidates = [...new Set([...preferred, ...discovered])];
 
-  for (const mName of models) {
+  let lastErr = 'No active Gemini model found';
+  for (const mName of candidates) {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${mName}:generateContent?key=${apiKey}`;
     const resp = await fetch(url, {
       method: 'POST',
@@ -55,7 +71,7 @@ module.exports = async function handler(req, res) {
 
   const rawKeys = (process.env.GEMINI_API_KEY || '').split(',').map((k) => k.trim()).filter(Boolean);
   if (!rawKeys.length) {
-    return res.status(500).json({ error: 'API key not configured in Vercel Environment Variables (GEMINI_API_KEY).' });
+    return res.status(500).json({ error: 'GEMINI_API_KEY missing in Vercel Environment Variables.' });
   }
 
   const { messages = [], model = 'Sonnet 5', effort = 'Medium', customInstructions = '', userName = '' } = req.body || {};
