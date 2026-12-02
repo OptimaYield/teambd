@@ -1,4 +1,4 @@
-// BANIk AI — Legal Center Policy Reader & Dark Corporate Footer
+// BANIk AI — Clean Legal Center Reader (Direct Text, No Forced Print Popup)
 import { ICONS } from '../../assets/icons.js';
 import { store } from '../state/store.js';
 import { LEGAL_SECTIONS, DARK_FOOTER_GROUPS } from '../data/legalDocs.js';
@@ -12,9 +12,7 @@ export function renderLegalReader(container, navigate) {
       <div class="hub-page" style="padding-bottom:0;">
         <header class="legal-topbar">
           <button id="lg-home">${ICONS.monogram('var(--text-primary)', 26)}</button>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <button class="sticky-try-pill" id="lg-try" style="display:inline-flex;align-items:center;gap:4px;">Try BANIk ${ICONS.chevDown}</button>
-          </div>
+          <button class="sticky-try-pill" id="lg-try" style="display:inline-flex;align-items:center;gap:4px;">Try BANIk ${ICONS.chevDown}</button>
         </header>
 
         <div class="legal-toc-bar">
@@ -38,7 +36,6 @@ export function renderLegalReader(container, navigate) {
           </button>
 
           <h1 style="font-size:32px;margin:0 0 18px;letter-spacing:-0.02em;">Privacy Policy</h1>
-          <button class="btn-primary" id="lg-pdf" style="margin-bottom:22px;">Download PDF ${ICONS.download}</button>
 
           <div class="legal-meta-row"><span style="color:var(--text-secondary);">Effective</span><span>Sep 10, 2026</span></div>
           <div class="legal-meta-row"><span style="color:var(--text-secondary);">Type</span><span class="users-pill" style="display:inline-flex;align-items:center;gap:5px;">${ICONS.book} Policy</span></div>
@@ -66,17 +63,11 @@ export function renderLegalReader(container, navigate) {
                   ${g.items.map((it) => `<div style="padding:5px 0;">${it}</div>`).join('')}
                 </div>
               </div>`).join('')}
-
             <div style="margin-top:32px;">
               <div style="font-weight:600;color:#FFF;margin-bottom:6px;">Our mission</div>
               <p style="margin:0 0 22px;font-size:13.5px;color:#A8A69E;line-height:1.5;">
                 BANIk is committed to building safe, reliable, and accessible AI systems for the long-term benefit of people everywhere.
               </p>
-              <div style="font-weight:600;color:#FFF;margin-bottom:8px;">Log in</div>
-              <div style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A8A69E;margin-bottom:28px;">
-                <button id="lg-login-1" style="text-align:left;color:#A8A69E;">BANIk.ai &#8599;</button>
-                <button id="lg-login-2" style="text-align:left;color:#A8A69E;">BANIk console &#8599;</button>
-              </div>
               <div style="font-size:12px;color:#7A7873;">&copy; 2026 BANIK AI</div>
             </div>
           </div>
@@ -85,11 +76,8 @@ export function renderLegalReader(container, navigate) {
 
     document.getElementById('lg-home').onclick = () => navigate('/');
     document.getElementById('lg-back').onclick = () => navigate(store.isAuthenticated() ? '/new' : '/login');
-    document.getElementById('lg-try').onclick = () => { store.enableDemoMode(); navigate('/new'); };
-    document.getElementById('lg-login-1').onclick = () => navigate('/login');
-    document.getElementById('lg-login-2').onclick = () => navigate('/new');
-    document.getElementById('lg-pdf').onclick = () => window.print();
-    document.getElementById('lg-ver').onclick = () => store.toast('Current version: Sep 10, 2026 (v2.1)');
+    document.getElementById('lg-try').onclick = () => navigate(store.isAuthenticated() ? '/new' : '/login');
+    document.getElementById('lg-ver').onclick = () => store.toast('Version 2.1 — Effective Sep 10, 2026');
     document.getElementById('lg-toc-btn').onclick = () => { tocOpen = !tocOpen; render(); };
 
     container.querySelectorAll('[data-jump]').forEach((b) => {
