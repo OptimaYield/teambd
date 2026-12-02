@@ -1,4 +1,4 @@
-// BANIk AI — Full Mobile Sidebar Drawer & 7-Item Profile Bottom Sheet
+// BANIk AI — Clean Monochrome Sidebar Drawer (Zero Emojis)
 import { ICONS } from '../../assets/icons.js';
 import { store } from '../state/store.js';
 import { authService } from '../config/supabaseClient.js';
@@ -15,7 +15,7 @@ export function openSidebar(navigate, callbacks) {
   let showAll = false;
 
   const render = () => {
-    const initial = (store.user.displayName || 'N').charAt(0).toUpperCase();
+    const initial = (store.user.displayName || 'U').charAt(0).toUpperCase();
     const filtered = store.workspace.chats.filter((c) =>
       c.title.toLowerCase().includes(query.toLowerCase())
     );
@@ -63,7 +63,7 @@ export function openSidebar(navigate, callbacks) {
             ${store.showCustomizeBanner ? `
               <div class="sidebar-nav-btn" id="sb-customize" style="padding:8px 10px;">
                 <span class="sidebar-nav-left" style="font-weight:400;">
-                  <span>&#129330;</span><span>Customize BANIk for you</span>
+                  ${ICONS.heartHand}<span>Customize BANIk for you</span>
                 </span>
                 <span style="display:inline-flex;align-items:center;gap:8px;">
                   <span class="badge-blue">Try</span>
@@ -78,10 +78,10 @@ export function openSidebar(navigate, callbacks) {
                     <span style="color:var(--text-muted);font-size:10px;">&#9675;</span>
                     <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${c.title}</span>
                   </span>
-                </button>`).join('') || `<div style="padding:10px;font-size:13px;color:var(--text-muted);">No matching chats</div>`}
+                </button>`).join('') || `<div style="padding:10px;font-size:13px;color:var(--text-muted);">No chats yet</div>`}
             </div>
 
-            ${filtered.length > 0 ? `
+            ${filtered.length > 6 ? `
               <button id="sb-view-all" style="padding:10px;font-size:14px;color:var(--text-muted);">
                 ${showAll ? 'Show less' : 'View all'}
               </button>` : ''}
@@ -100,12 +100,10 @@ export function openSidebar(navigate, callbacks) {
           </div>
         </aside>
       </div>`;
-
     document.getElementById('sb-close').onclick = closeSidebar;
     document.getElementById('sb-backdrop').onclick = (e) => { if (e.target.id === 'sb-backdrop') closeSidebar(); };
     document.getElementById('sb-search').oninput = (e) => { query = e.target.value; render(); document.getElementById('sb-search').focus(); };
     document.getElementById('sb-new').onclick = () => { store.activeChatId = null; store.isIncognito = false; closeSidebar(); navigate('/new'); };
-    document.getElementById('sb-filter-btn').onclick = () => store.toast('Showing all chats and tasks');
     document.getElementById('sb-view-all')?.addEventListener('click', () => { showAll = !showAll; render(); });
     document.getElementById('sb-apps-icon').onclick = () => { closeSidebar(); openAppsModal(); };
     document.getElementById('sb-profile-btn').onclick = () => openProfileSheet(navigate, callbacks);
@@ -113,11 +111,7 @@ export function openSidebar(navigate, callbacks) {
     const customRow = document.getElementById('sb-customize');
     if (customRow) {
       customRow.onclick = (e) => {
-        if (e.target.closest('#sb-dismiss-custom')) {
-          store.showCustomizeBanner = false;
-          render();
-          return;
-        }
+        if (e.target.closest('#sb-dismiss-custom')) { store.showCustomizeBanner = false; render(); return; }
         closeSidebar();
         callbacks.openSettings('personalization');
       };
@@ -135,9 +129,9 @@ export function openSidebar(navigate, callbacks) {
       };
     });
   };
-
   render();
 }
+
 export function openProfileSheet(navigate, callbacks) {
   const sheetRoot = document.getElementById('sheet-root');
   if (!sheetRoot) return;
@@ -149,34 +143,19 @@ export function openProfileSheet(navigate, callbacks) {
         <div class="sheet-handle"></div>
         <div style="font-size:13.5px;color:var(--text-muted);padding:4px 6px 10px;">${store.user.email}</div>
 
-        <button class="sheet-row" id="ps-settings">
-          <span class="sheet-row-left">${ICONS.settings}<span>Settings</span></span>
-        </button>
-        <button class="sheet-row" id="ps-lang">
-          <span class="sheet-row-left">${ICONS.globe}<span>Language</span></span>
-        </button>
-        <button class="sheet-row" id="ps-help">
-          <span class="sheet-row-left">${ICONS.help}<span>Get help</span></span>
-        </button>
-        <button class="sheet-row" id="ps-learn">
-          <span class="sheet-row-left">${ICONS.info}<span>Learn more</span></span>
-          ${ICONS.chevRight}
-        </button>
+        <button class="sheet-row" id="ps-settings"><span class="sheet-row-left">${ICONS.settings}<span>Settings</span></span></button>
+        <button class="sheet-row" id="ps-lang"><span class="sheet-row-left">${ICONS.globe}<span>Language</span></span></button>
+        <button class="sheet-row" id="ps-help"><span class="sheet-row-left">${ICONS.help}<span>Get help</span></span></button>
+        <button class="sheet-row" id="ps-learn"><span class="sheet-row-left">${ICONS.info}<span>Learn more</span></span>${ICONS.chevRight}</button>
 
         <div style="height:1px;background:var(--border-subtle);margin:8px 0;"></div>
 
-        <button class="sheet-row" id="ps-upgrade">
-          <span class="sheet-row-left">${ICONS.upgrade}<span>Upgrade plan</span></span>
-        </button>
-        <button class="sheet-row" id="ps-apps">
-          <span class="sheet-row-left">${ICONS.device}<span>Get apps and extensions</span></span>
-        </button>
+        <button class="sheet-row" id="ps-upgrade"><span class="sheet-row-left">${ICONS.upgrade}<span>Upgrade plan</span></span></button>
+        <button class="sheet-row" id="ps-apps"><span class="sheet-row-left">${ICONS.device}<span>Get apps and extensions</span></span></button>
 
         <div style="height:1px;background:var(--border-subtle);margin:8px 0;"></div>
 
-        <button class="sheet-row" id="ps-logout">
-          <span class="sheet-row-left">${ICONS.logout}<span>Log out</span></span>
-        </button>
+        <button class="sheet-row" id="ps-logout"><span class="sheet-row-left">${ICONS.logout}<span>Log out</span></span></button>
       </div>
     </div>`;
 
@@ -186,17 +165,12 @@ export function openProfileSheet(navigate, callbacks) {
   document.getElementById('ps-help').onclick = () => { closeSheet(); closeSidebar(); callbacks.openSupport(); };
   document.getElementById('ps-upgrade').onclick = () => { closeSheet(); closeSidebar(); navigate('/upgrade'); };
   document.getElementById('ps-apps').onclick = () => { closeSheet(); closeSidebar(); openAppsModal(); };
-  document.getElementById('ps-learn').onclick = () => {
-    closeSheet();
-    closeSidebar();
-    navigate('/legal/privacy-policy');
-  };
+  document.getElementById('ps-learn').onclick = () => { closeSheet(); closeSidebar(); navigate('/legal/privacy-policy'); };
   document.getElementById('ps-logout').onclick = async () => {
     closeSheet();
     closeSidebar();
     try { await authService.signOut(); } catch {}
     store.clearAuth();
-    store.toast('Logged out successfully');
     navigate('/login');
   };
 }
@@ -211,11 +185,11 @@ function openAppsModal() {
           <button class="icon-btn" id="close-apps-m">${ICONS.close}</button>
         </div>
         <div style="padding:16px 20px;display:flex;flex-direction:column;gap:10px;">
-          <button class="btn-subtle" data-app="BANIk for iOS & Android">Mobile App (PWA / Install)</button>
-          <button class="btn-subtle" data-app="BANIk Desktop">BANIk for Windows &amp; Mac</button>
-          <button class="btn-subtle" data-app="BANIk in Chrome">BANIk Chrome Extension</button>
-          <button class="btn-subtle" data-app="BANIk for Google Workspace">BANIk for Google Workspace</button>
-          <button class="btn-subtle" data-app="BANIk for Microsoft 365">BANIk for Microsoft 365</button>
+          <button class="btn-subtle" data-app="Mobile">Install BANIk Web App (Android / iOS)</button>
+          <button class="btn-subtle" data-app="Desktop">BANIk for Windows &amp; Mac</button>
+          <button class="btn-subtle" data-app="Chrome">BANIk in Chrome</button>
+          <button class="btn-subtle" data-app="Workspace">BANIk for Google Workspace</button>
+          <button class="btn-subtle" data-app="M365">BANIk for Microsoft 365</button>
         </div>
       </div>
     </div>`;
@@ -223,6 +197,6 @@ function openAppsModal() {
   document.getElementById('close-apps-m').onclick = close;
   document.getElementById('apps-modal-bg').onclick = (e) => { if (e.target.id === 'apps-modal-bg') close(); };
   modalRoot.querySelectorAll('[data-app]').forEach((b) => {
-    b.onclick = () => { store.toast(`${b.dataset.app} — ready to install!`); close(); };
+    b.onclick = () => { close(); window.dispatchEvent(new CustomEvent('banik:install-pwa')); };
   });
 }
