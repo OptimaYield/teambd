@@ -1,0 +1,186 @@
+/* BANIk AI — Public Landing, Auth, Pricing & Mega Footer */
+.landing-page {
+  min-height: 100vh;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  padding-bottom: 48px;
+}
+
+.landing-sticky-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: rgba(250, 249, 245, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-fast);
+}
+[data-theme="dark"] .landing-sticky-bar { background: rgba(25, 25, 24, 0.92); }
+.landing-sticky-bar.scrolled { border-bottom-color: var(--border-subtle); }
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.sticky-actions { display: flex; align-items: center; gap: 14px; font-size: 14px; font-weight: 500; }
+.sticky-try-pill {
+  padding: 7px 14px;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+}
+.sticky-try-pill:hover { background: var(--bg-subtle-hover); }
+
+.landing-container { width: 100%; max-width: 480px; margin: 0 auto; padding: 0 18px; }
+
+.landing-hero-title {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  line-height: 1.12;
+  font-weight: 400;
+  text-align: center;
+  margin: 26px 0 28px;
+  letter-spacing: -0.025em;
+}
+
+.landing-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-card);
+}
+.app-card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.app-card-head h2 { margin: 0; font-size: 20px; font-weight: 600; }
+.app-card-desc {
+  font-family: var(--font-serif);
+  color: var(--text-secondary);
+  font-size: 15.5px;
+  margin: 0 0 18px;
+}
+
+.auth-stack { display: flex; flex-direction: column; gap: 11px; }
+.auth-or { text-align: center; font-size: 12px; color: var(--text-muted); margin: 4px 0; letter-spacing: 0.06em; }
+.auth-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  background: var(--bg-subtle);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  outline: none;
+  transition: border-color var(--dur-fast), background var(--dur-fast);
+}
+.auth-input:focus { border-color: var(--accent-blue); background: var(--bg-surface); }
+.auth-legal { text-align: center; font-size: 12.5px; color: var(--text-muted); margin: 12px 0 0; }
+
+/* Meet BANIk & Feature Accordion */
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 400;
+  text-align: center;
+  margin: 56px 0 14px;
+  letter-spacing: -0.02em;
+}
+.section-lead {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 17px;
+  line-height: 1.48;
+  margin: 0 auto 30px;
+  max-width: 390px;
+}
+
+.accordion-item { border-bottom: 1px solid var(--border-subtle); padding: 16px 0; }
+.accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15.5px;
+  font-weight: 500;
+  text-align: left;
+}
+.accordion-left { display: flex; align-items: center; gap: 10px; }
+.accordion-body { padding-top: 12px; color: var(--text-secondary); font-family: var(--font-serif); font-size: 15.5px; }
+.accordion-body.hidden { display: none; }
+
+/* Mini Animated Artifacts Demo Stage */
+.demo-stage {
+  margin-top: 14px;
+  background: #F4F2EC;
+  border-radius: 16px;
+  padding: 14px 0 0 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+.demo-split { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 10px; min-height: 210px; }
+.demo-chat { background: #FAF8F2; border-radius: 12px 0 0 0; padding: 10px; font-family: var(--font-sans); color: #141413; display: flex; flex-direction: column; gap: 8px; }
+.demo-bubble { background: #E9E5DA; padding: 7px 9px; border-radius: 10px; font-size: 10.5px; line-height: 1.35; }
+.demo-artifact-chip { background: #FFF; border: 1px solid #E2DFD7; border-radius: 8px; padding: 7px; font-size: 10.5px; display: flex; align-items: center; gap: 6px; }
+.demo-canvas { background: #1D2026; border-radius: 10px 0 0 0; padding: 10px; color: #E5E7EB; font-size: 10px; }
+
+/* Pricing Section */
+.plan-toggle-wrap { display: flex; justify-content: center; margin: 18px 0 26px; }
+.plan-toggle {
+  display: inline-flex;
+  background: var(--bg-pill);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  gap: 4px;
+}
+.plan-toggle button {
+  padding: 8px 16px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.plan-toggle button.active {
+  background: var(--bg-pill-active);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-xs);
+}
+
+.plan-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 24px 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-card);
+}
+.plan-title { font-family: var(--font-serif); font-size: 27px; margin: 14px 0 4px; font-weight: 400; }
+.plan-sub { font-size: 14px; color: var(--text-secondary); margin: 0 0 18px; }
+.plan-price { font-size: 28px; font-weight: 600; margin: 0 0 4px; }
+.plan-price-note { font-size: 13px; color: var(--text-muted); margin: 0 0 18px; }
+.plan-micro { text-align: center; font-size: 12.5px; color: var(--text-muted); margin: 10px 0 0; }
+.plan-divider { height: 1px; background: var(--border-subtle); margin: 20px 0 16px; }
+.plan-list { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 11px; }
+.plan-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--text-secondary); }
+.plan-footnote { text-align: center; font-size: 12.5px; color: var(--text-muted); margin: 14px auto 0; max-width: 340px; }
+
+/* Mega Footer (14 Categories) */
+.mega-footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border-subtle); }
+.footer-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 18px; margin-top: 26px; }
+.footer-col h4 { font-size: 13.5px; font-weight: 500; color: var(--text-muted); margin: 0 0 12px; }
+.footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.footer-col button { font-size: 14px; color: var(--text-primary); text-align: left; }
+.footer-col button:hover { color: var(--brand-coral); }
+.footer-bottom { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border-subtle); }
+.footer-wordmark { font-size: 20px; font-weight: 700; letter-spacing: 0.12em; color: var(--text-secondary); }
+.footer-copy { font-size: 12px; color: var(--text-muted); margin: 4px 0 18px; }
+.footer-socials { display: flex; gap: 18px; color: var(--text-secondary); font-size: 14px; }
