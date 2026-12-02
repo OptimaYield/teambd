@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" data-theme="light" data-ui-font="sans" data-response-font="serif" data-width="narrow" data-contrast="default" data-motion="default">
 <head>
@@ -54,17 +55,49 @@
   <div id="support-root"></div>
   <div id="toast-root" aria-live="polite"></div>
 
-  <!-- Master App Entry (ES Module) -->
-    <script type="module">
+  <!-- Master App Entry (Automatic File Scanner) -->
+  <script type="module">
+    const FILES = [
+      '/assets/icons.js', '/js/app.js', '/js/config/supabaseClient.js', '/js/state/store.js',
+      '/js/data/footerPages.js', '/js/data/languages.js', '/js/data/helpArticles.js',
+      '/js/data/pluginsCatalog.js', '/js/data/legalDocs.js', '/js/components/landingView.js',
+      '/js/components/sidebar.js', '/js/components/composerSheets.js', '/js/components/chatWorkspace.js',
+      '/js/components/settingsModal.js', '/js/components/languageModal.js', '/js/components/supportWidget.js',
+      '/js/components/projectsHub.js', '/js/components/artifactsHub.js', '/js/components/pluginsHub.js',
+      '/js/components/upgradeView.js', '/js/components/legalReader.js'
+    ];
+
     function showErr(title, detail) {
       const box = document.getElementById('app-root');
-      if (!box || box.innerHTML.trim()) return;
-      box.innerHTML = '<div style="padding:18px;font-family:sans-serif;color:#B91C1C;background:#FEF2F2;margin:16px;border-radius:12px;border:1px solid #FCA5A5;">'
+      if (!box) return;
+
+      box.innerHTML = '<div style="padding:16px;font-family:sans-serif;color:#B91C1C;background:#FEF2F2;margin:14px;border-radius:12px;border:1px solid #FCA5A5;">'
         + '<strong>' + title + '</strong><pre style="white-space:pre-wrap;font-size:12px;margin-top:8px;">' + detail + '</pre></div>';
     }
-    window.addEventListener('error', (e) => showErr('JS Error:', e.message + ' (' + (e.filename || '') + ':' + e.lineno + ')'));
-    window.addEventListener('unhandledrejection', (e) => showErr('Promise Error:', String(e.reason)));
-    import('/js/app.js').catch((err) => showErr('Module Load Failed:', (err && err.stack) || String(err)));
+
+    import('/js/app.js').catch(async (err) => {
+      const bad = [];
+
+      for (const f of FILES) {
+        try {
+          const r = await fetch(f);
+          const ct = r.headers.get('content-type') || '';
+
+          if (!r.ok || ct.includes('text/html')) {
+            bad.push('MISSING (' + r.status + '): ' + f);
+          }
+        } catch {
+          bad.push('FAILED: ' + f);
+        }
+      }
+
+      showErr(
+        'File Check Result:',
+        bad.length
+          ? bad.join('\n')
+          : ('All 21 files exist! Error:\n' + err.message)
+      );
+    });
   </script>
 
 </body>
