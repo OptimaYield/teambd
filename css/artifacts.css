@@ -1,0 +1,88 @@
+/* BANIk AI — Projects, Artifacts, Plugins, Upgrade & Legal Center */
+.hub-page {
+  min-height: 100dvh;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  padding-bottom: 40px;
+}
+.hub-container { max-width: 760px; margin: 0 auto; padding: 8px 18px 24px; }
+.hub-header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; margin: 8px 0 18px;
+}
+.hub-title { font-family: var(--font-serif); font-size: 30px; font-weight: 400; margin: 0; }
+.hub-tabs { display: inline-flex; gap: 4px; background: var(--bg-subtle); padding: 4px; border-radius: 10px; }
+.hub-tabs button { padding: 6px 12px; border-radius: 7px; font-size: 13.5px; font-weight: 500; color: var(--text-secondary); }
+.hub-tabs button.active { background: var(--bg-surface); color: var(--text-primary); box-shadow: var(--shadow-xs); }
+
+/* Artifacts Pastel Template Grid */
+.template-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 28px; }
+.template-card { text-align: left; }
+.template-thumb {
+  height: 78px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  margin-bottom: 6px; transition: transform var(--dur-fast);
+}
+.template-card:hover .template-thumb { transform: translateY(-2px); }
+.thumb-docs { background: var(--pastel-blue); color: var(--pastel-blue-icon); }
+.thumb-slides { background: var(--pastel-peach); color: var(--pastel-peach-icon); }
+.thumb-design { background: var(--pastel-purple); color: var(--pastel-purple-icon); }
+
+/* Empty State Box */
+.hub-empty { text-align: center; padding: 44px 16px; color: var(--text-secondary); }
+.hub-empty h3 { margin: 14px 0 6px; font-size: 16px; font-weight: 600; color: var(--text-primary); }
+.hub-empty p { margin: 0 auto 18px; max-width: 300px; font-size: 14px; color: var(--text-muted); }
+
+/* Plugin Directory Rows */
+.plugin-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 0; border-bottom: 1px solid var(--border-subtle);
+}
+.plugin-icon {
+  width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px; border: 1px solid var(--border-subtle);
+}
+.plugin-add-btn {
+  width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
+  border: 1px solid var(--border-subtle); background: var(--bg-surface);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.plugin-add-btn.installed { background: var(--accent-blue-soft); border-color: var(--accent-blue); color: var(--accent-blue); }
+
+/* Upgrade Page Extras */
+.advisor-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--bg-surface); border: 1px solid var(--border-subtle);
+  border-radius: 14px; padding: 10px 10px 10px 14px; margin: 0 0 18px;
+}
+.seat-box { background: var(--bg-subtle); border-radius: 12px; padding: 14px; margin: 14px 0 18px; }
+.seat-row { display: flex; align-items: baseline; justify-content: space-between; }
+.seat-divider { height: 1px; background: var(--border-subtle); margin: 12px 0; }
+.users-pill {
+  font-size: 12px; font-weight: 500; padding: 3px 10px;
+  border-radius: var(--radius-pill); background: var(--bg-subtle); color: var(--text-secondary);
+}
+
+/* Legal Reader & Dark Corporate Footer */
+.legal-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px; background: var(--bg-canvas); border-bottom: 1px solid var(--border-subtle);
+}
+.legal-toc-bar {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 18px; background: var(--bg-canvas); border-bottom: 1px solid var(--border-subtle);
+  font-size: 14px; font-weight: 500;
+}
+.legal-meta-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 0; border-bottom: 1px solid var(--border-subtle); font-size: 14px;
+}
+.legal-body { font-family: var(--font-serif); font-size: 16.5px; line-height: 1.65; color: var(--text-primary); }
+.legal-dark-footer {
+  background: var(--bg-dark-shell); color: #E5E4DF; padding: 36px 20px 44px; margin-top: 48px;
+}
+.dark-acc-row {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0; border-bottom: 1px solid #2A2A27; color: #A8A69E; font-size: 14.5px;
+}
