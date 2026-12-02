@@ -1,0 +1,10 @@
+{
+  "name": "BANIk AI",
+  "short_name": "BANIk",
+  "description": "BANIk — The AI for problem solvers.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF9F5",
+  "theme_color": "#FAF9F5",
+  "orientation": "portrait"
+}
