@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BANIK — Optima</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { serif: ['Lora', 'Georgia', 'serif'], sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            claudeBg: 'var(--bg-main)', claudeSidebar: 'var(--bg-sidebar)', claudeSurface: 'var(--bg-surface)',
+            claudeSubtle: 'var(--bg-subtle)', claudeBorder: 'var(--border-color)', claudeText: 'var(--text-main)',
+            claudeMuted: 'var(--text-muted)', claudeOrange: '#D97757', claudeOrangeHover: '#C26345'
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-claudeBg text-claudeText font-sans antialiased overflow-hidden">
+  <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+  <div id="auth-loader" class="fixed inset-0 z-50 bg-claudeBg flex flex-col items-center justify-center gap-3">
+    <span class="text-claudeOrange text-5xl claude-pulse">✺</span>
+    <span class="font-serif text-xl tracking-wide text-claudeText">BANIK</span>
+  </div>
+
+  <section id="login-view" class="hidden h-dvh w-full overflow-y-auto bg-claudeBg">
+    <div class="min-h-dvh grid grid-cols-1 lg:grid-cols-2">
+      <div class="flex flex-col justify-between p-6 sm:p-10 md:p-14 max-w-xl w-full mx-auto">
+        <div class="flex items-center gap-2">
+          <span class="text-claudeOrange text-3xl leading-none">✺</span>
+          <span class="font-serif text-2xl font-medium tracking-tight">BANIK</span>
+        </div>
+        <div class="my-auto py-8">
+          <h1 class="font-serif text-4xl sm:text-5xl font-normal leading-tight text-claudeText mb-3">The AI for problem solvers</h1>
+          <p class="text-claudeMuted text-sm sm:text-base mb-8">Sign in to your Optima workspace. No password required.</p>
+          <div id="login-form-box" class="bg-claudeSurface border border-claudeBorder rounded-2xl p-6 shadow-sm space-y-4">
+            <button id="google-login-btn" type="button" class="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl border border-claudeBorder bg-claudeSurface hover:bg-claudeSubtle transition font-medium text-sm">
+              <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+              <span>Continue with Google</span>
+            </button>
+            <div class="flex items-center gap-3 text-xs text-claudeMuted uppercase tracking-wider"><div class="h-px flex-1 bg-claudeBorder"></div><span>or</span><div class="h-px flex-1 bg-claudeBorder"></div></div>
+            <form id="email-login-form" class="space-y-3">
+              <input id="login-email-input" type="email" required placeholder="Enter your personal or work email" class="w-full px-4 py-3 rounded-xl border border-claudeBorder bg-claudeBg text-claudeText placeholder:text-claudeMuted focus:outline-none focus:border-claudeOrange text-sm transition" />
+              <button id="email-login-btn" type="submit" class="w-full py-3 px-4 rounded-xl bg-claudeOrange hover:bg-claudeOrangeHover text-white font-medium text-sm transition shadow-sm">Continue with email</button>
+            </form>
+            <button id="guest-login-btn" type="button" class="w-full py-2.5 px-4 rounded-xl border border-claudeBorder hover:bg-claudeSubtle text-claudeMuted hover:text-claudeText text-xs font-medium transition">Continue as Guest (Demo)</button>
+            <p id="login-error" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg p-2.5"></p>
+          </div>
+          <div id="magic-link-sent-box" class="hidden bg-claudeSurface border border-claudeBorder rounded-2xl p-6 shadow-sm text-center space-y-4">
+            <div class="w-12 h-12 rounded-full bg-claudeOrange/15 text-claudeOrange flex items-center justify-center mx-auto"><i data-lucide="mail-check" class="w-6 h-6"></i></div>
+            <h2 class="font-serif text-2xl">Check your inbox</h2>
+            <p class="text-sm text-claudeMuted leading-relaxed">We sent a magic sign-in link to <strong id="sent-email-display" class="text-claudeText"></strong>. Click the link in your email to enter BANIK directly.</p>
+            <div class="flex flex-col gap-2 pt-2">
+              <button id="resend-link-btn" type="button" class="w-full py-2.5 rounded-xl bg-claudeOrange hover:bg-claudeOrangeHover text-white text-sm font-medium transition">Resend sign-in link</button>
+              <button id="back-to-login-btn" type="button" class="w-full py-2.5 rounded-xl border border-claudeBorder hover:bg-claudeSubtle text-sm transition">Use a different email</button>
+            </div>
+          </div>
+        </div>
+        <p class="text-xs text-claudeMuted">By continuing, you agree to Optima's <button type="button" data-toast="Optima Terms of Service apply to BANIK." class="underline hover:text-claudeText">Terms</button> & <button type="button" data-toast="Your sessions are secured by Supabase Auth." class="underline hover:text-claudeText">Privacy Policy</button>.</p>
+      </div>
+      <div class="hidden lg:flex items-center justify-center bg-claudeSidebar border-l border-claudeBorder p-12">
+        <div class="max-w-md w-full bg-claudeSurface border border-claudeBorder rounded-3xl p-7 shadow-lg space-y-5">
+          <div class="flex items-center justify-between"><span class="text-xs font-medium px-3 py-1 rounded-full bg-claudeOrange/15 text-claudeOrange">Sonnet 5.5</span><span class="text-claudeOrange text-2xl">✺</span></div>
+          <div class="p-3.5 rounded-2xl bg-claudeBg text-sm text-claudeText">Build a clean dashboard architecture for my startup in minutes.</div>
+          <div class="space-y-2 font-serif text-sm text-claudeText leading-relaxed">
+            <p>Here's a structured, modular setup optimized for speed and clarity:</p>
+            <div class="font-mono text-xs bg-[#1E1D1B] text-[#E6E2D8] p-3.5 rounded-xl"><span class="text-[#D97757]">export const</span> workspace = {<br/>&nbsp;&nbsp;brand: <span class="text-emerald-400">"BANIK"</span>,<br/>&nbsp;&nbsp;models: [<span class="text-emerald-400">"Sonnet 5.5"</span>, <span class="text-emerald-400">"Opus"</span>, <span class="text-emerald-400">"Haiku"</span>]<br/>};</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div id="app-view" class="hidden h-dvh w-full flex overflow-hidden relative bg-claudeBg">
+    <div id="sidebar-backdrop" class="hidden fixed inset-0 bg-black/35 z-30 md:hidden backdrop-blur-[1px]"></div>
+    <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-40 w-[268px] shrink-0 bg-claudeSidebar border-r border-claudeBorder flex flex-col justify-between transition-transform duration-300 -translate-x-full md:translate-x-0">
+      <div class="p-3 flex flex-col min-h-0 flex-1">
+        <div class="flex items-center justify-between px-2 py-1.5 mb-2">
+          <button id="logo-home-btn" type="button" class="flex items-center gap-2 hover:opacity-80 transition"><span class="text-claudeOrange text-2xl leading-none">✺</span><span class="font-serif text-xl font-medium tracking-tight">BANIK</span></button>
+          <button id="close-sidebar-btn" type="button" title="Toggle sidebar" class="p-1.5 rounded-lg text-claudeMuted hover:bg-claudeSubtle hover:text-claudeText transition"><i data-lucide="panel-left-close" class="w-4 h-4"></i></button>
+        </div>
+        <button id="new-chat-btn" type="button" class="w-full flex items-center gap-2.5 px-3 py-2.5 mb-3 rounded-xl bg-claudeOrange/12 hover:bg-claudeOrange/20 text-claudeOrange font-medium text-sm transition"><i data-lucide="plus" class="w-4 h-4"></i><span>New chat</span></button>
+        <nav class="space-y-0.5 mb-4">
+          <button id="nav-projects" type="button" class="sidebar-nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-claudeText hover:bg-claudeSubtle transition"><i data-lucide="folder-kanban" class="w-4 h-4 text-claudeMuted"></i><span>Projects</span></button>
+          <button id="nav-artifacts" type="button" class="sidebar-nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-claudeText hover:bg-claudeSubtle transition"><i data-lucide="sparkles" class="w-4 h-4 text-claudeMuted"></i><span>Artifacts</span></button>
+          <button id="nav-code" type="button" class="sidebar-nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-claudeText hover:bg-claudeSubtle transition"><span class="flex items-center gap-2.5"><i data-lucide="terminal" class="w-4 h-4 text-claudeMuted"></i><span>Code</span></span><span id="code-mode-dot" class="hidden w-2 h-2 rounded-full bg-claudeOrange"></span></button>
+          <button id="nav-plugins" type="button" class="sidebar-nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-claudeText hover:bg-claudeSubtle transition"><i data-lucide="blocks" class="w-4 h-4 text-claudeMuted"></i><span>Plugins</span></button>
+        </nav>
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-claudeMuted px-3 mb-1.5">Recents</div>
+        <div id="chat-history-list" class="flex-1 overflow-y-auto space-y-0.5 pr-1"></div>
+      </div>
+      <div class="p-3 border-t border-claudeBorder relative">
+        <div id="profile-menu" class="hidden absolute bottom-[72px] left-3 right-3 bg-claudeSurface border border-claudeBorder rounded-2xl shadow-xl p-1.5 z-50">
+          <div id="menu-user-email" class="px-3 py-2 text-xs text-claudeMuted truncate border-b border-claudeBorder mb-1"></div>
+          <button id="menu-settings-btn" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm hover:bg-claudeSubtle transition"><i data-lucide="settings" class="w-4 h-4 text-claudeMuted"></i><span>Settings</span></button>
+          <button id="menu-pricing-btn" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm hover:bg-claudeSubtle transition"><i data-lucide="zap" class="w-4 h-4 text-claudeOrange"></i><span>Upgrade plan</span></button>
+          <div class="h-px bg-claudeBorder my-1"></div>
+          <button id="menu-logout-btn" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-red-600 hover:bg-red-500/10 transition"><i data-lucide="log-out" class="w-4 h-4"></i><span>Log out</span></button>
+        </div>
+        <button id="profile-trigger-btn" type="button" class="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-claudeSubtle transition text-left">
+          <div id="sidebar-avatar" class="w-8 h-8 rounded-full bg-claudeText text-claudeBg flex items-center justify-center text-xs font-semibold shrink-0 overflow-hidden">U</div>
+          <div class="min-w-0 flex-1"><div id="sidebar-user-name" class="text-sm font-medium truncate">User</div><div id="sidebar-user-plan" class="text-[11px] text-claudeMuted truncate">Free plan</div></div>
+          <i data-lucide="chevrons-up-down" class="w-4 h-4 text-claudeMuted shrink-0"></i>
+        </button>
+      </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col min-w-0 h-full bg-claudeBg relative">
+      <header class="h-14 shrink-0 px-3 sm:px-5 flex items-center justify-between border-b border-transparent">
+        <div class="flex items-center gap-2 min-w-0">
+          <button id="open-sidebar-btn" type="button" title="Open sidebar" class="p-2 rounded-lg text-claudeMuted hover:bg-claudeSubtle hover:text-claudeText transition"><i data-lucide="panel-left" class="w-5 h-5"></i></button>
+          <span id="header-chat-title" class="text-sm font-medium truncate max-w-[160px] sm:max-w-xs text-claudeText"></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="header-model-btn" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl hover:bg-claudeSubtle text-sm font-medium transition"><span id="header-model-name">Sonnet 5.5</span><i data-lucide="chevron-down" class="w-4 h-4 text-claudeMuted"></i></button>
+          <button id="header-upgrade-btn" type="button" class="px-3 py-1.5 rounded-xl bg-claudeOrange/12 hover:bg-claudeOrange/20 text-claudeOrange text-xs font-semibold transition">Upgrade</button>
+        </div>
+      </header>
+      <div id="chat-scroll-container" class="flex-1 overflow-y-auto px-4 pb-4">
+        <div id="welcome-screen" class="min-h-full flex flex-col items-center justify-center max-w-2xl mx-auto py-8 text-center">
+          <div class="flex items-center justify-center gap-2.5 mb-5"><span class="text-claudeOrange text-4xl leading-none">✺</span><h1 id="welcome-greeting" class="font-serif text-3xl sm:text-4xl font-normal text-claudeText">Good evening, User</h1></div>
+          <div id="suggestion-chips" class="flex flex-wrap justify-center gap-2 mt-2 max-w-xl">
+            <button type="button" data-prompt="Write a clean responsive HTML & JS navbar code" class="suggestion-chip px-3.5 py-2 rounded-full border border-claudeBorder bg-claudeSurface hover:border-claudeOrange/60 text-xs sm:text-sm text-claudeMuted hover:text-claudeText transition flex items-center gap-1.5"><i data-lucide="code-2" class="w-3.5 h-3.5 text-claudeOrange"></i> Write code</button>
+            <button type="button" data-prompt="Help me plan a profitable online project step by step" class="suggestion-chip px-3.5 py-2 rounded-full border border-claudeBorder bg-claudeSurface hover:border-claudeOrange/60 text-xs sm:text-sm text-claudeMuted hover:text-claudeText transition flex items-center gap-1.5"><i data-lucide="lightbulb" class="w-3.5 h-3.5 text-claudeOrange"></i> Brainstorm</button>
+            <button type="button" data-prompt="Draft a professional business email to a client" class="suggestion-chip px-3.5 py-2 rounded-full border border-claudeBorder bg-claudeSurface hover:border-claudeOrange/60 text-xs sm:text-sm text-claudeMuted hover:text-claudeText transition flex items-center gap-1.5"><i data-lucide="pen-line" class="w-3.5 h-3.5 text-claudeOrange"></i> Draft email</button>
+            <button type="button" data-prompt="Explain how AI models like Sonnet 5.5 and Opus work in simple terms" class="suggestion-chip px-3.5 py-2 rounded-full border border-claudeBorder bg-claudeSurface hover:border-claudeOrange/60 text-xs sm:text-sm text-claudeMuted hover:text-claudeText transition flex items-center gap-1.5"><i data-lucide="book-open" class="w-3.5 h-3.5 text-claudeOrange"></i> Explain concept</button>
+          </div>
+        </div>
+        <div id="messages-container" class="hidden max-w-3xl mx-auto py-4 space-y-6"></div>
+      </div>
+      <div class="shrink-0 px-3 sm:px-5 pb-3 pt-1">
+        <div class="max-w-3xl mx-auto">
+          <div class="bg-claudeSurface border border-claudeBorder focus-within:border-claudeOrange/60 rounded-2xl shadow-sm p-3 transition">
+            <div id="active-badges" class="hidden flex-wrap gap-1.5 mb-2"></div>
+            <textarea id="chat-input" rows="1" placeholder="How can I help
+  <div id="model-modal" class="modal-overlay hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="modal-card bg-claudeSurface border border-claudeBorder rounded-2xl max-w-md w-full p-5 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif text-xl font-medium">Choose a model</h3>
+        <button type="button" data-close-modal="model-modal" class="p-1.5 rounded-lg hover:bg-claudeSubtle text-claudeMuted"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="space-y-2.5">
+        <button type="button" data-model="Sonnet 5.5" class="model-option w-full text-left p-3.5 rounded-xl border border-claudeBorder hover:border-claudeOrange transition flex items-start justify-between gap-3">
+          <div><div class="flex items-center gap-2 font-medium text-sm"><span>Sonnet 5.5</span><span class="text-[10px] px-2 py-0.5 rounded-full bg-claudeOrange/15 text-claudeOrange font-semibold">Recommended</span></div><p class="text-xs text-claudeMuted mt-1">Most balanced intelligence & speed for everyday tasks and coding.</p></div>
+          <i data-lucide="check" class="model-check w-4 h-4 text-claudeOrange shrink-0 mt-1"></i>
+        </button>
+        <button type="button" data-model="Opus" class="model-option w-full text-left p-3.5 rounded-xl border border-claudeBorder hover:border-claudeOrange transition flex items-start justify-between gap-3">
+          <div><div class="flex items-center gap-2 font-medium text-sm"><span>Opus</span><span class="text-[10px] px-2 py-0.5 rounded-full bg-claudeSubtle text-claudeMuted font-semibold">Deep Reasoning</span></div><p class="text-xs text-claudeMuted mt-1">Most capable model for complex problem solving and research.</p></div>
+          <i data-lucide="check" class="model-check hidden w-4 h-4 text-claudeOrange shrink-0 mt-1"></i>
+        </button>
+        <button type="button" data-model="Haiku" class="model-option w-full text-left p-3.5 rounded-xl border border-claudeBorder hover:border-claudeOrange transition flex items-start justify-between gap-3">
+          <div><div class="flex items-center gap-2 font-medium text-sm"><span>Haiku</span><span class="text-[10px] px-2 py-0.5 rounded-full bg-claudeSubtle text-claudeMuted font-semibold">Fastest</span></div><p class="text-xs text-claudeMuted mt-1">Instant, lightweight responses for quick daily questions.</p></div>
+          <i data-lucide="check" class="model-check hidden w-4 h-4 text-claudeOrange shrink-0 mt-1"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pricing-modal" class="modal-overlay hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="modal-card bg-claudeBg border border-claudeBorder rounded-3xl max-w-4xl w-full p-5 sm:p-8 shadow-2xl my-auto max-h-[92dvh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 mb-6">
+        <div><span class="text-claudeOrange text-xs font-semibold uppercase tracking-wider">Optima Plans</span><h2 class="font-serif text-2xl sm:text-3xl mt-1">Plans that grow with you</h2></div>
+        <button type="button" data-close-modal="pricing-modal" class="p-2 rounded-xl hover:bg-claudeSubtle text-claudeMuted"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="flex items-center justify-center gap-3 mb-6 text-sm">
+        <span class="text-claudeMuted">Monthly</span>
+        <button id="billing-toggle-btn" type="button" class="w-12 h-6 rounded-full bg-claudeBorder relative transition p-0.5"><span id="billing-knob" class="block w-5 h-5 rounded-full bg-claudeSurface shadow transition-transform"></span></button>
+        <span class="font-medium">Yearly <span class="text-xs text-claudeOrange font-semibold">(Save 15%)</span></span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-claudeSurface border border-claudeBorder rounded-2xl p-5 flex flex-col justify-between">
+          <div><h3 class="font-serif text-xl">Free</h3><p class="text-xs text-claudeMuted mt-1">Try BANIK for everyday tasks</p><div class="mt-4 mb-5"><span class="text-3xl font-semibold">$0</span><span class="text-xs text-claudeMuted"> / month</span></div><ul class="space-y-2 text-xs text-claudeMuted"><li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-claudeOrange"></i> Access to Sonnet 5.5 & Haiku</li><li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-claudeOrange"></i> Web & mobile workspace</li><li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-claudeOrange"></i> Basic Artifacts & Code view</li></ul></div>
+          <button type="button" data-select-plan="Free" class="mt-6 w-full py-2.5 rounded-xl border border-claudeBorder hover:bg-claudeSubtle text-sm font-medium transition">Select Free</button>
+        </div>
+        <div class="bg-claudeSurface border-2 border-claudeOrange rounded-2xl p-5 flex flex-col justify-between relative shadow-md">
+          <span class="absolute -top-3 right-4 px-2.5 py-0.5 rounded-full bg-claudeOrange text-white text-[10px] font-semibold uppercase">Popular</span>
+          <div><h3 class="font-serif text-xl">Max</h3><p class="text-xs text-claudeMuted mt-1">For power users & builders</p><div class="mt-4 mb-5"><span id="max-price" class="text-3xl font-semibold">$20</span><span class="text-xs text-claudeMuted"> / month</span></div><ul class="space-y-2 text-xs text-claudeMuted"><li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-claudeOrange"></i> 5x more usage than Free</li><li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-claudeOrange"></i> Full Opus & Extended Thinking</li><li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-claudeOrange"></i> Unlimited Projects & Plugins</li></ul></div>
+          <button type="button" data-select-plan="Max" class="mt-6 w-full py-2.5 rounded-xl bg-claudeOrange hover:bg-claudeOrangeHover text-white text-sm font-medium transition">Upgrade to Max</button>
+        </div>
+        <div class="bg-claudeSurface border border-claudeBorder rounded-2xl p-5 flex flex-col justify-between">
+          <div><h3 class="font-serif text-xl">Ultra</h3><p class="text-xs text-claudeMuted mt-1">Maximum compute & priority</p><div class="mt-4 mb-5"><span id="ultra-price" class="text-3xl font-semibold">$100</span><span class="text-xs text-claudeMuted"> / month</span></div><ul class="space-y-2 text-xs text-claudeMuted"><li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-claudeOrange"></i> 20x maximum usage capacity</li><li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-claudeOrange"></i> Priority speed at peak hours</li><li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-claudeOrange"></i> Early access to Optima features</li></ul></div>
+          <button type="button" data-select-plan="Ultra" class="mt-6 w-full py-2.5 rounded-xl bg-claudeText text-claudeBg hover:opacity-90 text-sm font-medium transition">Upgrade to Ultra</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="settings-modal" class="modal-overlay hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="modal-card bg-claudeSurface border border-claudeBorder rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-claudeBorder">
+        <h3 class="font-serif text-xl">Settings</h3>
+        <button type="button" data-close-modal="settings-modal" class="p-1.5 rounded-lg hover:bg-claudeSubtle text-claudeMuted"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="flex border-b border-claudeBorder px-3 pt-2 gap-1 text-sm">
+        <button type="button" data-settings-tab="profile" class="settings-tab px-3 py-2 border-b-2 border-claudeOrange text-claudeText font-medium">Profile</button>
+        <button type="button" data-settings-tab="appearance" class="settings-tab px-3 py-2 border-b-2 border-transparent text-claudeMuted hover:text-claudeText">Appearance</button>
+        <button type="button" data-settings-tab="account" class="settings-tab px-3 py-2 border-b-2 border-transparent text-claudeMuted hover:text-claudeText">Account</button>
+      </div>
+      <div class="p-5 max-h-[65dvh] overflow-y-auto">
+        <div id="tab-profile" class="settings-pane space-y-4">
+          <div><label class="block text-xs font-medium text-claudeMuted mb-1">Display Name</label><input id="settings-name-input" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-claudeBorder bg-claudeBg text-sm focus:outline-none focus:border-claudeOrange" /></div>
+          <div><label class="block text-xs font-medium text-claudeMuted mb-1">Email</label><input id="settings-email-input" type="email" disabled class="w-full px-3.5 py-2.5 rounded-xl border border-claudeBorder bg-claudeSubtle/60 text-claudeMuted text-sm" /></div>
+          <div><label class="block text-xs font-medium text-claudeMuted mb-1">What describes your work?</label><input id="settings-bio-input" type="text" placeholder="e.g. Developer, Designer, Student" class="w-full px-3.5 py-2.5 rounded-xl border border-claudeBorder bg-claudeBg text-sm focus:outline-none focus:border-claudeOrange" /></div>
+          <button id="save-profile-btn" type="button" class="px-5 py-2.5 rounded-xl bg-claudeOrange hover:bg-claudeOrangeHover text-white text-sm font-medium transition">Save changes</button>
+        </div>
+        <div id="tab-appearance" class="settings-pane hidden space-y-5">
+          <div><label class="block text-xs font-medium text-claudeMuted mb-2">Color Theme</label><div class="grid grid-cols-2 gap-3"><button id="theme-cream-btn" type="button" class="p-3 rounded-xl border border-claudeOrange bg-[#F9F9F7] text-[#1F1E1C] text-sm font-medium text-left">Cream (Default)</button><button id="theme-dark-btn" type="button" class="p-3 rounded-xl border border-claudeBorder bg-[#21201E] text-[#ECEAE4] text-sm font-medium text-left">Warm Dark</button></div></div>
+          <div><label class="block text-xs font-medium text-claudeMuted mb-2">Chat Response Font</label><div class="grid grid-cols-2 gap-3"><button id="font-serif-btn" type="button" class="p-3 rounded-xl border border-claudeOrange bg-claudeBg font-serif text-sm text-left">Serif (Lora)</button><button id="font-sans-btn" type="button" class="p-3 rounded-xl border border-claudeBorder bg-claudeBg font-sans text-sm text-left">Sans (Inter)</button></div></div>
+        </div>
+        <div id="tab-account" class="settings-pane hidden space-y-3">
+          <div class="p-3.5 rounded-xl bg-claudeBg border border-claudeBorder flex items-center justify-between"><div><div class="text-xs text-claudeMuted">Current Subscription</div><div id="settings-plan-label" class="font-medium text-sm">Free plan</div></div><button id="settings-open-pricing-btn" type="button" class="px-3 py-1.5 rounded-lg bg-claudeOrange text-white text-xs font-medium">Manage</button></div>
+          <button id="export-chats-btn" type="button" class="w-full flex items-center justify-between p-3 rounded-xl border border-claudeBorder hover:bg-claudeSubtle text-sm transition"><span>Export chat history (JSON)</span><i data-lucide="download" class="w-4 h-4 text-claudeMuted"></i></button>
+          <button id="clear-chats-btn" type="button" class="w-full flex items-center justify-between p-3 rounded-xl border border-claudeBorder hover:bg-red-500/10 text-red-600 text-sm transition"><span>Clear all chat history</span><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          <button id="settings-logout-btn" type="button" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-medium transition">Sign out of BANIK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="workspace-modal" class="modal-overlay hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="modal-card bg-claudeSurface border border-claudeBorder rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-claudeBorder">
+        <h3 id="workspace-modal-title" class="font-serif text-xl">Workspace</h3>
+        <button type="button" data-close-modal="workspace-modal" class="p-1.5 rounded-lg hover:bg-claudeSubtle text-claudeMuted"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="workspace-modal-body" class="p-5 max-h-[70dvh] overflow-y-auto space-y-3"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
