@@ -306,3 +306,12 @@
   transition: background var(--dur-fast), border-color var(--dur-fast);
 }
 .quick-chip svg { color: var(--text-secondary); flex-shrink: 0; }
+/* Greeting Starburst Alignment Fix for Long Names */
+.ws-greeting {
+  font-size: clamp(22px, 6vw, 30px);
+  line-height: 1.25;
+  flex-wrap: wrap;
+}
+.ws-greeting svg {
+  flex-shrink: 0;
+}
