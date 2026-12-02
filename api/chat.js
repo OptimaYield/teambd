@@ -1,6 +1,4 @@
-// BANIk AI — Multi-API Serverless Router (Vercel Node.js)
-// Supports 1 key today, and scales to 20+ rotated keys (Gemini / Groq / OpenRouter)
-
+// BANIk AI — Multi-API Serverless Router (Updated for gemini-3.8-flash)
 function buildSystemPrompt(model, effort, customInstructions, userName) {
   const depthMap = {
     Low: 'Be concise and direct.',
@@ -25,7 +23,7 @@ async function callGemini(apiKey, systemPrompt, history, maxTokens) {
     parts: [{ text: String(m.text || '') }]
   }));
 
-  const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+  const models = ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-2.5-flash'];
   let lastErr = 'No response';
 
   for (const mName of models) {
@@ -64,7 +62,6 @@ module.exports = async function handler(req, res) {
   const systemPrompt = buildSystemPrompt(model, effort, customInstructions, userName);
   const maxTokens = effort === 'Max' || effort === 'Extra' ? 4096 : effort === 'High' ? 2048 : 1200;
 
-  // Auto-rotate across all configured keys (1 key now, up to 20+ later)
   const startIdx = Math.floor(Math.random() * rawKeys.length);
   let lastError = 'All API keys busy';
 
