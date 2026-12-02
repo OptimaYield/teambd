@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" data-theme="light" data-ui-font="sans" data-response-font="serif" data-width="narrow" data-contrast="default" data-motion="default">
 <head>
@@ -8,12 +7,11 @@
   <title>BANIk</title>
   <link rel="manifest" href="/manifest.json" />
 
-  <!-- Editorial Serif + Clean Sans + Code Mono Fonts -->
+  <!-- Editorial English + Bangla Serif, Clean Sans & Code Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Serif+Bengali:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <!-- Anti-Flash Saved Theme Loader -->
   <script>
     (function () {
       try {
@@ -33,72 +31,29 @@
     })();
   </script>
 
-  <!-- Modular Stylesheets -->
   <link rel="stylesheet" href="/css/tokens.css" />
   <link rel="stylesheet" href="/css/base.css" />
   <link rel="stylesheet" href="/css/landing.css" />
   <link rel="stylesheet" href="/css/workspace.css" />
   <link rel="stylesheet" href="/css/settings.css" />
   <link rel="stylesheet" href="/css/artifacts.css" />
+  <style>:root { --font-serif: 'Newsreader', 'Noto Serif Bengali', Georgia, serif; }</style>
 
-  <!-- Supabase SDK v2 -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <!-- Main Application Shell -->
   <div id="app-root"></div>
-
-  <!-- Overlay Layers (Sidebar Drawer, Bottom Sheets, Modals, Support Widget, Toasts) -->
   <div id="drawer-root"></div>
   <div id="sheet-root"></div>
   <div id="modal-root"></div>
   <div id="support-root"></div>
   <div id="toast-root" aria-live="polite"></div>
 
-  <!-- Master App Entry (Automatic File Scanner) -->
   <script type="module">
-    const FILES = [
-      '/assets/icons.js', '/js/app.js', '/js/config/supabaseClient.js', '/js/state/store.js',
-      '/js/data/footerPages.js', '/js/data/languages.js', '/js/data/helpArticles.js',
-      '/js/data/pluginsCatalog.js', '/js/data/legalDocs.js', '/js/components/landingView.js',
-      '/js/components/sidebar.js', '/js/components/composerSheets.js', '/js/components/chatWorkspace.js',
-      '/js/components/settingsModal.js', '/js/components/languageModal.js', '/js/components/supportWidget.js',
-      '/js/components/projectsHub.js', '/js/components/artifactsHub.js', '/js/components/pluginsHub.js',
-      '/js/components/upgradeView.js', '/js/components/legalReader.js'
-    ];
-
-    function showErr(title, detail) {
+    import('/js/app.js').catch((err) => {
       const box = document.getElementById('app-root');
-      if (!box) return;
-
-      box.innerHTML = '<div style="padding:16px;font-family:sans-serif;color:#B91C1C;background:#FEF2F2;margin:14px;border-radius:12px;border:1px solid #FCA5A5;">'
-        + '<strong>' + title + '</strong><pre style="white-space:pre-wrap;font-size:12px;margin-top:8px;">' + detail + '</pre></div>';
-    }
-
-    import('/js/app.js').catch(async (err) => {
-      const bad = [];
-
-      for (const f of FILES) {
-        try {
-          const r = await fetch(f);
-          const ct = r.headers.get('content-type') || '';
-
-          if (!r.ok || ct.includes('text/html')) {
-            bad.push('MISSING (' + r.status + '): ' + f);
-          }
-        } catch {
-          bad.push('FAILED: ' + f);
-        }
-      }
-
-      showErr(
-        'File Check Result:',
-        bad.length
-          ? bad.join('\n')
-          : ('All 21 files exist! Error:\n' + err.message)
-      );
+      if (box) box.innerHTML = '<div style="padding:16px;color:#B91C1C;font-family:sans-serif;">Load error: ' + err.message + '</div>';
     });
   </script>
-
 </body>
 </html>
