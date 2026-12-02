@@ -23,22 +23,34 @@
     };
   </script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root { --bg-main: #F9F9F7; --bg-sidebar: #F2F0EA; --bg-surface: #FFFFFF; --bg-subtle: #EAE7DF; --border-color: #E5E3DC; --text-main: #1F1E1C; --text-muted: #6E6B64; }
+    body.dark-theme { --bg-main: #21201E; --bg-sidebar: #181715; --bg-surface: #2B2A27; --bg-subtle: #353430; --border-color: #3D3C37; --text-main: #ECEAE4; --text-muted: #A3A097; }
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    body { transition: background-color 0.25s ease, color 0.25s ease; }
+    @media (min-width: 768px) { #sidebar.sidebar-collapsed { margin-left: -268px; } }
+    @keyframes claudePulse { 0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; } 50% { transform: scale(1.12) rotate(20deg); opacity: 0.72; } }
+    .claude-pulse { animation: claudePulse 1.8s ease-in-out infinite; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-up, .modal-card { animation: fadeUp 0.22s ease-out forwards; }
+    .ai-reply-text { font-family: 'Lora', Georgia, serif; line-height: 1.72; }
+    body.font-ui-sans .ai-reply-text { font-family: 'Inter', system-ui, sans-serif; }
+    .ai-reply-text pre { background: #1E1D1B; color: #EAE6DC; padding: 0.9rem 1rem; border-radius: 0.85rem; overflow-x: auto; margin: 0.75rem 0; font-family: ui-monospace, monospace; font-size: 0.82rem; }
+    .ai-reply-text code:not(pre code) { background: var(--bg-subtle); padding: 0.15rem 0.35rem; border-radius: 0.35rem; font-size: 0.85em; }
+    .thinking-active { background: rgba(217, 119, 87, 0.15) !important; color: #D97757 !important; }
+  </style>
 </head>
 <body class="bg-claudeBg text-claudeText font-sans antialiased overflow-hidden">
   <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 pointer-events-none"></div>
-  <div id="auth-loader" class="fixed inset-0 z-50 bg-claudeBg flex flex-col items-center justify-center gap-3">
+  <div id="auth-loader" class="hidden fixed inset-0 z-50 bg-claudeBg flex flex-col items-center justify-center gap-3">
     <span class="text-claudeOrange text-5xl claude-pulse">✺</span>
     <span class="font-serif text-xl tracking-wide text-claudeText">BANIK</span>
   </div>
 
-  <section id="login-view" class="hidden h-dvh w-full overflow-y-auto bg-claudeBg">
+  <section id="login-view" class="h-dvh w-full overflow-y-auto bg-claudeBg">
     <div class="min-h-dvh grid grid-cols-1 lg:grid-cols-2">
       <div class="flex flex-col justify-between p-6 sm:p-10 md:p-14 max-w-xl w-full mx-auto">
-        <div class="flex items-center gap-2">
-          <span class="text-claudeOrange text-3xl leading-none">✺</span>
-          <span class="font-serif text-2xl font-medium tracking-tight">BANIK</span>
-        </div>
+        <div class="flex items-center gap-2"><span class="text-claudeOrange text-3xl leading-none">✺</span><span class="font-serif text-2xl font-medium tracking-tight">BANIK</span></div>
         <div class="my-auto py-8">
           <h1 class="font-serif text-4xl sm:text-5xl font-normal leading-tight text-claudeText mb-3">The AI for problem solvers</h1>
           <p class="text-claudeMuted text-sm sm:text-base mb-8">Sign in to your Optima workspace. No password required.</p>
@@ -140,7 +152,24 @@
         <div class="max-w-3xl mx-auto">
           <div class="bg-claudeSurface border border-claudeBorder focus-within:border-claudeOrange/60 rounded-2xl shadow-sm p-3 transition">
             <div id="active-badges" class="hidden flex-wrap gap-1.5 mb-2"></div>
-            <textarea id="chat-input" rows="1" placeholder="How can I help
+            <textarea id="chat-input" rows="1" placeholder="How can I help you today?" class="w-full resize-none bg-transparent text-claudeText placeholder:text-claudeMuted text-sm sm:text-base focus:outline-none max-h-40 leading-relaxed"></textarea>
+            <div class="flex items-center justify-between pt-2 mt-1">
+              <div class="flex items-center gap-1">
+                <input id="file-upload-input" type="file" class="hidden" />
+                <button id="attach-btn" type="button" title="Attach file" class="p-2 rounded-lg text-claudeMuted hover:bg-claudeSubtle hover:text-claudeText transition"><i data-lucide="paperclip" class="w-4 h-4"></i></button>
+                <button id="thinking-toggle-btn" type="button" title="Extended thinking" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-claudeMuted hover:bg-claudeSubtle transition"><i data-lucide="brain" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Thinking</span></button>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="input-model-btn" type="button" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-claudeMuted hover:bg-claudeSubtle hover:text-claudeText transition"><span id="input-model-name">Sonnet 5.5</span><i data-lucide="chevron-down" class="w-3.5 h-3.5"></i></button>
+                <button id="send-btn" type="button" title="Send message" class="w-8 h-8 rounded-xl bg-claudeOrange hover:bg-claudeOrangeHover text-white flex items-center justify-center transition shadow-sm"><i data-lucide="arrow-up" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+          </div>
+          <p class="text-[11px] text-center text-claudeMuted mt-2">BANIK can make mistakes. Please double-check responses.</p>
+        </div>
+      </div>
+    </main>
+  </div>
   <div id="model-modal" class="modal-overlay hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex items-center justify-center p-4">
     <div class="modal-card bg-claudeSurface border border-claudeBorder rounded-2xl max-w-md w-full p-5 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
