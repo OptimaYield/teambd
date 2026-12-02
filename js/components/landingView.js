@@ -1,10 +1,19 @@
-// BANIk AI — Complete Public Landing, Auth, Pricing & Mega Footer
+// BANIk AI — Landing View with Looping Video-Style Demos & PWA Install
 import { ICONS } from '../../assets/icons.js';
 import { authService } from '../config/supabaseClient.js';
 import { store } from '../state/store.js';
 import { FOOTER_COLUMNS, LANDING_FAQS, getFooterPageDetail } from '../data/footerPages.js';
 
-function renderScatterDemo() {
+let deferredPrompt = null;
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(() => {});
+}
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+
+function renderCreateDemo() {
   return `
     <div class="demo-stage">
       <div class="demo-split">
@@ -13,16 +22,11 @@ function renderScatterDemo() {
             <span class="font-serif" style="font-size:13px;font-weight:500;">BANIk</span>
             <span style="background:#DBEAFE;color:#1D4ED8;font-size:9px;padding:2px 6px;border-radius:4px;font-weight:600;">TXT</span>
           </div>
-          <div class="demo-bubble">
-            <strong>SM</strong> Build a scatter plot to visualize page load time (s) vs user session duration (min).
-          </div>
-          <div style="font-size:10px;color:#5C5B57;">Here's a scatter plot to visualize the relationship:</div>
+          <div class="demo-bubble"><strong>SM</strong> Build a scatter plot for page load vs session duration.</div>
+          <div style="font-size:10px;color:#5C5B57;">Here's your interactive component:</div>
           <div class="demo-artifact-chip">
             <span style="font-family:var(--font-mono);font-weight:600;">&lt;/&gt;</span>
-            <div>
-              <div style="font-weight:600;">Scatter Plot</div>
-              <div style="font-size:9px;color:#7A7873;">Open component</div>
-            </div>
+            <div><div style="font-weight:600;">Scatter Plot</div><div style="font-size:9px;color:#7A7873;">Live component</div></div>
           </div>
           <div style="margin-top:auto;display:flex;align-items:center;gap:6px;">
             ${ICONS.starburst(14)}
@@ -40,10 +44,13 @@ function renderScatterDemo() {
               <line x1="24" y1="78" x2="150" y2="78" stroke-dasharray="2 2"/>
             </g>
             <g fill="#818CF8">
-              <circle cx="46" cy="34" r="2.6"/><circle cx="66" cy="48" r="2.6"/>
-              <circle cx="84" cy="64" r="2.6"/><circle cx="98" cy="57" r="2.6"/>
-              <circle cx="112" cy="52" r="2.6"/><circle cx="126" cy="72" r="2.6"/>
-              <circle cx="138" cy="86" r="2.6"/>
+              <circle cx="46" cy="34" r="2.8"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.2s" repeatCount="indefinite" begin="0s"/></circle>
+              <circle cx="66" cy="48" r="2.8"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.2s" repeatCount="indefinite" begin="0.3s"/></circle>
+              <circle cx="84" cy="64" r="2.8"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.2s" repeatCount="indefinite" begin="0.6s"/></circle>
+              <circle cx="98" cy="57" r="2.8"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.2s" repeatCount="indefinite" begin="0.9s"/></circle>
+              <circle cx="112" cy="52" r="2.8"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.2s" repeatCount="indefinite" begin="1.2s"/></circle>
+              <circle cx="126" cy="72" r="2.8"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.2s" repeatCount="indefinite" begin="1.5s"/></circle>
+              <circle cx="138" cy="86" r="2.8"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.2s" repeatCount="indefinite" begin="1.8s"/></circle>
             </g>
             <text x="68" y="124" fill="#9CA3AF" font-size="7">Page Load (s)</text>
           </svg>
@@ -52,6 +59,25 @@ function renderScatterDemo() {
     </div>`;
 }
 
+function renderKnowledgeDemo() {
+  return `
+    <div class="demo-stage" style="padding:14px;">
+      <div style="background:#FFF;border-radius:12px;padding:12px;border:1px solid #E5E4DF;font-family:var(--font-sans);">
+        <div style="font-size:11px;font-weight:600;color:#141413;margin-bottom:8px;">Project Knowledge Base</div>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:10.5px;">
+          <div style="display:flex;justify-content:space-between;background:#F4F3F0;padding:7px 9px;border-radius:8px;">
+            <span>Q4_Financial_Report.pdf</span><span style="color:#16A34A;font-weight:600;">Indexed</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;background:#F4F3F0;padding:7px 9px;border-radius:8px;">
+            <span>Product_Roadmap_2026.md</span><span style="color:#16A34A;font-weight:600;">Indexed</span>
+          </div>
+          <div style="height:4px;background:#E5E4DF;border-radius:99px;overflow:hidden;margin-top:4px;">
+            <div style="width:65%;height:100%;background:var(--brand-coral);animation:pulseDot 1.6s infinite;"></div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
 function renderPricingCards(tab) {
   if (tab === 'team') {
     return `
@@ -85,6 +111,7 @@ function renderPricingCards(tab) {
         </ul>
       </div>`;
   }
+
   return `
     <div class="plan-card">
       ${ICONS.planFree()}
@@ -151,9 +178,7 @@ function openInfoModal(title, subtitle, bodyHtml) {
           </div>
           <button class="icon-btn" id="close-info-modal">${ICONS.close}</button>
         </div>
-        <div style="padding:18px 20px;overflow-y:auto;font-size:14.5px;color:var(--text-secondary);">
-          ${bodyHtml}
-        </div>
+        <div style="padding:18px 20px;overflow-y:auto;font-size:14.5px;color:var(--text-secondary);">${bodyHtml}</div>
       </div>
     </div>`;
   const close = () => { modalRoot.innerHTML = ''; };
@@ -163,6 +188,11 @@ function openInfoModal(title, subtitle, bodyHtml) {
 export function renderLandingView(container, navigate) {
   let activePlanTab = 'individual';
   let openFeatureIdx = 0;
+
+  const goAuthOrChat = () => {
+    if (store.isAuthenticated()) navigate('/new');
+    else document.getElementById('auth-card')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   container.innerHTML = `
     <div class="landing-page">
@@ -203,27 +233,25 @@ export function renderLandingView(container, navigate) {
         <section id="feature-accordion">
           <div class="accordion-item">
             <button class="accordion-trigger" data-acc="0">
-              <span class="accordion-left">${ICONS.doc}<span>Create with BANIk</span></span>
-              <span>${ICONS.chevDown}</span>
+              <span class="accordion-left">${ICONS.doc}<span>Create with BANIk</span></span><span>${ICONS.chevDown}</span>
             </button>
             <div class="accordion-body" data-acc-body="0">
               Draft and iterate on websites, graphics, documents, and code alongside your chat with Artifacts.
-              ${renderScatterDemo()}
+              ${renderCreateDemo()}
             </div>
           </div>
           <div class="accordion-item">
             <button class="accordion-trigger" data-acc="1">
-              <span class="accordion-left">${ICONS.book}<span>Bring your knowledge</span></span>
-              <span>${ICONS.chevRight}</span>
+              <span class="accordion-left">${ICONS.book}<span>Bring your knowledge</span></span><span>${ICONS.chevRight}</span>
             </button>
             <div class="accordion-body hidden" data-acc-body="1">
               Organize chats, upload documents, and set custom instructions inside dedicated BANIk Projects.
+              ${renderKnowledgeDemo()}
             </div>
           </div>
           <div class="accordion-item">
             <button class="accordion-trigger" data-acc="2">
-              <span class="accordion-left">${ICONS.users}<span>Share and collaborate with your team</span></span>
-              <span>${ICONS.chevRight}</span>
+              <span class="accordion-left">${ICONS.users}<span>Share and collaborate with your team</span></span><span>${ICONS.chevRight}</span>
             </button>
             <div class="accordion-body hidden" data-acc-body="2">
               Share Artifacts, co-create reports, and keep your entire team aligned with shared workspaces.
@@ -248,9 +276,7 @@ export function renderLandingView(container, navigate) {
         <section>
           ${LANDING_FAQS.map((f, i) => `
             <div class="accordion-item">
-              <button class="accordion-trigger" data-faq="${i}">
-                <span>${f.q}</span><span>${ICONS.chevRight}</span>
-              </button>
+              <button class="accordion-trigger" data-faq="${i}"><span>${f.q}</span><span>${ICONS.chevRight}</span></button>
               <div class="accordion-body hidden" data-faq-body="${i}">${f.a}</div>
             </div>`).join('')}
         </section>
@@ -261,19 +287,15 @@ export function renderLandingView(container, navigate) {
             ${FOOTER_COLUMNS.map((col) => `
               <div class="footer-col">
                 <h4>${col.title}</h4>
-                <ul>
-                  ${col.links.map((lbl) => `<li><button data-footer-cat="${col.title}" data-footer-lbl="${lbl}">${lbl}</button></li>`).join('')}
-                </ul>
+                <ul>${col.links.map((lbl) => `<li><button data-footer-cat="${col.title}" data-footer-lbl="${lbl}">${lbl}</button></li>`).join('')}</ul>
               </div>`).join('')}
           </div>
           <div class="footer-bottom">
             <div class="footer-wordmark">BANIK</div>
             <div class="footer-copy">&copy; 2026 BANIK AI</div>
             <div class="footer-socials">
-              <button data-social="X">X</button>
-              <button data-social="Threads">@</button>
-              <button data-social="LinkedIn">in</button>
-              <button data-social="YouTube">YT</button>
+              <button data-social="X">X</button><button data-social="Threads">@</button>
+              <button data-social="LinkedIn">in</button><button data-social="YouTube">YT</button>
               <button data-social="Instagram">IG</button>
             </div>
           </div>
@@ -281,62 +303,38 @@ export function renderLandingView(container, navigate) {
       </main>
     </div>`;
 
-  // Sticky Header Scroll State
   const sticky = document.getElementById('landing-sticky');
   window.onscroll = () => sticky?.classList.toggle('scrolled', window.scrollY > 12);
 
-  // Auth Actions
   document.getElementById('btn-google-auth').onclick = async () => {
-    try {
-      store.toast('Connecting to Google...');
-      await authService.signInWithGoogle();
-    } catch (err) {
-      store.toast(err.message || 'Google login failed');
-    }
+    try { await authService.signInWithGoogle(); } catch (err) { store.toast(err.message || 'Google login failed'); }
   };
-
-  document.getElementById('btn-apple-auth').onclick = () => {
-    store.toast('Opening BANIk Workspace (Demo session)...');
-    store.enableDemoMode();
-    navigate('/new');
-  };
-
+  document.getElementById('btn-apple-auth').onclick = () => store.toast('Please use Google or Email to sign in');
   document.getElementById('btn-email-auth').onclick = async () => {
     const email = document.getElementById('landing-email').value.trim();
-    if (!email || !email.includes('@')) {
-      store.toast('Please enter a valid email address.');
+    if (!email || !email.includes('@')) { store.toast('Please enter a valid email address.'); return; }
+    try { await authService.signInWithEmail(email); store.toast(`Magic link sent to ${email}`); }
+    catch (err) { store.toast(err.message || 'Could not send magic link'); }
+  };
+
+  document.getElementById('btn-download-app').onclick = async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
       return;
     }
-    try {
-      await authService.signInWithEmail(email);
-      store.toast(`Magic link sent to ${email}! Check your inbox.`);
-    } catch (err) {
-      store.toast(err.message || 'Could not send magic link');
-    }
-  };
-
-  document.getElementById('btn-download-app').onclick = () => {
-    openInfoModal('Get BANIk App', 'Mobile & Desktop', `
-      <p style="margin-top:0;">Install <strong>BANIk</strong> right on your phone home screen via your browser menu (<em>Add to Home Screen</em>) for a full-screen native experience.</p>
-      <button class="btn-primary" id="launch-web-now">Continue in BANIk Web</button>
+    openInfoModal('Install BANIk App', 'Safe Web App (PWA)', `
+      <p style="margin-top:0;">Tap your browser menu (&#8942;) and select <strong>Add to Home screen</strong> or <strong>Install app</strong> to install BANIk safely with zero security warnings.</p>
+      <button class="btn-primary" id="close-pwa-info">Got it</button>
     `);
-    document.getElementById('launch-web-now').onclick = () => {
-      document.getElementById('modal-root').innerHTML = '';
-      store.enableDemoMode();
-      navigate('/new');
-    };
+    document.getElementById('close-pwa-info').onclick = () => { document.getElementById('modal-root').innerHTML = ''; };
   };
 
-  // Delegated Clicks (Try BANIk, Plans, Accordions, FAQs, Legal, Footer)
   container.onclick = (e) => {
     const t = e.target.closest('button');
     if (!t) return;
-
-    if (t.dataset.action === 'try-banik') {
-      store.enableDemoMode();
-      navigate('/new');
-      return;
-    }
+    if (t.dataset.action === 'try-banik') { goAuthOrChat(); return; }
     if (t.dataset.action === 'contact-sales') {
       openInfoModal('Contact BANIk Sales', 'Enterprise & Teams', `
         <p style="margin-top:0;">Tell us about your team and we'll help you deploy BANIk securely.</p>
@@ -346,14 +344,11 @@ export function renderLandingView(container, navigate) {
       `);
       document.getElementById('submit-sales-btn').onclick = () => {
         document.getElementById('modal-root').innerHTML = '';
-        store.toast('Sales request received! Our team will contact you.');
+        store.toast('Sales request received');
       };
       return;
     }
-    if (t.dataset.legal) {
-      navigate(`/legal/${t.dataset.legal}`);
-      return;
-    }
+    if (t.dataset.legal) { navigate(`/legal/${t.dataset.legal}`); return; }
     if (t.dataset.planTab) {
       activePlanTab = t.dataset.planTab;
       container.querySelectorAll('[data-plan-tab]').forEach((b) => b.classList.toggle('active', b.dataset.planTab === activePlanTab));
@@ -363,44 +358,27 @@ export function renderLandingView(container, navigate) {
     if (t.dataset.acc !== undefined) {
       const idx = Number(t.dataset.acc);
       openFeatureIdx = openFeatureIdx === idx ? -1 : idx;
-      container.querySelectorAll('[data-acc-body]').forEach((el) => {
-        el.classList.toggle('hidden', Number(el.dataset.accBody) !== openFeatureIdx);
-      });
+      container.querySelectorAll('[data-acc-body]').forEach((el) => el.classList.toggle('hidden', Number(el.dataset.accBody) !== openFeatureIdx));
       return;
     }
-    if (t.dataset.faq !== undefined) {
-      const body = container.querySelector(`[data-faq-body="${t.dataset.faq}"]`);
-      body?.classList.toggle('hidden');
-      return;
-    }
+    if (t.dataset.faq !== undefined) { container.querySelector(`[data-faq-body="${t.dataset.faq}"]`)?.classList.toggle('hidden'); return; }
     if (t.dataset.footerLbl) {
       const lbl = t.dataset.footerLbl;
-      const cat = t.dataset.footerCat;
       if (lbl.toLowerCase().includes('privacy') || lbl.toLowerCase().includes('terms') || lbl.toLowerCase().includes('usage')) {
         navigate('/legal/privacy-policy');
       } else if (lbl === 'Pricing') {
         navigate('/upgrade');
       } else if (lbl === 'Log in' || lbl === 'BANIk') {
-        document.getElementById('auth-card')?.scrollIntoView({ behavior: 'smooth' });
+        goAuthOrChat();
       } else {
-        const info = getFooterPageDetail(cat, lbl);
+        const info = getFooterPageDetail(t.dataset.footerCat, lbl);
         openInfoModal(info.title, info.category, `
           <p style="margin-top:0;">${info.summary}</p>
-          <ul style="padding-left:18px;margin-bottom:16px;">
-            ${info.highlights.map((h) => `<li style="margin-bottom:6px;">${h}</li>`).join('')}
-          </ul>
-          <button class="btn-primary" id="footer-try-cta">Open BANIk Workspace</button>
+          <ul style="padding-left:18px;margin-bottom:16px;">${info.highlights.map((h) => `<li style="margin-bottom:6px;">${h}</li>`).join('')}</ul>
+          <button class="btn-primary" id="footer-try-cta">Get started with BANIk</button>
         `);
-        document.getElementById('footer-try-cta').onclick = () => {
-          document.getElementById('modal-root').innerHTML = '';
-          store.enableDemoMode();
-          navigate('/new');
-        };
+        document.getElementById('footer-try-cta').onclick = () => { document.getElementById('modal-root').innerHTML = ''; goAuthOrChat(); };
       }
-      return;
-    }
-    if (t.dataset.social) {
-      store.toast(`Opening BANIk on ${t.dataset.social}`);
     }
   };
 }
