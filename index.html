@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BANIk - The AI for problem solvers</title>
+    
+    <!-- Tailwind CSS (ডিজাইন করার জন্য) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts (Claude এর ফন্টের মতো) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- কাস্টম কালার এবং স্টাইল -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        claudeBg: '#faf9f5', // ক্রিম ব্যাকগ্রাউন্ড
+                        claudeText: '#141413', // উষ্ণ কালো
+                        claudeAccent: '#d97757', // টেরাকোটা কালার
+                        claudeBorder: '#f0eee6', // হালকা বর্ডার
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Lora', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #faf9f5; color: #141413; }
+        .font-serif-title { font-family: 'Lora', serif; letter-spacing: -0.02em; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ১. টপ নেভিগেশন বার (Navbar) -->
+    <nav class="flex justify-between items-center p-4 md:px-8 max-w-5xl mx-auto w-full">
+        <!-- লোগো -->
+        <div class="flex items-center gap-2">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-claudeAccent">
+                <path d="M12 2C12 2 12.5 8 18 8C18 8 12.5 8 12 14C11.5 8 6 8 6 8C11.5 8 12 2 12 2Z" fill="currentColor"/>
+                <path d="M12 10C12 10 12.5 16 18 16C18 16 12.5 16 12 22C11.5 16 6 16 6 16C11.5 16 12 10 12 10Z" fill="currentColor"/>
+                <path d="M4 6C4 6 4.5 10 8 10C8 10 4.5 10 4 14C3.5 10 0 10 0 10C3.5 10 4 6 4 6Z" fill="currentColor"/>
+                <path d="M20 6C20 6 20.5 10 24 10C24 10 20.5 10 20 14C19.5 10 16 10 16 10C19.5 10 20 6 20 6Z" fill="currentColor"/>
+            </svg>
+            <span class="text-2xl font-serif font-medium">BANIk</span>
+        </div>
+
+        <!-- ডান দিকের বাটন -->
+        <div class="flex items-center gap-4">
+            <a href="#" class="text-sm font-medium hidden md:block hover:text-gray-600">Contact sales</a>
+            <a href="app.html" class="bg-[#f0eee6] hover:bg-gray-200 text-claudeText px-4 py-2 rounded-lg text-sm font-medium transition">Try BANIk</a>
+        </div>
+    </nav>
+
+    <!-- ২. মেইন কন্টেন্ট (Main Content) -->
+    <main class="flex-grow flex flex-col items-center justify-center px-4 w-full max-w-md mx-auto mt-8">
+        
+        <!-- বড় হেডলাইন -->
+        <h1 class="font-serif-title text-5xl text-center mb-10 leading-tight">
+            The AI for<br>problem solvers
+        </h1>
+
+        <!-- কার্ড ১: Get the app -->
+        <div class="w-full bg-white border border-claudeBorder rounded-3xl p-6 mb-4 shadow-sm">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="bg-claudeAccent text-white p-2 rounded-xl">
+                    <!-- ছোট অ্যাপ আইকন -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <h2 class="text-xl font-medium">Get the app</h2>
+            </div>
+            <p class="text-gray-500 text-sm mb-5 leading-relaxed">
+                Chat hands-free, connect to your apps, and kick off tasks on the go.
+            </p>
+            <button class="w-full bg-claudeText text-white py-3 rounded-xl font-medium hover:bg-black transition">
+                Download
+            </button>
+        </div>
+
+        <!-- কার্ড ২: লগইন অপশন -->
+        <div class="w-full bg-white border border-claudeBorder rounded-3xl p-6 mb-10 shadow-sm">
+            
+            <!-- গুগল বাটন -->
+            <button class="w-full flex items-center justify-center gap-2 bg-[#faf9f5] border border-claudeBorder py-3 rounded-xl font-medium hover:bg-gray-50 transition mb-3">
+                <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="w-5 h-5">
+                Continue with Google
+            </button>
+
+            <!-- অ্যাপল বাটন -->
+            <button class="w-full flex items-center justify-center gap-2 bg-[#faf9f5] border border-claudeBorder py-3 rounded-xl font-medium hover:bg-gray-50 transition mb-4">
+                <img src="https://www.svgrepo.com/show/512317/apple-173.svg" alt="Apple" class="w-5 h-5">
+                Continue with Apple
+            </button>
+
+            <!-- OR ডিভাইডার -->
+            <div class="flex items-center gap-4 mb-4">
+                <div class="h-px bg-claudeBorder flex-grow"></div>
+                <span class="text-xs text-gray-400 font-medium">OR</span>
+                <div class="h-px bg-claudeBorder flex-grow"></div>
+            </div>
+
+            <!-- ইমেইল ইনপুট -->
+            <input type="email" placeholder="Enter your email" class="w-full bg-[#faf9f5] border border-claudeBorder py-3 px-4 rounded-xl mb-3 focus:outline-none focus:ring-2 focus:ring-claudeAccent text-sm">
+            
+            <button class="w-full bg-[#f0eee6] text-claudeText py-3 rounded-xl font-medium hover:bg-gray-200 transition">
+                Continue with email
+            </button>
+        </div>
+
+    </main>
+
+</body>
+</html>
