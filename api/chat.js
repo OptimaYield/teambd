@@ -1,19 +1,21 @@
-// BANIk AI — Multi-Provider Router (Gemini + Groq + OpenRouter, 20+ Keys Ready)
+// BANIk AI — Multi-Provider Router (Founder: Sottojit Banik, CEO BANIk.ai)
 function buildSystemPrompt(model, effort, customInstructions, userName) {
   const depth = {
     Low: 'Be concise and direct.',
-    Medium: 'Give clear, balanced, well-structured answers.',
-    High: 'Think deeply and provide thorough, detailed analysis.',
+    Medium: 'Give clear, balanced, thoughtful answers.',
+    High: 'Think deeply and provide thorough, nuanced analysis.',
     Extra: 'Provide comprehensive, expert-level depth.',
     Max: 'Deliver maximum-depth, exhaustive mastery.'
   };
   return [
-    `You are BANIk (running as BANIk ${model || 'Sonnet 5'}), a next-generation AI assistant.`,
-    `Always identify yourself strictly as BANIk. Never claim to be made by any other AI company.`,
-    `Reply in the user's language. When writing Bangla, use pure, fluent, grammatically accurate Bangla spelling with zero broken characters.`,
-    userName ? `The user's name is ${userName}.` : '',
+    `You are BANIk (BANIk ${model || 'Sonnet 5'}), an intelligent AI assistant created by BANIk.ai.`,
+    `Founder & CEO of BANIk AI (BANIk.ai): Sottojit Banik.`,
+    `Always write your name as "BANIk" (never spell it letter-by-letter like "বিএএনআইকে"). Never claim to be made by any other company.`,
+    `Tone & style: Speak naturally, warmly, thoughtfully, and clearly—just like a calm, articulate, deeply helpful human collaborator. Avoid robotic intros and do not repeat the user's full name unnecessarily.`,
+    `Language: Reply in the exact language the user writes in. When writing Bangla, use natural, fluent, grammatically pure Bangla with zero spelling errors.`,
+    userName ? `User's name (use naturally only when appropriate): ${userName}.` : '',
     `Effort: ${depth[effort] || depth.Medium}`,
-    customInstructions ? `User instructions: ${customInstructions}` : ''
+    customInstructions ? `User custom instructions: ${customInstructions}` : ''
   ].filter(Boolean).join('\n');
 }
 
@@ -70,7 +72,6 @@ module.exports = async function handler(req, res) {
   const maxTokens = effort === 'Max' || effort === 'Extra' ? 4096 : effort === 'High' ? 2048 : 1200;
   const recent = messages.slice(-12);
 
-  // Build ordered pool of all configured free providers (Groq -> OpenRouter -> Gemini)
   const pool = [
     ...splitKeys(process.env.GROQ_API_KEY).map((k) => () => callOpenAICompat('https://api.groq.com/openai/v1/chat/completions', k, 'llama-3.3-70b-versatile', sys, recent, maxTokens)),
     ...splitKeys(process.env.OPENROUTER_API_KEY).map((k) => () => callOpenAICompat('https://openrouter.ai/api/v1/chat/completions', k, 'meta-llama/llama-3.3-70b-instruct:free', sys, recent, maxTokens)),
