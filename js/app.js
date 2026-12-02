@@ -1,4 +1,4 @@
-// BANIk AI — Master Application Router & Bootstrapper
+// BANIk AI — Smooth Master Router (Never Kicks You Out of Active Chats)
 import { authService } from './config/supabaseClient.js';
 import { store } from './state/store.js';
 import { renderLandingView } from './components/landingView.js';
@@ -42,25 +42,9 @@ function renderRoute() {
   const hash = window.location.hash || '';
   store.route = path;
 
-  // Legal Center is accessible both logged-in and logged-out
-  if (path.startsWith('/legal')) {
-    renderLegalReader(appRoot, navigate);
-    return;
-  }
+  if (path.startsWith('/legal')) { renderLegalReader(appRoot, navigate); return; }
+  if (path === '/login' || !store.isAuthenticated()) { renderLandingView(appRoot, navigate); return; }
 
-  // Unauthenticated users go to Landing/Login
-  if (path === '/login' || (!store.isAuthenticated() && path === '/')) {
-    renderLandingView(appRoot, navigate);
-    return;
-  }
-
-  // If user visits an app route while logged out, allow Demo entry or redirect
-  if (!store.isAuthenticated()) {
-    renderLandingView(appRoot, navigate);
-    return;
-  }
-
-  // Authenticated Workspace Routes
   if (path === '/projects') {
     renderProjectsHub(appRoot, navigate, callbacks);
   } else if (path === '/artifacts') {
@@ -79,7 +63,6 @@ function renderRoute() {
     renderChatWorkspace(appRoot, navigate, callbacks);
   }
 
-  // Deep-link #settings/<tab> support
   if (hash.startsWith('#settings/')) {
     const tab = hash.replace('#settings/', '').split('/')[0] || 'account';
     openSettingsModal(tab, navigate);
@@ -88,8 +71,6 @@ function renderRoute() {
 
 async function initApp() {
   store.applyAppearance();
-
-  // Check active Supabase session on load
   const session = await authService.getSession();
   if (session) {
     store.setSession(session);
@@ -98,11 +79,12 @@ async function initApp() {
     }
   }
 
-  // Listen for live Google OAuth / Magic Link / Logout changes
   authService.onAuthStateChange((event, liveSession) => {
     if (liveSession) {
+      const wasLoggedOut = !store.isAuthenticated();
       store.setSession(liveSession);
-      if (event === 'SIGNED_IN') navigate('/new');
+      const onPublic = window.location.pathname === '/' || window.location.pathname === '/login';
+      if (event === 'SIGNED_IN' && (wasLoggedOut || onPublic)) navigate('/new');
     } else if (event === 'SIGNED_OUT') {
       store.clearAuth();
       navigate('/login');
