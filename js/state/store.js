@@ -1,4 +1,6 @@
-// BANIk AI — User-Isolated Store (Zero Cross-Account Leak, Zero Fake NAHID)
+// BANIk AI — Cloud-Synced Central Store (Supabase DB + Local Cache)
+import { dbService } from '../services/dbService.js';
+
 const DEFAULT_SETTINGS = {
   theme: 'system',
   uiFont: 'sans',
@@ -57,34 +59,35 @@ export const store = {
   isGenerating: false,
   showCustomizeBanner: true,
   toastTimer: null,
+  syncTimer: null,
+  _hydratedUser: '',
   listeners: new Set(),
 
-  subscribe(fn) {
-    this.listeners.add(fn);
-    return () => this.listeners.delete(fn);
-  },
+  subscribe(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn); },
+  notify() { this.listeners.forEach((fn) => fn(this)); },
+  _wsKey() { return this.user.id ? `banik_ws_${this.user.id}` : null; },
+  _setKey() { return this.user.id ? `banik_set_${this.user.id}` : 'banik_settings_v1'; },
 
-  notify() {
-    this.listeners.forEach((fn) => fn(this));
-  },
-  _wsKey() {
-    return this.user.id ? `banik_ws_${this.user.id}` : null;
-  },
-
-  _setKey() {
-    return this.user.id ? `banik_set_${this.user.id}` : 'banik_settings_v1';
+  _scheduleCloudSync() {
+    if (!this.user.id) return;
+    clearTimeout(this.syncTimer);
+    this.syncTimer = setTimeout(() => {
+      dbService.syncAll(this.user.id, this.workspace, this.settings);
+    }, 600);
   },
 
   saveSettings() {
     localStorage.setItem(this._setKey(), JSON.stringify(this.settings));
     localStorage.setItem('banik_settings_v1', JSON.stringify(this.settings));
     this.applyAppearance();
+    this._scheduleCloudSync();
     this.notify();
   },
 
   saveWorkspace() {
     const key = this._wsKey();
     if (key) localStorage.setItem(key, JSON.stringify(this.workspace));
+    this._scheduleCloudSync();
     this.notify();
   },
 
@@ -105,32 +108,41 @@ export const store = {
       };
       this.settings = readJSON(this._setKey(), DEFAULT_SETTINGS);
       this.workspace = readJSON(this._wsKey(), createEmptyWorkspace());
-      this.activeChatId = null;
       this.applyAppearance();
+
+      if (this._hydratedUser !== this.user.id) {
+        this._hydratedUser = this.user.id;
+        dbService.loadUserData(this.user.id).then((cloud) => {
+          if (!cloud) return;
+          if (cloud.chats.length) this.workspace.chats = cloud.chats;
+          if (cloud.projects.length) this.workspace.projects = cloud.projects;
+          if (cloud.artifacts.length) this.workspace.artifacts = cloud.artifacts;
+          if (cloud.state?.settings) this.settings = { ...this.settings, ...cloud.state.settings };
+          if (cloud.state?.memories) this.workspace.memories = cloud.state.memories;
+          if (cloud.state?.installed_plugins) this.workspace.installedPlugins = cloud.state.installed_plugins;
+          this.applyAppearance();
+          window.dispatchEvent(new Event('popstate'));
+        });
+      }
     }
     this.notify();
   },
 
-  // Safe placeholder: Demo bypass removed so each user uses their own real account
-  enableDemoMode() {
-    this.toast('Please sign in with Google or Email to continue');
-  },
+  enableDemoMode() { this.toast('Please sign in with Google or Email to continue'); },
 
   clearAuth() {
     this.session = null;
+    this._hydratedUser = '';
     this.user = { id: '', fullName: '', displayName: '', email: '', workRole: '', avatarUrl: '', plan: 'Free' };
     this.workspace = createEmptyWorkspace();
     this.activeChatId = null;
     this.isIncognito = false;
     this.incognitoMessages = [];
     this.pendingFiles = [];
-    localStorage.removeItem('banik_demo_session_v1');
     this.notify();
   },
 
-  isAuthenticated() {
-    return Boolean(this.session && this.user.id);
-  },
+  isAuthenticated() { return Boolean(this.session && this.user.id); },
 
   applyAppearance() {
     const root = document.documentElement;
