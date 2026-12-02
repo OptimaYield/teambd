@@ -287,3 +287,22 @@
 }
 .sheet-row:hover { background: var(--bg-subtle); }
 .sheet-row-left { display: flex; align-items: center; gap: 12px; }
+/* Group 2.1 Precision Fixes — Single-line Model Pill & Crisp Monochrome Chips */
+.composer-bar { flex-wrap: nowrap; }
+.composer-left, .composer-right { flex-shrink: 0; gap: 4px; }
+.mode-switch { flex-shrink: 0; white-space: nowrap; }
+.mode-switch button { padding: 4px 9px; font-size: 12.5px; }
+.model-trigger {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 12.5px;
+  padding: 4px 6px;
+  gap: 4px;
+}
+.quick-chip {
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  transition: background var(--dur-fast), border-color var(--dur-fast);
+}
+.quick-chip svg { color: var(--text-secondary); flex-shrink: 0; }
