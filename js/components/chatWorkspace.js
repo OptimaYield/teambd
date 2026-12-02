@@ -6,11 +6,11 @@ import { openAddSheet, openModelSheet, openCoworkModal, openDictationSheet } fro
 
 const THINKING_VERBS = ['Untangling', 'Thinking', 'Reasoning', 'Crafting'];
 const QUICK_CHIPS = [
-  { icon: '&#9998;', label: 'Write', prompt: 'Help me write a professional email about ' },
-  { icon: '&#127891;', label: 'Learn', prompt: 'Explain how modern AI systems work simply.' },
-  { icon: '&lt;/&gt;', label: 'Code', prompt: 'Create a responsive HTML and CSS pricing card component.' },
-  { icon: '&#9749;', label: 'Life stuff', prompt: 'Help me plan a productive daily routine.' },
-  { icon: '&#128161;', label: "BANIk's choice", prompt: 'Give me 3 creative startup ideas I can build from my phone.' }
+  { icon: ICONS.pen, label: 'Write', prompt: 'Help me write a professional email about ' },
+  { icon: ICONS.cap, label: 'Learn', prompt: 'Explain how modern AI systems work simply.' },
+  { icon: ICONS.code, label: 'Code', prompt: 'Create a responsive HTML and CSS pricing card component.' },
+  { icon: ICONS.coffee, label: 'Life stuff', prompt: 'Help me plan a productive daily routine.' },
+  { icon: ICONS.bulb, label: "BANIk's choice", prompt: 'Give me 3 creative startup ideas I can build from my phone.' }
 ];
 
 function escapeHtml(str) {
@@ -48,14 +48,12 @@ function generateSmartReply(promptText) {
   }
 
   if (lower === 'hi' || lower === 'hello' || lower === 'হাই') {
-    return isBangla
-      ? 'হ্যালো! আমি BANIk। আজ আপনাকে কীভাবে সাহায্য করতে পারি?'
-      : 'Hi there! What can I help you with today?';
+    return isBangla ? 'হ্যালো! আমি BANIk। আজ আপনাকে কীভাবে সাহায্য করতে পারি?' : 'Hi there! What can I help you with today?';
   }
 
   return isBangla
-    ? `**${metaNote}** থেকে আপনার উত্তর প্রস্তুত:\n\nআপনার প্রশ্ন "${promptText}" বিশ্লেষণ করা হয়েছে। গ্রুপ ২-এ আসল AI API যুক্ত হলে এখানে সরাসরি লাইভ স্ট্রিমিং উত্তর আসবে—এখন আপনি পুরো BANIk ইন্টারফেস, সেটিংস, প্রজেক্টস ও আর্টিফ্যাক্টস টেস্ট করতে পারছেন।`
-    : `**${metaNote}** processed your request:\n\nI've analyzed "${promptText}"${store.webSearchEnabled ? ' with Web Search enabled' : ''}. Once you connect your live API key in Group 2, full real-time streaming intelligence will run right here inside BANIk.`;
+    ? `**${metaNote}** থেকে আপনার উত্তর প্রস্তুত:\n\nআপনার প্রশ্ন "${promptText}" বিশ্লেষণ করা হয়েছে। গ্রুপ ৩-এ আসল AI API যুক্ত হলে এখানে সরাসরি লাইভ স্ট্রিমিং উত্তর আসবে।`
+    : `**${metaNote}** processed your request:\n\nI've analyzed "${promptText}"${store.webSearchEnabled ? ' with Web Search enabled' : ''}. Connect your live API key in Group 3 for real-time streaming responses.`;
 }
 function getActiveChat() {
   if (store.isIncognito) return { id: 'incognito', title: 'Incognito chat', messages: store.incognitoMessages };
@@ -128,7 +126,6 @@ export function renderChatWorkspace(container, navigate, callbacks) {
     };
     document.getElementById('tm-star').onclick = () => {
       chat.starred = !chat.starred; store.saveWorkspace();
-      store.toast(chat.starred ? 'Chat starred' : 'Star removed');
       close();
     };
     document.getElementById('tm-delete').onclick = () => {
@@ -160,7 +157,7 @@ export function renderChatWorkspace(container, navigate, callbacks) {
     document.getElementById('sh-bg').onclick = (e) => { if (e.target.id === 'sh-bg') close(); };
     document.getElementById('sh-copy').onclick = () => {
       navigator.clipboard?.writeText(link);
-      store.toast('Share link copied!');
+      store.toast('Link copied');
       close();
     };
   };
@@ -171,22 +168,13 @@ export function renderChatWorkspace(container, navigate, callbacks) {
 
     let chat = getActiveChat();
     if (!chat) {
-      chat = {
-        id: 'chat-' + Date.now(),
-        title: text.slice(0, 36),
-        updatedAt: Date.now(),
-        projectId: null,
-        starred: false,
-        messages: []
-      };
+      chat = { id: 'chat-' + Date.now(), title: text.slice(0, 36), updatedAt: Date.now(), projectId: null, starred: false, messages: [] };
       store.workspace.chats.unshift(chat);
       store.activeChatId = chat.id;
       window.history.replaceState({}, '', `/chat/${chat.id}`);
     }
 
-    const attachNote = store.pendingFiles.length
-      ? `\n[Attached: ${store.pendingFiles.map((f) => f.name).join(', ')}]`
-      : '';
+    const attachNote = store.pendingFiles.length ? `\n[Attached: ${store.pendingFiles.map((f) => f.name).join(', ')}]` : '';
     chat.messages.push({ id: 'm-' + Date.now(), role: 'user', text: text + attachNote, time: 'just now' });
     store.pendingFiles = [];
     if (!store.isIncognito) store.saveWorkspace();
@@ -203,18 +191,12 @@ export function renderChatWorkspace(container, navigate, callbacks) {
 
     genTimer = setTimeout(() => {
       clearInterval(verbTimer);
-      chat.messages.push({
-        id: 'm-' + Date.now(),
-        role: 'assistant',
-        text: generateSmartReply(text),
-        time: 'just now',
-        model: store.selectedModel
-      });
+      chat.messages.push({ id: 'm-' + Date.now(), role: 'assistant', text: generateSmartReply(text), time: 'just now', model: store.selectedModel });
       store.isGenerating = false;
       if (!store.isIncognito) store.saveWorkspace();
       draw();
       window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-    }, store.thinkingEnabled ? 1300 : 650);
+    }, store.thinkingEnabled ? 1200 : 600);
   };
 
   const draw = () => {
@@ -232,11 +214,7 @@ export function renderChatWorkspace(container, navigate, callbacks) {
              <button class="icon-btn" id="ws-menu-btn">${ICONS.sidebar}</button>
              ${hasMessages ? `<button class="chat-title-btn" id="ws-title-btn"><span>${escapeHtml(chat.title)}</span>${ICONS.chevDown}</button>` : ''}
            </div>
-           ${!hasMessages ? `
-             <div class="plan-pill">
-               <span>${store.user.plan} plan &middot;</span>
-               <button class="link-blue" id="ws-upgrade-pill">Upgrade</button>
-             </div>` : ''}
+           ${!hasMessages ? `<div class="plan-pill"><span>${store.user.plan} plan &middot;</span><button class="link-blue" id="ws-upgrade-pill">Upgrade</button></div>` : ''}
            <div>
              ${hasMessages
                ? `<button class="share-btn" id="ws-share-btn">${ICONS.share}<span>Share</span></button>`
@@ -257,17 +235,13 @@ export function renderChatWorkspace(container, navigate, callbacks) {
         : `<div class="ws-empty-center">
              <h1 class="ws-greeting">${ICONS.starburst(26)}<span>${escapeHtml(store.getGreeting())}</span></h1>
              <div class="quick-chips">
-               ${QUICK_CHIPS.map((c, i) => `<button class="quick-chip" data-chip="${i}"><span>${c.icon}</span><span>${c.label}</span></button>`).join('')}
+               ${QUICK_CHIPS.map((c, i) => `<button class="quick-chip" data-chip="${i}">${c.icon}<span>${c.label}</span></button>`).join('')}
              </div>
            </div>`;
 
     const filesBar = store.pendingFiles.length
       ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-           ${store.pendingFiles.map((f, i) => `
-             <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;background:var(--bg-subtle);padding:4px 9px;border-radius:8px;">
-               ${escapeHtml(f.name)}
-               <button data-rm-file="${i}" style="font-weight:700;">&times;</button>
-             </span>`).join('')}
+           ${store.pendingFiles.map((f, i) => `<span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;background:var(--bg-subtle);padding:4px 9px;border-radius:8px;">${escapeHtml(f.name)}<button data-rm-file="${i}" style="font-weight:700;">&times;</button></span>`).join('')}
          </div>` : '';
 
     const composerHtml = `
@@ -278,11 +252,7 @@ export function renderChatWorkspace(container, navigate, callbacks) {
           <div class="composer-bar">
             <div class="composer-left">
               <button class="icon-btn" id="ws-add-btn" title="Add">${ICONS.plus}</button>
-              ${!hasMessages && !inc ? `
-                <div class="mode-switch">
-                  <button class="${store.composerMode === 'chat' ? 'active' : ''}" id="mode-chat">Chat</button>
-                  <button class="${store.composerMode === 'cowork' ? 'active' : ''}" id="mode-cowork">Cowork</button>
-                </div>` : ''}
+              ${!hasMessages && !inc ? `<div class="mode-switch"><button class="${store.composerMode === 'chat' ? 'active' : ''}" id="mode-chat">Chat</button><button class="${store.composerMode === 'cowork' ? 'active' : ''}" id="mode-cowork">Cowork</button></div>` : ''}
             </div>
             <div class="composer-right">
               ${!hasMessages ? `<button class="model-trigger" id="ws-model-btn"><strong>${store.selectedModel}</strong><span>${store.selectedEffort}</span></button>` : ''}
@@ -290,41 +260,41 @@ export function renderChatWorkspace(container, navigate, callbacks) {
               ${store.isGenerating
                 ? `<button class="send-btn" id="ws-stop-btn" title="Stop">${ICONS.stop}</button>`
                 : `<button class="icon-btn" id="ws-voice-btn" title="Voice mode">${ICONS.waveform}</button>
-                   <button class="send-btn" id="ws-send-btn" title="Send">${ICONS.arrowUp}</button>`}
+                   <button class="send-btn" id="ws-send-btn" title="Send" style="display:${store.pendingFiles.length ? 'inline-flex' : 'none'};">${ICONS.arrowUp}</button>`}
             </div>
           </div>
         </div>
-        ${hasMessages ? `
-          <div class="composer-footer">
-            <span>BANIk is AI and can make mistakes.</span>
-            <button class="model-trigger" id="ws-model-btn" style="padding:2px 4px;">
-              <strong>${store.selectedModel}</strong><span>${store.selectedEffort}</span>
-            </button>
-          </div>` : ''}
+        ${hasMessages ? `<div class="composer-footer"><span>BANIk is AI and can make mistakes.</span><button class="model-trigger" id="ws-model-btn" style="padding:2px 4px;"><strong>${store.selectedModel}</strong><span>${store.selectedEffort}</span></button></div>` : ''}
       </div>`;
 
     container.innerHTML = inc
       ? `<div class="workspace-shell incognito-mode">${topBar}<div class="incognito-inner"><main class="ws-main">${bodyHtml}</main>${composerHtml}</div></div>`
       : `<div class="workspace-shell">${topBar}<main class="ws-main">${bodyHtml}</main>${composerHtml}</div>`;
 
-    // Bind Topbar & Navigation
+    const inputEl = document.getElementById('ws-input');
+    const syncSendBtn = () => {
+      const sendBtn = document.getElementById('ws-send-btn');
+      const voiceBtn = document.getElementById('ws-voice-btn');
+      if (!sendBtn || !voiceBtn) return;
+      const hasContent = Boolean(inputEl?.value.trim() || store.pendingFiles.length);
+      sendBtn.style.display = hasContent ? 'inline-flex' : 'none';
+      voiceBtn.style.display = hasContent ? 'none' : 'inline-flex';
+    };
+
+    inputEl?.addEventListener('input', () => {
+      inputEl.style.height = 'auto';
+      inputEl.style.height = Math.min(inputEl.scrollHeight, 140) + 'px';
+      syncSendBtn();
+    });
+    inputEl?.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } });
+
     document.getElementById('ws-menu-btn')?.addEventListener('click', () => openSidebar(navigate, callbacks));
     document.getElementById('ws-upgrade-pill')?.addEventListener('click', () => navigate('/upgrade'));
-    document.getElementById('ws-inc-btn')?.addEventListener('click', () => {
-      store.isIncognito = true; store.incognitoMessages = []; navigate('/new?incognito');
-    });
-    document.getElementById('ws-exit-inc')?.addEventListener('click', () => {
-      store.isIncognito = false; store.incognitoMessages = []; navigate('/new');
-    });
+    document.getElementById('ws-inc-btn')?.addEventListener('click', () => { store.isIncognito = true; store.incognitoMessages = []; navigate('/new?incognito'); });
+    document.getElementById('ws-exit-inc')?.addEventListener('click', () => { store.isIncognito = false; store.incognitoMessages = []; navigate('/new'); });
     document.getElementById('inc-learn')?.addEventListener('click', () => navigate('/legal/privacy-policy'));
     document.getElementById('ws-title-btn')?.addEventListener('click', () => openTitleMenu(chat));
     document.getElementById('ws-share-btn')?.addEventListener('click', () => openShareModal(chat));
-
-    // Bind Composer & Sheets
-    const inputEl = document.getElementById('ws-input');
-    inputEl?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
-    });
     document.getElementById('ws-send-btn')?.addEventListener('click', () => sendMessage());
     document.getElementById('ws-stop-btn')?.addEventListener('click', stopGeneration);
     document.getElementById('ws-add-btn')?.addEventListener('click', () => openAddSheet(navigate, draw));
@@ -332,34 +302,33 @@ export function renderChatWorkspace(container, navigate, callbacks) {
     document.getElementById('mode-chat')?.addEventListener('click', () => { store.composerMode = 'chat'; draw(); });
     document.getElementById('mode-cowork')?.addEventListener('click', () => openCoworkModal(navigate));
     document.getElementById('ws-mic-btn')?.addEventListener('click', () => {
-      openDictationSheet((spoken) => { if (inputEl) { inputEl.value += (inputEl.value ? ' ' : '') + spoken; inputEl.focus(); } });
+      openDictationSheet((spoken) => { if (inputEl) { inputEl.value += (inputEl.value ? ' ' : '') + spoken; syncSendBtn(); inputEl.focus(); } });
     });
-    document.getElementById('ws-voice-btn')?.addEventListener('click', () => store.toast('Hands-free Voice Mode ready!'));
+    document.getElementById('ws-voice-btn')?.addEventListener('click', () => {
+      openDictationSheet((spoken) => { if (spoken) sendMessage(spoken); });
+    });
 
-    // Quick Chips & Attachments
     container.querySelectorAll('[data-chip]').forEach((b) => {
-      b.onclick = () => { if (inputEl) { inputEl.value = QUICK_CHIPS[b.dataset.chip].prompt; inputEl.focus(); } };
+      b.onclick = () => { if (inputEl) { inputEl.value = QUICK_CHIPS[b.dataset.chip].prompt; syncSendBtn(); inputEl.focus(); } };
     });
     container.querySelectorAll('[data-rm-file]').forEach((b) => {
       b.onclick = () => { store.pendingFiles.splice(Number(b.dataset.rmFile), 1); draw(); };
     });
 
-    // Message Actions (Copy, TTS Speak, Edit, Retry, Regenerate, Feedback)
     if (chat) {
       container.querySelectorAll('[data-copy]').forEach((b) => {
-        b.onclick = () => { navigator.clipboard?.writeText(chat.messages[b.dataset.copy].text); store.toast('Copied to clipboard'); };
+        b.onclick = () => { navigator.clipboard?.writeText(chat.messages[b.dataset.copy].text); store.toast('Copied'); };
       });
       container.querySelectorAll('[data-speak]').forEach((b) => {
         b.onclick = () => {
           if ('speechSynthesis' in window) {
             window.speechSynthesis.cancel();
             window.speechSynthesis.speak(new SpeechSynthesisUtterance(chat.messages[b.dataset.speak].text));
-            store.toast('Reading aloud...');
           }
         };
       });
       container.querySelectorAll('[data-edit]').forEach((b) => {
-        b.onclick = () => { if (inputEl) { inputEl.value = chat.messages[b.dataset.edit].text; inputEl.focus(); } };
+        b.onclick = () => { if (inputEl) { inputEl.value = chat.messages[b.dataset.edit].text; syncSendBtn(); inputEl.focus(); } };
       });
       container.querySelectorAll('[data-retry], [data-regen]').forEach((b) => {
         b.onclick = () => {
@@ -367,10 +336,7 @@ export function renderChatWorkspace(container, navigate, callbacks) {
           if (lastUser) sendMessage(lastUser.text);
         };
       });
-      container.querySelectorAll('[data-like]').forEach((b) => { b.onclick = () => store.toast('Thanks for the positive feedback!'); });
-      container.querySelectorAll('[data-dislike]').forEach((b) => { b.onclick = () => store.toast('Feedback noted — we will improve.'); });
     }
   };
-
   draw();
 }
