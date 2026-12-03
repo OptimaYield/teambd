@@ -1,4 +1,4 @@
-// BANIk AI — Ultra-Smooth Chat Workspace (Streaming + Zero-Flicker + BN/EN TTS)
+// BANIk AI — Ultra-Smooth Chat Workspace (Claude 1:1 Layout + Streaming + Clean Input)
 import { ICONS } from '../../assets/icons.js';
 import { store } from '../state/store.js';
 import { aiService } from '../services/aiService.js';
@@ -119,7 +119,7 @@ export function renderChatWorkspace(container, navigate, callbacks) {
 
   const openTitleMenu = (chat) => {
     const sheetRoot = document.getElementById('sheet-root');
-    const close = () => closeOverlaySmooth('sheet-root', 210);
+    const close = () => closeOverlaySmooth('sheet-root', 320);
     sheetRoot.innerHTML = `
       <div class="sheet-backdrop" id="tm-bg">
         <div class="bottom-sheet">
@@ -149,7 +149,7 @@ export function renderChatWorkspace(container, navigate, callbacks) {
   const openShareModal = (chat) => {
     const modalRoot = document.getElementById('modal-root');
     const link = `${window.location.origin}/chat/${chat.id}`;
-    const close = () => closeOverlaySmooth('modal-root', 190);
+    const close = () => closeOverlaySmooth('modal-root', 280);
     modalRoot.innerHTML = `
       <div class="overlay-backdrop" id="sh-bg">
         <div class="modal-card">
@@ -185,6 +185,7 @@ export function renderChatWorkspace(container, navigate, callbacks) {
     chat.messages.push({ id: 'm-' + Date.now(), role: 'user', text: text + attachNote, time: 'just now' });
     chat.updatedAt = Date.now();
     draftText = '';
+    if (input) { input.value = ''; input.style.height = 'auto'; }
     store.pendingFiles = [];
     if (!store.isIncognito) store.saveWorkspace();
 
@@ -255,7 +256,7 @@ export function renderChatWorkspace(container, navigate, callbacks) {
       });
     }
     container.querySelectorAll('.model-trigger').forEach((btn) => {
-      btn.innerHTML = `<strong>${store.selectedModel}</strong><span>${store.selectedEffort}</span>`;
+      btn.innerHTML = `<strong>${store.selectedModel}</strong>${ICONS.chevDown}`;
     });
     const chatBtn = document.getElementById('mode-chat');
     if (chatBtn) chatBtn.classList.toggle('active', store.composerMode === 'chat');
@@ -283,9 +284,9 @@ export function renderChatWorkspace(container, navigate, callbacks) {
              <button class="icon-btn" id="ws-menu-btn">${ICONS.sidebar}</button>
              ${hasMessages ? `<button class="chat-title-btn" id="ws-title-btn"><span>${escapeHtml(chat.title)}</span>${ICONS.chevDown}</button>` : ''}
            </div>
-           ${!hasMessages ? `<div class="plan-pill"><span>${store.user.plan} plan &middot;</span><button class="link-blue" id="ws-upgrade-pill">Upgrade</button></div>` : ''}
            <div>${hasMessages ? `<button class="share-btn" id="ws-share-btn">${ICONS.share}<span>Share</span></button>` : `<button class="icon-btn" id="ws-inc-btn" title="Incognito">${ICONS.ghost}</button>`}</div>
-         </header>`;
+         </header>
+         ${!hasMessages ? `<div style="display:flex;justify-content:center;padding:4px 0 0;"><div class="plan-pill"><span>${store.user.plan} plan &middot;</span><button class="link-blue" id="ws-upgrade-pill">Upgrade</button></div></div>` : ''}`;
 
     const bodyHtml = hasMessages
       ? renderMessageList(chat.messages, THINKING_VERBS[verbIdx], animateLast, speakingIdx)
@@ -304,7 +305,7 @@ export function renderChatWorkspace(container, navigate, callbacks) {
               ${!hasMessages && !inc ? `<div class="mode-switch"><button class="${store.composerMode === 'chat' ? 'active' : ''}" id="mode-chat">Chat</button><button class="${store.composerMode === 'cowork' ? 'active' : ''}" id="mode-cowork">Cowork</button></div>` : ''}
             </div>
             <div class="composer-right">
-              ${!hasMessages ? `<button class="model-trigger" id="ws-model-btn"><strong>${store.selectedModel}</strong><span>${store.selectedEffort}</span></button>` : ''}
+              ${!hasMessages ? `<button class="model-trigger" id="ws-model-btn"><strong>${store.selectedModel}</strong>${ICONS.chevDown}</button>` : ''}
               <button class="icon-btn" id="ws-mic-btn" title="Dictate">${ICONS.mic}</button>
               ${store.isGenerating
                 ? `<button class="send-btn" id="ws-stop-btn" title="Stop">${ICONS.stop}</button>`
@@ -312,7 +313,7 @@ export function renderChatWorkspace(container, navigate, callbacks) {
             </div>
           </div>
         </div>
-        ${hasMessages ? `<div class="composer-footer"><span>BANIk is AI and can make mistakes.</span><button class="model-trigger" id="ws-model-btn" style="padding:2px 4px;"><strong>${store.selectedModel}</strong><span>${store.selectedEffort}</span></button></div>` : ''}
+        ${hasMessages ? `<div class="composer-footer"><span>BANIk is AI and can make mistakes.</span><button class="model-trigger" id="ws-model-btn" style="padding:2px 4px;"><strong>${store.selectedModel}</strong>${ICONS.chevDown}</button></div>` : ''}
       </div>`;
 
     container.innerHTML = inc
