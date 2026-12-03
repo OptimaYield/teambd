@@ -1,4 +1,4 @@
-// BANIk AI — Cloud-Synced Central Store (Supabase DB + Local Cache)
+// BANIk AI — Cloud-Synced Central Store (Supabase DB + Claude Dynamic Greetings)
 import { dbService } from '../services/dbService.js';
 
 const DEFAULT_SETTINGS = {
@@ -51,7 +51,7 @@ export const store = {
   isIncognito: false,
   incognitoMessages: [],
   composerMode: 'chat',
-  selectedModel: 'Sonnet 5',
+  selectedModel: 'Sonnet 5.5',
   selectedEffort: 'Medium',
   thinkingEnabled: true,
   webSearchEnabled: true,
@@ -61,6 +61,7 @@ export const store = {
   toastTimer: null,
   syncTimer: null,
   _hydratedUser: '',
+  _greetingText: '',
   listeners: new Set(),
 
   subscribe(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn); },
@@ -90,7 +91,6 @@ export const store = {
     this._scheduleCloudSync();
     this.notify();
   },
-
   setSession(session) {
     this.session = session;
     if (session?.user) {
@@ -108,6 +108,7 @@ export const store = {
       };
       this.settings = readJSON(this._setKey(), DEFAULT_SETTINGS);
       this.workspace = readJSON(this._wsKey(), createEmptyWorkspace());
+      this._greetingText = '';
       this.applyAppearance();
 
       if (this._hydratedUser !== this.user.id) {
@@ -133,6 +134,7 @@ export const store = {
   clearAuth() {
     this.session = null;
     this._hydratedUser = '';
+    this._greetingText = '';
     this.user = { id: '', fullName: '', displayName: '', email: '', workRole: '', avatarUrl: '', plan: 'Free' };
     this.workspace = createEmptyWorkspace();
     this.activeChatId = null;
@@ -159,11 +161,24 @@ export const store = {
   },
 
   getGreeting() {
+    if (this._greetingText) return this._greetingText;
+    const raw = (this.user.displayName || this.user.fullName || '').trim();
+    const first = raw.split(/\s+/)[0] || '';
     const h = new Date().getHours();
-    const name = this.user.displayName || this.user.fullName || 'there';
-    if (h < 12) return `Good morning, ${name}`;
-    if (h < 18) return `Good afternoon, ${name}`;
-    return `Good evening, ${name}`;
+    const tod = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+    const isNew = this.workspace.chats.length === 0;
+    const pool = isNew
+      ? ["You're here!", first ? `Welcome, ${first}` : "You're here!"]
+      : [
+          "You're here!",
+          first ? `Back at it, ${first}` : 'Back at it',
+          first ? `${tod}, ${first}` : tod,
+          first ? `How's it going, ${first}?` : "How's it going?",
+          "What's on your mind?",
+          'Ready when you are'
+        ];
+    this._greetingText = pool[Math.floor(Math.random() * pool.length)];
+    return this._greetingText;
   },
 
   toast(message) {
