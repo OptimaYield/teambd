@@ -1,4 +1,4 @@
-// BANIk AI — Smooth Master Router (Natural Transitions + Active Chat Persistence)
+// BANIk AI — Smooth Master Router (Adds /company Corporate Home Route)
 import { authService } from './config/supabaseClient.js';
 import { store } from './state/store.js';
 import { closeOverlaySmooth, transitionRoute } from './utils/motion.js';
@@ -12,6 +12,7 @@ import { renderArtifactsHub } from './components/artifactsHub.js';
 import { renderPluginsHub } from './components/pluginsHub.js';
 import { renderUpgradeView } from './components/upgradeView.js';
 import { renderLegalReader } from './components/legalReader.js';
+import { renderCompanyHome } from './components/companyHome.js';
 
 const appRoot = document.getElementById('app-root');
 
@@ -43,6 +44,7 @@ function mountCurrentView() {
   store.route = path;
 
   if (path.startsWith('/legal')) { renderLegalReader(appRoot, navigate); return; }
+  if (path.startsWith('/company')) { renderCompanyHome(appRoot, navigate); return; }
   if (path === '/login' || !store.isAuthenticated()) { renderLandingView(appRoot, navigate); return; }
 
   if (path === '/projects') renderProjectsHub(appRoot, navigate, callbacks);
