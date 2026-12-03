@@ -1,4 +1,4 @@
-// BANIk AI — GPU State-Driven Overlay Animator, Swipe Sheet & Stream Engine
+// BANIk AI — Unhurried GPU Overlay Animator, Swipe Sheet, Route & Realistic Stream Engine
 
 const OVERLAY_ROOTS = ['drawer-root', 'sheet-root', 'modal-root', 'support-root'];
 
@@ -32,7 +32,7 @@ if (document.readyState === 'loading') {
   bootOverlayObservers();
 }
 
-export function closeOverlaySmooth(rootOrId, duration = 340) {
+export function closeOverlaySmooth(rootOrId, duration = 420) {
   const root = typeof rootOrId === 'string' ? document.getElementById(rootOrId) : rootOrId;
   if (!root || !root.firstElementChild) return Promise.resolve();
   const backdrop = root.firstElementChild;
@@ -100,22 +100,26 @@ export function transitionRoute(container, renderFn, animate = true) {
     container.classList.remove('view-stage-exit');
     void container.offsetWidth;
     container.classList.add('view-stage-enter');
-    setTimeout(() => container.classList.remove('view-stage-enter'), 340);
-  }, 130);
+    setTimeout(() => container.classList.remove('view-stage-enter'), 440);
+  }, 190);
 }
 
 export function streamTextSmooth(targetEl, fullText, formatFn, opts = {}) {
   const { onTick, onDone, isCancelled } = opts;
   const total = fullText.length;
   let shown = 0;
-  const stepSize = total > 900 ? 12 : total > 350 ? 7 : 4;
+  const stepSize = total > 1200 ? 6 : total > 500 ? 4 : 2;
+  let lastTick = 0;
 
-  const tick = () => {
+  const tick = (now) => {
     if (isCancelled?.()) return;
-    shown = Math.min(total, shown + stepSize);
-    const slice = fullText.slice(0, shown);
-    targetEl.innerHTML = formatFn(slice) + (shown < total ? '<span class="stream-caret"></span>' : '');
-    onTick?.();
+    if (now - lastTick >= 22) {
+      lastTick = now;
+      shown = Math.min(total, shown + stepSize);
+      const slice = fullText.slice(0, shown);
+      targetEl.innerHTML = formatFn(slice) + (shown < total ? '<span class="stream-caret"></span>' : '');
+      onTick?.();
+    }
     if (shown < total) requestAnimationFrame(tick);
     else onDone?.();
   };
