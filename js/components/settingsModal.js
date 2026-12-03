@@ -1,7 +1,8 @@
-// BANIk AI — Complete 9-Tab Settings Engine + Global Settings Search
+// BANIk AI — Zero-Flicker 9-Tab Settings Engine (Smooth Shell + In-Place Tab Updates)
 import { ICONS } from '../../assets/icons.js';
 import { store } from '../state/store.js';
 import { authService } from '../config/supabaseClient.js';
+import { closeOverlaySmooth } from '../utils/motion.js';
 
 const TABS = [
   { id: 'account', label: 'Account' },
@@ -32,7 +33,7 @@ const BILLING_PERKS = [
 function renderTabBody(tab, pluginFilter) {
   const s = store.settings;
   const u = store.user;
-  const init = (u.displayName || 'N').charAt(0).toUpperCase();
+  const init = (u.displayName || 'U').charAt(0).toUpperCase();
 
   if (tab === 'account') {
     return `
@@ -91,7 +92,6 @@ function renderTabBody(tab, pluginFilter) {
         ${BILLING_PERKS.map((p) => `<li>${ICONS.check}<span>${p}</span></li>`).join('')}
       </ul>`;
   }
-
   if (tab === 'general') {
     return `
       <h3 class="set-section-title">General</h3>
@@ -147,6 +147,7 @@ function renderTabBody(tab, pluginFilter) {
         </select>
       </div>`;
   }
+
   if (tab === 'personalization') {
     return `
       <h3 class="set-section-title">Instructions</h3>
@@ -161,10 +162,12 @@ function renderTabBody(tab, pluginFilter) {
       <div class="set-row">
         <div class="set-label">BANIk's memory</div>
         <p class="set-desc">View, add to, edit, or delete what's in memory (${store.workspace.memories.length} saved).</p>
-        <button class="btn-subtle" id="set-open-mem" style="width:auto;min-height:36px;padding:6px 14px;">Open</button>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <input class="set-input" id="set-mem-in" placeholder="Add a memory note..." style="flex:1;" />
+          <button class="btn-subtle" id="set-add-mem" style="width:auto;min-height:38px;padding:6px 14px;">Save</button>
+        </div>
       </div>`;
   }
-
   if (tab === 'capabilities') {
     const c = s.capabilities;
     return `
@@ -250,7 +253,7 @@ function renderTabBody(tab, pluginFilter) {
       </div>
       <div style="font-weight:600;margin:12px 0 4px;">Active</div>
       <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:10px;">Included</div>
-      ${list.map((slug) => `
+      <div id="set-plug-list">${list.map((slug) => `
         <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border-subtle);">
           <div style="display:flex;align-items:center;gap:10px;">
             <span class="icon-btn" style="border:1px solid var(--border-subtle);">${ICONS.plug}</span>
@@ -260,7 +263,7 @@ function renderTabBody(tab, pluginFilter) {
             </div>
           </div>
           <button class="icon-btn" data-use-skill="${slug}">${ICONS.chatBubble}</button>
-        </div>`).join('')}
+        </div>`).join('')}</div>
       <button class="link-blue" id="set-browse-plugs" style="margin-top:14px;display:inline-block;font-size:14.5px;">Browse plugins</button>`;
   }
 
@@ -275,122 +278,122 @@ export function openSettingsModal(initialTab = 'account', navigate) {
   const modalRoot = document.getElementById('modal-root');
   if (!modalRoot) return;
   let activeTab = initialTab;
-  let searchQ = '';
   let pluginFilter = '';
+  const close = () => closeOverlaySmooth('modal-root', 280);
 
-  const close = () => { modalRoot.innerHTML = ''; };
-
-  const render = () => {
-    modalRoot.innerHTML = `
-      <div class="overlay-backdrop" id="set-bg">
-        <div class="settings-modal">
-          <div class="settings-head">
-            <strong style="font-size:17px;">Settings</strong>
-            <button class="icon-btn" id="set-close">${ICONS.close}</button>
-          </div>
-          <div class="settings-search-wrap">
-            ${ICONS.search}
-            <input id="set-global-search" placeholder="Search" value="${searchQ}" />
-          </div>
-          <div class="settings-tabs">
-            ${TABS.map((t) => `<button class="settings-tab ${activeTab === t.id ? 'active' : ''}" data-tab="${t.id}">${t.label}</button>`).join('')}
-          </div>
-          <div class="settings-body" id="set-body">${renderTabBody(activeTab, pluginFilter)}</div>
+  modalRoot.innerHTML = `
+    <div class="overlay-backdrop" id="set-bg">
+      <div class="settings-modal modal-card">
+        <div class="settings-head">
+          <strong style="font-size:17px;">Settings</strong>
+          <button class="icon-btn" id="set-close">${ICONS.close}</button>
         </div>
-      </div>`;
+        <div class="settings-search-wrap">
+          ${ICONS.search}
+          <input id="set-global-search" placeholder="Search" />
+        </div>
+        <div class="settings-tabs" id="set-tabs">
+          ${TABS.map((t) => `<button class="settings-tab ${activeTab === t.id ? 'active' : ''}" data-tab="${t.id}">${t.label}</button>`).join('')}
+        </div>
+        <div class="settings-body" id="set-body"></div>
+      </div>
+    </div>`;
 
-    document.getElementById('set-close').onclick = close;
-    document.getElementById('set-bg').onclick = (e) => { if (e.target.id === 'set-bg') close(); };
+  const renderBody = () => {
+    const body = document.getElementById('set-body');
+    if (!body) return;
+    body.innerHTML = renderTabBody(activeTab, pluginFilter);
+    body.scrollTop = 0;
+
     modalRoot.querySelectorAll('[data-tab]').forEach((b) => {
-      b.onclick = () => { activeTab = b.dataset.tab; render(); };
+      const isAct = b.dataset.tab === activeTab;
+      b.classList.toggle('active', isAct);
+      if (isAct) b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     });
 
-    document.getElementById('set-global-search').oninput = (e) => {
-      searchQ = e.target.value.toLowerCase();
-      const match = TABS.find((t) => t.label.toLowerCase().includes(searchQ));
-      if (match && searchQ) { activeTab = match.id; render(); document.getElementById('set-global-search').focus(); }
-    };
-
-    // Account Events
     document.getElementById('set-avatar-btn')?.addEventListener('click', () => document.getElementById('set-avatar-input')?.click());
     document.getElementById('set-avatar-input')?.addEventListener('change', (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => { store.user.avatarUrl = reader.result; store.toast('Profile photo updated'); render(); };
+      reader.onload = () => { store.user.avatarUrl = reader.result; renderBody(); };
       reader.readAsDataURL(file);
     });
     document.getElementById('set-fullname')?.addEventListener('change', (e) => {
-      store.user.fullName = e.target.value.trim() || 'NAHID';
+      store.user.fullName = e.target.value.trim() || 'User';
       authService.updateUser({ full_name: store.user.fullName }).catch(() => {});
-      store.toast('Full name saved');
     });
     document.getElementById('set-displayname')?.addEventListener('change', (e) => {
-      store.user.displayName = e.target.value.trim() || 'NAHID';
+      store.user.displayName = e.target.value.trim() || 'User';
       authService.updateUser({ display_name: store.user.displayName }).catch(() => {});
-      store.toast('Display name saved');
     });
-    document.getElementById('set-workrole')?.addEventListener('change', (e) => {
-      store.user.workRole = e.target.value; store.toast('Work profile updated');
-    });
+    document.getElementById('set-workrole')?.addEventListener('change', (e) => { store.user.workRole = e.target.value; });
     document.getElementById('set-copy-org')?.addEventListener('click', () => {
       navigator.clipboard?.writeText(store.user.id); store.toast('Organization ID copied');
     });
     document.getElementById('set-logout-all')?.addEventListener('click', async () => {
       try { await authService.signOut('global'); } catch {}
-      store.clearAuth(); close(); store.toast('Logged out of all devices'); navigate('/login');
+      store.clearAuth(); close(); navigate('/login');
     });
-
-    // Billing & Code
     document.getElementById('set-go-upgrade')?.addEventListener('click', () => { close(); navigate('/upgrade'); });
     document.getElementById('set-code-upgrade')?.addEventListener('click', () => { close(); navigate('/upgrade'); });
 
-    // Appearance
-    modalRoot.querySelectorAll('[data-theme-pick]').forEach((b) => {
-      b.onclick = () => { store.settings.theme = b.dataset.themePick; store.saveSettings(); render(); };
+    body.querySelectorAll('[data-theme-pick]').forEach((b) => {
+      b.onclick = () => {
+        store.settings.theme = b.dataset.themePick;
+        store.saveSettings();
+        body.querySelectorAll('[data-theme-pick]').forEach((x) => x.classList.toggle('active', x.dataset.themePick === store.settings.theme));
+      };
     });
     document.getElementById('set-uifont')?.addEventListener('change', (e) => { store.settings.uiFont = e.target.value; store.saveSettings(); });
     document.getElementById('set-respfont')?.addEventListener('change', (e) => { store.settings.responseFont = e.target.value; store.saveSettings(); });
     document.getElementById('set-width')?.addEventListener('change', (e) => { store.settings.transcriptWidth = e.target.value; store.saveSettings(); });
     document.getElementById('set-motion')?.addEventListener('change', (e) => { store.settings.motion = e.target.value; store.saveSettings(); });
     document.getElementById('set-contrast')?.addEventListener('change', (e) => { store.settings.contrast = e.target.value; store.saveSettings(); });
-
-    // Personalization, Capabilities, Notifications, Privacy
-    document.getElementById('set-instructions')?.addEventListener('change', (e) => {
-      store.settings.customInstructions = e.target.value; store.saveSettings(); store.toast('Instructions saved');
+    document.getElementById('set-instructions')?.addEventListener('change', (e) => { store.settings.customInstructions = e.target.value; store.saveSettings(); });
+    document.getElementById('set-add-mem')?.addEventListener('click', () => {
+      const inp = document.getElementById('set-mem-in');
+      const mem = inp?.value.trim();
+      if (!mem) return;
+      store.workspace.memories.unshift({ id: 'mem-' + Date.now(), text: mem, createdAt: 'Just now' });
+      store.saveWorkspace();
+      renderBody();
     });
-    document.getElementById('set-open-mem')?.addEventListener('click', () => {
-      const mem = prompt('Add a new memory for BANIk (leave empty to cancel):');
-      if (mem && mem.trim()) {
-        store.workspace.memories.unshift({ id: 'mem-' + Date.now(), text: mem.trim(), createdAt: 'Just now' });
-        store.saveWorkspace(); store.toast('Memory added'); render();
-      }
-    });
-    modalRoot.querySelectorAll('[data-set-toggle]').forEach((el) => {
-      el.onchange = () => { store.settings[el.dataset.setToggle] = el.checked; store.saveSettings(); };
-    });
-    modalRoot.querySelectorAll('[data-cap]').forEach((el) => {
-      el.onchange = () => { store.settings.capabilities[el.dataset.cap] = el.checked; store.saveSettings(); };
-    });
-    modalRoot.querySelectorAll('[data-notif]').forEach((el) => {
-      el.onchange = () => { store.settings.notifications[el.dataset.notif] = el.checked; store.saveSettings(); };
-    });
-    modalRoot.querySelectorAll('[data-priv]').forEach((el) => {
-      el.onchange = () => { store.settings.privacy[el.dataset.priv] = el.checked; store.saveSettings(); };
-    });
+    body.querySelectorAll('[data-set-toggle]').forEach((el) => { el.onchange = () => { store.settings[el.dataset.setToggle] = el.checked; store.saveSettings(); }; });
+    body.querySelectorAll('[data-cap]').forEach((el) => { el.onchange = () => { store.settings.capabilities[el.dataset.cap] = el.checked; store.saveSettings(); }; });
+    body.querySelectorAll('[data-notif]').forEach((el) => { el.onchange = () => { store.settings.notifications[el.dataset.notif] = el.checked; store.saveSettings(); }; });
+    body.querySelectorAll('[data-priv]').forEach((el) => { el.onchange = () => { store.settings.privacy[el.dataset.priv] = el.checked; store.saveSettings(); }; });
     document.getElementById('set-priv-link')?.addEventListener('click', () => { close(); navigate('/legal/privacy-policy'); });
     document.getElementById('set-how-protect')?.addEventListener('click', () => { close(); navigate('/legal/privacy-policy'); });
     document.getElementById('set-how-use')?.addEventListener('click', () => { close(); navigate('/legal/privacy-policy'); });
     document.getElementById('set-manage-priv')?.addEventListener('click', () => store.toast('Privacy preferences saved'));
-
-    // Plugins tab
-    document.getElementById('set-plug-filter')?.addEventListener('input', (e) => {
-      pluginFilter = e.target.value; render(); document.getElementById('set-plug-filter')?.focus();
-    });
     document.getElementById('set-browse-plugs')?.addEventListener('click', () => { close(); navigate('/plugins'); });
-    modalRoot.querySelectorAll('[data-use-skill]').forEach((b) => {
-      b.onclick = () => { close(); store.toast(`Activated skill: ${b.dataset.useSkill}`); navigate('/new'); };
+    body.querySelectorAll('[data-use-skill]').forEach((b) => { b.onclick = () => { close(); navigate('/new'); }; });
+    document.getElementById('set-plug-filter')?.addEventListener('input', (e) => {
+      pluginFilter = e.target.value;
+      const box = document.getElementById('set-plug-list');
+      if (!box) return;
+      const filtered = store.workspace.installedPlugins.filter((id) => id.toLowerCase().includes(pluginFilter.toLowerCase()));
+      box.innerHTML = filtered.map((slug) => `
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border-subtle);">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="icon-btn" style="border:1px solid var(--border-subtle);">${ICONS.plug}</span>
+            <div><div style="font-weight:500;">${slug}</div><div style="font-size:12.5px;color:var(--text-muted);">Skill &middot; From BANIk</div></div>
+          </div>
+          <button class="icon-btn" data-use-skill="${slug}">${ICONS.chatBubble}</button>
+        </div>`).join('');
     });
   };
-  render();
+
+  renderBody();
+  document.getElementById('set-close').onclick = close;
+  document.getElementById('set-bg').onclick = (e) => { if (e.target.id === 'set-bg') close(); };
+  modalRoot.querySelectorAll('[data-tab]').forEach((b) => {
+    b.onclick = () => { activeTab = b.dataset.tab; renderBody(); };
+  });
+  document.getElementById('set-global-search').oninput = (e) => {
+    const q = e.target.value.toLowerCase().trim();
+    const match = TABS.find((t) => t.label.toLowerCase().includes(q));
+    if (match && q && match.id !== activeTab) { activeTab = match.id; renderBody(); }
+  };
 }
