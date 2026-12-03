@@ -1,11 +1,45 @@
-// BANIk AI — Smooth Overlay Exit, Swipe-Down Sheet, Route & Stream Engine
+// BANIk AI — GPU State-Driven Overlay Animator, Swipe Sheet & Stream Engine
 
-export function closeOverlaySmooth(rootOrId, duration = 210) {
+const OVERLAY_ROOTS = ['drawer-root', 'sheet-root', 'modal-root', 'support-root'];
+
+function animateOverlayIn(el) {
+  if (!el || el.dataset.animInit) return;
+  el.dataset.animInit = '1';
+  void el.offsetWidth;
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      if (el.isConnected) el.classList.add('is-open');
+    });
+  });
+}
+
+function bootOverlayObservers() {
+  OVERLAY_ROOTS.forEach((id) => {
+    const root = document.getElementById(id);
+    if (!root || root.dataset.obsReady) return;
+    root.dataset.obsReady = '1';
+    const obs = new MutationObserver(() => {
+      if (root.firstElementChild) animateOverlayIn(root.firstElementChild);
+    });
+    obs.observe(root, { childList: true });
+    if (root.firstElementChild) animateOverlayIn(root.firstElementChild);
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootOverlayObservers);
+} else {
+  bootOverlayObservers();
+}
+
+export function closeOverlaySmooth(rootOrId, duration = 340) {
   const root = typeof rootOrId === 'string' ? document.getElementById(rootOrId) : rootOrId;
   if (!root || !root.firstElementChild) return Promise.resolve();
   const backdrop = root.firstElementChild;
-  if (backdrop.classList.contains('is-closing')) return Promise.resolve();
-  backdrop.classList.add('is-closing');
+  if (backdrop.dataset.closing === '1') return Promise.resolve();
+  backdrop.dataset.closing = '1';
+  backdrop.style.pointerEvents = 'none';
+  backdrop.classList.remove('is-open');
   return new Promise((resolve) => {
     setTimeout(() => {
       if (root.firstElementChild === backdrop) root.innerHTML = '';
@@ -33,20 +67,18 @@ export function attachSheetSwipe(backdropEl, onClose) {
   sheet.addEventListener('touchmove', (e) => {
     if (!dragging) return;
     deltaY = e.touches[0].clientY - startY;
-    if (deltaY > 0) {
-      sheet.style.transform = `translateY(${deltaY}px)`;
-    }
+    if (deltaY > 0) sheet.style.transform = `translate3d(0, ${deltaY}px, 0)`;
   }, { passive: true });
 
   const endDrag = () => {
     if (!dragging) return;
     dragging = false;
-    sheet.style.transition = 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)';
+    sheet.style.transition = '';
     if (deltaY > 85) {
+      sheet.style.transform = '';
       onClose();
     } else {
-      sheet.style.transform = 'translateY(0)';
-      setTimeout(() => { sheet.style.transition = ''; sheet.style.transform = ''; }, 230);
+      sheet.style.transform = '';
     }
   };
   sheet.addEventListener('touchend', endDrag, { passive: true });
@@ -59,9 +91,6 @@ export function transitionRoute(container, renderFn, animate = true) {
   clearTimeout(routeTimer);
   if (!animate || !container.innerHTML.trim()) {
     renderFn();
-    container.classList.remove('view-stage-exit');
-    container.classList.add('view-stage-enter');
-    setTimeout(() => container.classList.remove('view-stage-enter'), 300);
     return;
   }
   container.classList.remove('view-stage-enter');
@@ -71,8 +100,8 @@ export function transitionRoute(container, renderFn, animate = true) {
     container.classList.remove('view-stage-exit');
     void container.offsetWidth;
     container.classList.add('view-stage-enter');
-    setTimeout(() => container.classList.remove('view-stage-enter'), 300);
-  }, 95);
+    setTimeout(() => container.classList.remove('view-stage-enter'), 340);
+  }, 130);
 }
 
 export function streamTextSmooth(targetEl, fullText, formatFn, opts = {}) {
@@ -87,11 +116,8 @@ export function streamTextSmooth(targetEl, fullText, formatFn, opts = {}) {
     const slice = fullText.slice(0, shown);
     targetEl.innerHTML = formatFn(slice) + (shown < total ? '<span class="stream-caret"></span>' : '');
     onTick?.();
-    if (shown < total) {
-      requestAnimationFrame(tick);
-    } else {
-      onDone?.();
-    }
+    if (shown < total) requestAnimationFrame(tick);
+    else onDone?.();
   };
   requestAnimationFrame(tick);
 }
