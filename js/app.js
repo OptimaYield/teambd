@@ -1,6 +1,7 @@
-// BANIk AI — Smooth Master Router (Never Kicks You Out of Active Chats)
+// BANIk AI — Smooth Master Router (Natural Transitions + Active Chat Persistence)
 import { authService } from './config/supabaseClient.js';
 import { store } from './state/store.js';
+import { closeOverlaySmooth, transitionRoute } from './utils/motion.js';
 import { renderLandingView } from './components/landingView.js';
 import { renderChatWorkspace } from './components/chatWorkspace.js';
 import { openSettingsModal } from './components/settingsModal.js';
@@ -16,8 +17,7 @@ const appRoot = document.getElementById('app-root');
 
 function clearOverlays() {
   ['drawer-root', 'sheet-root', 'modal-root', 'support-root'].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.innerHTML = '';
+    closeOverlaySmooth(id, 180);
   });
 }
 
@@ -32,11 +32,11 @@ function navigate(path) {
   if (window.location.pathname + window.location.search !== path) {
     window.history.pushState({}, '', path);
   }
-  renderRoute();
-  window.scrollTo(0, 0);
+  renderRoute(true);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function renderRoute() {
+function mountCurrentView() {
   const path = window.location.pathname || '/';
   const search = window.location.search || '';
   const hash = window.location.hash || '';
@@ -45,15 +45,11 @@ function renderRoute() {
   if (path.startsWith('/legal')) { renderLegalReader(appRoot, navigate); return; }
   if (path === '/login' || !store.isAuthenticated()) { renderLandingView(appRoot, navigate); return; }
 
-  if (path === '/projects') {
-    renderProjectsHub(appRoot, navigate, callbacks);
-  } else if (path === '/artifacts') {
-    renderArtifactsHub(appRoot, navigate, callbacks);
-  } else if (path === '/plugins') {
-    renderPluginsHub(appRoot, navigate, callbacks);
-  } else if (path === '/upgrade') {
-    renderUpgradeView(appRoot, navigate, callbacks);
-  } else if (path.startsWith('/chat/')) {
+  if (path === '/projects') renderProjectsHub(appRoot, navigate, callbacks);
+  else if (path === '/artifacts') renderArtifactsHub(appRoot, navigate, callbacks);
+  else if (path === '/plugins') renderPluginsHub(appRoot, navigate, callbacks);
+  else if (path === '/upgrade') renderUpgradeView(appRoot, navigate, callbacks);
+  else if (path.startsWith('/chat/')) {
     store.activeChatId = path.replace('/chat/', '').trim();
     store.isIncognito = false;
     renderChatWorkspace(appRoot, navigate, callbacks);
@@ -67,6 +63,10 @@ function renderRoute() {
     const tab = hash.replace('#settings/', '').split('/')[0] || 'account';
     openSettingsModal(tab, navigate);
   }
+}
+
+function renderRoute(animate = false) {
+  transitionRoute(appRoot, mountCurrentView, animate);
 }
 
 async function initApp() {
@@ -91,9 +91,9 @@ async function initApp() {
     }
   });
 
-  window.addEventListener('popstate', renderRoute);
-  window.addEventListener('hashchange', renderRoute);
-  renderRoute();
+  window.addEventListener('popstate', () => renderRoute(true));
+  window.addEventListener('hashchange', () => renderRoute(false));
+  renderRoute(false);
 }
 
 initApp();
