@@ -1,4 +1,4 @@
-// BANIk AI — Smooth /projects Hub (Inline Live Search + Smooth Modal)
+// BANIk AI — 1:1 /projects Hub (Exact Claude "Create a project" Modal + Inline Search)
 import { ICONS } from '../../assets/icons.js';
 import { store } from '../state/store.js';
 import { openSidebar } from './sidebar.js';
@@ -14,29 +14,34 @@ export function renderProjectsHub(container, navigate, callbacks) {
     const close = () => closeOverlaySmooth('modal-root', 280);
     modalRoot.innerHTML = `
       <div class="overlay-backdrop" id="cp-bg">
-        <div class="modal-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border-subtle);">
-            <strong style="font-size:16px;">Create a new project</strong>
+        <div class="modal-card" style="padding:20px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+            <strong style="font-size:17px;">Create a project</strong>
             <button class="icon-btn" id="cp-close">${ICONS.close}</button>
           </div>
-          <div style="padding:18px 20px;display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;flex-direction:column;gap:14px;">
             <div>
-              <div class="set-label">Project name</div>
-              <input class="set-input" id="cp-name" placeholder="e.g. Website Redesign" />
+              <div class="set-label" style="margin-bottom:6px;">What are you working on?</div>
+              <input class="set-input" id="cp-name" placeholder="Name your project" style="border:2px solid #4F86C6;" />
             </div>
             <div>
-              <div class="set-label">Custom instructions (optional)</div>
-              <textarea class="set-textarea" id="cp-inst" placeholder="How should BANIk behave in this project?"></textarea>
+              <div class="set-label" style="margin-bottom:6px;">What are you trying to achieve?</div>
+              <textarea class="set-textarea" id="cp-inst" placeholder="Describe your project, goals, subject, etc..."></textarea>
             </div>
-            <button class="btn-primary" id="cp-save">Create project</button>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+              <button class="btn-primary" id="cp-save">Create project</button>
+              <button class="btn-subtle" id="cp-cancel">Cancel</button>
+            </div>
           </div>
         </div>
       </div>`;
     document.getElementById('cp-close').onclick = close;
+    document.getElementById('cp-cancel').onclick = close;
     document.getElementById('cp-bg').onclick = (e) => { if (e.target.id === 'cp-bg') close(); };
+    document.getElementById('cp-name')?.focus();
     document.getElementById('cp-save').onclick = () => {
       const name = document.getElementById('cp-name').value.trim();
-      if (!name) { store.toast('Please enter a project name'); return; }
+      if (!name) { store.toast('Please name your project'); return; }
       store.workspace.projects.unshift({
         id: 'proj-' + Date.now(),
         name,
