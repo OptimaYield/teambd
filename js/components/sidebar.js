@@ -1,11 +1,11 @@
-// BANIk AI — Smooth Monochrome Sidebar Drawer (Zero-Flicker Search + Slide Exit)
+// BANIk AI — Smooth Full-Screen Sidebar Drawer (Routes to /downloads)
 import { ICONS } from '../../assets/icons.js';
 import { store } from '../state/store.js';
 import { authService } from '../config/supabaseClient.js';
 import { closeOverlaySmooth, attachSheetSwipe } from '../utils/motion.js';
 
 export function closeSidebar() {
-  return closeOverlaySmooth('drawer-root', 220);
+  return closeOverlaySmooth('drawer-root', 300);
 }
 
 export function openSidebar(navigate, callbacks) {
@@ -109,7 +109,7 @@ export function openSidebar(navigate, callbacks) {
   document.getElementById('sb-backdrop').onclick = (e) => { if (e.target.id === 'sb-backdrop') closeSidebar(); };
   document.getElementById('sb-search').oninput = (e) => { query = e.target.value; updateChatList(); };
   document.getElementById('sb-new').onclick = () => { store.activeChatId = null; store.isIncognito = false; closeSidebar(); navigate('/new'); };
-  document.getElementById('sb-apps-icon').onclick = () => { closeSidebar(); openAppsModal(); };
+  document.getElementById('sb-apps-icon').onclick = () => { closeSidebar(); navigate('/downloads'); };
   document.getElementById('sb-profile-btn').onclick = () => openProfileSheet(navigate, callbacks);
 
   const customRow = document.getElementById('sb-customize');
@@ -128,7 +128,7 @@ export function openSidebar(navigate, callbacks) {
 export function openProfileSheet(navigate, callbacks) {
   const sheetRoot = document.getElementById('sheet-root');
   if (!sheetRoot) return;
-  const closeSheet = () => closeOverlaySmooth('sheet-root', 210);
+  const closeSheet = () => closeOverlaySmooth('sheet-root', 300);
 
   sheetRoot.innerHTML = `
     <div class="sheet-backdrop" id="prof-sheet-bg">
@@ -152,9 +152,9 @@ export function openProfileSheet(navigate, callbacks) {
   bg.onclick = (e) => { if (e.target.id === 'prof-sheet-bg') closeSheet(); };
   document.getElementById('ps-settings').onclick = () => { closeSheet(); closeSidebar(); callbacks.openSettings('account'); };
   document.getElementById('ps-lang').onclick = () => { closeSheet(); callbacks.openLanguage(); };
-  document.getElementById('ps-help').onclick = () => { closeSheet(); closeSidebar(); callbacks.openSupport(); };
+  document.getElementById('ps-help').onclick = () => { closeSheet(); closeSidebar(); navigate('/support'); };
   document.getElementById('ps-upgrade').onclick = () => { closeSheet(); closeSidebar(); navigate('/upgrade'); };
-  document.getElementById('ps-apps').onclick = () => { closeSheet(); closeSidebar(); openAppsModal(); };
+  document.getElementById('ps-apps').onclick = () => { closeSheet(); closeSidebar(); navigate('/downloads'); };
   document.getElementById('ps-learn').onclick = () => { closeSheet(); closeSidebar(); navigate('/legal/privacy-policy'); };
   document.getElementById('ps-logout').onclick = async () => {
     closeSheet(); closeSidebar();
@@ -162,30 +162,4 @@ export function openProfileSheet(navigate, callbacks) {
     store.clearAuth();
     navigate('/login');
   };
-}
-
-function openAppsModal() {
-  const modalRoot = document.getElementById('modal-root');
-  const close = () => closeOverlaySmooth('modal-root', 190);
-  modalRoot.innerHTML = `
-    <div class="overlay-backdrop" id="apps-modal-bg">
-      <div class="modal-card">
-        <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border-subtle);">
-          <strong style="font-size:16px;">Get BANIk apps &amp; extensions</strong>
-          <button class="icon-btn" id="close-apps-m">${ICONS.close}</button>
-        </div>
-        <div style="padding:16px 20px;display:flex;flex-direction:column;gap:10px;">
-          <button class="btn-subtle" data-app="Mobile">Install BANIk Web App (Android / iOS)</button>
-          <button class="btn-subtle" data-app="Desktop">BANIk for Windows &amp; Mac</button>
-          <button class="btn-subtle" data-app="Chrome">BANIk in Chrome</button>
-          <button class="btn-subtle" data-app="Workspace">BANIk for Google Workspace</button>
-          <button class="btn-subtle" data-app="M365">BANIk for Microsoft 365</button>
-        </div>
-      </div>
-    </div>`;
-  document.getElementById('close-apps-m').onclick = close;
-  document.getElementById('apps-modal-bg').onclick = (e) => { if (e.target.id === 'apps-modal-bg') close(); };
-  modalRoot.querySelectorAll('[data-app]').forEach((b) => {
-    b.onclick = () => { close(); window.dispatchEvent(new CustomEvent('banik:install-pwa')); };
-  });
 }
