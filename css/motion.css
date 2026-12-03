@@ -1,110 +1,121 @@
-/* BANIk AI — Claude-Grade Natural Motion & Micro-Interaction Physics */
+/* BANIk AI — 60fps GPU State-Driven Motion (Opera & Android Chrome Native Feel) */
 :root {
-  --spring-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --spring-soft: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --claude-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --claude-exit: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 html { scroll-behavior: smooth; }
 
-/* Smooth Page & Route Transitions */
-#app-root { will-change: opacity, transform; }
-.view-stage-exit {
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 110ms var(--ease-exit), transform 110ms var(--ease-exit);
-}
-.view-stage-enter {
-  animation: banikViewEnter 280ms var(--spring-out) both;
-}
-@keyframes banikViewEnter {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+/* Disable old instant keyframe overrides from base.css */
+.drawer-backdrop, .sheet-backdrop, .overlay-backdrop,
+.sidebar-panel, .bottom-sheet, .modal-card {
+  animation: none !important;
 }
 
-/* Backdrop Smooth Enter & Exit */
+/* Smooth GPU Backdrops (Zero blur lag on Android) */
 .drawer-backdrop, .sheet-backdrop, .overlay-backdrop {
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
-  animation: banikFadeIn 220ms var(--spring-out) both;
+  background: rgba(0, 0, 0, 0.34);
+  opacity: 0;
+  transition: opacity 280ms ease;
+  will-change: opacity;
 }
-.drawer-backdrop.is-closing,
-.sheet-backdrop.is-closing,
-.overlay-backdrop.is-closing {
-  pointer-events: none;
-  animation: banikFadeOut 200ms var(--ease-exit) forwards;
+.drawer-backdrop.is-open,
+.sheet-backdrop.is-open,
+.overlay-backdrop.is-open {
+  opacity: 1;
 }
 
-/* Sidebar Drawer Smooth Slide-In & Slide-Out */
+/* Sidebar Drawer — Full-Screen on Mobile + Silky 380ms Glide */
 .sidebar-panel {
+  transform: translate3d(-100%, 0, 0);
+  transition: transform 380ms var(--claude-ease);
   will-change: transform;
-  animation: banikDrawerIn 300ms var(--spring-soft) both;
 }
-.drawer-backdrop.is-closing .sidebar-panel {
-  animation: banikDrawerOut 220ms var(--ease-exit) forwards;
+.drawer-backdrop.is-open .sidebar-panel {
+  transform: translate3d(0, 0, 0);
 }
 
-/* Bottom Sheet Smooth Glide & Swipe Physics */
+@media (max-width: 768px) {
+  .sidebar-panel {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    box-shadow: none !important;
+  }
+  .bottom-sheet {
+    max-width: 100vw !important;
+    border-radius: 18px 18px 0 0 !important;
+  }
+}
+
+/* Bottom Sheet — Weighty Native 380ms Glide */
 .bottom-sheet {
+  transform: translate3d(0, 100%, 0);
+  transition: transform 380ms var(--claude-ease);
   will-change: transform;
   touch-action: pan-y;
-  animation: banikSheetIn 320ms var(--spring-soft) both;
 }
-.sheet-backdrop.is-closing .bottom-sheet {
-  animation: banikSheetOut 220ms var(--ease-exit) forwards;
+.sheet-backdrop.is-open .bottom-sheet {
+  transform: translate3d(0, 0, 0);
 }
 
-/* Modal Card Smooth Scale & Fade */
+/* Modal Card — Soft Scale & Rise */
 .modal-card {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.96);
+  transition: transform 320ms var(--claude-ease), opacity 240ms ease;
   will-change: transform, opacity;
-  animation: banikModalIn 260ms var(--spring-out) both;
 }
-.overlay-backdrop.is-closing .modal-card {
-  animation: banikModalOut 180ms var(--ease-exit) forwards;
+.overlay-backdrop.is-open .modal-card {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
-/* Tactile Press & Calm Hover Transitions */
+/* Smooth Page Transitions */
+#app-root {
+  transition: opacity 160ms ease, transform 240ms var(--claude-ease);
+  will-change: opacity, transform;
+}
+.view-stage-exit {
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+}
+.view-stage-enter {
+  animation: banikViewIn 320ms var(--claude-ease) both;
+}
+@keyframes banikViewIn {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Tactile Press & Composer Focus Physics */
 .btn-primary, .btn-subtle, .btn-outline, .icon-btn, .quick-chip,
 .sidebar-nav-btn, .sheet-row, .send-btn, .model-trigger, .plan-pill, .share-btn {
-  transition: background-color 180ms var(--spring-out),
-              border-color 180ms var(--spring-out),
-              color 180ms var(--spring-out),
-              transform 140ms var(--spring-out),
-              box-shadow 200ms var(--spring-out),
-              opacity 180ms var(--spring-out);
+  transition: background-color 180ms ease, border-color 180ms ease,
+              color 180ms ease, transform 150ms var(--claude-ease), opacity 180ms ease;
 }
 .icon-btn:active, .quick-chip:active, .send-btn:active,
 .model-trigger:active, .share-btn:active, .plan-pill:active {
-  transform: scale(0.95);
+  transform: scale(0.94);
 }
 .sidebar-nav-btn:active, .sheet-row:active, .btn-subtle:active {
   transform: scale(0.985);
 }
-
-/* Composer Focus Elevation & Message Entrance */
 .composer-box {
-  transition: border-color 220ms var(--spring-out), box-shadow 240ms var(--spring-out);
+  transition: border-color 220ms ease, box-shadow 260ms ease;
 }
 .composer-box:focus-within {
   border-color: var(--border-strong);
-  box-shadow: 0 8px 28px rgba(20, 20, 19, 0.08);
+  box-shadow: 0 8px 26px rgba(20, 20, 19, 0.08);
 }
-.msg-enter {
-  animation: banikMsgIn 280ms var(--spring-out) both;
+
+.msg-enter { animation: banikMsgIn 300ms var(--claude-ease) both; }
+@keyframes banikMsgIn {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 .stream-caret {
   display: inline-block; width: 6px; height: 15px; margin-left: 3px;
   vertical-align: -2px; border-radius: 2px; background: var(--brand-coral);
   animation: banikCaret 750ms ease-in-out infinite;
 }
-
-@keyframes banikFadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes banikFadeOut { from { opacity: 1; } to { opacity: 0; } }
-@keyframes banikDrawerIn { from { transform: translateX(-100%); } to { transform: translateX(0); } }
-@keyframes banikDrawerOut { from { transform: translateX(0); } to { transform: translateX(-100%); } }
-@keyframes banikSheetIn { from { transform: translateY(100%); } to { transform: translateY(0); } }
-@keyframes banikSheetOut { from { transform: translateY(0); } to { transform: translateY(100%); } }
-@keyframes banikModalIn { from { opacity: 0; transform: scale(0.95) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-@keyframes banikModalOut { from { opacity: 1; transform: scale(1) translateY(0); } to { opacity: 0; transform: scale(0.96) translateY(6px); } }
-@keyframes banikMsgIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes banikCaret { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.9; } }
