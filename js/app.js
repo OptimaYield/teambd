@@ -1,4 +1,4 @@
-// BANIk AI — Master Router (/company, /contact-sales, /search, /legal + Workspace)
+// BANIk AI — Complete Master Router (All Claude 1:1 Public & Workspace Routes)
 import { authService } from './config/supabaseClient.js';
 import { store } from './state/store.js';
 import { closeOverlaySmooth, transitionRoute } from './utils/motion.js';
@@ -15,6 +15,9 @@ import { renderLegalReader } from './components/legalReader.js';
 import { renderCompanyHome } from './components/companyHome.js';
 import { renderContactSalesView } from './components/contactSalesView.js';
 import { renderSearchView } from './components/searchView.js';
+import { renderConsoleView } from './components/consoleView.js';
+import { renderDownloadsView } from './components/downloadsView.js';
+import { renderSupportArticleView } from './components/supportArticleView.js';
 
 const appRoot = document.getElementById('app-root');
 
@@ -49,6 +52,9 @@ function mountCurrentView() {
   if (path.startsWith('/company')) { renderCompanyHome(appRoot, navigate); return; }
   if (path.startsWith('/contact-sales')) { renderContactSalesView(appRoot, navigate, callbacks); return; }
   if (path.startsWith('/search')) { renderSearchView(appRoot, navigate); return; }
+  if (path.startsWith('/console')) { renderConsoleView(appRoot, navigate); return; }
+  if (path.startsWith('/downloads')) { renderDownloadsView(appRoot, navigate); return; }
+  if (path.startsWith('/support')) { renderSupportArticleView(appRoot, navigate, callbacks); return; }
   if (path === '/login' || !store.isAuthenticated()) { renderLandingView(appRoot, navigate); return; }
 
   if (path === '/projects') renderProjectsHub(appRoot, navigate, callbacks);
