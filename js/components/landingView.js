@@ -1,8 +1,9 @@
-// BANIk AI — Landing View with Looping Video-Style Demos & PWA Install
+// BANIk AI — Landing View (Live 7.5s Looping Code-to-Chart Demo + Smooth Modals)
 import { ICONS } from '../../assets/icons.js';
 import { authService } from '../config/supabaseClient.js';
 import { store } from '../state/store.js';
 import { FOOTER_COLUMNS, LANDING_FAQS, getFooterPageDetail } from '../data/footerPages.js';
+import { closeOverlaySmooth } from '../utils/motion.js';
 
 let deferredPrompt = null;
 if ('serviceWorker' in navigator) {
@@ -13,50 +14,75 @@ window.addEventListener('beforeinstallprompt', (e) => {
   deferredPrompt = e;
 });
 
+const DEMO_CODE_LINES = [
+  "import React from 'react';",
+  "import { ScatterChart, Scatter } from 'recharts';",
+  '',
+  'const data = [',
+  '  { load: 1.2, session: 7.4 },',
+  '  { load: 2.1, session: 6.1 },',
+  '  { load: 3.4, session: 4.8 },',
+  '  { load: 4.7, session: 3.2 }',
+  '];'
+];
+
 function renderCreateDemo() {
   return `
-    <div class="demo-stage">
+    <div class="demo-stage" id="live-create-demo">
       <div class="demo-split">
         <div class="demo-chat">
           <div style="display:flex;align-items:center;justify-content:space-between;">
             <span class="font-serif" style="font-size:13px;font-weight:500;">BANIk</span>
-            <span style="background:#DBEAFE;color:#1D4ED8;font-size:9px;padding:2px 6px;border-radius:4px;font-weight:600;">TXT</span>
+            <span style="background:#DBEAFE;color:#1D4ED8;font-size:9px;padding:2px 6px;border-radius:4px;font-weight:600;">Data .CSV</span>
           </div>
-          <div class="demo-bubble"><strong>SM</strong> Build a scatter plot for page load vs session duration.</div>
-          <div style="font-size:10px;color:#5C5B57;">Here's your interactive component:</div>
+          <div class="demo-bubble"><strong>SM</strong> Build a scatter plot to visualize page load time vs session duration.</div>
+          <div style="font-size:10px;color:#5C5B57;">Here's a scatter plot for your data:</div>
           <div class="demo-artifact-chip">
             <span style="font-family:var(--font-mono);font-weight:600;">&lt;/&gt;</span>
-            <div><div style="font-weight:600;">Scatter Plot</div><div style="font-size:9px;color:#7A7873;">Live component</div></div>
+            <div><div style="font-weight:600;">Scatter Plot</div><div id="demo-chip-sub" style="font-size:9px;color:#7A7873;">Generating code...</div></div>
           </div>
           <div style="margin-top:auto;display:flex;align-items:center;gap:6px;">
             ${ICONS.starburst(14)}
             <div style="flex:1;background:#FFF;border:1px solid #E5E4DF;border-radius:8px;padding:4px 7px;font-size:9.5px;color:#7A7873;">Reply to BANIk...</div>
           </div>
         </div>
-        <div class="demo-canvas">
-          <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;color:#D1D5DB;font-size:10px;">
-            <span>&larr;</span> <span>Scatter Plot</span>
-          </div>
-          <svg viewBox="0 0 160 130" style="width:100%;height:auto;">
-            <g stroke="#374151" stroke-width="0.7">
-              <line x1="24" y1="15" x2="24" y2="110"/><line x1="24" y1="110" x2="150" y2="110"/>
-              <line x1="24" y1="45" x2="150" y2="45" stroke-dasharray="2 2"/>
-              <line x1="24" y1="78" x2="150" y2="78" stroke-dasharray="2 2"/>
-            </g>
-            <g fill="#818CF8">
-              <circle cx="46" cy="34" r="2.8"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.2s" repeatCount="indefinite" begin="0s"/></circle>
-              <circle cx="66" cy="48" r="2.8"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.2s" repeatCount="indefinite" begin="0.3s"/></circle>
-              <circle cx="84" cy="64" r="2.8"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.2s" repeatCount="indefinite" begin="0.6s"/></circle>
-              <circle cx="98" cy="57" r="2.8"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.2s" repeatCount="indefinite" begin="0.9s"/></circle>
-              <circle cx="112" cy="52" r="2.8"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.2s" repeatCount="indefinite" begin="1.2s"/></circle>
-              <circle cx="126" cy="72" r="2.8"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.2s" repeatCount="indefinite" begin="1.5s"/></circle>
-              <circle cx="138" cy="86" r="2.8"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.2s" repeatCount="indefinite" begin="1.8s"/></circle>
-            </g>
-            <text x="68" y="124" fill="#9CA3AF" font-size="7">Page Load (s)</text>
-          </svg>
-        </div>
+        <div class="demo-canvas" id="demo-right-canvas" style="min-height:165px;"></div>
       </div>
     </div>`;
+}
+
+function startCreateDemoLoop() {
+  let step = 0;
+  const pts = [[40, 32], [58, 44], [74, 58], [90, 52], [106, 66], [122, 76], [136, 88]];
+  const tick = () => {
+    const right = document.getElementById('demo-right-canvas');
+    const sub = document.getElementById('demo-chip-sub');
+    if (!right) return;
+    if (step < 10) {
+      if (sub) sub.textContent = 'Writing component...';
+      const code = DEMO_CODE_LINES.slice(0, Math.min(step + 1, DEMO_CODE_LINES.length)).join('\n');
+      right.innerHTML = `<div style="font-size:10px;color:#9CA3AF;margin-bottom:6px;">&larr; Scatter Plot</div><pre style="margin:0;font-family:var(--font-mono);font-size:8.5px;line-height:1.45;color:#A5B4FC;white-space:pre-wrap;">${code}</pre>`;
+    } else {
+      if (sub) sub.textContent = 'Live component';
+      const count = Math.min(pts.length, step - 9);
+      const dots = pts.slice(0, count).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.2" fill="#818CF8"/>`).join('');
+      right.innerHTML = `<div style="font-size:10px;color:#D1D5DB;margin-bottom:6px;">&larr; Scatter Plot</div>
+        <svg viewBox="0 0 160 120" style="width:100%;height:auto;">
+          <g stroke="#374151" stroke-width="0.7">
+            <line x1="22" y1="12" x2="22" y2="100"/><line x1="22" y1="100" x2="150" y2="100"/>
+            <line x1="22" y1="42" x2="150" y2="42" stroke-dasharray="2 2"/>
+            <line x1="22" y1="72" x2="150" y2="72" stroke-dasharray="2 2"/>
+          </g>${dots}
+          <text x="64" y="114" fill="#9CA3AF" font-size="7.5">Page Load (s)</text>
+        </svg>`;
+    }
+    step = (step + 1) % 20;
+  };
+  tick();
+  const id = setInterval(() => {
+    if (!document.getElementById('live-create-demo')) { clearInterval(id); return; }
+    tick();
+  }, 375);
 }
 
 function renderKnowledgeDemo() {
@@ -70,9 +96,6 @@ function renderKnowledgeDemo() {
           </div>
           <div style="display:flex;justify-content:space-between;background:#F4F3F0;padding:7px 9px;border-radius:8px;">
             <span>Product_Roadmap_2026.md</span><span style="color:#16A34A;font-weight:600;">Indexed</span>
-          </div>
-          <div style="height:4px;background:#E5E4DF;border-radius:99px;overflow:hidden;margin-top:4px;">
-            <div style="width:65%;height:100%;background:var(--brand-coral);animation:pulseDot 1.6s infinite;"></div>
           </div>
         </div>
       </div>
@@ -168,6 +191,7 @@ function renderPricingCards(tab) {
 
 function openInfoModal(title, subtitle, bodyHtml) {
   const modalRoot = document.getElementById('modal-root');
+  const close = () => closeOverlaySmooth('modal-root', 280);
   modalRoot.innerHTML = `
     <div class="overlay-backdrop" id="info-modal-bg">
       <div class="modal-card">
@@ -181,7 +205,6 @@ function openInfoModal(title, subtitle, bodyHtml) {
         <div style="padding:18px 20px;overflow-y:auto;font-size:14.5px;color:var(--text-secondary);">${bodyHtml}</div>
       </div>
     </div>`;
-  const close = () => { modalRoot.innerHTML = ''; };
   document.getElementById('close-info-modal').onclick = close;
   document.getElementById('info-modal-bg').onclick = (e) => { if (e.target.id === 'info-modal-bg') close(); };
 }
@@ -293,16 +316,12 @@ export function renderLandingView(container, navigate) {
           <div class="footer-bottom">
             <div class="footer-wordmark">BANIK</div>
             <div class="footer-copy">&copy; 2026 BANIK AI</div>
-            <div class="footer-socials">
-              <button data-social="X">X</button><button data-social="Threads">@</button>
-              <button data-social="LinkedIn">in</button><button data-social="YouTube">YT</button>
-              <button data-social="Instagram">IG</button>
-            </div>
           </div>
         </footer>
       </main>
     </div>`;
 
+  startCreateDemoLoop();
   const sticky = document.getElementById('landing-sticky');
   window.onscroll = () => sticky?.classList.toggle('scrolled', window.scrollY > 12);
 
@@ -318,36 +337,16 @@ export function renderLandingView(container, navigate) {
   };
 
   document.getElementById('btn-download-app').onclick = async () => {
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      return;
-    }
-    openInfoModal('Install BANIk App', 'Safe Web App (PWA)', `
-      <p style="margin-top:0;">Tap your browser menu (&#8942;) and select <strong>Add to Home screen</strong> or <strong>Install app</strong> to install BANIk safely with zero security warnings.</p>
-      <button class="btn-primary" id="close-pwa-info">Got it</button>
-    `);
-    document.getElementById('close-pwa-info').onclick = () => { document.getElementById('modal-root').innerHTML = ''; };
+    if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; return; }
+    openInfoModal('Install BANIk App', 'Safe Web App (PWA)', `<p style="margin-top:0;">Tap your browser menu (&#8942;) and select <strong>Add to Home screen</strong> or <strong>Install app</strong>.</p><button class="btn-primary" id="close-pwa-info">Got it</button>`);
+    document.getElementById('close-pwa-info').onclick = () => closeOverlaySmooth('modal-root', 280);
   };
 
   container.onclick = (e) => {
     const t = e.target.closest('button');
     if (!t) return;
     if (t.dataset.action === 'try-banik') { goAuthOrChat(); return; }
-    if (t.dataset.action === 'contact-sales') {
-      openInfoModal('Contact BANIk Sales', 'Enterprise & Teams', `
-        <p style="margin-top:0;">Tell us about your team and we'll help you deploy BANIk securely.</p>
-        <input class="auth-input" style="margin-bottom:10px;" placeholder="Work email" />
-        <input class="auth-input" style="margin-bottom:14px;" placeholder="Company size (e.g. 20–150)" />
-        <button class="btn-primary" id="submit-sales-btn">Request demo</button>
-      `);
-      document.getElementById('submit-sales-btn').onclick = () => {
-        document.getElementById('modal-root').innerHTML = '';
-        store.toast('Sales request received');
-      };
-      return;
-    }
+    if (t.dataset.action === 'contact-sales') { navigate('/contact-sales'); return; }
     if (t.dataset.legal) { navigate(`/legal/${t.dataset.legal}`); return; }
     if (t.dataset.planTab) {
       activePlanTab = t.dataset.planTab;
@@ -364,20 +363,13 @@ export function renderLandingView(container, navigate) {
     if (t.dataset.faq !== undefined) { container.querySelector(`[data-faq-body="${t.dataset.faq}"]`)?.classList.toggle('hidden'); return; }
     if (t.dataset.footerLbl) {
       const lbl = t.dataset.footerLbl;
-      if (lbl.toLowerCase().includes('privacy') || lbl.toLowerCase().includes('terms') || lbl.toLowerCase().includes('usage')) {
-        navigate('/legal/privacy-policy');
-      } else if (lbl === 'Pricing') {
-        navigate('/upgrade');
-      } else if (lbl === 'Log in' || lbl === 'BANIk') {
-        goAuthOrChat();
-      } else {
+      if (lbl.toLowerCase().includes('privacy') || lbl.toLowerCase().includes('terms') || lbl.toLowerCase().includes('usage')) navigate('/legal/privacy-policy');
+      else if (lbl === 'Pricing') navigate('/upgrade');
+      else if (lbl === 'Log in' || lbl === 'BANIk') goAuthOrChat();
+      else {
         const info = getFooterPageDetail(t.dataset.footerCat, lbl);
-        openInfoModal(info.title, info.category, `
-          <p style="margin-top:0;">${info.summary}</p>
-          <ul style="padding-left:18px;margin-bottom:16px;">${info.highlights.map((h) => `<li style="margin-bottom:6px;">${h}</li>`).join('')}</ul>
-          <button class="btn-primary" id="footer-try-cta">Get started with BANIk</button>
-        `);
-        document.getElementById('footer-try-cta').onclick = () => { document.getElementById('modal-root').innerHTML = ''; goAuthOrChat(); };
+        openInfoModal(info.title, info.category, `<p style="margin-top:0;">${info.summary}</p><ul style="padding-left:18px;margin-bottom:16px;">${info.highlights.map((h) => `<li style="margin-bottom:6px;">${h}</li>`).join('')}</ul><button class="btn-primary" id="footer-try-cta">Get started with BANIk</button>`);
+        document.getElementById('footer-try-cta').onclick = () => { closeOverlaySmooth('modal-root', 280); goAuthOrChat(); };
       }
     }
   };
