@@ -1,10 +1,10 @@
-// BANIk AI — Composer Sheets (Zero Emojis + Real Live Voice Dictation)
+// BANIk AI — Smooth Composer Sheets (Zero-Bounce In-Place Updates + Swipe Close)
 import { ICONS } from '../../assets/icons.js';
 import { store } from '../state/store.js';
+import { closeOverlaySmooth, attachSheetSwipe } from '../utils/motion.js';
 
 function closeSheet() {
-  const root = document.getElementById('sheet-root');
-  if (root) root.innerHTML = '';
+  return closeOverlaySmooth('sheet-root', 210);
 }
 
 export function openAddSheet(navigate, onUpdate) {
@@ -23,19 +23,22 @@ export function openAddSheet(navigate, onUpdate) {
         <div style="height:1px;background:var(--border-subtle);margin:6px 0;"></div>
         <button class="sheet-row" id="as-web">
           <span class="sheet-row-left">${ICONS.globe}<span>Web search</span></span>
-          <span style="color:var(--accent-blue);">${store.webSearchEnabled ? ICONS.check : ''}</span>
+          <span id="as-web-check" style="color:var(--accent-blue);">${store.webSearchEnabled ? ICONS.check : ''}</span>
         </button>
       </div>
     </div>`;
 
-  document.getElementById('add-sheet-bg').onclick = (e) => { if (e.target.id === 'add-sheet-bg') closeSheet(); };
+  const bg = document.getElementById('add-sheet-bg');
+  attachSheetSwipe(bg, closeSheet);
+  bg.onclick = (e) => { if (e.target.id === 'add-sheet-bg') closeSheet(); };
   document.getElementById('as-upload').onclick = () => openUploadSheet(onUpdate);
   document.getElementById('as-project').onclick = () => { closeSheet(); navigate('/projects'); };
   document.getElementById('as-design').onclick = () => { closeSheet(); store.toast('BANIk Design System attached'); };
   document.getElementById('as-plugins').onclick = () => { closeSheet(); navigate('/plugins'); };
   document.getElementById('as-web').onclick = () => {
     store.webSearchEnabled = !store.webSearchEnabled;
-    openAddSheet(navigate, onUpdate);
+    const chk = document.getElementById('as-web-check');
+    if (chk) chk.innerHTML = store.webSearchEnabled ? ICONS.check : '';
     onUpdate?.();
   };
 }
@@ -57,8 +60,10 @@ export function openUploadSheet(onUpdate) {
       </div>
     </div>`;
 
+  const bg = document.getElementById('up-sheet-bg');
+  attachSheetSwipe(bg, closeSheet);
   document.getElementById('up-close').onclick = closeSheet;
-  document.getElementById('up-sheet-bg').onclick = (e) => { if (e.target.id === 'up-sheet-bg') closeSheet(); };
+  bg.onclick = (e) => { if (e.target.id === 'up-sheet-bg') closeSheet(); };
   document.getElementById('up-trigger').onclick = () => document.getElementById('hidden-file-picker').click();
   document.getElementById('hidden-file-picker').onchange = (e) => {
     const files = Array.from(e.target.files || []);
@@ -98,73 +103,82 @@ export function openModelSheet(navigate, onUpdate) {
   const root = document.getElementById('sheet-root');
   if (!root) return;
 
-  const render = () => {
-    root.innerHTML = `
-      <div class="sheet-backdrop" id="model-sheet-bg">
-        <div class="bottom-sheet" style="max-height:85vh;">
-          <div class="sheet-handle"></div>
-          ${PRIMARY_MODELS.map((m) => `
-            <div class="sheet-row" data-pick-model="${m.name}" data-locked="${m.locked}" style="cursor:pointer;">
-              <div>
-                <div style="display:flex;align-items:center;gap:6px;font-weight:500;">
-                  <span>${m.name}</span>
-                  ${m.badge ? `<span style="font-size:11px;padding:2px 7px;border-radius:99px;background:var(--bg-subtle);color:var(--text-muted);">${m.badge}</span>` : ''}
-                </div>
-                <div style="font-size:12.5px;color:var(--text-muted);">${m.desc}</div>
-              </div>
-              ${m.locked ? `<span class="badge-blue">Upgrade</span>` : `<span style="color:var(--accent-blue);">${store.selectedModel === m.name ? ICONS.check : ''}</span>`}
-            </div>`).join('')}
-
-          <div style="height:1px;background:var(--border-subtle);margin:10px 0;"></div>
-          <div style="font-size:12.5px;color:var(--text-muted);padding:4px 6px;">Effort</div>
-
-          ${EFFORTS.map((ef) => `
-            <button class="sheet-row" data-pick-effort="${ef.id}" style="padding:10px 6px;">
-              <span style="display:inline-flex;align-items:center;gap:8px;font-weight:500;">
-                <span>${ef.id}</span>
-                ${ef.tag ? `<span style="font-size:11px;padding:2px 7px;border-radius:99px;background:var(--bg-subtle);color:var(--text-muted);">${ef.tag}</span>` : ''}
-                ${ef.warn ? `<span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--accent-amber-bg);color:var(--accent-amber-text);">${ICONS.warn} ${ef.warn}</span>` : ''}
-              </span>
-              <span style="color:var(--accent-blue);">${store.selectedEffort === ef.id ? ICONS.check : ''}</span>
-            </button>`).join('')}
-
-          <div style="height:1px;background:var(--border-subtle);margin:10px 0;"></div>
-          <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 6px;">
-            <div><div style="font-weight:500;">Thinking</div><div style="font-size:12.5px;color:var(--text-muted);">Can think for more complex tasks</div></div>
-            <label class="banik-switch"><input type="checkbox" id="toggle-thinking" ${store.thinkingEnabled ? 'checked' : ''} /><span class="banik-switch-track"></span></label>
-          </div>
-
-          <div style="height:1px;background:var(--border-subtle);margin:10px 0;"></div>
-          <div style="font-size:12.5px;color:var(--text-muted);padding:4px 6px;">More models</div>
-          ${MORE_MODELS.map((m) => `
-            <div class="sheet-row" data-pick-model="${m.name}" data-locked="${m.locked}" style="padding:10px 6px;cursor:pointer;">
-              <span style="display:inline-flex;align-items:center;gap:6px;font-weight:500;">
+  root.innerHTML = `
+    <div class="sheet-backdrop" id="model-sheet-bg">
+      <div class="bottom-sheet" style="max-height:85vh;">
+        <div class="sheet-handle"></div>
+        ${PRIMARY_MODELS.map((m) => `
+          <div class="sheet-row" data-pick-model="${m.name}" data-locked="${m.locked}" style="cursor:pointer;">
+            <div>
+              <div style="display:flex;align-items:center;gap:6px;font-weight:500;">
                 <span>${m.name}</span>
                 ${m.badge ? `<span style="font-size:11px;padding:2px 7px;border-radius:99px;background:var(--bg-subtle);color:var(--text-muted);">${m.badge}</span>` : ''}
-              </span>
-              ${m.locked ? `<span class="badge-blue">Upgrade</span>` : `<span style="color:var(--accent-blue);">${store.selectedModel === m.name ? ICONS.check : ''}</span>`}
-            </div>`).join('')}
-
-          <div style="font-size:12px;color:var(--text-muted);padding:12px 6px 4px;">
-            Fable is included in Max and Ultra plans, or available with usage credits on Pro. <button class="link-blue" id="model-learn-more">Learn more</button>
-          </div>
+              </div>
+              <div style="font-size:12.5px;color:var(--text-muted);">${m.desc}</div>
+            </div>
+            ${m.locked ? `<span class="badge-blue">Upgrade</span>` : `<span data-model-check="${m.name}" style="color:var(--accent-blue);">${store.selectedModel === m.name ? ICONS.check : ''}</span>`}
+          </div>`).join('')}
+        <div style="height:1px;background:var(--border-subtle);margin:10px 0;"></div>
+        <div style="font-size:12.5px;color:var(--text-muted);padding:4px 6px;">Effort</div>
+        ${EFFORTS.map((ef) => `
+          <button class="sheet-row" data-pick-effort="${ef.id}" style="padding:10px 6px;">
+            <span style="display:inline-flex;align-items:center;gap:8px;font-weight:500;">
+              <span>${ef.id}</span>
+              ${ef.tag ? `<span style="font-size:11px;padding:2px 7px;border-radius:99px;background:var(--bg-subtle);color:var(--text-muted);">${ef.tag}</span>` : ''}
+              ${ef.warn ? `<span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--accent-amber-bg);color:var(--accent-amber-text);">${ICONS.warn} ${ef.warn}</span>` : ''}
+            </span>
+            <span data-effort-check="${ef.id}" style="color:var(--accent-blue);">${store.selectedEffort === ef.id ? ICONS.check : ''}</span>
+          </button>`).join('')}
+        <div style="height:1px;background:var(--border-subtle);margin:10px 0;"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 6px;">
+          <div><div style="font-weight:500;">Thinking</div><div style="font-size:12.5px;color:var(--text-muted);">Can think for more complex tasks</div></div>
+          <label class="banik-switch"><input type="checkbox" id="toggle-thinking" ${store.thinkingEnabled ? 'checked' : ''} /><span class="banik-switch-track"></span></label>
         </div>
-      </div>`;
+        <div style="height:1px;background:var(--border-subtle);margin:10px 0;"></div>
+        <div style="font-size:12.5px;color:var(--text-muted);padding:4px 6px;">More models</div>
+        ${MORE_MODELS.map((m) => `
+          <div class="sheet-row" data-pick-model="${m.name}" data-locked="${m.locked}" style="padding:10px 6px;cursor:pointer;">
+            <span style="display:inline-flex;align-items:center;gap:6px;font-weight:500;">
+              <span>${m.name}</span>
+              ${m.badge ? `<span style="font-size:11px;padding:2px 7px;border-radius:99px;background:var(--bg-subtle);color:var(--text-muted);">${m.badge}</span>` : ''}
+            </span>
+            ${m.locked ? `<span class="badge-blue">Upgrade</span>` : `<span data-model-check="${m.name}" style="color:var(--accent-blue);">${store.selectedModel === m.name ? ICONS.check : ''}</span>`}
+          </div>`).join('')}
+        <div style="font-size:12px;color:var(--text-muted);padding:12px 6px 4px;">
+          Fable is included in Max and Ultra plans, or available with usage credits on Pro. <button class="link-blue" id="model-learn-more">Learn more</button>
+        </div>
+      </div>
+    </div>`;
 
-    document.getElementById('model-sheet-bg').onclick = (e) => { if (e.target.id === 'model-sheet-bg') closeSheet(); };
-    document.getElementById('model-learn-more').onclick = () => { closeSheet(); navigate('/upgrade'); };
-    document.getElementById('toggle-thinking').onchange = (e) => { store.thinkingEnabled = e.target.checked; onUpdate?.(); };
-    root.querySelectorAll('[data-pick-model]').forEach((el) => {
-      el.onclick = () => {
-        if (el.dataset.locked === 'true') { closeSheet(); navigate('/upgrade'); return; }
-        store.selectedModel = el.dataset.pickModel; onUpdate?.(); render();
-      };
+  const syncChecks = () => {
+    root.querySelectorAll('[data-model-check]').forEach((el) => {
+      el.innerHTML = el.dataset.modelCheck === store.selectedModel ? ICONS.check : '';
     });
-    root.querySelectorAll('[data-pick-effort]').forEach((el) => {
-      el.onclick = () => { store.selectedEffort = el.dataset.pickEffort; onUpdate?.(); render(); };
+    root.querySelectorAll('[data-effort-check]').forEach((el) => {
+      el.innerHTML = el.dataset.effortCheck === store.selectedEffort ? ICONS.check : '';
     });
   };
-  render();
+
+  const bg = document.getElementById('model-sheet-bg');
+  attachSheetSwipe(bg, closeSheet);
+  bg.onclick = (e) => { if (e.target.id === 'model-sheet-bg') closeSheet(); };
+  document.getElementById('model-learn-more').onclick = () => { closeSheet(); navigate('/upgrade'); };
+  document.getElementById('toggle-thinking').onchange = (e) => { store.thinkingEnabled = e.target.checked; onUpdate?.(); };
+  root.querySelectorAll('[data-pick-model]').forEach((el) => {
+    el.onclick = () => {
+      if (el.dataset.locked === 'true') { closeSheet(); navigate('/upgrade'); return; }
+      store.selectedModel = el.dataset.pickModel;
+      syncChecks();
+      onUpdate?.();
+    };
+  });
+  root.querySelectorAll('[data-pick-effort]').forEach((el) => {
+    el.onclick = () => {
+      store.selectedEffort = el.dataset.pickEffort;
+      syncChecks();
+      onUpdate?.();
+    };
+  });
 }
 export function openCoworkModal(navigate) {
   const modalRoot = document.getElementById('modal-root');
@@ -220,7 +234,7 @@ export function openCoworkModal(navigate) {
 
   renderFrame();
   const timer = setInterval(() => { if (playing) { frame = frame === 0 ? 1 : 0; renderFrame(); } }, 2200);
-  const close = () => { clearInterval(timer); modalRoot.innerHTML = ''; };
+  const close = () => { clearInterval(timer); closeOverlaySmooth('modal-root', 190); };
   document.getElementById('cw-close').onclick = close;
   document.getElementById('cw-later').onclick = close;
   document.getElementById('cw-bg').onclick = (e) => { if (e.target.id === 'cw-bg') close(); };
@@ -242,41 +256,42 @@ export function openDictationSheet(onTranscript) {
     if (apply && liveText.trim()) onTranscript(liveText.trim());
   };
 
-  const render = () => {
-    root.innerHTML = `
-      <div class="sheet-backdrop" id="dict-bg">
-        <div class="bottom-sheet">
-          <div class="sheet-handle"></div>
-          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
-            <span style="color:var(--brand-coral);">${ICONS.mic}</span>
-            <div style="flex:1;height:6px;background:var(--bg-subtle);border-radius:99px;overflow:hidden;">
-              <div id="dict-bar" style="width:35%;height:100%;background:var(--brand-coral);transition:width 140ms;"></div>
-            </div>
-            <button class="btn-primary" id="dict-done" style="width:auto;min-height:34px;padding:5px 14px;font-size:13px;">Done</button>
+  root.innerHTML = `
+    <div class="sheet-backdrop" id="dict-bg">
+      <div class="bottom-sheet">
+        <div class="sheet-handle"></div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+          <span style="color:var(--brand-coral);">${ICONS.mic}</span>
+          <div style="flex:1;height:6px;background:var(--bg-subtle);border-radius:99px;overflow:hidden;">
+            <div id="dict-bar" style="width:35%;height:100%;background:var(--brand-coral);transition:width 140ms;"></div>
           </div>
-          <div id="dict-preview" style="min-height:42px;padding:10px 12px;background:var(--bg-subtle);border-radius:10px;font-size:14px;color:var(--text-secondary);margin-bottom:14px;">
-            ${liveText || 'Listening... Speak now'}
-          </div>
-          <div style="font-size:13px;color:var(--text-muted);margin-bottom:4px;">Dictation settings</div>
-          <button class="sheet-row" id="dict-lang-btn">
-            <span>Language</span>
-            <span style="display:inline-flex;align-items:center;gap:4px;color:var(--text-muted);">
-              <span>${store.settings.dictationLanguage}</span>${ICONS.chevRight}
-            </span>
-          </button>
+          <button class="btn-primary" id="dict-done" style="width:auto;min-height:34px;padding:5px 14px;font-size:13px;">Done</button>
         </div>
-      </div>`;
+        <div id="dict-preview" style="min-height:42px;padding:10px 12px;background:var(--bg-subtle);border-radius:10px;font-size:14px;color:var(--text-secondary);margin-bottom:14px;">
+          Listening... Speak now
+        </div>
+        <div style="font-size:13px;color:var(--text-muted);margin-bottom:4px;">Dictation settings</div>
+        <button class="sheet-row" id="dict-lang-btn">
+          <span>Language</span>
+          <span style="display:inline-flex;align-items:center;gap:4px;color:var(--text-muted);">
+            <span id="dict-lang-val">${store.settings.dictationLanguage}</span>${ICONS.chevRight}
+          </span>
+        </button>
+      </div>
+    </div>`;
 
-    document.getElementById('dict-done').onclick = () => stopAndFinish(true);
-    document.getElementById('dict-bg').onclick = (e) => { if (e.target.id === 'dict-bg') stopAndFinish(true); };
-    document.getElementById('dict-lang-btn').onclick = () => {
-      const langs = ['Auto', 'English', 'Bangla'];
-      store.settings.dictationLanguage = langs[(langs.indexOf(store.settings.dictationLanguage) + 1) % langs.length];
-      store.saveSettings();
-      try { recognition?.stop(); } catch {}
-      startRec();
-      render();
-    };
+  const bg = document.getElementById('dict-bg');
+  attachSheetSwipe(bg, () => stopAndFinish(true));
+  document.getElementById('dict-done').onclick = () => stopAndFinish(true);
+  bg.onclick = (e) => { if (e.target.id === 'dict-bg') stopAndFinish(true); };
+  document.getElementById('dict-lang-btn').onclick = () => {
+    const langs = ['Auto', 'English', 'Bangla'];
+    store.settings.dictationLanguage = langs[(langs.indexOf(store.settings.dictationLanguage) + 1) % langs.length];
+    store.saveSettings();
+    const lv = document.getElementById('dict-lang-val');
+    if (lv) lv.textContent = store.settings.dictationLanguage;
+    try { recognition?.stop(); } catch {}
+    startRec();
   };
 
   const startRec = () => {
@@ -304,7 +319,5 @@ export function openDictationSheet(onTranscript) {
     };
     try { recognition.start(); } catch {}
   };
-
-  render();
   startRec();
 }
