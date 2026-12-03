@@ -1,4 +1,4 @@
-// BANIk AI — Corporate Topbar, Try Dropdown & Full-Screen Dark Nav Drawer (1:1 Claude)
+// BANIk AI — Corporate Topbar, Try Dropdown & Full-Screen Dark Nav Drawer (1:1 Wired)
 import { ICONS } from '../../assets/icons.js';
 import { store } from '../state/store.js';
 import { DARK_DRAWER_NAV, RESEARCH_CARDS, DARK_FOOTER_GROUPS } from '../data/legalDocs.js';
@@ -44,9 +44,9 @@ export function bindCorporateHeader(container, navigate) {
     }
   });
   container.querySelector('#corp-go-ai')?.addEventListener('click', goAi);
-  container.querySelector('#corp-go-console')?.addEventListener('click', () => navigate('/upgrade'));
+  container.querySelector('#corp-go-console')?.addEventListener('click', () => navigate('/console'));
   container.querySelector('#corp-search-btn')?.addEventListener('click', () => navigate('/search'));
-  container.querySelector('#corp-menu-btn')?.addEventListener('click', () => openCorporateDrawer(navigate, false));
+  container.querySelector('#corp-menu-btn')?.addEventListener('click', () => openCorporateDrawer(navigate));
 }
 export function openCorporateDrawer(navigate) {
   const root = document.getElementById('drawer-root');
@@ -124,7 +124,7 @@ export function openCorporateDrawer(navigate) {
   document.getElementById('cd-news').onclick = () => { close(); navigate('/company'); };
   document.getElementById('cd-try-btn').onclick = goAi;
   document.getElementById('cd-sales-btn').onclick = () => { close(); navigate('/contact-sales'); };
-  document.getElementById('cd-dl-btn').onclick = () => { close(); navigate('/login'); };
+  document.getElementById('cd-dl-btn').onclick = () => { close(); navigate('/downloads'); };
   document.getElementById('cd-prev').onclick = () => { cardIdx = (cardIdx - 1 + RESEARCH_CARDS.length) % RESEARCH_CARDS.length; renderCard(); };
   document.getElementById('cd-next').onclick = () => { cardIdx = (cardIdx + 1) % RESEARCH_CARDS.length; renderCard(); };
   root.querySelectorAll('[data-cd-acc]').forEach((b) => {
