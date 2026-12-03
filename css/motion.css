@@ -1,0 +1,110 @@
+/* BANIk AI — Claude-Grade Natural Motion & Micro-Interaction Physics */
+:root {
+  --spring-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+html { scroll-behavior: smooth; }
+
+/* Smooth Page & Route Transitions */
+#app-root { will-change: opacity, transform; }
+.view-stage-exit {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 110ms var(--ease-exit), transform 110ms var(--ease-exit);
+}
+.view-stage-enter {
+  animation: banikViewEnter 280ms var(--spring-out) both;
+}
+@keyframes banikViewEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Backdrop Smooth Enter & Exit */
+.drawer-backdrop, .sheet-backdrop, .overlay-backdrop {
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  animation: banikFadeIn 220ms var(--spring-out) both;
+}
+.drawer-backdrop.is-closing,
+.sheet-backdrop.is-closing,
+.overlay-backdrop.is-closing {
+  pointer-events: none;
+  animation: banikFadeOut 200ms var(--ease-exit) forwards;
+}
+
+/* Sidebar Drawer Smooth Slide-In & Slide-Out */
+.sidebar-panel {
+  will-change: transform;
+  animation: banikDrawerIn 300ms var(--spring-soft) both;
+}
+.drawer-backdrop.is-closing .sidebar-panel {
+  animation: banikDrawerOut 220ms var(--ease-exit) forwards;
+}
+
+/* Bottom Sheet Smooth Glide & Swipe Physics */
+.bottom-sheet {
+  will-change: transform;
+  touch-action: pan-y;
+  animation: banikSheetIn 320ms var(--spring-soft) both;
+}
+.sheet-backdrop.is-closing .bottom-sheet {
+  animation: banikSheetOut 220ms var(--ease-exit) forwards;
+}
+
+/* Modal Card Smooth Scale & Fade */
+.modal-card {
+  will-change: transform, opacity;
+  animation: banikModalIn 260ms var(--spring-out) both;
+}
+.overlay-backdrop.is-closing .modal-card {
+  animation: banikModalOut 180ms var(--ease-exit) forwards;
+}
+
+/* Tactile Press & Calm Hover Transitions */
+.btn-primary, .btn-subtle, .btn-outline, .icon-btn, .quick-chip,
+.sidebar-nav-btn, .sheet-row, .send-btn, .model-trigger, .plan-pill, .share-btn {
+  transition: background-color 180ms var(--spring-out),
+              border-color 180ms var(--spring-out),
+              color 180ms var(--spring-out),
+              transform 140ms var(--spring-out),
+              box-shadow 200ms var(--spring-out),
+              opacity 180ms var(--spring-out);
+}
+.icon-btn:active, .quick-chip:active, .send-btn:active,
+.model-trigger:active, .share-btn:active, .plan-pill:active {
+  transform: scale(0.95);
+}
+.sidebar-nav-btn:active, .sheet-row:active, .btn-subtle:active {
+  transform: scale(0.985);
+}
+
+/* Composer Focus Elevation & Message Entrance */
+.composer-box {
+  transition: border-color 220ms var(--spring-out), box-shadow 240ms var(--spring-out);
+}
+.composer-box:focus-within {
+  border-color: var(--border-strong);
+  box-shadow: 0 8px 28px rgba(20, 20, 19, 0.08);
+}
+.msg-enter {
+  animation: banikMsgIn 280ms var(--spring-out) both;
+}
+.stream-caret {
+  display: inline-block; width: 6px; height: 15px; margin-left: 3px;
+  vertical-align: -2px; border-radius: 2px; background: var(--brand-coral);
+  animation: banikCaret 750ms ease-in-out infinite;
+}
+
+@keyframes banikFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes banikFadeOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes banikDrawerIn { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes banikDrawerOut { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@keyframes banikSheetIn { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes banikSheetOut { from { transform: translateY(0); } to { transform: translateY(100%); } }
+@keyframes banikModalIn { from { opacity: 0; transform: scale(0.95) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes banikModalOut { from { opacity: 1; transform: scale(1) translateY(0); } to { opacity: 0; transform: scale(0.96) translateY(6px); } }
+@keyframes banikMsgIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes banikCaret { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.9; } }
