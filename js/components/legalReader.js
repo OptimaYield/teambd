@@ -1,10 +1,15 @@
-// BANIk AI — 1:1 Legal Center Reader (Scroll-Spy TOC + 11 Sections + Sec 10 Table)
+// BANIk AI — 1:1 Legal Center Reader (Privacy Policy + Consumer Terms + Scroll-Spy)
 import { ICONS } from '../../assets/icons.js';
 import { store } from '../state/store.js';
 import { LEGAL_SECTIONS, LEGAL_BASES_TABLE, DARK_FOOTER_GROUPS } from '../data/legalDocs.js';
 import { renderCorporateHeaderHtml, bindCorporateHeader } from './corporateNav.js';
 
 export function renderLegalReader(container, navigate) {
+  const isTerms = window.location.pathname.includes('terms');
+  const docTitle = isTerms ? 'Consumer Terms of Service' : 'Privacy Policy';
+  const docDate = isTerms ? 'Oct 8, 2025' : 'Sep 10, 2026';
+  const docType = isTerms ? 'Terms' : 'Policy';
+
   let activeSec = LEGAL_SECTIONS[0];
   let langIdx = 0;
   const langs = ['English', 'বাংলা (Bangla)', 'Español', 'Français'];
@@ -73,11 +78,11 @@ export function renderLegalReader(container, navigate) {
         <button id="lg-back" style="display:inline-flex;align-items:center;gap:6px;color:var(--text-secondary);font-size:14px;margin-bottom:16px;">
           ${ICONS.arrowLeft}<span>Legal center</span>
         </button>
-        <h1 style="font-size:34px;font-weight:600;margin:0 0 18px;letter-spacing:-0.025em;">Privacy Policy</h1>
+        <h1 style="font-size:34px;font-weight:600;margin:0 0 18px;letter-spacing:-0.025em;">${docTitle}</h1>
         <button class="btn-primary" id="lg-pdf" style="margin-bottom:22px;"><span>Download PDF</span>${ICONS.download}</button>
 
-        <div class="legal-meta-row"><span style="color:var(--text-secondary);">Effective</span><span>Sep 10, 2026</span></div>
-        <div class="legal-meta-row"><span style="color:var(--text-secondary);">Type</span><span class="users-pill" style="display:inline-flex;align-items:center;gap:5px;">${ICONS.book} Policy</span></div>
+        <div class="legal-meta-row"><span style="color:var(--text-secondary);">Effective</span><span>${docDate}</span></div>
+        <div class="legal-meta-row"><span style="color:var(--text-secondary);">Type</span><span class="users-pill" style="display:inline-flex;align-items:center;gap:5px;">${ICONS.book} ${docType}</span></div>
         <div class="legal-meta-row"><span style="color:var(--text-secondary);">Audience</span><span class="badge-blue">Individual</span></div>
         <div class="legal-meta-row">
           <span style="color:var(--text-secondary);">Language</span>
@@ -86,8 +91,8 @@ export function renderLegalReader(container, navigate) {
 
         <button class="btn-subtle" id="lg-ver" style="margin:16px 0 10px;">${ICONS.clock}<span>See version history</span></button>
         <div id="lg-ver-box" style="display:none;background:var(--bg-subtle);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--text-secondary);margin-bottom:22px;">
-          <div><strong>v2.1</strong> &middot; Sep 10, 2026 (Current)</div>
-          <div style="margin-top:4px;"><strong>v2.0</strong> &middot; Mar 15, 2026 &middot; Added Regional Disclosures</div>
+          <div><strong>v2.1</strong> &middot; ${docDate} (Current)</div>
+          <div style="margin-top:6px;"><button class="link-blue" id="lg-switch-doc">${isTerms ? 'Read Privacy Policy' : 'Read Consumer Terms of Service'}</button></div>
         </div>
 
         <article class="legal-body" style="margin-top:22px;">
@@ -142,26 +147,18 @@ export function renderLegalReader(container, navigate) {
     const vb = document.getElementById('lg-ver-box');
     vb.style.display = vb.style.display === 'none' ? 'block' : 'none';
   };
+  document.getElementById('lg-switch-doc').onclick = () => navigate(isTerms ? '/legal/privacy-policy' : '/legal/consumer-terms');
   document.getElementById('lg-foot-ai').onclick = () => navigate(store.isAuthenticated() ? '/new' : '/login');
-  document.getElementById('lg-foot-con').onclick = () => navigate('/upgrade');
+  document.getElementById('lg-foot-con').onclick = () => navigate('/console');
 
   container.querySelectorAll('[data-jump]').forEach((b) => {
-    b.onclick = () => {
-      toggleToc(false);
-      document.getElementById(`sec-${b.dataset.jump}`)?.scrollIntoView({ behavior: 'smooth' });
-    };
+    b.onclick = () => { toggleToc(false); document.getElementById(`sec-${b.dataset.jump}`)?.scrollIntoView({ behavior: 'smooth' }); };
   });
   container.querySelectorAll('[data-jump-sub]').forEach((b) => {
-    b.onclick = () => {
-      toggleToc(false);
-      document.getElementById(`sec-${b.dataset.jumpSub}`)?.scrollIntoView({ behavior: 'smooth' });
-    };
+    b.onclick = () => { toggleToc(false); document.getElementById(`sec-${b.dataset.jumpSub}`)?.scrollIntoView({ behavior: 'smooth' }); };
   });
   container.querySelectorAll('[data-dacc]').forEach((b) => {
-    b.onclick = () => {
-      const p = document.getElementById(`dacc-body-${b.dataset.dacc}`);
-      if (p) p.style.display = p.style.display === 'none' ? 'block' : 'none';
-    };
+    b.onclick = () => { const p = document.getElementById(`dacc-body-${b.dataset.dacc}`); if (p) p.style.display = p.style.display === 'none' ? 'block' : 'none'; };
   });
 
   const sections = Array.from(container.querySelectorAll('[data-sec-num]'));
